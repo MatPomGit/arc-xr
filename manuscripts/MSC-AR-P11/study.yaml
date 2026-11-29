@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P11",
+  "study_type": "empirical",
+  "research_question": "Czy informacja o szacowanym obciążeniu poprawia metapoznawczą kalibrację użytkownika?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Prawidłowo opisana informacja o obciążeniu zmniejsza błąd metapoznawczej kalibracji pewności względem neutralnego HUD.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Zysk nie występuje przy odwróconej lub nieinformatywnej informacji, co wskazuje efekt trafnej informacji, nie samej sugestii.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Skuteczność metapoznawcza nie pogarsza trafności zadania lub czasu wykonania poza ustalony margines.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Losować neutralną, trafną i kontrolną nieinformatywną wskazówkę z jednakową widocznością; blokować wynik poprawności do niezależnej ewaluacji. Estymand pierwszorzędowy: różnica z góry określonego błędu kalibracji między informacyjnym i neutralnym HUD. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.",
+    "unit_of_analysis": "uczestnik × decyzja z deklarowaną pewnością i niezależnym wynikiem poprawności",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błąd kalibracji pewności decyzji: informacyjny vs neutralny HUD",
+      "unit": null,
+      "definition": "Błąd kalibracji pewności decyzji: informacyjny vs neutralny HUD"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica z góry określonego błędu kalibracji między informacyjnym i neutralnym HUD. Jednostka: uczestnik × decyzja z deklarowaną pewnością i niezależnym wynikiem poprawności. Błąd kalibracji Brier lub wcześniej wybrany ECE z bootstrapem na uczestnikach; przed pilotażem zamrozić binning i margines. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.",
+      "Zestawić miary kalibracji i trafności przy uwzględnieniu uczestnika, trudności i kolejności prób. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Błąd kalibracji Brier lub wcześniej wybrany ECE z bootstrapem na uczestnikach; przed pilotażem zamrozić binning i margines. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
