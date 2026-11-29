@@ -13,7 +13,7 @@
 
 ## Źródła LaTeX i pozostałe tematy publikacyjne
 
-Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym w wersji 0.3.0. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
+Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym w wersji 0.3.0. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
 
 | Identyfikator MSC | Temat | Źródło LaTeX | Etap |
 | --- | --- | --- | --- |
