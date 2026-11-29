@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P06",
+  "study_type": "empirical",
+  "research_question": "Czy forma reprezentacji agenta wpływa na czas ustanowienia wspólnego odniesienia przestrzennego?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Przy identycznej treści wskazówki czas poprawnego ustanowienia wspólnej referencji różni się między awatarem i kursorem przestrzennym.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Wizualna złożoność sceny moderuje efekt formy reprezentacji nawet przy kontrolowanym opóźnieniu sygnału.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Bardziej saliencyjna forma wskazania może zwiększać subiektywne zaangażowanie, ale nie musi zmniejszać odsetka błędnych referencji.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Kontrbalansowana prezentacja kursora i awatara przy tym samym celu, czasie pokazania, sygnale i skali obiektu. Estymand pierwszorzędowy: różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.",
+    "unit_of_analysis": "uczestnik i próba ustanowienia referencji obiektu",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Czas do poprawnego wspólnego wskazania obiektu: awatar vs kursor",
+      "unit": null,
+      "definition": "różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Główny estymand: różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor. Jednostką powtarzalności jest uczestnik i próba ustanowienia referencji obiektu. Model czasu do zdarzenia z cenzurowaniem nieukończonych prób i losowymi efektami uczestnika; raport błędów odniesienia. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.",
+      "Model mieszany dla czasu ukończenia z korektą błędnych wskazań, kolejności warunków i doświadczenia XR. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Model czasu do zdarzenia z cenzurowaniem nieukończonych prób i losowymi efektami uczestnika; raport błędów odniesienia. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

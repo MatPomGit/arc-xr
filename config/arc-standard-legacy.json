@@ -2,131 +2,84 @@
   "standard_version": "1.0.0",
   "missing": {
     "manuscripts/MSC-AAL-P07": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-ADHD-P04": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P01": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P02": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P03": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P04": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P05": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P06": [
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P07": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P08": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P09": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P10": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P11": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P12": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P13": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P14": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P15": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P17": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P18": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P21": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P22": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P23": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P25": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P26": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P27": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P28": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-AR-P29": [
-      "references.bib",
-      "study.yaml",
       "journal-targets.md"
     ],
     "manuscripts/MSC-ZAH-P01": [

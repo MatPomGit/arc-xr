@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P22",
+  "study_type": "empirical",
+  "research_question": "Czy indywidualna adaptacja w Social XR poprawia koordynację względem wspólnej strategii dla całej grupy?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Indywidualne profile adaptacyjne zmniejszają liczbę konfliktów koordynacji względem jednolitej polityki zespołu.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Korzyść pozostaje po kontroli czasu wykonania i jednakowej dostępności informacji dla każdego uczestnika.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Polityka poprawia wynik zespołu bez pogorszenia najsłabszego indywidualnego wyniku powyżej z góry określonego marginesu.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Losować kolejność zespołowych warunków bez zmiany składu zespołu w ramach sesji, zachować te same role i współdzielone cele. Wynik pierwszorzędowy: różnica liczby błędów koordynacji na ukończony wspólny cel: indywidualna adaptacja vs jedna adaptacja grupowa. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "zespół współpracujących uczestników i niezależna sesja wspólnego zadania",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błędy koordynacji zespołu: profil indywidualny vs wspólna strategia XR",
+      "unit": null,
+      "definition": "Błędy koordynacji zespołu: profil indywidualny vs wspólna strategia XR"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica liczby błędów koordynacji na ukończony wspólny cel: indywidualna adaptacja vs jedna adaptacja grupowa. Jednostka: zespół współpracujących uczestników i niezależna sesja wspólnego zadania. Model liczby błędów z klastrowaniem zespołowym, analiza interakcji uczestnik × polityka i raport wyników najgorszego członka. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Model uwzględniający zagnieżdżenie uczestników w zespołach oraz asymetrię obciążenia. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Model liczby błędów z klastrowaniem zespołowym, analiza interakcji uczestnik × polityka i raport wyników najgorszego członka. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

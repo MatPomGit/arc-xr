@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P14",
+  "study_type": "empirical",
+  "research_question": "Czy awatar dostosowujący styl komunikacji do pobudzenia poprawia rozumienie wskazówek w XR?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Adaptowany styl komunikatu awatara zwiększa poprawność zrozumienia wskazówki w porównaniu ze stylem stałym.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Zysk nie wynika wyłącznie z wyższej oceny empatii, gdyż utrzymuje się po kontroli treści, szybkości i częstotliwości komunikatów.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Przy niepewnym sygnale pobudzenia adaptacja może pogarszać skuteczność, więc jawna abstencja zmniejsza niekorzystne błędy dopasowania.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Porównać warunek stały, adaptację ze zweryfikowanym sygnałem i kontrolę o tej samej długości wypowiedzi; nie dopuszczać generowania innych instrukcji. Estymand pierwszorzędowy: różnica prawdopodobieństwa poprawnego wykonania wskazówki dla adaptowanego vs stałego stylu komunikatu. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.",
+    "unit_of_analysis": "uczestnik × kompletna instrukcja lub epizod dialogu",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Poprawność wykonania instrukcji: adaptowany vs stały styl awatara",
+      "unit": null,
+      "definition": "Poprawność wykonania instrukcji: adaptowany vs stały styl awatara"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica prawdopodobieństwa poprawnego wykonania wskazówki dla adaptowanego vs stałego stylu komunikatu. Jednostka: uczestnik × kompletna instrukcja lub epizod dialogu. Model Bernoulliego wykonania wskazówki z uczestnikiem i treścią instrukcji; analiza warunkowa przy opóźnieniu. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.",
+      "Analiza efektu interfejsu oddzielona od błędu modelu stanu afektywnego, z kontrolą saliencji przekazu. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Model Bernoulliego wykonania wskazówki z uczestnikiem i treścią instrukcji; analiza warunkowa przy opóźnieniu. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

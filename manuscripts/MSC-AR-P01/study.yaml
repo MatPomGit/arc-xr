@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P01",
+  "study_type": "empirical",
+  "research_question": "Czy prosta adaptacja zagęszczenia informacji HUD w AR ogranicza błędy względem stałego interfejsu?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Przy identycznej treści i trudności zadania adaptowany HUD prowadzi do niższego odsetka błędnych prób niż statyczny HUD.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Zmiana liczby informacji HUD zmniejsza liczbę niepożądanych przerwań poznawczych bez zwiększenia liczby pominiętych instrukcji.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Korzyść nie zanika po uwzględnieniu kolejności warunków i uprzedniego doświadczenia uczestnika z AR.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Wewnątrzosobowy układ kontrbalansowany: ta sama liczba i jakość wskazówek, dwa poziomy HUD, wspólny czas ekspozycji. Estymand pierwszorzędowy: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.",
+    "unit_of_analysis": "uczestnik × z góry ustalony scenariusz, z próbami zagnieżdżonymi w uczestniku",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błąd zadania: adaptowany HUD wobec statycznego; warunki jednakowej informacji i trudności",
+      "unit": null,
+      "definition": "różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Główny estymand: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Jednostką powtarzalności jest uczestnik × z góry ustalony scenariusz, z próbami zagnieżdżonymi w uczestniku. Hierarchiczny model logistyczny błędu próby z uczestnikiem i sceną jako czynnikami losowymi, przedziały dla różnicy ryzyka. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.",
+      "Hierarchiczny model dwumianowy dla poprawności prób, kontrast adaptacyjny wobec stałego HUD; osobno badać trafność estymatora. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Hierarchiczny model logistyczny błędu próby z uczestnikiem i sceną jako czynnikami losowymi, przedziały dla różnicy ryzyka. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

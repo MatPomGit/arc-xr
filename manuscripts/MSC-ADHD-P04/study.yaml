@@ -1,0 +1,47 @@
+# Structured prospective summary of existing source sections at 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Hypothesis identifiers and numerical margins are not inferred; separate trials require separate preregistrations.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ADHD-P04",
+  "study_type": "empirical",
+  "research_question": "Does embodied movement and AR contribute to contextual generalization of the challenge-regulation-recovery rule, without unacceptable degradation of cognitive control?",
+  "hypotheses": [],
+  "design": {
+    "type": "Randomized within-participant crossover with stationary touchscreen (S), embodied movement without AR (E), and embodied AR (A); later separate randomized fixed-context versus varied-context training trial at matched dose, conditional on task equivalence and feasibility.",
+    "unit_of_analysis": "Child; repeated eligible blocks are nested within children in the crossover.",
+    "population": "Children in the ARC-ADHD companion study; eligibility and sample size require prospective confirmation.",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Crossover cognitive-control accuracy; independent transfer score in separate later trial",
+      "unit": null,
+      "definition": "Prespecified task-specific accuracy assessed for non-inferiority in E-S and A-E; the later trial has a distinct primary independent post-training transfer outcome outside the trained interface. Final endpoint and non-inferiority margin remain to be frozen."
+    },
+    "secondary": [
+      {
+        "name": "Monitoring-anchored recovery latency",
+        "unit": "time",
+        "definition": "Time from common monitoring anchor to qualifying recovery; right-censored at the prespecified horizon."
+      },
+      {
+        "name": "Movement exposure and implementation fidelity",
+        "unit": null,
+        "definition": "Movement, tracking, input latency, technical failures, tolerability and safety burden."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Mixed models with order, session and challenge covariates; generalized mixed model for binary accuracy. Estimate E-S and A-E, with A-S descriptive of combined intervention.",
+      "Non-inferiority requires prespecified justified margin and confidence interval; multiplicity hierarchy if both contrasts confirmatory.",
+      "Mixed survival or accelerated failure-time model for recovery; distinguish pre-monitoring and total elapsed times and intercurrent safety events.",
+      "Baseline-adjusted randomized-arm model for independent transfer; sensitivity analyses for differential missingness, technical failures and missing-not-at-random outcomes."
+    ],
+    "validation": "Task equivalence, tolerability, technical coverage and cognitive non-inferiority gates precede longitudinal trial; independent external transfer endpoint. Sample size requires pilot estimates. Source: sections/00_abstract.tex, 04_study_design.tex, 05_analysis.tex, 05a_identification_transfer.tex, 05b_analysis_plan.tex."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

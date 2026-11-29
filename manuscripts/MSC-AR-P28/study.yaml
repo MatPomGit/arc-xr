@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P28",
+  "study_type": "methods",
+  "research_question": "Czy połączenie kinematyki dłoni i VLM wykrywa błędny chwyt przed kontaktem skuteczniej niż same trajektorie ruchu?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Fuzja VLM i kinematyki zwiększa czułość wczesnej predykcji błędnego chwytu przy tym samym budżecie fałszywych alarmów.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Korzyść dotyczy chwytów w scenach z niejednoznacznym obiektem i relacją, a nie wyłącznie zadań o jednym celu.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Zysk utrzymuje się przy uwzględnieniu pełnego opóźnienia VLM, tak aby alarm rzeczywiście poprzedzał kontakt.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Niezależnie zaetykietować obiekt, trajektorię dłoni, początek kontaktu i błąd chwytu; podać zamrożony model kinematyczny i wariant VLM. Wynik pierwszorzędowy: różnica czułości ostrzeżeń przed kontaktem przy stałej liczbie fałszywych alarmów na minutę próby między VLM+kinematyką a samą kinematyką. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "niezależna próba chwytu z oznaczonym pierwszym kontaktem i poprawnością",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Czułość predykcji złego chwytu przed kontaktem przy stałych alarmach",
+      "unit": null,
+      "definition": "Czułość predykcji złego chwytu przed kontaktem przy stałych alarmach"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica czułości ostrzeżeń przed kontaktem przy stałej liczbie fałszywych alarmów na minutę próby między VLM+kinematyką a samą kinematyką. Jednostka: niezależna próba chwytu z oznaczonym pierwszym kontaktem i poprawnością. Krzywe czułości i lead time przy stałych false alerts/min z bootstrapem próba/chwyt, analiza opóźnienia end-to-end. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Analiza czasu wyprzedzenia, czułości warunkowej i uogólniania na nowe obiekty i uczestników. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Krzywe czułości i lead time przy stałych false alerts/min z bootstrapem próba/chwyt, analiza opóźnienia end-to-end. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

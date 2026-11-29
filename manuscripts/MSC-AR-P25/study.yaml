@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P25",
+  "study_type": "empirical",
+  "research_question": "Czy czasowe wstrzymanie adaptacji poprawia wynik zadania względem adaptacji statycznej i reaktywnej?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Selektywne wstrzymanie interwencji zmniejsza liczbę błędów zadania względem reaktywnego adaptatora przy wyrównanej częstotliwości dostępu do wskazówek.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Wstrzymanie zmniejsza liczbę niepożądanych przerwań, ale nie zwiększa pominięć wymaganej pomocy ponad ustalony margines.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Zysk zachowuje się przy fałszywych sygnałach obciążenia, o ile pokrycie decyzji przekracza określone minimum.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Porównać trzy polityki na tej samej scenie i przy identycznym źródle estymacji: brak adaptacji, adaptacja reaktywna i selektywna. Wynik pierwszorzędowy: różnica odsetka błędnych kroków zadania między polityką selektywnej odmowy adaptacji a silniejszą ze statycznej lub reaktywnej. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "uczestnik × zadanie z możliwością interwencji lub jej odmowy",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błędy zadania przy abstencji vs adaptacji reaktywnej i statycznej",
+      "unit": null,
+      "definition": "Błędy zadania przy abstencji vs adaptacji reaktywnej i statycznej"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica odsetka błędnych kroków zadania między polityką selektywnej odmowy adaptacji a silniejszą ze statycznej lub reaktywnej. Jednostka: uczestnik × zadanie z możliwością interwencji lub jej odmowy. Próbny model hierarchiczny poprawności i liczby interwencji z uczestnikiem i zadaniem; analiza ryzyka przy pokryciu. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Porównanie kontrastów polityk z kontrolą gęstości komunikatów, kolejności i trudności zadania. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Próbny model hierarchiczny poprawności i liczby interwencji z uczestnikiem i zadaniem; analiza ryzyka przy pokryciu. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

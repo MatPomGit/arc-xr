@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P27",
+  "study_type": "empirical",
+  "research_question": "Czy adaptacyjny HUD zachowuje stabilność przy opóźnieniach i utracie sygnału obciążenia?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Zabezpieczony filtr lub watchdog zmian HUD zmniejsza nadmiarowe błędy przy opóźnionym i brakującym sygnale względem prostego reaktywnego regulatora.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Watchdog redukuje liczbę zbędnych zmian HUD na minutę bez niewspółmiernego obniżenia dostępności wymaganej pomocy.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Korzyść jest obserwowana na całych niezależnych scenariuszach, a nie jedynie na wielokrotnie zakłóconej tej samej trajektorii.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Zamrozić adaptator i generator sygnału, a następnie wstrzykiwać opóźnienie, brak danych, skoki i dryf do jednakowych odtworzonych sesji. Wynik pierwszorzędowy: różnica dodatkowych błędów zadania względem warunku referencyjnego przy określonym profilu opóźnienia lub utraty sygnału. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Nadmiarowe błędy HUD przy opóźnieniu i utracie sygnału obciążenia",
+      "unit": null,
+      "definition": "Nadmiarowe błędy HUD przy opóźnieniu i utracie sygnału obciążenia"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica dodatkowych błędów zadania względem warunku referencyjnego przy określonym profilu opóźnienia lub utraty sygnału. Jednostka: scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę. Model porównań per niezależna scena z kontrastem odporny-regulator minus reaktywny; bootstrap po scenach i profilach zakłócenia. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Analiza funkcji degradacji względem parametrów błędu i reguły bramkowania jakości, w porównywalnych scenach. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Model porównań per niezależna scena z kontrastem odporny-regulator minus reaktywny; bootstrap po scenach i profilach zakłócenia. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

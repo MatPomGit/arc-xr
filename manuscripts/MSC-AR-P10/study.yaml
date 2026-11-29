@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P10",
+  "study_type": "empirical",
+  "research_question": "Czy adaptacja procesu nauczania w VR wiąże się z lepszą odroczoną retencją niż nauka o stałym poziomie trudności?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Adaptacja scenariusza nauczania podnosi odsetek poprawnych odpowiedzi w odroczonym teście w porównaniu z wersją stałą.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Przewaga utrzymuje się po uwzględnieniu natychmiastowego wyniku testu i czasu ekspozycji.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Efekt jest większy przy trudniejszym materiale niż przy łatwym, ale bez zmiany łącznej treści instrukcji.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Wyrównać materiał, zakres i czas; losować formę sesji VR, sprawdzić wiedzę bazową i badać odroczoną pamięć na nowych pytaniach. Estymand pierwszorzędowy: różnica prawdopodobieństwa poprawnej odpowiedzi na nowy test retencji po jednakowym czasie ekspozycji. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.",
+    "unit_of_analysis": "uczestnik × zrównoważony zestaw pytań pamięciowych po ustalonym odroczeniu",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Odroczona poprawność odpowiedzi pamięciowych przy wyrównanym czasie nauczania",
+      "unit": null,
+      "definition": "Odroczona poprawność odpowiedzi pamięciowych przy wyrównanym czasie nauczania"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica prawdopodobieństwa poprawnej odpowiedzi na nowy test retencji po jednakowym czasie ekspozycji. Jednostka: uczestnik × zrównoważony zestaw pytań pamięciowych po ustalonym odroczeniu. Hierarchiczny model poprawności itemu z uczestnikiem i materiałem, porównanie interwencji oraz korekta dla wyniku bazowego. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.",
+      "Model mieszany uwzględniający poziom bazowy, opóźnienie testu oraz ewentualną różnicę liczby powtórek. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Hierarchiczny model poprawności itemu z uczestnikiem i materiałem, porównanie interwencji oraz korekta dla wyniku bazowego. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

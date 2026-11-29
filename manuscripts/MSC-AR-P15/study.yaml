@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P15",
+  "study_type": "empirical",
+  "research_question": "Czy ograniczona adaptacja intensywności stresora w XR zmienia tolerancję zadania względem warunku stałego?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Ograniczona adaptacja poziomu stresora zwiększa szansę ukończenia zadania względem stałego poziomu o porównywalnej intensywności.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Redukcja dyskomfortu nie jest osiągana wyłącznie przez mniejszą całkowitą ekspozycję na bodziec.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Adaptacja nie zwiększa odsetka natychmiastowych przerwań i niepożądanych reakcji ponad ustalony dopuszczalny margines.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Najpierw przegląd etyczny i medyczny; zaprojektować łagodne bodźce z ogranicznikiem i możliwością przerwania bez presji. Estymand pierwszorzędowy: różnica zakończonych bez przekroczenia zasad bezpieczeństwa sesji między stałą i ograniczoną adaptacją stresora. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.",
+    "unit_of_analysis": "uczestnik × ekspozycja z uprzednio określonym limitem intensywności",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Bezpieczne ukończenie łagodnej ekspozycji XR, bez oceny skuteczności leczenia",
+      "unit": null,
+      "definition": "Bezpieczne ukończenie łagodnej ekspozycji XR, bez oceny skuteczności leczenia"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica zakończonych bez przekroczenia zasad bezpieczeństwa sesji między stałą i ograniczoną adaptacją stresora. Jednostka: uczestnik × ekspozycja z uprzednio określonym limitem intensywności. Model ryzyka przerwania sesji i cenzurowanego czasu ukończenia; dokumentować wszystkie zdarzenia niepożądane. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.",
+      "Opisać analizę przerwań, niekompletnych prób i różnic indywidualnych przed pomiarem. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Model ryzyka przerwania sesji i cenzurowanego czasu ukończenia; dokumentować wszystkie zdarzenia niepożądane. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

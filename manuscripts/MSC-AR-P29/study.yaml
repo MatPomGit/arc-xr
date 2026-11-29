@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P29",
+  "study_type": "methods",
+  "research_question": "Czy ruch dłoni, okulografia i EEG pozwalają prognozować subiektywną pewność decyzji?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Fuzja kinetyki dłoni, sygnału spojrzenia i EEG zmniejsza błąd predykcji deklarowanej pewności względem najsilniejszego predyktora jednomodalnego.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Zysk utrzymuje się przy kontroli poprawności decyzji i trudności zadania, nie tylko przez odgadywanie tego czy odpowiedź jest poprawna.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Kalibracja wyjściowego rozkładu pewności zachowuje poprawne pokrycie na niewidzianych uczestnikach i sesjach.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Na stanowisku ekranowym zsynchronizować sygnał Tobii Eye Tracker 5, kinematykę i EEG; mieć niezależną deklarację pewności oraz stan zadania. Wynik pierwszorzędowy: różnica średniego błędu przewidywania skali pewności między modelem fuzji a najsilniejszym pojedynczym źródłem na niewidzianych osobach. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "uczestnik × decyzja z odrębnym zgłoszeniem pewności",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błąd predykcji deklarowanej pewności: multimodalny vs pojedynczy sygnał",
+      "unit": null,
+      "definition": "Błąd predykcji deklarowanej pewności: multimodalny vs pojedynczy sygnał"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica średniego błędu przewidywania skali pewności między modelem fuzji a najsilniejszym pojedynczym źródłem na niewidzianych osobach. Jednostka: uczestnik × decyzja z odrębnym zgłoszeniem pewności. Bootstrap uczestnikowy MAE/RMSE w skali pewności i błąd kalibracji przewidywanych przedziałów. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Walidacja rozdzielona według uczestników, analiza braków modalności i jakości sygnałów. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Bootstrap uczestnikowy MAE/RMSE w skali pewności i błąd kalibracji przewidywanych przedziałów. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
