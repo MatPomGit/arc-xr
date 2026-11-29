@@ -24,6 +24,6 @@ Każdy wynik wymaga powiązania z `manuscript_id`, identyfikatorem sesji bez dan
 
 ## Dokumenty szczegółowe
 
-[Komponenty](docs/architecture/components.md), [granice pomiaru](docs/architecture/measurement-boundaries.md), [przepływy i dowody](docs/architecture/data-flow.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [runbook](docs/operations/runbook.md).
+[Komponenty](docs/architecture/components.md), [granice pomiaru](docs/architecture/measurement-boundaries.md), [przepływy i dowody](docs/architecture/data-flow.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [runbook](docs/runbook.md).
 
 `docs/` jest dokumentacją roboczą. Publiczna witryna ma osobne `site/`, jawne zasoby i **nie publikuje** instrukcji agentowych ani dokumentów programowych z repo. Zobacz [politykę Pages](docs/pages.md).

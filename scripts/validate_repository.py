@@ -40,7 +40,7 @@ REQUIRED = (
     "docs/architecture/data-flow.md",
     "docs/architecture/measurement-boundaries.md",
     "docs/security/threat-model.md", "docs/security/incident-response.md",
-    "docs/operations/runbook.md", "docs/adr/README.md",
+    "docs/runbook.md", "docs/adr/README.md",
     "docs/adr/0001-programme-boundaries.md",
     "docs/adr/0002-research-and-device-safety.md",
     "docs/adr/0003-public-pages-boundary.md",
