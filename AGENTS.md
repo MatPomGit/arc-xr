@@ -6,7 +6,7 @@ Zakres obejmuje wszystkie pliki repozytorium. Obowiązują przepisy, uprawnienia
 
 1. Przeczytaj `README.md`, `RESEARCH.md`, `PROJECT_STATE.yaml`, `AUTOPILOT_PLAN.md` oraz odpowiedni `manuscripts/MSC-AR-PNN/protocol/README.md`.
 2. Sprawdź aktualny stan `main`, Issues, otwarte PR, gałęzie zadaniowe oraz potencjalne konflikty prac. Wykorzystaj istniejący Issue/PR, zamiast powielać zadania.
-3. Ustal kryteria odbioru, ryzyko (R0 do R3), dokładny SHA bazowy, dozwolone skutki uboczne oraz możliwe testy. Zachowaj limity: najwyżej 4 otwarte PR i 4 aktywne gałęzie zadaniowe w repozytorium; sprawdź również limit portfelowy 5 otwartych PR.
+3. Ustal kryteria odbioru, ryzyko (R0 do R3), dokładny SHA bazowy, dozwolone skutki uboczne oraz możliwe testy. Zachowaj limity: najwyżej 4 otwarte PR i 4 aktywne gałęzie zadaniowe w repozytorium; limity obowiązują niezależnie w każdym ARC, bez sumowania portfela.
 4. Stosuj najmniejszą możliwą zmianę. Nie buduj osobnych kolejek, schedulerów, routerów modeli, rejestrów dowodów ani mechanizmów scalania. Research Autopilot pozostaje jedynym kontrolerem działań autonomicznych.
 
 ## Rzetelność i bezpieczeństwo
@@ -56,3 +56,7 @@ Agent podczas triage uzupełnia blok `agent-work-classification:v1`. Metadata, f
 ## Właściciel naukowy wszystkich własnych publikacji
 
 Każda publikacja, szkic manuskryptu i pozycja portfolio przygotowywana w ramach własnych badań programu musi jawnie wskazywać **Mateusza Pomianka (`MatPomGit`) jako właściciela naukowego** (`scientific_owner`). Kontroluj to podczas zakładania nowej pracy i jej przeglądu w README, metadanych oraz właściwym pliku źródłowym. W deklaracji autorów uwzględnij Mateusza Pomianka, gdy jest rzeczywistym autorem publikacji; zachowaj potwierdzonych współautorów. Nie zmieniaj autorstwa prac zewnętrznych, nie dopisuj fikcyjnych współautorów i nie utożsamiaj właściciela naukowego z lokalizacją kanonicznego repozytorium, prawami autorskimi czy wyłącznym autorstwem. Pusty rejestr portfolio nie jest dowodem braku właściciela. Nie publikuj ani nie zgłaszaj prac bez odrębnych wymaganych zgód.
+
+## Wspólny standard dokumentacji
+
+Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate_arc_standard.py --report`. Własne nowe prace muszą spełniać wspólny kontrakt; zastane braki usuwać bez wymyślania dowodów.

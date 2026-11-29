@@ -8,7 +8,8 @@ Kanoniczne źródła: [Issues](issues.md) określają intake i relacje zadań, a
 
 | Dokument | Limit |
 | --- | ---: |
-| `AGENTS.md`, `README.md`, `ARCHITECTURE.md` | 12 000 |
+| `README.md` | 8 000 |
+| `AGENTS.md`, `ARCHITECTURE.md` | 12 000 |
 | `SECURITY.md`, procedura agentów, runbook | 10 000 |
 | `GOVERNANCE.md` | 7 000 |
 | `CODE_OF_CONDUCT.md`, `SUPPORT.md` | 6 000 |
@@ -26,3 +27,5 @@ Notatki o aparaturze i pomysłach badawczych mają wyjątki, ponieważ są **mat
 Przy zmianie interfejsów aplikacji i bibliotek aktualizuj architekturę oraz kontrakt danych; przy zmianie aparatury aktualizuj granice pomiaru i dowody, a przy ryzyku bezpieczeństwa model zagrożeń oraz ADR. Przy zmianie planu badań aktualizuj właściwy protokół i `PROJECT_STATE.yaml`, nie tylko opis. Publiczne opisy mają pozostawać w odrębnym `site/`.
 
 Skan tekstu i status `PASS` nie dowodzą naukowej skuteczności ani poufności rzeczywiście opublikowanej strony.
+
+Zasady pakietów naukowych i wspólne limity: [standard ARC](arc-standard.md).
