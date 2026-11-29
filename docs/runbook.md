@@ -27,4 +27,4 @@ Publikacja manuskryptu wymaga decyzji autora. Strona GitHub Pages korzysta wył�
 
 W istniejącym Issue/PR zapisz finalny SHA, wykonane testy i ich status, aktualne blokady i minimalną kolejną czynność. Nie twórz niezależnego schedulera ani nie zatrzymuj cudzych obliczeń.
 
-Zasady: [AGENTS.md](../../AGENTS.md), [REPRODUCIBILITY.md](../../REPRODUCIBILITY.md), [Pages](../pages.md).
+Zasady: [AGENTS.md](../AGENTS.md), [REPRODUCIBILITY.md](../REPRODUCIBILITY.md), [Pages](pages.md).
