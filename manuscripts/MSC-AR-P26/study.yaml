@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P26",
+  "study_type": "empirical",
+  "research_question": "Czy moment wyświetlenia wskazówki przed ruchem powoduje mniej błędów niż podczas ruchu?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Podanie tej samej wskazówki przed rozpoczęciem ruchu powoduje mniej błędów kroków niż prezentacja w jego trakcie.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Efekt jest największy w krokach wymagających precyzji chwytu i integracji wzrokowo-ruchowej, nie w prostych krokach.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Zysk pozostaje po uwzględnieniu faktycznego czasu dostarczenia instrukcji i błędu detekcji początku ruchu.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Przygotować sekwencje chwytu z niezależnie rejestrowaną fazą ruchu; warunki wskazówka przed rozpoczęciem i w trakcie, z tym samym czasem widoczności. Wynik pierwszorzędowy: różnica odsetka błędnych kroków: wskazówka przed ruchem vs wskazówka w trakcie ruchu. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "uczestnik × krok sekwencji manualnej z niezależną fazą ruchu",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błędne kroki manualne: wskazówka przed ruchem vs podczas ruchu",
+      "unit": null,
+      "definition": "Błędne kroki manualne: wskazówka przed ruchem vs podczas ruchu"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica odsetka błędnych kroków: wskazówka przed ruchem vs wskazówka w trakcie ruchu. Jednostka: uczestnik × krok sekwencji manualnej z niezależną fazą ruchu. Model logistyczny błędu kroku z klastrowaniem po uczestniku i typie chwytu; analiza latencji jako czynnik zakłócający. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Model mieszany dla prób i uczestników, osobno ocenić czas reakcji i faktyczną latencję renderowania. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Model logistyczny błędu kroku z klastrowaniem po uczestniku i typie chwytu; analiza latencji jako czynnik zakłócający. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

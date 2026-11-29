@@ -1,0 +1,50 @@
+# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
+# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P21",
+  "study_type": "empirical",
+  "research_question": "Czy uczenie się preferencji w kolejnych sesjach zwiększa trafność pomocy w XR?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Agent uwzględniający preferencje z poprzedniej sesji wymaga mniej ręcznych korekt niż interfejs o stałych ustawieniach.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Poprawa utrzymuje się na nowym rodzaju zadania bez użycia etykiet z docelowej sesji.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Indywidualna pamięć preferencji nie zwiększa liczby błędnych instrukcji przy niezmienionym zasobie informacji.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Zestawić ustawienia stałe i aktualizowane wyłącznie z wcześniejszych sesji, z równym zestawem propozycji i identycznym zadaniem. Wynik pierwszorzędowy: różnica liczby ręcznych korekt interfejsu na sesję: agent z pamięcią preferencji vs ustawienia stałe. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
+    "unit_of_analysis": "uczestnik × odroczona sesja wyborów z niezależnymi zadaniami",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Ręczne korekty interfejsu w późniejszej sesji: pamięć preferencji vs stałe",
+      "unit": null,
+      "definition": "Ręczne korekty interfejsu w późniejszej sesji: pamięć preferencji vs stałe"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "różnica liczby ręcznych korekt interfejsu na sesję: agent z pamięcią preferencji vs ustawienia stałe. Jednostka: uczestnik × odroczona sesja wyborów z niezależnymi zadaniami. Porównania parowane w obrębie uczestnika z modelem liczby korekt i odpowiednią ekspozycją na ilość rekomendacji. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
+      "Analiza zmian między sesjami, z rozdzieleniem fazy uczenia i oceny oraz kontrolą trendu habituacji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+    ],
+    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Porównania parowane w obrębie uczestnika z modelem liczby korekt i odpowiednią ekspozycją na ilość rekomendacji. Raportować wyniki negatywne i rozbieżności z założeniami."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
