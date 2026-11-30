@@ -41,6 +41,22 @@ class XRResearchProtocolTest(unittest.TestCase):
                     self.assertEqual(source.count(r"\begin{document}"), 1)
                     self.assertEqual(source.count(r"\end{document}"), 1)
                     continue
+                if p["id"] == "MSC-AAL-P07":
+                    self.assertRegex(source, r"\\date\{Wersja 0\.9\.1,")
+                    self.assertEqual(re.findall(r"\\paragraph\{H([1-3])\.\}", source), ["1", "2", "3"])
+                    for section in ("Status i własność naukowa", "Hipotezy i przewidywania",
+                                    "Projekt metodologiczny", "Plan analizy statystycznej",
+                                    "Plan prezentacji wyników", "Ograniczenia koncepcji i przyszłego badania",
+                                    "Stan badań i luka badawcza"):
+                        self.assertIn(r"\section{" + section + "}", source)
+                    self.assertIn(r"\textit{deferred}", source)
+                    self.assertEqual(re.findall(r"\\bibitem\{(xrprior[12])\}", source), ["xrprior1", "xrprior2"])
+                    cited = {key for group in re.findall(r"\\cite\{([^}]+)\}", source)
+                             for key in group.split(",")}
+                    self.assertEqual(cited, {"xrprior1", "xrprior2"})
+                    self.assertEqual(source.count(r"\begin{document}"), 1)
+                    self.assertEqual(source.count(r"\end{document}"), 1)
+                    continue
                 expected_version = {"MSC-AR-P04": "0.4.0"}.get(p["id"], "0.3.0")
                 self.assertRegex(source, r"\\date\{Wersja " + re.escape(expected_version) + r",")
                 self.assertEqual(re.findall(r"\\paragraph\{H([1-3])\.\}",source),["1","2","3"])

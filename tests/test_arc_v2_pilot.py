@@ -49,6 +49,15 @@ class PilotTests(unittest.TestCase):
         file.write_bytes(file.read_bytes()+b"\n% tamper")
         self.assertTrue(any("source SHA mismatch" in x for x in audit(self.root)))
 
+    def test_recovered_manuscript_integrity(self):
+        rows=self.load("migration/arc-v2-pilot-map.json")["records"]
+        row=next(x for x in rows if x["id"]=="MSC-AAL-P07")
+        self.assertEqual(row["blob_sha"],"e891d90912001244cf3c8c7877681b428f2aa257")
+        self.assertEqual(row["current_blob_sha"],"0980d597714f7f1f55cb86ef3dab969c386e6d6a")
+        file=self.root/row["to"]
+        file.write_bytes(file.read_bytes()+b"\n% tamper")
+        self.assertIn("PILOT: source SHA mismatch MSC-AAL-P07",audit(self.root))
+
     def test_missing_manuscript_rejected(self):
         (self.root/"manuscripts/MSC-AR-P02/main.tex").unlink()
         self.assertTrue(any("missing/symlink manuscript" in x for x in audit(self.root)))
