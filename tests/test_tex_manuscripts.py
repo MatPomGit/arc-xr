@@ -68,14 +68,19 @@ class TeXManuscriptTests(unittest.TestCase):
                     r"\documentclass", r"\usepackage[T1]{fontenc}",
                     r"\usepackage[polish]{babel}",
                     r"\begin{abstract}", r"\end{abstract}",
-                    r"\section{Wprowadzenie}",
-                    r"\section{Materiał i metody}",
-                    r"\section{Plan analizy}",
-                    r"\section{Wyniki}",
-                    r"\section{Ograniczenia badania}",
                     r"\end{document}",
                 ):
                     self.assertIn(token, body)
+                sections = (
+                    ("Wprowadzenie i uzasadnienie", "Projekt metodologiczny",
+                     "Plan analizy statystycznej", "Plan prezentacji wyników",
+                     "Ograniczenia koncepcji i przyszłego badania")
+                    if identifier == "MSC-AAL-P07" else
+                    ("Wprowadzenie", "Materiał i metody", "Plan analizy",
+                     "Wyniki", "Ograniczenia badania")
+                )
+                for section in sections:
+                    self.assertIn(r"\section{" + section + "}", body)
                 self.assertIn("% Portfolio: " + identifier + ";", body)
                 match = re.search(r"\\title\{(.+)\}", body)
                 self.assertIsNotNone(match)
