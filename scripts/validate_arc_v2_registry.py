@@ -86,7 +86,7 @@ def audit(root:Path=ROOT)->list[str]:
             if (owner!={"mode":"local","repository":"MatPomGit/arc-xr","project_id":None}
                     or p.get("relation")!="primary" or not isinstance(tex,dict)
                     or tex.get("path")!=pin.get("to")
-                    or tex.get("blob_sha")!=pin.get("blob_sha")):
+                    or tex.get("blob_sha")!=pin.get("current_blob_sha",pin.get("blob_sha"))):
                 errors.append("ARC_V2_SOURCE: local ownership/provenance drift "+str(ident))
         elif pin.get("ownership")=="external_companion":
             related+=1

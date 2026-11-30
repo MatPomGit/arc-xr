@@ -81,7 +81,10 @@ def audit(root: Path = ROOT) -> list[str]:
             issues.append("PILOT: missing/symlink manuscript "+ident)
             continue
         blob=item.get("blob_sha")
-        if not isinstance(blob,str) or not SHA.fullmatch(blob) or git_blob_sha(f)!=blob:
+        current_blob=item.get("current_blob_sha",blob)
+        if (not isinstance(blob,str) or not SHA.fullmatch(blob)
+                or not isinstance(current_blob,str) or not SHA.fullmatch(current_blob)
+                or git_blob_sha(f)!=current_blob):
             issues.append("PILOT: source SHA mismatch "+ident)
         if source.get("local_draft")!=to or source.get("local_draft_role")!=item.get("source_role"):
             issues.append("PILOT: changed source mapping "+ident)
