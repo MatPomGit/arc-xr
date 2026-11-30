@@ -1,15 +1,17 @@
 # ROADMAP — MSC-ZAH-P01 — Wierne przenoszenie naturalnych zachowań społecznych z nagrań na awatary o zróżnicowanym realizmie
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. Przed realizacją odczytać istniejące Issues, protokół i dowody; nie powielać ukończonych prac.
+Powiązany [Issue #25](https://github.com/MatPomGit/arc-xr/issues/25); zachować IDEA_HOLD.
 
-| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
-| --- | --- | --- | --- | --- |
-| T01 | Zweryfikować nowość i wykonalność MSC-ZAH-P01, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Przygotować sparowane animacje retargetowane i bazowe; kontrolować wygląd awatara, oceniać naturalność i niesamowitość. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED |
-| T03 | Przygotować minimalny pipeline i kontrolę jakości zgodnie z protokołem; sprawdzić dostęp do aparatury i licencje | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED |
-| T04 | Pilotaż/symulacja kontrastu T02; sprawdzić precyzję, bezpieczeństwo i wykonalność | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED |
-| T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED |
-| T06 | Analiza kontrastu T02 z niepewnością i analizą wrażliwości | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED |
-| T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED |
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+| --- | --- | --- | --- | --- | --- |
+| T01 | Zweryfikować nowość i wykonalność MSC-ZAH-P01, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Utrzymać IDEA_HOLD; po audycie licencji porównać baseline z proponowanym retargetingiem tej samej sekwencji na skalibrowanych poziomach realizmu; wynik: wierność czasowa, kinematyczna i percepcyjna, nie skutki psychologiczne. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T03 | Po decyzji GO i potwierdzeniu praw przygotować techniczny pilotaż 3×3, parametry animacji i kontrolę synchronizacji; bez upubliczniania nagrań pochodnych. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T04 | Ocenić artefakty i zgodność czasową/kinematyczną na uprawnionych sekwencjach; oceny ludzkie wymagają odrębnej zgody. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T05 | Wykonać zatwierdzony benchmark techniczny na legalnie dostępnych danych; udział ludzi tylko po odrębnej decyzji i zgodach. | Manifest scen/sekwencji, wersje, logi i odchylenia | T04 GO i wymagane uprawnienia | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Raportować błędy retargetingu i granice generalizacji między poziomami realizmu; nie interpretować niesamowitości jako wyniku tej pracy. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
