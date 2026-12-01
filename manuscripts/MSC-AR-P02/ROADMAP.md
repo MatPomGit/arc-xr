@@ -1,6 +1,6 @@
 # Roadmap: MSC-AR-P02 — Frustracja i dekoncentracja w procedurach manualnych AR
 
-Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). Przed pracą uzgodnić istniejące Issues i protokoły; nie duplikować zadań.
+Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -13,3 +13,9 @@ Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](stu
 | T07 | Redakcja i audyt manuskryptu | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T06 | BLOCKED |
 
 Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues). Wszystkie stany początkowe są niezweryfikowane; nie oznaczają cofnięcia wcześniejszego postępu. Publikacja i pomiary wymagają odrębnych zgód.
+
+## Kryteria zachowane w konsolidacji
+
+Uzgodnić minimalny kontrast model globalny vs indywidualnie kalibrowany na przyszłych sesjach; kandydat macro-F1 względem niezależnego samoopisu frustracji, nie diagnoza. Bez uczenia ciągłego i mikrointerwencji w pierwszym etapie. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
+
+Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.

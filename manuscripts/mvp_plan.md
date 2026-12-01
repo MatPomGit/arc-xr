@@ -1,6 +1,6 @@
 # ARC-XR: minimalny plan badań P01–P06
 
-**Wersja:** 0.1.0 (2026-11-19). **Status:** kierunek uproszczenia zaakceptowany, ale hipotezy i protokoły nie są zamrożone. Brak zweryfikowanych danych empirycznych, prerejestracji i decyzji etycznej. [Zadanie #10](https://github.com/MatPomGit/arc-xr/issues/10).
+**Wersja:** 0.1.0 (2026-11-19). **Status:** kierunek uproszczenia zaakceptowany, ale hipotezy i protokoły nie są zamrożone. Brak zweryfikowanych danych empirycznych, prerejestracji i decyzji etycznej. Kierunek zintegrowano w PR #11; indywidualne roadmapy są kanonicznymi rejestrami wykonania.
 
 ## Zasada minimum viable research
 
@@ -46,3 +46,7 @@ Bez płatnych API, dodatkowych schedulerów i nowych agentów. Research Autopilo
 3. P05 i P02: po walidacji danych i etykiet.
 
 Stan naukowy: [PROJECT_STATE.yaml](../PROJECT_STATE.yaml).
+
+## Wspólne kryteria odbioru
+
+Przed zamrożeniem sprawdzić zgodność głównego wyniku w README, hipotezach, protokole, analizach i main.tex; nie zmieniać H1 bez decyzji autora. Rozdzielić zasoby sprawdzone i opcjonalne, kohorty oraz pomiary; raportować współdzielenie uczestników, zachować bibliografię i uzasadnienia wariantów rozszerzonych. Sprawdzić linki i exact-SHA CI. WIP: 4 PR i 4 aktywne gałęzie na ARC, bez sumowania portfela. Brak rekrutacji i pomiarów bez zgód. Statusy oraz dowody aktualizować w indywidualnych roadmapach, nie w odrębnej kolejce.

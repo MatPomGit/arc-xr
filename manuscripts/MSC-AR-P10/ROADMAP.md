@@ -1,7 +1,6 @@
 # ROADMAP — MSC-AR-P10 — Adaptacyjne uczenie w VR i odroczona retencja pamięciowa
 
-Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. Przed realizacją odczytać istniejące Issues, protokół i dowody; nie powielać ukończonych prac.
-W przeglądzie Issues nie wskazano dedykowanego zadania; przed wykonaniem sprawdzić aktualną kolejkę, bez tworzenia duplikatów.
+Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |

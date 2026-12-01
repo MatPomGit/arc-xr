@@ -2,7 +2,7 @@
 from pathlib import Path, PurePosixPath
 import json
 from html.parser import HTMLParser
-from validate_pages import BANNED, safe_relative
+from validate_pages import BANNED, safe_relative, reviewed_pdf, valid_pdf_registry
 import re
 import sys
 
@@ -33,11 +33,20 @@ def validate(site: Path, root: Path = ROOT) -> list[str]:
         return ["Brak bezpiecznego katalogu witryny"]
     errors = []
     try:
-        approved = json.loads((root / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"]
+        policy = json.loads((root / "config/pages-policy.json").read_text(encoding="utf-8"))
+        approved = policy["public_files"]
+        if not valid_pdf_registry(policy):
+            raise ValueError("invalid PDF registry")
         if not isinstance(approved, list) or not all(safe_relative(p) for p in approved):
             raise ValueError("invalid public file list")
     except (OSError, ValueError, KeyError, TypeError):
         return ["Brak poprawnej listy zatwierdzonych plików witryny"]
+    actual_pdfs = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.suffix.lower() == ".pdf"}
+    if actual_pdfs != set(policy.get("approved_pdf_sha256", {})):
+        errors.append("PDF inventory differs from approved registry")
+    for rel in sorted(actual_pdfs):
+        if not reviewed_pdf(site, rel, policy):
+            errors.append("Unapproved rendered PDF: " + rel)
     for rel in approved:
         page = PurePosixPath(rel)
         if page.suffix.lower() != ".md":

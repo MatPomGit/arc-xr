@@ -11,3 +11,9 @@ ARC-XR obejmuje planowane manuskrypty oraz koncepcje naukowe. Poniższe omówien
 | [Agenci i współpraca XR](collaboration.md) | Współdzielenie uwagi i personalizacja interakcji wieloosobowej |
 
 **Manuskrypty planowane** obejmują naukowy projekt pracy, natomiast **koncepcje badawcze** pozostają propozycjami do dalszej oceny. Obecność tematu nie oznacza przeprowadzenia pomiarów, zgłoszenia ani publikacji artykułu.
+
+## Manuskrypty PDF
+
+Szkice i publikacje z dostępnym PDF. Etap nie oznacza akceptacji przez czasopismo.
+
+Obecnie nie ma udostępnionych plików PDF.

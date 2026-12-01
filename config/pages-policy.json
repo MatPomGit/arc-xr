@@ -13,5 +13,6 @@
     "collaboration.md"
   ],
   "note": "No automatic deploy, no internal docs or agent instructions. Review generated HTML and site visibility separately.",
-  "approved_image_sha256": {}
+  "approved_image_sha256": {},
+  "approved_pdf_sha256": {}
 }

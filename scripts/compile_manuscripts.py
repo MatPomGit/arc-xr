@@ -1,0 +1,77 @@
+"""Compile registered ARC XR plans in isolated temporary output directories."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def compile_all(root: Path = ROOT, pdf_dir: Path | None = None) -> None:
+    root = root.resolve()
+    if pdf_dir is not None:
+        build = root / "build"
+        pdf_dir = pdf_dir.absolute()
+        if (build.is_symlink() or pdf_dir.resolve() != pdf_dir or pdf_dir.parent != build
+                or pdf_dir.name == "site" or pdf_dir.exists() or pdf_dir.is_symlink()):
+            raise ValueError("Export requires a new direct child of build/, except build/site")
+    program = json.loads((root / "program.json").read_text(encoding="utf-8"))
+    sources = sorted(root.glob("manuscripts/MSC-*/main.tex"))
+    if not sources or (root / "manuscripts").is_symlink():
+        raise ValueError("Missing or unsafe manuscript inventory")
+    with tempfile.TemporaryDirectory(prefix="arc-xr-tex-") as tmp:
+        staging = Path(tmp) / "export"
+        staging.mkdir()
+        for source in sources:
+            ident = source.parent.name
+            meta = source.parent / "paper.json"
+            if (not re.fullmatch(r"MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*", ident)
+                    or source.is_symlink() or source.parent.is_symlink() or meta.is_symlink()):
+                raise ValueError("Unsafe manuscript path")
+            record = json.loads(meta.read_text(encoding="utf-8"))
+            if record["id"] != ident:
+                raise ValueError("Metadata identity mismatch")
+            target = Path(tmp) / ident
+            target.mkdir()
+            result = subprocess.run(
+                ["latexmk", "-norc", "-pdf", "-cd", "-interaction=nonstopmode", "-halt-on-error",
+                 f"-outdir={target}", "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
+                 str(source)],
+                cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                errors="replace", timeout=240, check=False,
+            )
+            if result.returncode:
+                raise ValueError(ident + ": LaTeX failed\n" + "\n".join(result.stdout.splitlines()[-100:]))
+            pdf = target / "main.pdf"
+            info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True)
+            match = re.search(r"(?m)^Pages:\s+(\d+)", info.stdout)
+            if not pdf.is_file() or not match or int(match.group(1)) < 1:
+                raise ValueError("No valid PDF: " + ident)
+            owner = record["owner"]
+            if pdf_dir is not None and owner.get("mode") == "local" and owner.get("repository") == program["repository_full_name"]:
+                shutil.copyfile(pdf, staging / (ident + ".pdf"))
+            print(f"PASS {ident}: {match.group(1)} page(s)")
+        if pdf_dir is not None:
+            shutil.copytree(staging, pdf_dir)
+    print(f"PASS: {len(sources)} valid PDFs; publication NOT_RUN")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf-dir", type=Path)
+    args = parser.parse_args()
+    try:
+        compile_all(pdf_dir=args.pdf_dir)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print("FAIL:", exc)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

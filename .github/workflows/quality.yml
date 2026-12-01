@@ -56,6 +56,10 @@ jobs:
           benchmark=manuscripts/MSC-AR-P04/experiments/benchmark
           "${RUNNER_TEMP}/arc-v2/bin/python" -m pip install --disable-pip-version-check --no-input -r "$benchmark/requirements.txt"
           "${RUNNER_TEMP}/arc-v2/bin/python" -m unittest discover -s "$benchmark" -v
+      - name: Check generated article catalogue
+        run: |
+          python3 -B scripts/build_article_catalog.py
+          git diff --exit-code -- site/articles.md
       - name: Build and verify curated GitHub Pages HTML
         shell: bash
         run: |
