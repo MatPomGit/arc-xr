@@ -13,15 +13,18 @@ class PublicContent(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
+        self.annotations = []
 
     def handle_data(self, data):
         self.parts.append(data)
 
     def handle_comment(self, data):
-        self.parts.append(data)
+        self.annotations.append(data)
 
     def handle_starttag(self, tag, attrs):
-        self.parts.extend(value for name, value in attrs
+        if tag in {"address", "article", "aside", "blockquote", "br", "div", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main", "nav", "ol", "p", "pre", "section", "table", "td", "th", "tr", "ul"}:
+            self.parts.append(" ")
+        self.annotations.extend(value for name, value in attrs
                           if value and name in {"title", "alt", "aria-label", "placeholder", "content"})
 
 
@@ -60,7 +63,7 @@ def validate(site: Path, root: Path = ROOT) -> list[str]:
             parser = PublicContent()
             parser.feed(body)
             parser.close()
-            content = " ".join(parser.parts)
+            content = "".join(parser.parts) + " " + " ".join(parser.annotations)
             if forbidden.search(body) or any(pattern.search(content) for pattern in BANNED):
                 errors.append("Niedozwolona treść wynikowa: " + rel)
         except (OSError, UnicodeError, ValueError):

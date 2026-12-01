@@ -27,3 +27,16 @@ class PublicationProgressTests(unittest.TestCase):
                 record["doi"] = None
                 with self.assertRaises(AssertionError):
                     validate_progress(record)
+
+    def test_published_reference_syntax(self):
+        record = {"id": "MSC-TEST-P01", "publication_stage": "published",
+                  "stage_evidence": {"kind": "publication_record"}}
+        for doi, url in ((" ", None), ("invalid", None), (None, " "),
+                         (None, "https://"), (None, "file:///tmp/paper"),
+                         (None, "https://user@example.org/paper"),
+                         (None, "https://example.org:99999/paper"),
+                         ("invalid", "https://example.org/paper")):
+            with self.subTest(doi=doi, url=url), self.assertRaises(AssertionError):
+                validate_progress(dict(record, doi=doi, publication_url=url))
+        for doi, url in (("10.1234/example", None), (None, "https://example.org/paper")):
+            validate_progress(dict(record, doi=doi, publication_url=url))
