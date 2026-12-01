@@ -90,11 +90,11 @@ class ArcV2RegistryTests(unittest.TestCase):
         self.save("migration/provenance/papers-v2.json",reg)
         self.verify_bad("duplicate MSC")
 
-    def test_historic_six_core_research_state_preserved(self):
+    def test_historical_registry_does_not_freeze_current_core_plan(self):
         state=self.root/"PROJECT_STATE.yaml"
         body=state.read_text()
-        state.write_text(body.replace("planned_core_count: 6","planned_core_count: 5"))
-        self.verify_bad("legacy six-paper plan")
+        state.write_text(body.replace("planned_core_count: 6","planned_core_count: 7"))
+        self.assertEqual([],audit(self.root))
 
     def test_no_duplicate_publication_registry_files(self):
         self.assertFalse((self.root/"migration/provenance/manuscript_register.md").exists())

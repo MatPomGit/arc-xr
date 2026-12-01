@@ -69,7 +69,8 @@ class XRResearchProtocolTest(unittest.TestCase):
         matrix=(MANUSCRIPTS/"literature"/"novelty_matrix.md").read_text(encoding="utf-8")
         rows=re.findall(r"^\| \[(MSC-[A-Z0-9]+-P\d+)\]",matrix,flags=re.MULTILINE)
         self.assertEqual(len(rows),len(set(rows)))
-        self.assertEqual(set(rows),{p["id"] for p in PAPERS})
+        # Historical coverage is a minimum, not a ceiling for new work.
+        self.assertLessEqual({p["id"] for p in PAPERS},set(rows))
 
     def test_public_pages_not_contaminated(self):
         self.assertTrue((ROOT/"site"/"index.md").exists())

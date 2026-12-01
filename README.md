@@ -15,9 +15,9 @@ ARC XR jest programem badawczym poświęconym adaptacyjnym interfejsom rzeczywis
 
 ## Portfolio naukowe
 
-[Katalog 27 tematów badawczych](site/articles.md) zawiera krótkie omówienia proponowanych manuskryptów. Szczegółowa dokumentacja planowanych prac znajduje się w [`manuscripts/`](manuscripts/README.md). Pierwsze sześć prac ma rozbudowane plany badawcze. Wpis w katalogu nie oznacza uzyskania wyników ani potwierdzenia hipotez.
+[Katalog tematów badawczych](site/articles.md) zawiera krótkie omówienia proponowanych manuskryptów. Szczegółowa dokumentacja planowanych prac znajduje się w [`manuscripts/`](manuscripts/README.md). Pierwsze sześć prac ma rozbudowane plany badawcze. Wpis w katalogu nie oznacza uzyskania wyników ani potwierdzenia hipotez.
 
-[Kanoniczny rejestr artykułów](migration/provenance/papers-v2.json) opisuje identyfikatory MSC i relacje własności. Źródłowe manuskrypty, plany analiz i dokumentacja eksperymentów są powiązane z odpowiednimi pozycjami portfolio.
+Aktywne metadane artykułów znajdują się w plikach `manuscripts/MSC-*/paper.json`. [Historyczny rejestr v2](migration/provenance/papers-v2.json) dokumentuje pochodzenie migrowanych prac. Źródłowe manuskrypty, plany analiz i dokumentacja eksperymentów są powiązane z odpowiednimi pozycjami portfolio.
 
 ## Publiczna witryna
 

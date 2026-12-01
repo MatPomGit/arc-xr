@@ -100,6 +100,18 @@ class PilotTests(unittest.TestCase):
         (path/"main.tex").write_text("unexpected")
         self.assertTrue(any("incomplete local sources" in x for x in audit(self.root)))
 
+    def test_new_registered_manuscript_and_updated_public_titles_allowed(self):
+        path=self.root/"manuscripts/MSC-TEST-P99"
+        path.mkdir()
+        (path/"main.tex").write_text("new manuscript")
+        (path/"paper.json").write_text(json.dumps({
+            "id":"MSC-TEST-P99","owner":{"mode":"local"},"relation":"primary",
+            "manuscript":{"path":"manuscripts/MSC-TEST-P99/main.tex"}}))
+        page=self.root/"site/adaptation.md"
+        body=page.read_text()
+        page.write_text(body.replace("### ", "### Revised ", 1)+"\n\n### New research topic\n\nDescription.\n")
+        self.assertEqual([],audit(self.root))
+
     def test_does_not_write_files(self):
         names=["migration/arc-v2-pilot-map.json","migration/provenance/source-manifest-v1.json",
                "manuscripts/MSC-AR-P01/main.tex"]

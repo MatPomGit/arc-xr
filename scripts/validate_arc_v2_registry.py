@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
 from validate_registry_v2 import validate_registry_v2
-from validate_repository import state_ids
 from audit_arc_v2_pilot import audit as audit_sources
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -55,8 +54,6 @@ def audit(root:Path=ROOT, *, verify_snapshot: bool = False)->list[str]:
         return errors+["ARC_V2_METADATA: missing paper/project arrays"]
     project_repos={x.get("id"):x.get("repository") for x in project_rows if isinstance(x,dict)}
     lines={a.get("id") for a in areas.get("lines",[]) if isinstance(a,dict)}
-    if len(lines)!=5:
-        errors.append("ARC_V2_AREAS: expected five scientific areas")
     errors.extend(validate_registry_v2(root,meta,records,deps,project_repos,
                                        lines,no_unreviewed_url,check_worktree_blob=verify_snapshot))
     mapping=values["migration/arc-v2-pilot-map.json"].get("records")
@@ -99,12 +96,6 @@ def audit(root:Path=ROOT, *, verify_snapshot: bool = False)->list[str]:
             errors.append("ARC_V2_STAGE: unverified publication promotion "+str(ident))
     if local!=26 or related!=1:
         errors.append("ARC_V2_OWNERSHIP: expected 26 local and one related")
-    try:
-        core=state_ids((root/"PROJECT_STATE.yaml").read_text(encoding="utf-8"))
-    except (OSError,UnicodeError):
-        core=None
-    if core!=([f"P{i:02d}" for i in range(1,7)],6):
-        errors.append("ARC_V2_LEGACY_STATE: legacy six-paper plan changed")
     errors.extend(audit_sources(root,verify_snapshot=verify_snapshot))
     return sorted(set(errors))
 

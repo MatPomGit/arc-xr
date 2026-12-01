@@ -9,7 +9,6 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ID=re.compile(r"^MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 SHA=re.compile(r"^[0-9a-f]{40}$")
-AREAS=("adaptation","affect","perception","procedures","collaboration")
 
 
 def git_blob_sha(path: Path) -> str:
@@ -23,6 +22,7 @@ def audit(root: Path = ROOT, *, verify_snapshot: bool = False) -> list[str]:
     try:
         plan=json.loads((root/"migration/arc-v2-pilot-map.json").read_text())
         manifest=json.loads((root/"migration/provenance/source-manifest-v1.json").read_text())
+        archived=json.loads((root/"migration/provenance/papers-v2.json").read_text())
     except (OSError,ValueError):
         return ["PILOT: unreadable mapping or manifest"]
     if (plan.get("schema_version")!=1 or plan.get("programme")!="arc-xr"
@@ -37,16 +37,8 @@ def audit(root: Path = ROOT, *, verify_snapshot: bool = False) -> list[str]:
     byid={p.get("id"):p for p in papers if isinstance(p,dict)}
     if len(records)!=27 or len(papers)!=27 or len(byid)!=27:
         issues.append("PILOT: 27 unique sources expected")
-    public={}
-    for area in AREAS:
-        page=root/"site"/(area+".md")
-        if not page.is_file() or page.is_symlink():
-            issues.append("PILOT: missing category: "+area)
-            continue
-        for title in re.findall(r"^### (.+)$",page.read_text(),re.M):
-            if title in public:
-                issues.append("PILOT: duplicate public scientific title")
-            public[title]=area
+    # Compare historical mappings with historical metadata, not editable Pages titles.
+    archived_areas={p["id"]:p["area"] for p in archived["papers"]}
     seen=set()
     source_paths=set()
     target_paths=set()
@@ -88,7 +80,7 @@ def audit(root: Path = ROOT, *, verify_snapshot: bool = False) -> list[str]:
             issues.append("PILOT: source SHA mismatch "+ident)
         if source.get("local_draft")!=to or source.get("local_draft_role")!=item.get("source_role"):
             issues.append("PILOT: changed source mapping "+ident)
-        if public.get(source.get("title"))!=item.get("area"):
+        if archived_areas.get(ident)!=item.get("area"):
             issues.append("PILOT: wrong scientific area "+ident)
         if item.get("ownership")=="local":
             if to!="manuscripts/"+ident+"/main.tex":
@@ -131,7 +123,7 @@ def audit(root: Path = ROOT, *, verify_snapshot: bool = False) -> list[str]:
             additional.add(manuscript["path"])
     if all_tex != target_paths | additional or seen!=set(byid):
         issues.append("PILOT: incomplete local sources or IDs")
-    if len(public)!=27 or companion!=1 or rename!=6:
+    if companion!=1 or rename!=6:
         issues.append("PILOT: counts drifted")
     return sorted(set(issues))
 
