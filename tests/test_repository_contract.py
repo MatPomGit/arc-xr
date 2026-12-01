@@ -37,13 +37,12 @@ class RepositoryContractTests(unittest.TestCase):
     def test_research_contract_passes(self):
         self.assertEqual([], validator.check_repository(ROOT))
 
-    def test_all_six_core_manuscripts_remain(self):
+    def test_declared_core_manuscripts_have_protocols(self):
         text = (ROOT / "PROJECT_STATE.yaml").read_text(encoding="utf-8")
-        self.assertEqual((
-            ["P01", "P02", "P03", "P04", "P05", "P06"], 6),
-            validator.state_ids(text))
-        for n in range(1, 7):
-            self.assertTrue((ROOT / f"manuscripts/MSC-AR-P{n:02}/protocol/README.md").is_file())
+        ids, count = validator.state_ids(text)
+        self.assertEqual(len(set(ids)), count)
+        for ident in ids:
+            self.assertTrue((ROOT / f"manuscripts/MSC-AR-{ident}/protocol/README.md").is_file())
 
     def test_only_one_canonical_article_registry(self):
         self.assertTrue((ROOT / "migration/provenance/papers-v2.json").is_file())

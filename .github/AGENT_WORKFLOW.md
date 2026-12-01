@@ -18,7 +18,7 @@ Dla dokumentacyjnych zmian wykonaj `python scripts/validate_repository.py`, `pyt
 
 R2/R3 wymagają kontroli technicznej i testów exact SHA; niezależne review jest opcjonalne. Autor nie może przedstawiać swojej oceny jako niezależnej. Nie używaj administracyjnego bypassu, nie usuwaj cudzych gałęzi ani worktree. Po merge zweryfikuj commit `main`. Wydanie kodu, publikacja Pages, złożenie artykułu i rekrutacja to **osobne** czynności.
 
-GitHub Pages może pochodzić jedynie z jawnie zatwierdzonego `pages/`, po przeglądzie wynikowego HTML i widoczności. `docs/`, instrukcje dla agentów i notatki redakcyjne nie są źródłami strony. Nie dodawaj automatycznego deploy po merge.
+GitHub Pages może pochodzić jedynie z jawnie zatwierdzonego `site/`, po przeglądzie wynikowego HTML i widoczności. `docs/`, instrukcje dla agentów i notatki redakcyjne nie są źródłami strony. Nie dodawaj automatycznego deploy po merge.
 
 ## DoD i kontynuacja
 

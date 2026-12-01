@@ -17,7 +17,7 @@ Program obejmuje sześć powiązanych kierunków:
 
 ## Artykuły i koncepcje naukowe
 
-[Przegląd 27 tematów publikacyjnych i ich krótkie omówienia](articles.md) obejmuje planowane manuskrypty oraz nowe kierunki badań w pięciu obszarach.
+[Przegląd tematów publikacyjnych](articles.md) obejmuje planowane manuskrypty oraz nowe kierunki badań.
 
 ## Podejście badawcze
 

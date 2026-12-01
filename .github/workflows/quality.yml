@@ -30,18 +30,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - name: Check Python syntax
         run: python3 -m compileall -q scripts tests
-      - name: Validate ARC-XR research structure
+      - name: Validate research structure, documentation, Pages, Issues and migration contract
         run: python3 scripts/validate_repository.py
-      - name: Check documentation budgets
-        run: python3 scripts/validate_documentation.py
       - name: Verify optional ARC-XR programme branding
         run: python3 -B scripts/site_branding.py
-      - name: Validate public Pages source
-        run: python3 scripts/validate_pages.py
-      - name: Validate GitHub Issues intake and JUMP contract
-        run: python3 scripts/validate_issues.py
-      - name: Audit ARC v2 migration plan without writes
-        run: python3 -B scripts/audit_arc_v2_pilot.py
       - name: Install pinned research-schema validator
         shell: bash
         run: |
@@ -57,6 +49,13 @@ jobs:
       - name: Run all offline regression tests
         run: |
           "${RUNNER_TEMP}/arc-v2/bin/python" -m unittest discover -s tests -v
+      - name: Run offline spatial benchmark regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          benchmark=manuscripts/MSC-AR-P04/experiments/benchmark
+          "${RUNNER_TEMP}/arc-v2/bin/python" -m pip install --disable-pip-version-check --no-input -r "$benchmark/requirements.txt"
+          "${RUNNER_TEMP}/arc-v2/bin/python" -m unittest discover -s "$benchmark" -v
       - name: Build and verify curated GitHub Pages HTML
         shell: bash
         run: |

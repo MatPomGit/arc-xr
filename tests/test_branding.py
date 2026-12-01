@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from site_branding import expected_config
+from site_branding import LOGO_EXTENSIONS, expected_config
 from validate_pages import check_pages
 
 
@@ -20,6 +20,18 @@ class BrandingTests(unittest.TestCase):
         self.root = Path(self.tmp.name) / "xr"
         shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(
             ".git", ".venv", "__pycache__", "build"))
+        # Isolate test scenarios from real, possibly approved repository branding.
+        policy = self.root / "config/pages-policy.json"
+        obj = json.loads(policy.read_text())
+        for suffix in LOGO_EXTENSIONS:
+            rel = "assets/brand/logo" + suffix
+            (self.root / "site" / rel).unlink(missing_ok=True)
+            if rel in obj["public_files"]:
+                obj["public_files"].remove(rel)
+            obj["approved_image_sha256"].pop(rel, None)
+        policy.write_text(json.dumps(obj))
+        expected, _ = expected_config(self.root)
+        (self.root / "mkdocs.yml").write_text(expected)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -33,7 +45,7 @@ class BrandingTests(unittest.TestCase):
 
     def test_hash_approved_logo_activates_mkdocs_header(self):
         image = self.root / "site/assets/brand/logo.png"
-        image.parent.mkdir(parents=True)
+        image.parent.mkdir(parents=True, exist_ok=True)
         image.write_bytes(b"\x89PNG\r\n\x1a\n" + b"reviewed-test-logo")
         policy = self.root / "config/pages-policy.json"
         obj = json.loads(policy.read_text())
@@ -48,7 +60,7 @@ class BrandingTests(unittest.TestCase):
 
     def test_unapproved_logo_is_rejected(self):
         image = self.root / "site/assets/brand/logo.png"
-        image.parent.mkdir(parents=True)
+        image.parent.mkdir(parents=True, exist_ok=True)
         image.write_bytes(b"not-reviewed")
         with self.assertRaisesRegex(ValueError, "Unapproved"):
             expected_config(self.root)

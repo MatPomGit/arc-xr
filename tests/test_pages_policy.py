@@ -3,11 +3,14 @@ from __future__ import annotations
 import importlib.util
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from verify_site_output import validate as validate_output
 SPEC = importlib.util.spec_from_file_location("arc_xr_pages", ROOT / "scripts/validate_pages.py")
 validator = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
@@ -23,8 +26,41 @@ class PagesPolicyTests(unittest.TestCase):
 
     def test_curated_site_passes(self):
         self.assertEqual([], validator.check_pages(ROOT))
-        self.assertEqual(["index.md", "articles.md", "adaptation.md", "affect.md", "perception.md", "procedures.md", "collaboration.md"], json.loads(
-            (ROOT / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"])
+        approved = json.loads((ROOT / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"]
+        lines = json.loads((ROOT / "config/research-lines.json").read_text(encoding="utf-8"))["lines"]
+        self.assertLessEqual({"index.md", "articles.md"} | {line["id"] + ".md" for line in lines}, set(approved))
+
+    def test_output_requires_new_approved_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config/pages-policy.json").write_text(json.dumps({
+                "public_files": ["index.md", "additional.md"]}))
+            output = root / "build/site"
+            output.mkdir(parents=True)
+            (output / "index.html").write_text("<html>Index</html>")
+            self.assertIn("Brak wygenerowanej strony: additional.md", validate_output(output, root))
+            (output / "additional").mkdir()
+            (output / "additional/index.html").write_text("<html>New page</html>")
+            self.assertEqual([], validate_output(output, root))
+
+    def test_output_rejects_editorial_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config/pages-policy.json").write_text(json.dumps({"public_files": ["index.md"]}))
+            output = root / "build/site"
+            output.mkdir(parents=True)
+            page = output / "index.html"
+            for sample in ("<p>Uwagi <b>redakcyjne</b>: popraw tekst</p>",
+                           "<!-- Notes for the author: revise -->",
+                           "<p>Agent AI: zaktualizuj stronę</p>",
+                           '<img alt="Dla autora: popraw opis">'):
+                with self.subTest(sample=sample):
+                    page.write_text(sample, encoding="utf-8")
+                    self.assertIn("Niedozwolona treść wynikowa: index.html", validate_output(output, root))
+            page.write_text('<input placeholder="Szukaj"><p>Badania nad agentami AI.</p>', encoding="utf-8")
+            self.assertEqual([], validate_output(output, root))
 
     def test_internal_docs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,6 +86,26 @@ class PagesPolicyTests(unittest.TestCase):
             root = self.fixture(tmp)
             (root / "site/index.md").write_text("Uwagi redakcyjne: napisz dalej", encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", validator.check_pages(root))
+
+    def test_editorial_and_agent_notes_rejected_including_comments(self):
+        samples = (
+            "Uwagi edytorskie: skrócić opis",
+            "Notatka dla właściciela: popraw tekst",
+            "Dla autora: uzupełnij opis",
+            "Agent AI: zaktualizuj stronę",
+            "Prompt dla agentów: opracuj opis",
+            "<!-- Komentarz dla redaktora: zmień tytuł -->",
+            "<!-- Notes for the author: revise this -->",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(tmp)
+            page = root / "site/index.md"
+            for sample in samples:
+                with self.subTest(sample=sample):
+                    page.write_text(sample, encoding="utf-8")
+                    self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", validator.check_pages(root))
+            page.write_text("Badania nad współpracą człowieka z agentami AI oraz adaptacją komunikacji.", encoding="utf-8")
+            self.assertEqual([], validator.check_pages(root))
 
     def test_public_internal_link_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
