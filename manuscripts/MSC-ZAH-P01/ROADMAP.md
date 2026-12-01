@@ -1,7 +1,7 @@
 # ROADMAP — MSC-ZAH-P01 — Wierne przenoszenie naturalnych zachowań społecznych z nagrań na awatary o zróżnicowanym realizmie
 
-Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. Przed realizacją odczytać istniejące Issues, protokół i dowody; nie powielać ukończonych prac.
-Powiązany [Issue #25](https://github.com/MatPomGit/arc-xr/issues/25); zachować IDEA_HOLD.
+Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+Zachować IDEA_HOLD.
 
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
@@ -15,3 +15,9 @@ Powiązany [Issue #25](https://github.com/MatPomGit/arc-xr/issues/25); zachować
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+## Kryteria zachowane w konsolidacji
+
+Audyt licencji UDIVA/RECOLA i assetów 3D; ekstrakcja mimiki, głowy, dłoni, ciała, szacowanego wzroku, prozodii i opóźnień reakcji. Wierny retargeting tej samej sekwencji na skalibrowane awatary Unreal/MetaHuman i modele mechaniczne Blender. Zachować techniczną odrębność od ARC Neuro P02–P04, ARC Robo P05, ARC AI P06. Nie publikować nagrań pochodnych bez praw.
+
+Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.

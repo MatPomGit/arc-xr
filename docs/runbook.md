@@ -21,7 +21,11 @@ Przed każdym eksperymentem odczytaj właściwy protokół, status zgód, wersj�
 
 ## Publikacje i witryna
 
-Publikacja manuskryptu wymaga decyzji autora. Strona GitHub Pages korzysta wyłącznie z `pages/`, jawnej allowlisty i osobnej recenzji. Nie ustawiaj publikacji `docs/` z gałęzi głównej ani automatycznego deploymentu po merge. Weryfikacja źródeł i linków nie jest dowodem poprawnego renderu lub poufności.
+Publikacja manuskryptu wymaga decyzji autora. Strona GitHub Pages korzysta wyłącznie z `site/`, jawnej allowlisty i osobnej recenzji. Nie ustawiaj publikacji `docs/` z gałęzi głównej ani automatycznego deploymentu po merge. Weryfikacja źródeł i linków nie jest dowodem poprawnego renderu lub poufności.
+
+## Obowiązkowy CI
+
+Każdy PR do main wymaga sukcesu `python-contract`, `latex-plans` i `Validate policy, Pages and planned research structure` na aktualnym HEAD. Brak wyniku, SKIPPED lub FAIL blokuje merge. Ruleset 27790410 nadal CI_NOT_ENFORCED (pusta lista statusów i bypass always, odczyt 2026-12-01); [#21](https://github.com/MatPomGit/arc-xr/issues/21) śledzi konfigurację administracyjną. Niezależne review opcjonalne.
 
 ## Powrót po przerwaniu
 

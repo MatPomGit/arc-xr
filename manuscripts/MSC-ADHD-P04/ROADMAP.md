@@ -1,7 +1,6 @@
 # ROADMAP — MSC-ADHD-P04 — Transfer regulacji do ucieleśnionej interakcji i AR
 
-Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. Przed realizacją odczytać istniejące Issues, protokół i dowody; nie powielać ukończonych prac.
-Powiązany [Issue #33](https://github.com/MatPomGit/arc-xr/issues/33).
+Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
@@ -15,3 +14,9 @@ Powiązany [Issue #33](https://github.com/MatPomGit/arc-xr/issues/33).
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+## Kryteria zachowane w konsolidacji
+
+Zachować równoważne zadania embodied/non-AR/AR, oddzielne miary transferu, kontrolę zakłóceń i akceptację urządzeń. Badanie empiryczne wymaga osobnej zgody.
+
+Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.

@@ -25,8 +25,8 @@ Najpierw naprawiaj istniejące blokady i otwarte PR. Nie rozpoczynaj nowego PR, 
 
 ## Stan realizacji
 
-M0 zintegrowano przez [PR #3](https://github.com/MatPomGit/arc-xr/pull/3) (18.11.2026). Selektywną literaturę P01 zintegrowano przez [PR #9](https://github.com/MatPomGit/arc-xr/pull/9) (19.11.2026). Nie oznacza to ukończenia M1 we wszystkich pracach. Uproszczenie śledzi [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10).
+M0 zintegrowano przez [PR #3](https://github.com/MatPomGit/arc-xr/pull/3) (18.11.2026). Selektywną literaturę P01 zintegrowano przez [PR #9](https://github.com/MatPomGit/arc-xr/pull/9) (19.11.2026). Nie oznacza to ukończenia M1 we wszystkich pracach. Uproszczenie zintegrowano w PR #11; pozostałe kryteria odbioru w [minimalnym planie](manuscripts/mvp_plan.md) i indywidualnych roadmapach.
 
 Bieżący stan badań i bramek naukowych określa [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Etapy M1 do M5 nie są automatycznie uznawane za wykonane przez dodanie planu. Integracja projektu z kontrolerem wymaga odrębnego, zweryfikowanego potwierdzenia.
 
-Zmiana treści protokołu, hipotezy lub kolejności priorytetów wymaga aktualizacji źródła stanu i powiązanego Issue, nie tylko komentarza w PR.
+Zmiana treści protokołu, hipotezy lub kolejności priorytetów wymaga aktualizacji źródła stanu i właściwej roadmapy, nie tylko komentarza w PR.

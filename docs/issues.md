@@ -4,7 +4,7 @@
 
 ## Zasada jednego sprawdzalnego rezultatu
 
-Nowe zgłoszenie powinno opisywać **jeden wynik** i warunki ukończenia, nie kolejny pomysł bez kryteriów ani jeden Issue na każdy commit. Przed utworzeniem odczytaj aktualne Issues, PR, milestone i powiązania. Kontynuuj istniejące zgłoszenie, jeśli cel i kryteria się pokrywają. `PROJECT_STATE.yaml` jest jedynym stanem programu badawczego P01–P06; Issues nie są alternatywnym rejestrem manuskryptów.
+Nowe zgłoszenie powinno opisywać **jeden wynik** i warunki ukończenia, nie kolejny pomysł bez kryteriów ani jeden Issue na każdy commit. Przed utworzeniem odczytaj aktualne Issues, PR, milestone i powiązania. Kontynuuj istniejące zgłoszenie, jeśli cel i kryteria się pokrywają. `PROJECT_STATE.yaml` jest jedynym stanem programu badawczego P01–P06; ROADMAP.md jest kanonicznym planem i rejestrem etapów oraz dowodów każdego manuskryptu. Issues wyłącznie dla konkretnych usterek, blokad i wspólnych zależności, bez osobnych epików i powielania etapów. Zamknięcie administracyjne po przeniesieniu zakresu nie oznacza ukończenia badań.
 
 Formularze w `.github/ISSUE_TEMPLATE/` udostępniają: zadanie techniczne/JUMP, błąd (`[fix]`), eksperyment (`[experiment]`) i manuskrypt (`[paper]`). Dla zadania ogólnego dodaj **jeden** prawidłowy tag intencji na początku tytułu, np. `[docs]`, `[test]`, `[develop]`, `[review]`, `[literature]`, `[validate]`, `[simulate]`. Lista 28 wartości jest w centralnym katalogu. Nie twórz pseudotagów `[task]`, `[research]` ani nie używaj ich jako nowych typów.
 
