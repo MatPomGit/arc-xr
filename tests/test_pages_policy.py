@@ -53,6 +53,9 @@ class PagesPolicyTests(unittest.TestCase):
             output.mkdir(parents=True)
             page = output / "index.html"
             for sample in ("<p>Uwagi <b>redakcyjne</b>: popraw tekst</p>",
+                           "<p>Uwagi redak<b>cyjne</b>: popraw tekst</p>",
+                           "<p>Ag<span>ent</span> AI: popraw tekst</p>",
+                           "<p>Uwagi redak<!-- hidden -->cyjne: popraw tekst</p>",
                            "<!-- Notes for the author: revise -->",
                            "<p>Agent AI: zaktualizuj stronę</p>",
                            '<img alt="Dla autora: popraw opis">'):

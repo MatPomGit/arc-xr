@@ -1,12 +1,27 @@
 """Validate active v3 metadata and preserve historical v2 scientific evidence."""
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator, FormatChecker
-from validate_registry_v2 import EVIDENCE, file_inside
+from validate_registry_v2 import DOI, EVIDENCE, file_inside
 
 ROOT = Path(__file__).resolve().parents[1]
 def load(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+def valid_publication_url(value):
+    """Validate an HTTPS reference offline; do not resolve or fetch it."""
+    if not isinstance(value, str) or not value or any(c.isspace() or ord(c) < 32 or ord(c) == 127 or c == "\\" for c in value):
+        return False
+    try:
+        url = urlsplit(value)
+        return (url.scheme == "https" and bool(url.hostname)
+                and url.username is None and url.password is None
+                and (url.port is None or 0 < url.port <= 65535)
+                and FormatChecker().conforms(value, "uri"))
+    except ValueError:
+        return False
+
 
 def validate_progress(record):
     """Check evidence shape, not authenticity or owner authorization."""
@@ -15,7 +30,10 @@ def validate_progress(record):
     if stage in EVIDENCE:
         assert evidence is not None and evidence["kind"] == EVIDENCE[stage], (record["id"], "stage_evidence")
         if stage == "published":
-            assert record["doi"] or record["publication_url"], (record["id"], "publication reference")
+            doi, url = record["doi"], record["publication_url"]
+            assert doi is None or (isinstance(doi, str) and DOI.fullmatch(doi)), (record["id"], "DOI syntax")
+            assert url is None or valid_publication_url(url), (record["id"], "publication URL syntax")
+            assert doi is not None or url is not None, (record["id"], "publication reference")
     else:
         assert evidence is None, (record["id"], "unexpected stage_evidence")
 
