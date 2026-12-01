@@ -69,6 +69,26 @@ class PagesPolicyTests(unittest.TestCase):
             (root / "site/index.md").write_text("Uwagi redakcyjne: napisz dalej", encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", validator.check_pages(root))
 
+    def test_editorial_and_agent_notes_rejected_including_comments(self):
+        samples = (
+            "Uwagi edytorskie: skrócić opis",
+            "Notatka dla właściciela: popraw tekst",
+            "Dla autora: uzupełnij opis",
+            "Agent AI: zaktualizuj stronę",
+            "Prompt dla agentów: opracuj opis",
+            "<!-- Komentarz dla redaktora: zmień tytuł -->",
+            "<!-- Notes for the author: revise this -->",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(tmp)
+            page = root / "site/index.md"
+            for sample in samples:
+                with self.subTest(sample=sample):
+                    page.write_text(sample, encoding="utf-8")
+                    self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", validator.check_pages(root))
+            page.write_text("Badania nad współpracą człowieka z agentami AI oraz adaptacją komunikacji.", encoding="utf-8")
+            self.assertEqual([], validator.check_pages(root))
+
     def test_public_internal_link_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(tmp)
