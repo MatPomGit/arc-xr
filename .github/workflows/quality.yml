@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           python3 -m venv "${RUNNER_TEMP}/arc-v2"
           "${RUNNER_TEMP}/arc-v2/bin/python" -m pip install --disable-pip-version-check --no-input -r requirements-research.txt
-      - name: Validate canonical ARC v2 registry and pinned TeX SHA
+      - name: Validate historical ARC v2 registry and provenance metadata
         run: |
           "${RUNNER_TEMP}/arc-v2/bin/python" -B scripts/validate_arc_v2_registry.py
       - name: Validate active v3 metadata

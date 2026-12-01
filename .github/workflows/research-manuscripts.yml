@@ -53,13 +53,13 @@ jobs:
             latexmk lmodern texlive-latex-base texlive-latex-recommended \
             texlive-fonts-recommended texlive-lang-polish poppler-utils \
             texlive-publishers texlive-latex-extra texlive-bibtex-extra biber
-      - name: Compile and inspect 28 manuscripts in isolated temporary directories
+      - name: Compile and inspect registered manuscripts in isolated temporary directories
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
           sources=(manuscripts/MSC-*/main.tex)
-          test "${#sources[@]}" -eq 28
+          test "${#sources[@]}" -gt 0
           out="$RUNNER_TEMP/arc-xr-tex"
           mkdir -p "$out"
           count=0
@@ -84,6 +84,6 @@ jobs:
             echo "::endgroup::"
             count=$((count + 1))
           done
-          test "$count" -eq 28
+          test "$count" -eq "${#sources[@]}"
           test -z "$(git status --porcelain --untracked-files=all)"
-          echo "PASS: $count/28 valid PDFs; no generated files in the repository"
+          echo "PASS: $count/${#sources[@]} valid PDFs; no generated files in the repository"

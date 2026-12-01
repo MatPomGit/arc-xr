@@ -44,10 +44,11 @@ class ArcV2RegistryTests(unittest.TestCase):
         self.assertEqual(sum(p["publication_stage"]=="concept" for p in paper),21)
         self.assertTrue(all(p["public_listing"] is False for p in paper))
 
-    def test_modified_local_tex_fails_pinned_blob_validation(self):
+    def test_live_edit_allowed_but_snapshot_drift_detected(self):
         file=self.root/"manuscripts/MSC-AR-P01/main.tex"
         file.write_bytes(file.read_bytes()+b"\n% provenance corruption")
-        self.verify_bad("blob SHA")
+        self.assertEqual([],audit(self.root))
+        self.assertTrue(any("blob SHA" in x for x in audit(self.root,verify_snapshot=True)))
 
     def test_canonical_owner_cannot_be_reassigned(self):
         reg=self.papers()

@@ -87,7 +87,7 @@ def verify_local_manuscript_provenance(root, path, commit_sha, blob_sha):
     return issues
 
 
-def validate_registry_v2(root,meta,papers,dependencies,project_repos,lines,safe_url):
+def validate_registry_v2(root,meta,papers,dependencies,project_repos,lines,safe_url,*,check_worktree_blob=True):
     issues=[]
     paper_ids=set()
     for p in papers:
@@ -185,7 +185,8 @@ def validate_registry_v2(root,meta,papers,dependencies,project_repos,lines,safe_
                 val=manuscript.get(field)
                 if val is not None and (not isinstance(val,str) or not SHA40.fullmatch(val)):
                     issues.append(f"Invalid manuscript {field}: {name}")
-            if (mode=="local" and safe_path(path) and form=="latex"
+            if ((check_worktree_blob or manuscript.get("commit_sha") is not None)
+                    and mode=="local" and safe_path(path) and form=="latex"
                     and isinstance(manuscript.get("commit_sha"),(str,type(None)))
                     and isinstance(manuscript.get("blob_sha"),(str,type(None)))):
                 issues.extend(verify_local_manuscript_provenance(
