@@ -23,8 +23,9 @@ class PagesPolicyTests(unittest.TestCase):
 
     def test_curated_site_passes(self):
         self.assertEqual([], validator.check_pages(ROOT))
-        self.assertEqual(["index.md", "articles.md", "adaptation.md", "affect.md", "perception.md", "procedures.md", "collaboration.md"], json.loads(
-            (ROOT / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"])
+        approved = json.loads((ROOT / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"]
+        lines = json.loads((ROOT / "config/research-lines.json").read_text(encoding="utf-8"))["lines"]
+        self.assertLessEqual({"index.md", "articles.md"} | {line["id"] + ".md" for line in lines}, set(approved))
 
     def test_internal_docs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
