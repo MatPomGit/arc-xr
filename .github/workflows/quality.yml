@@ -49,6 +49,13 @@ jobs:
       - name: Run all offline regression tests
         run: |
           "${RUNNER_TEMP}/arc-v2/bin/python" -m unittest discover -s tests -v
+      - name: Run offline spatial benchmark regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          benchmark=manuscripts/MSC-AR-P04/experiments/benchmark
+          "${RUNNER_TEMP}/arc-v2/bin/python" -m pip install --disable-pip-version-check --no-input -r "$benchmark/requirements.txt"
+          "${RUNNER_TEMP}/arc-v2/bin/python" -m unittest discover -s "$benchmark" -v
       - name: Build and verify curated GitHub Pages HTML
         shell: bash
         run: |

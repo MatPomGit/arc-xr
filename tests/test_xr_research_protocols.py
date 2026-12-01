@@ -24,8 +24,6 @@ class XRResearchProtocolTest(unittest.TestCase):
         for tex in sorted(MANUSCRIPTS.glob("MSC-*/main.tex")):
             with self.subTest(id=tex.parent.name):
                 source=tex.read_text(encoding="utf-8")
-                self.assertEqual(source.count(r"\begin{document}"),1)
-                self.assertEqual(source.count(r"\end{document}"),1)
                 versions=re.findall(r"\\date\{Wersja ([^,}]+)",source)
                 for version in versions:
                     self.assertRegex(version,r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")

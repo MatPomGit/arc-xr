@@ -3,11 +3,14 @@ from __future__ import annotations
 import importlib.util
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from verify_site_output import validate as validate_output
 SPEC = importlib.util.spec_from_file_location("arc_xr_pages", ROOT / "scripts/validate_pages.py")
 validator = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
@@ -26,6 +29,20 @@ class PagesPolicyTests(unittest.TestCase):
         approved = json.loads((ROOT / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"]
         lines = json.loads((ROOT / "config/research-lines.json").read_text(encoding="utf-8"))["lines"]
         self.assertLessEqual({"index.md", "articles.md"} | {line["id"] + ".md" for line in lines}, set(approved))
+
+    def test_output_requires_new_approved_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config/pages-policy.json").write_text(json.dumps({
+                "public_files": ["index.md", "additional.md"]}))
+            output = root / "build/site"
+            output.mkdir(parents=True)
+            (output / "index.html").write_text("<html>Index</html>")
+            self.assertIn("Brak wygenerowanej strony: additional.md", validate_output(output, root))
+            (output / "additional").mkdir()
+            (output / "additional/index.html").write_text("<html>New page</html>")
+            self.assertEqual([], validate_output(output, root))
 
     def test_internal_docs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
