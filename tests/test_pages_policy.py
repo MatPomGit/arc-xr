@@ -44,6 +44,24 @@ class PagesPolicyTests(unittest.TestCase):
             (output / "additional/index.html").write_text("<html>New page</html>")
             self.assertEqual([], validate_output(output, root))
 
+    def test_output_rejects_editorial_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config/pages-policy.json").write_text(json.dumps({"public_files": ["index.md"]}))
+            output = root / "build/site"
+            output.mkdir(parents=True)
+            page = output / "index.html"
+            for sample in ("<p>Uwagi <b>redakcyjne</b>: popraw tekst</p>",
+                           "<!-- Notes for the author: revise -->",
+                           "<p>Agent AI: zaktualizuj stronę</p>",
+                           '<img alt="Dla autora: popraw opis">'):
+                with self.subTest(sample=sample):
+                    page.write_text(sample, encoding="utf-8")
+                    self.assertIn("Niedozwolona treść wynikowa: index.html", validate_output(output, root))
+            page.write_text('<input placeholder="Szukaj"><p>Badania nad agentami AI.</p>', encoding="utf-8")
+            self.assertEqual([], validate_output(output, root))
+
     def test_internal_docs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(tmp)

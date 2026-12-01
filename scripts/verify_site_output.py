@@ -1,11 +1,29 @@
 """Walidacja wygenerowanej zawartości statycznej ARC-XR."""
 from pathlib import Path, PurePosixPath
 import json
-from validate_pages import safe_relative
+from html.parser import HTMLParser
+from validate_pages import BANNED, safe_relative
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+
+class PublicContent(HTMLParser):
+    """Inspect text and comments without matching HTML attribute names."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def handle_comment(self, data):
+        self.parts.append(data)
+
+    def handle_starttag(self, tag, attrs):
+        self.parts.extend(value for name, value in attrs
+                          if value and name in {"title", "alt", "aria-label", "placeholder", "content"})
+
 
 def validate(site: Path, root: Path = ROOT) -> list[str]:
     if not site.is_dir() or site.is_symlink():
@@ -33,8 +51,20 @@ def validate(site: Path, root: Path = ROOT) -> list[str]:
         flags=re.IGNORECASE,
     )
     for html in site.rglob("*.html"):
-        if html.is_symlink() or forbidden.search(html.read_text(encoding="utf-8")):
-            errors.append("Niedozwolona treść wynikowa: " + str(html.relative_to(site)))
+        rel = str(html.relative_to(site))
+        if html.is_symlink() or not html.resolve().is_relative_to(site.resolve()):
+            errors.append("Niedozwolona treść wynikowa: " + rel)
+            continue
+        try:
+            body = html.read_text(encoding="utf-8")
+            parser = PublicContent()
+            parser.feed(body)
+            parser.close()
+            content = " ".join(parser.parts)
+            if forbidden.search(body) or any(pattern.search(content) for pattern in BANNED):
+                errors.append("Niedozwolona treść wynikowa: " + rel)
+        except (OSError, UnicodeError, ValueError):
+            errors.append("Niedozwolona treść wynikowa: " + rel)
     return errors
 
 if __name__ == "__main__":
