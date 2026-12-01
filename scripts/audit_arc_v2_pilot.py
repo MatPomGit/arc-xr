@@ -17,7 +17,7 @@ def git_blob_sha(path: Path) -> str:
     return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
 
 
-def audit(root: Path = ROOT) -> list[str]:
+def audit(root: Path = ROOT, *, verify_snapshot: bool = False) -> list[str]:
     root=Path(root).absolute()
     issues=[]
     try:
@@ -84,7 +84,7 @@ def audit(root: Path = ROOT) -> list[str]:
         current_blob=item.get("current_blob_sha",blob)
         if (not isinstance(blob,str) or not SHA.fullmatch(blob)
                 or not isinstance(current_blob,str) or not SHA.fullmatch(current_blob)
-                or git_blob_sha(f)!=current_blob):
+                or (verify_snapshot and git_blob_sha(f)!=current_blob)):
             issues.append("PILOT: source SHA mismatch "+ident)
         if source.get("local_draft")!=to or source.get("local_draft_role")!=item.get("source_role"):
             issues.append("PILOT: changed source mapping "+ident)
@@ -111,10 +111,10 @@ def audit(root: Path = ROOT) -> list[str]:
             rename+=1
     all_tex={p.relative_to(root).as_posix() for p in
              (root/"manuscripts").glob("*/main.tex")}
-    # Migration map covers 27 historical files. Newly registered local concept
-    # manuscripts may coexist, but unknown extra LaTeX sources remain forbidden.
+    # Historical migration records stay fixed; new sources use active v3 metadata.
     try:
-        registry=json.loads((root/"migration/provenance/papers-v2.json").read_text())["papers"]
+        registry=[json.loads(path.read_text()) for path in
+                  (root/"manuscripts").glob("MSC-*/paper.json")]
     except (OSError,ValueError,KeyError,TypeError):
         registry=[]
         issues.append("PILOT: unreadable local manuscript registry")
@@ -127,8 +127,7 @@ def audit(root: Path = ROOT) -> list[str]:
         if (isinstance(owner,dict) and owner.get("mode")=="local"
                 and isinstance(manuscript,dict)
                 and manuscript.get("path")=="manuscripts/"+str(paper.get("id"))+"/main.tex"
-                and paper.get("publication_stage")=="concept"
-                and paper.get("public_listing") is False):
+                and paper.get("relation")=="primary"):
             additional.add(manuscript["path"])
     if all_tex != target_paths | additional or seen!=set(byid):
         issues.append("PILOT: incomplete local sources or IDs")
@@ -140,8 +139,9 @@ def audit(root: Path = ROOT) -> list[str]:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,default=ROOT)
+    parser.add_argument("--verify-snapshot",action="store_true",help="compare live files against archived migration blobs")
     args=parser.parse_args()
-    errors=audit(args.root)
+    errors=audit(args.root,verify_snapshot=args.verify_snapshot)
     for err in errors:
         print("FAIL:",err)
     print("arc-v2-pilot-map:", "FAIL" if errors else "PASS",

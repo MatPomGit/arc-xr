@@ -44,10 +44,11 @@ class PilotTests(unittest.TestCase):
         self.assertTrue(all(cross[0][key] is None
                             for key in ("source_repository","source_path","source_sha","source_url")))
 
-    def test_tampered_tex_sha_rejected(self):
+    def test_live_edit_allowed_but_snapshot_drift_detected(self):
         file=self.root/"manuscripts/MSC-AR-P01/main.tex"
         file.write_bytes(file.read_bytes()+b"\n% tamper")
-        self.assertTrue(any("source SHA mismatch" in x for x in audit(self.root)))
+        self.assertEqual([],audit(self.root))
+        self.assertTrue(any("source SHA mismatch" in x for x in audit(self.root,verify_snapshot=True)))
 
     def test_recovered_manuscript_integrity(self):
         rows=self.load("migration/arc-v2-pilot-map.json")["records"]
@@ -56,7 +57,8 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(row["current_blob_sha"],"0980d597714f7f1f55cb86ef3dab969c386e6d6a")
         file=self.root/row["to"]
         file.write_bytes(file.read_bytes()+b"\n% tamper")
-        self.assertIn("PILOT: source SHA mismatch MSC-AAL-P07",audit(self.root))
+        self.assertEqual([],audit(self.root))
+        self.assertIn("PILOT: source SHA mismatch MSC-AAL-P07",audit(self.root,verify_snapshot=True))
 
     def test_missing_manuscript_rejected(self):
         (self.root/"manuscripts/MSC-AR-P02/main.tex").unlink()

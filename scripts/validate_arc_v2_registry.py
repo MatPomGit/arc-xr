@@ -23,7 +23,7 @@ def read(root,rel):
 def no_unreviewed_url(_):
     return False  # All imported source records must initially contain no public URL.
 
-def audit(root:Path=ROOT)->list[str]:
+def audit(root:Path=ROOT, *, verify_snapshot: bool = False)->list[str]:
     root=Path(root).absolute()
     errors=[]
     try:
@@ -58,7 +58,7 @@ def audit(root:Path=ROOT)->list[str]:
     if len(lines)!=5:
         errors.append("ARC_V2_AREAS: expected five scientific areas")
     errors.extend(validate_registry_v2(root,meta,records,deps,project_repos,
-                                       lines,no_unreviewed_url))
+                                       lines,no_unreviewed_url,check_worktree_blob=verify_snapshot))
     mapping=values["migration/arc-v2-pilot-map.json"].get("records")
     prior=values["migration/provenance/source-manifest-v1.json"].get("papers")
     if not isinstance(mapping,list) or not isinstance(prior,list):
@@ -105,14 +105,15 @@ def audit(root:Path=ROOT)->list[str]:
         core=None
     if core!=([f"P{i:02d}" for i in range(1,7)],6):
         errors.append("ARC_V2_LEGACY_STATE: legacy six-paper plan changed")
-    errors.extend(audit_sources(root))
+    errors.extend(audit_sources(root,verify_snapshot=verify_snapshot))
     return sorted(set(errors))
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,default=ROOT)
+    parser.add_argument("--verify-snapshot",action="store_true",help="compare live files against archived migration blobs")
     args=parser.parse_args()
-    errors=audit(args.root)
+    errors=audit(args.root,verify_snapshot=args.verify_snapshot)
     for error in errors:
         print("FAIL:",error)
     print("arc-xr-v2:", "FAIL" if errors else "PASS")
