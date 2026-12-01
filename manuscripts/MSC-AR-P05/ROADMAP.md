@@ -21,3 +21,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Uzgodnić minimalny kontrast VLM bez pamięci vs VLM z sekwencją kroków; czułość pominięć przy ustalonym limicie fałszywych alarmów. Jedna bezpieczna procedura, offline, bez autonomicznych interwencji. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Ustalenia wstępne T01 (2026-12-01)
+
+Kwalifikacja E0 wskazała niezweryfikowaną bibliografię i niespójności protokołu oraz brak ustalonych progów i liczebności. Nie odnotowano ukończonego audytu T01 ani nowego projektu analizy. Przed przejściem do T02 zweryfikować te braki; nie traktować kwalifikacji jako wykonania badania.
+
+Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.

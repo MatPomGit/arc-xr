@@ -19,3 +19,9 @@ Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues
 Przed zamknięciem T01 przejrzeć [related_work.md](related_work.md), sześć rekordów [references.bib](references.bib), rozszerzyć kwerendę według jawnych kryteriów i zweryfikować granicę nowości. PR #9 integrował selektywny przegląd, nie cały M1. Uzgodnić sprzeczność starszego protokołu trzech warunków z aktualnym minimalnym wariantem main.tex: statyczny HUD vs jawna reguła adaptacji; kandydat na wynik główny to odsetek błędnych prób. Fuzja multimodalna to osobne rozszerzenie; LOSO, kontrola luminancji, abstencja, latencja, budżet obliczeniowy i jakość sygnałów przy rozszerzeniu. Rozdzielić predykcję i efekt przyczynowy. Zweryfikować spójność cytowań TeX/BibTeX, definicję mianownika i braków, estymand i plan mocy. Bez zamrożenia hipotez lub rekrutacji bez zgody. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Ustalenia wstępne T01 (2026-12-01)
+
+Wstępne NO-GO dla nowości samej adaptacyjnej gęstości HUD; warunkowa kontynuacja prac metodologicznych po rozdzieleniu efektu redukcji ilości informacji od efektu dopasowania momentu prezentacji. Kandydat na estymand: marginalna różnica ryzyka błędnego wykonania, uczestnik jako jednostka niezależna, hierarchiczny model logistyczny, NASA-TLX jako miara dodatkowa. Nie zamrażać tego wyboru przed przeglądem źródeł i T02.
+
+Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.

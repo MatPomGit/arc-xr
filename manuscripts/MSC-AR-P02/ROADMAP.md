@@ -19,3 +19,9 @@ Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues
 Uzgodnić minimalny kontrast model globalny vs indywidualnie kalibrowany na przyszłych sesjach; kandydat macro-F1 względem niezależnego samoopisu frustracji, nie diagnoza. Bez uczenia ciągłego i mikrointerwencji w pierwszym etapie. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Ustalenia wstępne T01 (2026-12-01)
+
+Wstępny kierunek T01: ocena przyrostu predykcyjnego indywidualnej kalibracji względem modelu globalnego w przyszłych sesjach, przy równym budżecie etykiet i kontroli dodatkowej wartości telemetrii zadania. Walidacja międzysesyjna; frustracja i dekoncentracja wymagają rozdzielnych etykiet. Warunkowa zasadność metodologiczna nie jest dowodem nowości ani zaliczeniem T01.
+
+Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.

@@ -21,3 +21,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Uzgodnić minimalne renderowanie referencyjne vs jeden kontrolowany poziom opóźnienia; kandydat: zmiana wcześniej wybranej skali dyskomfortu wzrokowego. Mierzyć rzeczywistą latencję, kontrolować czas i oświetlenie, zachować kryteria przerwania. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Ustalenia wstępne T01 (2026-12-01)
+
+Wstępny kierunek T01: instrumentalny pomiar rzeczywistej latencji, rozdzielenie składowych opóźnienia i charakterystyka jitteru, zamiast wnioskowania wyłącznie z nominalnego ustawienia renderera. Częściowa macierz źródeł nie wystarcza do potwierdzenia nowości; kierunek warunkowy.
+
+Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.

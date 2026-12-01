@@ -14,3 +14,9 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+## Ustalenia wstępne T01 (2026-12-01)
+
+Wstępny audyt T01 wskazał NO-GO dla twierdzenia o nowości samego porównania AR z 2D; warunkowy kierunek dalszej pracy to interakcja formy instrukcji z charakterem kroku (przestrzenny vs sekwencyjny), przy kontroli równoważności treści i trudności oraz wspólnej interpretacji poprawności i czasu. Quest 3, monitor i Python to kandydaci do weryfikacji technicznej, nie potwierdzona konfiguracja. Macierz sześciu źródeł wymaga ponownego odtworzenia i weryfikacji.
+
+Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.

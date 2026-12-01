@@ -21,3 +21,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Uzgodnić minimalny kontrast tego samego VLM 2D vs VLM z jawną geometrią 3D; jeden główny wynik (odsetek poprawnych referencji lub błąd pozycji, do decyzji). Niewidziane sceny, ta sama pula instrukcji; geometria znanych pozycji lub markerów, bez założenia dostępu do surowej głębi Quest 3. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Ustalenia wstępne T01 (2026-12-01)
+
+Wstępny audyt wskazał ograniczoną nowość samego wzbogacenia VLM o geometrię. Kandydat na wkład: kontrolowany przyrost trafności identyfikacji przy tym samym VLM w funkcji błędu geometrii i okluzji. Oddzielić trafność identyfikacji od dokładności kotwiczenia AR; nie łączyć obu w jeden wynik. T01 wymaga kompletnej weryfikacji źródeł.
+
+Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.
