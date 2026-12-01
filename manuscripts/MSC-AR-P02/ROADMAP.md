@@ -20,8 +20,8 @@ Uzgodnić minimalny kontrast model globalny vs indywidualnie kalibrowany na przy
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
 
-## Ustalenia wstępne T01 (2026-12-01)
+## Uzupełnienia do weryfikacji (2026-12-01)
 
-Wstępny kierunek T01: ocena przyrostu predykcyjnego indywidualnej kalibracji względem modelu globalnego w przyszłych sesjach, przy równym budżecie etykiet i kontroli dodatkowej wartości telemetrii zadania. Walidacja międzysesyjna; frustracja i dekoncentracja wymagają rozdzielnych etykiet. Warunkowa zasadność metodologiczna nie jest dowodem nowości ani zaliczeniem T01.
+Do rozstrzygnięcia w T02: ocenić dodatkową wartość telemetrii w porównaniach modeli z równym budżetem etykiet; operacjonalizować frustrację i dekoncentrację oddzielnie. Walidacja międzysesyjna i model globalny vs kalibrowany są już opisane w [main.tex](main.tex).
 
-Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.
+Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.

@@ -22,8 +22,8 @@ Uzgodnić minimalny kontrast tego samego VLM 2D vs VLM z jawną geometrią 3D; j
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
 
-## Ustalenia wstępne T01 (2026-12-01)
+## Uzupełnienia do weryfikacji (2026-12-01)
 
-Wstępny audyt wskazał ograniczoną nowość samego wzbogacenia VLM o geometrię. Kandydat na wkład: kontrolowany przyrost trafności identyfikacji przy tym samym VLM w funkcji błędu geometrii i okluzji. Oddzielić trafność identyfikacji od dokładności kotwiczenia AR; nie łączyć obu w jeden wynik. T01 wymaga kompletnej weryfikacji źródeł.
+Do rozstrzygnięcia w T02: ocenić zależność przyrostu trafności identyfikacji od błędu geometrii oraz okluzji. Rozdzielić identyfikację obiektu od dokładności kotwiczenia AR i uzgodnić niespójny opis wyniku głównego w [study.md](study.md) z [main.tex](main.tex). Nie zmieniać estymandu przed T02.
 
-Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.
+Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.

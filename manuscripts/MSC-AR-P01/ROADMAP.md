@@ -20,8 +20,8 @@ Przed zamknięciem T01 przejrzeć [related_work.md](related_work.md), sześć re
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
 
-## Ustalenia wstępne T01 (2026-12-01)
+## Uzupełnienia do weryfikacji (2026-12-01)
 
-Wstępne NO-GO dla nowości samej adaptacyjnej gęstości HUD; warunkowa kontynuacja prac metodologicznych po rozdzieleniu efektu redukcji ilości informacji od efektu dopasowania momentu prezentacji. Kandydat na estymand: marginalna różnica ryzyka błędnego wykonania, uczestnik jako jednostka niezależna, hierarchiczny model logistyczny, NASA-TLX jako miara dodatkowa. Nie zamrażać tego wyboru przed przeglądem źródeł i T02.
+Do rozstrzygnięcia w T02: oddzielić efekt zmniejszenia ilości informacji od efektu dopasowania momentu prezentacji. NASA-TLX to kandydat na miarę dodatkową, wymagający sprawdzenia adekwatności, wersji i warunków użycia. Estymand i model pozostają opisane w [main.tex](main.tex).
 
-Rekonstrukcja z zachowanej treści odpowiedzi z 1 grudnia 2026 r. (rewizja bazowa `62f538f507417597ea8a793fdb7198091794aab6`), nie odzysk oryginalnego blobu ani pełnego przeglądu literatury. Brak potwierdzonego zapisu pierwotnego etapu. Statusy tabeli, zgody i bramki pozostają bez zmian.
+Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.
