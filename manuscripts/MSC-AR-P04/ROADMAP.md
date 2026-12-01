@@ -21,3 +21,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Uzgodnić minimalny kontrast tego samego VLM 2D vs VLM z jawną geometrią 3D; jeden główny wynik (odsetek poprawnych referencji lub błąd pozycji, do decyzji). Niewidziane sceny, ta sama pula instrukcji; geometria znanych pozycji lub markerów, bez założenia dostępu do surowej głębi Quest 3. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Uzupełnienia do weryfikacji (2026-12-01)
+
+Do rozstrzygnięcia w T02: ocenić zależność przyrostu trafności identyfikacji od błędu geometrii oraz okluzji. Rozdzielić identyfikację obiektu od dokładności kotwiczenia AR i uzgodnić niespójny opis wyniku głównego w [study.md](study.md) z [main.tex](main.tex). Nie zmieniać estymandu przed T02.
+
+Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.

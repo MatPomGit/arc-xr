@@ -19,3 +19,9 @@ Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues
 Przed zamknięciem T01 przejrzeć [related_work.md](related_work.md), sześć rekordów [references.bib](references.bib), rozszerzyć kwerendę według jawnych kryteriów i zweryfikować granicę nowości. PR #9 integrował selektywny przegląd, nie cały M1. Uzgodnić sprzeczność starszego protokołu trzech warunków z aktualnym minimalnym wariantem main.tex: statyczny HUD vs jawna reguła adaptacji; kandydat na wynik główny to odsetek błędnych prób. Fuzja multimodalna to osobne rozszerzenie; LOSO, kontrola luminancji, abstencja, latencja, budżet obliczeniowy i jakość sygnałów przy rozszerzeniu. Rozdzielić predykcję i efekt przyczynowy. Zweryfikować spójność cytowań TeX/BibTeX, definicję mianownika i braków, estymand i plan mocy. Bez zamrożenia hipotez lub rekrutacji bez zgody. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Uzupełnienia do weryfikacji (2026-12-01)
+
+Do rozstrzygnięcia w T02: oddzielić efekt zmniejszenia ilości informacji od efektu dopasowania momentu prezentacji. NASA-TLX to kandydat na miarę dodatkową, wymagający sprawdzenia adekwatności, wersji i warunków użycia. Estymand i model pozostają opisane w [main.tex](main.tex).
+
+Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.

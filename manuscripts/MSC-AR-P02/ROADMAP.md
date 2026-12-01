@@ -19,3 +19,9 @@ Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues
 Uzgodnić minimalny kontrast model globalny vs indywidualnie kalibrowany na przyszłych sesjach; kandydat macro-F1 względem niezależnego samoopisu frustracji, nie diagnoza. Bez uczenia ciągłego i mikrointerwencji w pierwszym etapie. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Uzupełnienia do weryfikacji (2026-12-01)
+
+Do rozstrzygnięcia w T02: ocenić dodatkową wartość telemetrii w porównaniach modeli z równym budżetem etykiet; operacjonalizować frustrację i dekoncentrację oddzielnie. Walidacja międzysesyjna i model globalny vs kalibrowany są już opisane w [main.tex](main.tex).
+
+Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.
