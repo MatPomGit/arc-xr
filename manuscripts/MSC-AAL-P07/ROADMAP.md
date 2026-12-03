@@ -5,7 +5,7 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Zweryfikować nowość i wykonalność MSC-AAL-P07, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T01 | Zweryfikować nowość i wykonalność MSC-AAL-P07, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | Dowody częściowe: sekcja T01 poniżej; pełny odbiór NOT_RUN |
 | T02 | Porównać przestrzenne instrukcje AR i 2D na równoważnych bezpiecznych czynnościach; mierzyć błędy i czas. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Przygotować sparowane instrukcje AR i 2D, logowanie błędów i czasu dla bezpiecznych czynności. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić równoważność instrukcji i scenariuszy, reguły przerwania i dostępność urządzenia. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
@@ -20,3 +20,19 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Do rozstrzygnięcia w T01/T02: czy interakcja formy instrukcji z charakterem kroku (przestrzenny vs sekwencyjny) stanowi odrębny wkład ponad prosty kontrast AR–2D. To kandydackie zawężenie problemu, nie zmiana głównego estymandu opisanego w [main.tex](main.tex). Nowość wymaga weryfikacji źródeł.
 
 Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.
+
+## Dowody częściowe T01 (2026-12-03)
+
+Ukierunkowany przegląd, nie przegląd systematyczny. Werdykt: GO warunkowe wyłącznie dla dalszej oceny koncepcji; T01 pozostaje NOT_VERIFIED, T02 pozostaje BLOCKED. Nie zmienia to statusu deferred ani zgód.
+
+| Źródło | Zakres i znaczenie | Ograniczenie |
+| --- | --- | --- |
+| Tang i in. (2003), [DOI](https://doi.org/10.1145/642611.642626), [tekst](https://sites.ualberta.ca/~wmou/publication/2003/chi2003.pdf) | Eksperyment montażowy porównujący instrukcje zakotwiczone przestrzennie z instrukcjami drukowanymi i ekranowymi; raportowana redukcja błędów | Nie dowodzi skuteczności w czynnościach domowych |
+| Zhang i in. (2024), [DOI](https://doi.org/10.1016/j.displa.2024.102768) | Porównanie wskazówek wizualnych i multisensorycznych AR; rekord istniejącej bibliografii | Nie jest bezpośrednim kontrastem AR–2D |
+| Zhang i in. (2025), [DOI](https://doi.org/10.1016/j.aei.2024.102954) | Instrukcje AR i tolerancje montażowe; rekord istniejącej bibliografii | Nie rozstrzyga efektu charakteru kroku |
+
+Odrębność na podstawie dokumentów study.md: MSC-AAL-P02 (arc-neuro) bada adaptację interfejsu i Mental Demand; MSC-AR-P05 bada automatyczne wykrywanie błędów sekwencji; MSC-AR-P06 bada komunikację człowiek–agent i współdzielenie uwagi. MSC-AAL-P07 bada poprawność działania człowieka przy zmianie formy instrukcji. Wspólna aparatura nie oznacza wspólnego wyniku.
+
+Kandydacka luka: kontrast AR–2D dla kroków przestrzennych i sekwencyjnych przy kontrolowanej trudności. Nie potwierdzono pierwszeństwa. Interakcja pozostaje eksploracyjna; główny kontrast poprawności kroku pozostaje bez zmian. Minimalny wariant nie wymaga EEG, okulometrii ani VLM. Równoważność informacji, ergonomia, kolejność i trudność wymagają kontroli. ST-03 pozostaje NOT_VERIFIED. Przed pełnym GO należy sprawdzić bezpośrednie badania nad instrukcjami w ADL i moderacją efektu przez charakter zadania oraz wykonalność stanowiska. Bez rekrutacji, pomiarów i zmiany protokołu.
+
+Baza audytu arc-xr: `9aafd33d065e755e75a92426c9a3ca64c6e22161`. Walidacja techniczna zmian: NOT_RUN przed zapisem.
