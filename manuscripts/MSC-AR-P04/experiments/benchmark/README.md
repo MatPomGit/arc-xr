@@ -4,6 +4,19 @@ Scientific owner: Mateusz Pomianek (MatPomGit).
 Powiązane zadanie: [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10).
 Status: prototyp techniczny, inferencja rzeczywista NOT_RUN.
 
+## Demo techniczne bez modelu
+
+Z katalogu benchmarku, po zainstalowaniu zależności:
+
+    python demo.py /tmp/arc-xr-p04-demo
+
+Wskaż nowy katalog. Polecenie generuje sześć scen z manifestem, ocenia regułę
+geometryczną na dwóch scenach development i zapisuje obrazy, szczegóły prób
+oraz `summary.json`. Podsumowanie nie zawiera czasów wykonania; można je porównać
+dla tego samego ziarna i środowiska. Szczegóły prób zachowują czasy diagnostyczne.
+Reguła korzysta z dokładnej geometrii syntetycznej. Demonstracja sprawdza tor
+obliczeniowy, nie porównuje VLM i nie stanowi walidacji AR ani wyniku badania.
+
 ## Odtworzenie
 
 Python 3.13, Pillow 12.3.0. Z katalogu benchmark:
