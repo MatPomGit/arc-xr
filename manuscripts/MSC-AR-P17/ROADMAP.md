@@ -5,7 +5,7 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Zweryfikować nowość i wykonalność MSC-AR-P17, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T01 | Zweryfikować nowość i wykonalność MSC-AR-P17, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz źródeł i decyzja GO dla projektu T02 poniżej (2026-12-10); ocena dokumentacyjna |
 | T02 | Kalibrować niepewność na wydzielonych danych; porównać abstencję z wymuszoną adaptacją przy ustalonych kosztach. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Zbudować replay kalibracji oraz polityk abstencji i wymuszonej adaptacji. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić kalibrację poza próbą, zmianę domeny i koszty błędów. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
@@ -13,4 +13,24 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T06 | Raportować krzywe ryzyko–pokrycie, kalibrację i koszt decyzji. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+Następne zadanie: przygotować projekt T02; zamrożenie protokołu wymaga zatwierdzenia właściciela. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+## T01. Wartość naukowa i wykonalność (2026-12-10)
+
+Ocena ukierunkowana na podstawie abstraktów i stron wydawców, bez twierdzenia o wyczerpującym przeglądzie. Baza main: `0fafb5785c4743f080087efb878946dcad1b5887`. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+| Źródło pierwotne | Precedens | Kontrast dla P17 |
+| --- | --- | --- |
+| Chow (1970), [On optimum recognition error and reject tradeoff](https://doi.org/10.1109/TIT.1970.1054406) | Optymalna reguła odrzucenia przy kosztach błędów | Zastosowanie kosztów do decyzji o zmianie interfejsu XR, z jawnym kosztem utrzymania stanu |
+| Geifman i El-Yaniv (2017), [Selective Classification for Deep Neural Networks](https://papers.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html) | Kontrola ryzyka i pokrycia klasyfikacji selektywnej | Walidacja decyzji adaptacyjnych w rozłącznych sesjach, zamiast nowej teorii selekcji |
+| Guo i in. (2017), [On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html) | Kalibracja post hoc i temperature scaling | Ocena progów kosztowych i jakości prawdopodobieństw, oddzielona od rankingu |
+| Ovadia i in. (2019), [Can You Trust Your Model's Uncertainty?](https://arxiv.org/abs/1906.02530) | Pogorszenie kalibracji przy zmianie rozkładu | Test na nowych użytkownikach/sesjach bez dostrajania na teście |
+| [Designing adaptive feedback systems for managing cognitive load in augmented reality](https://doi.org/10.1017/dsj.2025.10040) (2025) | Adaptacja AR oparta na informacji fizjologicznej | Identyczny predyktor i kontrast polityk selekcji zamiast testu skuteczności samej adaptacji |
+| [Towards Intelligent VR Training: A Physiological Adaptation Framework for Cognitive Load and Stress Detection](https://doi.org/10.1145/3699682.3727575) (2025; [preprint](https://arxiv.org/abs/2504.06461)) | Adaptacja VR do stanu poznawczego i stresu | Ocena niepewności błędnej decyzji i kosztu zaniechania |
+| [Towards VR Training Adapted to Affective and Cognitive States: General Method and Evaluation of Mental Workload](https://pubmed.ncbi.nlm.nih.gov/42030182/) (2026) | Metoda adaptacji VR do stanów afektywnych i poznawczych oraz ocena obciążenia | Walidacja selekcji przy stałym predyktorze i kosztach, bez wnioskowania o skutku behawioralnym |
+
+**Wkład i granice:** przyrostowa walidacja znanych metod w domenie XR, z rozdzieleniem kalibracji, rankingu błędów i użyteczności decyzji. P01 dotyczy adaptacji interfejsu i obciążenia poznawczego; P25 dotyczy behawioralnych skutków wstrzymania adaptacji. P17 dotyczy jakości polityki decyzji na tym samym materiale i nie przypisuje abstencji skutku przyczynowego dla użytkownika. Nie deklaruje pierwszeństwa metody.
+
+**Rozstrzygnięcie metodologiczne do T02:** przy binarnym wyniku poprawności decyzji ściśle monotoniczna kalibracja zachowuje ranking (przy identycznej obsłudze remisów), zatem AURC i ryzyko przy tym samym pokryciu pozostają identyczne. Wymuszony wybór dostarcza jednego punktu przy pokryciu 1, nie osobnej krzywej AURC. Porównać surową i skalibrowaną selekcję na wspólnych progach kosztowych, ryzyko/pokrycie oraz Brier score; osobny rankingowy komparator przy równym pokryciu. Jeżeli q oznacza prawdopodobieństwo błędnej interwencji, koszt poprawnej interwencji przyjmujemy jako 0, koszt błędu c_E i stały koszt abstencji c_A (0 < c_A < c_E), reguła modelowa wybiera interwencję, gdy q*c_E <= c_A. Koszty zależne od stanu wymagają osobnego modelu. To założenia projektowe, nie wyniki. Niezależna etykieta poprawności, grupowy podział train/calibration/test po uczestnikach, ocena zmiany domeny i bootstrap po niezależnych uczestnikach (lub sesjach tylko przy ich niezależności). H1 i główny estymand doprecyzować w T02 przed zamrożeniem; żadnych zmian protokołu w T01.
+
+**GO dla przygotowania T02:** najkrótsza ścieżka to replay offline w Pythonie, bez nowej aplikacji; syntetyczne scenariusze mogą sprawdzić poprawność algorytmu, lecz nie walidują rzeczywistych stanów użytkowników. Dostępność odpowiednio oznaczonych danych, prawa do ich użycia i stanowisko ST-03: NOT_VERIFIED; protokół: UNAVAILABLE (odczyt 404). Status IDEA_UNREVIEWED pozostaje bez zmian. Pomiary, zamrożenie protokołu, publikacja i merge wymagają właściwych zgód. Testy repozytorium i CI: NOT_RUN; weryfikacja dokumentacyjna źródeł i zgodności kontrastu: PASS.
