@@ -6,7 +6,7 @@ Zakres obejmuje wszystkie pliki repozytorium. Obowiązują przepisy, uprawnienia
 
 1. Przeczytaj `README.md`, `RESEARCH.md`, `PROJECT_STATE.yaml`, `AUTOPILOT_PLAN.md` oraz odpowiedni `manuscripts/MSC-AR-PNN/protocol/README.md`.
 2. Sprawdź aktualny stan `main`, Issues, otwarte PR, gałęzie zadaniowe oraz potencjalne konflikty prac. Wykorzystaj istniejący Issue/PR, zamiast powielać zadania.
-3. Ustal kryteria odbioru, ryzyko (R0 do R3), dokładny SHA bazowy, dozwolone skutki uboczne oraz możliwe testy. Zachowaj limity: najwyżej 4 otwarte PR i 4 aktywne gałęzie zadaniowe w repozytorium; limity obowiązują niezależnie w każdym ARC, bez sumowania portfela.
+3. Ustal kryteria odbioru, ryzyko (R0 do R3), dokładny SHA bazowy, dozwolone skutki uboczne oraz możliwe testy. Zachowaj limity: najwyżej 4 otwarte PR i 4 aktywne gałęzie zadaniowe w repozytorium; limity obowiązują niezależnie w każdym ARC, bez sumowania portfela. Decyzja właściciela z 13.12.2026: liczbowy limit WIP otwartych PR i gałęzi nie dotyczy kolejki artykułów AutoCzat. Każdy artykuł z rzeczywistymi zmianami może mieć własny PR i gałąź, niezależnie od innych oczekujących artykułów. Nie twórz duplikatów, zachowaj zakres, uprawnienia, CI na aktualnym HEAD, bramki merge, zgody badawcze i zero-spend. Pozostałe kolejki nadal podlegają WIP.
 4. Stosuj najmniejszą możliwą zmianę. Nie buduj osobnych kolejek, schedulerów, routerów modeli, rejestrów dowodów ani mechanizmów scalania. Research Autopilot pozostaje jedynym kontrolerem działań autonomicznych.
 
 ## Rzetelność i bezpieczeństwo
