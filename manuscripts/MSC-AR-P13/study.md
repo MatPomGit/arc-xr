@@ -1,12 +1,12 @@
-# MSC-AR-P13 — Generatywna Neuroadaptive Art Therapy w środowisku XR
+# MSC-AR-P13 — Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości
 
 **Program:** `arc-xr` · **obszar:** `affective-xr` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
 
 ## Projekt badania
 
-**Przedmiot:** Generatywna Neuroadaptive Art Therapy w środowisku XR.
+**Przedmiot:** Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości.
 
-- **Proponowany wynik główny:** Różnica zadaniowej oceny sprawczości 0--100 po bloku, reakcja minus odtwarzanie..
+- **Proponowany wynik główny:** Różnica zadaniowej oceny sprawczości 0--100 po bloku, reakcja minus odtwarzanie.
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
 - **Plan metodologii:** AB/BA, generator reagujący na sygnał vs odtwarzanie dopasowanej wcześniejszej sekwencji niezależnie od uczestnika; identyczna estetyka i czas. Sparowana średnia różnic, bootstrap osób, SESOI 10 punktów. Ocena pojedynczego zadania nie jest zwalidowaną skalą cechy ani miarą skuteczności terapii. Komfort i zaangażowanie dodatkowo. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.

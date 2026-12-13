@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P13 — Generatywna Neuroadaptive Art Therapy w środowisku XR
+# ROADMAP — MSC-AR-P13 — Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P13, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja GO dla opracowania T02 poniżej (2026-12-10); ocena dokumentacyjna |
-| T02 | Porównać adaptacyjne i nieadaptacyjne doświadczenie artystyczne przy równoważnych bodźcach; określić bezpieczeństwo i wynik afektywny. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać adaptacyjne i nieadaptacyjne doświadczenie artystyczne przy równoważnych bodźcach; określić bezpieczeństwo i zadaniową ocenę sprawczości. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Przygotować równoważne bodźce artystyczne i kontrolę nieadaptacyjną. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić tolerancję, kryteria przerwania i wierność bodźców. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Oszacować wynik afektywny bez utożsamiania go ze skutecznością terapii. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować wynik sprawczości, bez wnioskowania o skuteczności terapii. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: przygotować projekt T02 do zatwierdzenia przez właściciela; formalne zamrożenie protokołu pozostaje BLOCKED do autoryzacji. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.

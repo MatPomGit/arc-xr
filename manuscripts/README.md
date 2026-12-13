@@ -13,7 +13,7 @@
 
 ## Źródła LaTeX i pozostałe tematy publikacyjne
 
-Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym w wersji 0.3.0. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
+Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym; aktualne wersje podano w źródłach. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
 
 | Identyfikator MSC | Temat | Źródło LaTeX | Etap |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01.
 | `MSC-AR-P10` | Adaptacyjne uczenie w VR i odroczona retencja pamięciowa | [main.tex](MSC-AR-P10/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P11` | Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu | [main.tex](MSC-AR-P11/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P12` | Emocjonalne lustro XR wizualizujące oszacowany stan afektywny | [main.tex](MSC-AR-P12/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P13` | Generatywna Neuroadaptive Art Therapy w środowisku XR | [main.tex](MSC-AR-P13/main.tex) | Koncepcja badawcza |
+| `MSC-AR-P13` | Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości | [main.tex](MSC-AR-P13/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P14` | Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika | [main.tex](MSC-AR-P14/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P15` | Adaptacyjna ekspozycja na stresory w XR | [main.tex](MSC-AR-P15/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P17` | Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR | [main.tex](MSC-AR-P17/main.tex) | Koncepcja badawcza |
