@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Agent XR uczący się preferencji użytkownika w czasie. Czy uczenie się preferencji w kolejnych sesjach zwiększa trafność pomocy w XR? Porównany zostanie agent o ustawieniach stałych z agentem korzystającym z informacji o preferencjach pozyskanych w poprzednich sesjach. Głównym punktem końcowym jest odsetek zaakceptowanych propozycji i liczba ręcznych korekt w sesji odroczonej. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Pamięć preferencji zmniejsza liczbę ręcznych korekt względem stałej reguły. AB/BA, stała reguła vs pamięć najczęściej wybieranej preferencji z wcześniejszych prób, bez RL. Dwadzieścia przydzielonych wyborów w każdej sesji, oddzielna historia warunków. Wynik główny: Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy uczenie się preferencji w kolejnych sesjach zwiększa trafność pomocy w X
 \section{Zakres i odrębny wkład naukowy}
 Uczenie trwałych preferencji sposobu przedstawiania wskazówek w kolejnych sesjach bez domniemania, że akceptacja rekomendacji jest równoznaczna z poprawnością zadania. Metryka praktycznej konieczności korekty przez człowieka w odroczonym zadaniu, a nie tylko preferencje wyrażone w chwili treningu.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Agent uwzględniający preferencje z poprzedniej sesji wymaga mniej ręcznych korekt niż interfejs o stałych ustawieniach.
+\paragraph{H1.} Pamięć preferencji zmniejsza liczbę ręcznych korekt względem stałej reguły.
 \paragraph{H2.} Poprawa utrzymuje się na nowym rodzaju zadania bez użycia etykiet z docelowej sesji.
 \paragraph{H3.} Indywidualna pamięć preferencji nie zwiększa liczby błędnych instrukcji przy niezmienionym zasobie informacji.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Uczenie trwałych preferencji sposobu przedstawiania wskazówek w kolejnych sesjach bez domniemania, że akceptacja rekomendacji jest równoznaczna z poprawnością zadania. Jednostka wnioskowania: uczestnik × odroczona sesja wyborów z niezależnymi zadaniami. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
-Zestawić ustawienia stałe i aktualizowane wyłącznie z wcześniejszych sesji, z równym zestawem propozycji i identycznym zadaniem. Wynik pierwszorzędowy: różnica liczby ręcznych korekt interfejsu na sesję: agent z pamięcią preferencji vs ustawienia stałe. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.
+AB/BA, stała reguła vs pamięć najczęściej wybieranej preferencji z wcześniejszych prób, bez RL. Dwadzieścia przydzielonych wyborów w każdej sesji, oddzielna historia warunków. Główny estymand: Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała.
 \subsection{C. Kontrole i analiza odporności}
 Zarejestrować ograniczony rejestr preferencji z możliwością usunięcia przez uczestnika; unikać pamiętania sygnałów biometrycznych bez odrębnej zgody. Zmierzyć ręczne korekty i poprawność zadania w kolejnych dniach; uniemożliwić przeciek preferencji z próby testowej. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
-Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Porównania parowane w obrębie uczestnika z modelem liczby korekt i odpowiednią ekspozycją na ilość rekomendacji. Raportować wyniki negatywne i rozbieżności z założeniami.
+Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica liczby ręcznych korekt interfejsu na sesję: agent z pamięcią preferencji vs ustawienia stałe. Jednostka: uczestnik × odroczona sesja wyborów z niezależnymi zadaniami. Porównania parowane w obrębie uczestnika z modelem liczby korekt i odpowiednią ekspozycją na ilość rekomendacji. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.
+Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała. Jednostka niezależna: osoba; wybory zagnieżdżone. Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item XR personalization methods exist; a claim needs a defined multi-session or transfer contrast. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Metryka praktycznej konieczności korekty przez człowieka w odroczonym zadaniu,
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
-
-Porównany zostanie agent o ustawieniach stałych z agentem korzystającym z informacji o preferencjach pozyskanych w poprzednich sesjach. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+AB/BA, stała reguła vs pamięć najczęściej wybieranej preferencji z wcześniejszych prób, bez RL. Dwadzieścia przydzielonych wyborów w każdej sesji, oddzielna historia warunków. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Odsetek zaakceptowanych propozycji i liczba ręcznych korekt w sesji odroczonej. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Analiza zmian między sesjami, z rozdzieleniem fazy uczenia i oceny oraz kontrolą trendu habituacji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

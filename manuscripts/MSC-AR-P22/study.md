@@ -6,9 +6,9 @@
 
 **Przedmiot:** Neuroadaptive Social XR z odrębną personalizacją uczestników współpracy.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA na poziomie dyad; stały skład, role i czas, równoważne zestawy przydzielonych celów, indywidualna vs grupowa polityka. Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

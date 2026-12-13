@@ -6,9 +6,9 @@
 
 **Przedmiot:** Wyjaśnialna neuroadaptacja XR a zaufanie i immersja.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, identyczne rekomendacje, zadanie i czas; wierne wyjaśnienie vs brak wyjaśnienia; zrównoważona poprawność rekomendacji i jawna omylność systemu. Sparowany kontrast per osoba, bootstrap osób, SESOI 0,10. Samoopis zaufania oraz immersja pomocniczo; bez wniosku o równoważności immersji. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P06`.
 
 ## Stanowisko badawcze

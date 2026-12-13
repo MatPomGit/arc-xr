@@ -6,9 +6,9 @@
 
 **Przedmiot:** Adaptacyjna ekspozycja na stresory w XR.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica prawdopodobieństwa ukończenia sesji bez naruszenia kryteriów bezpieczeństwa, adaptacja minus kontrola..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Dwa ramiona równoległe, identyczny docelowy czas, wyłącznie po kwalifikacji technicznej, etycznej i medycznej. Bez automatycznego nasilania stresora; przerwanie bez presji. Różnica ryzyka per osoba, przedział ufności i osobny raport wszystkich przerwań i zdarzeń niepożądanych. Brak zdarzeń w małej próbie nie dowodzi bezpieczeństwa. Projekt pozostaje warunkowy i HOLD bez zmian. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze
