@@ -2,21 +2,19 @@
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
-## H1 (robocza)
+## H1 (projekt potwierdzający)
 
-Wykorzystanie głębi i jawnych transformacji układów współrzędnych ogranicza błąd lokalizacji wskazań 3D dla komend precyzyjnych względem modelu tylko 2D.
+Dodanie jawnej geometrii 3D do identycznego VLM zwiększa odsetek prawidłowych wskazań obiektów na tych samych scenach.
 
-## H2 (robocza)
+## Estymand i analiza
 
-Polityka wstrzymania wskazówki przy niejednoznaczności zmniejsza liczbę błędnych, pewnych rekomendacji kosztem częściowej abstencji.
+Średnia sparowanych różnic per scena, bootstrap po niezależnych rodzinach scen. SESOI 5 p.p.; offline bez rekrutacji.
 
-## Pytanie główne i pomiar
+## Wyniki dodatkowe i granice zakresu
 
-Czy integracja VLM z geometrią 3D ogranicza błędy wskazania obiektu referencyjnego i pozycjonowania wskazówek AR względem podejścia wyłącznie obrazowego?
+Kotwiczenie i abstencja jako odrębne rozszerzenia; odmowy i błędny format w głównym mianowniku. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Planowany główny punkt końcowy: Odsetek poprawnie rozstrzygniętych referencji oraz błąd położenia wskazówki w centymetrach (wybrać metrykę główną przed testem).
-
-Dodatkowe punkty końcowe: Błąd kątowy, skuteczność abstencji, czas inferencji, opóźnienie kotwiczenia, stabilność śledzenia.
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
 
 ## Warunki zamrożenia hipotez
 

@@ -2,21 +2,19 @@
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
-## H1 (robocza)
+## H1 (projekt potwierdzający)
 
-Proponowana adaptacja multimodalna zmniejsza odsetek błędnych prób zadaniowych względem statycznego HUD w porównywalnych warunkach. Subiektywne obciążenie należy analizować jako wynik dodatkowy.
+Jawna reguła zagęszczania HUD zmniejsza odsetek rozpoczętych prób błędnych lub nieukończonych do limitu względem statycznego HUD.
 
-## H2 (robocza)
+## Estymand i analiza
 
-Model multimodalny charakteryzuje się lepszą zdolnością generalizacji międzyosobniczej niż porównywalny model jednokanałowy przy z góry ustalonym budżecie obliczeniowym.
+AB/BA, średnia sparowanych różnic per osoba, bootstrap po osobach. Planistyczny SESOI 5 p.p.
 
-## Pytanie główne i pomiar
+## Wyniki dodatkowe i granice zakresu
 
-Czy multimodalna estymacja obciążenia poznawczego poprawia adaptację interfejsu AR względem interfejsu statycznego i adaptacji opartej na jednej modalności?
+NASA-TLX, czas i przerwania; predykcja obciążenia i fuzja odłożone. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Kandydat na pojedynczy główny punkt końcowy: odsetek błędnych prób zadaniowych, z definicją błędu, mianownikiem i sposobem postępowania z próbami nieukończonymi do zatwierdzenia przed rekrutacją. Czas poprawnego wykonania pozostaje wynikiem dodatkowym.
-
-Dodatkowe punkty końcowe: NASA-TLX, dokładność estymacji obciążenia na zewnętrznych etykietach, opóźnienie adaptacji, FPS, zużycie energii, wskaźniki okoruchowe.
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
 
 ## Warunki zamrożenia hipotez
 
