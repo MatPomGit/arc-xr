@@ -4,7 +4,7 @@
 
 ## Cel
 
-Czy rozumowanie oparte na temporalnym grafie procedury zmniejsza liczbę pominiętych błędów i fałszywych alarmów względem analizy samego strumienia wideo?
+Czy automat skończony kroków względem detektora bez pamięci poprawia czułość wykrywania pominięć przy porównywalnym budżecie fałszywych alarmów?
 
 ## Uczestnicy / jednostki obserwacji
 
@@ -35,8 +35,8 @@ Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z lud�
 | Decyzja | Stan |
 | --- | --- |
 | Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
-| Liczebność i analiza mocy | Planistyczna reguła w ../../mvp_plan.md; finalna kwalifikacja przed testem |
+| Liczebność i analiza mocy | Planistyczna reguła w [mvp_plan.md](../../mvp_plan.md); finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
-| Zamrożony plan analiz | DO USTALENIA |
+| Zamrożony plan analiz | [Projekt analizy](../analyses/README.md); zamrożenie oczekujące |
 | Ewentualny identyfikator prerejestracji | BRAK |

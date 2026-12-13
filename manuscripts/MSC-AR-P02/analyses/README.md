@@ -4,17 +4,15 @@
 
 ## Pytanie i efekt
 
-Czy personalizacja i uczenie ciągłe poprawiają rozpoznawanie deklarowanej frustracji oraz skuteczność wspierających mikrointerwencji AR?
+Czy kalibracja interceptu globalnego modelu na wcześniejszej sesji poprawia rozpoznawanie deklarowanej frustracji w późniejszej sesji?
 
-Kandydat na punkt końcowy główny: Jakość predykcji względem niezależnych samoopisowych etykiet frustracji na przyszłych sesjach (metryka pierwotna do wskazania).
-
-Pozostałe miary: Fałszywe alerty na godzinę, błąd wykonania, czas ukończenia, kalibracja modelu, zapominanie katastroficzne i akceptowalność wsparcia.
+**Główny estymand projektowy:** Różnica macro-F1, kalibracja minus model globalny; samoopis 0–100, kandydacki próg 60 zamrożony przed testem; SESOI 0,05.
 
 ## Podejście statystyczne
 
-Walidacja chronologiczna w obrębie osoby i test na nowych osobach; porównania sparowane i analiza zmian między sesjami. Separować jakość detekcji od efektu interwencji.
+Zewnętrzny podział po osobach, dopasowanie interceptu na pierwszej sesji osoby testowej, ocena wyłącznie na drugiej; bootstrap po osobach, obie metody na tych samych etykietach. Raport częstości klas, kalibracji, braków i abstencji. Nie imputować brakującej etykiety jako klasy ujemnej.
 
-Kontrasty, poziom istotności, korekta wielokrotnych porównań, reguły braków danych i miary niepewności wymagają wcześniejszego ustalenia. Zweryfikować założenia modelu oraz skuteczną liczebność niezależnych jednostek. Nie traktować wielu klatek tej samej sesji jako niezależnych uczestników.
+Jeden kontrast potwierdzający, dwustronne alfa 0,05, przedział ufności 95%; pozostałe kontrasty eksploracyjne (Holm w razie formalnego testowania rodziny hipotez). Planistyczne założenia liczebności oraz osobny pilotaż zgodnie z [planem wspólnym](../../mvp_plan.md). Ostateczne kryteria jakości, braków i liczebność zamrozić przed testem końcowym. Protokół kanoniczny dla warunków: [protokół](../protocol/README.md).
 
 ## Kontrole i odporność
 

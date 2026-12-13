@@ -4,7 +4,7 @@
 
 ## Cel
 
-Czy multimodalna estymacja obciążenia poznawczego poprawia adaptację interfejsu AR względem interfejsu statycznego i adaptacji opartej na jednej modalności?
+Czy jawna adaptacja zagęszczania informacji według fazy zadania zmniejsza odsetek błędnych lub nieukończonych prób względem statycznego HUD?
 
 ## Uczestnicy / jednostki obserwacji
 
@@ -47,8 +47,8 @@ Na podstawie przeglądu M1 proponuje się poniższe definicje. Nie stanowią zam
 | Decyzja | Stan |
 | --- | --- |
 | Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
-| Liczebność i analiza mocy | Planistyczna reguła w ../../mvp_plan.md; finalna kwalifikacja przed testem |
+| Liczebność i analiza mocy | Planistyczna reguła w [mvp_plan.md](../../mvp_plan.md); finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
-| Zamrożony plan analiz | DO USTALENIA |
+| Zamrożony plan analiz | [Projekt analizy](../analyses/README.md); zamrożenie oczekujące |
 | Ewentualny identyfikator prerejestracji | BRAK |

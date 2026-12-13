@@ -4,17 +4,15 @@
 
 ## Pytanie i efekt
 
-Czy rozumowanie oparte na temporalnym grafie procedury zmniejsza liczbę pominiętych błędów i fałszywych alarmów względem analizy samego strumienia wideo?
+Czy automat skończony kroków względem detektora bez pamięci poprawia czułość wykrywania pominięć przy porównywalnym budżecie fałszywych alarmów?
 
-Kandydat na punkt końcowy główny: Czułość wykrywania pominiętych kroków przy zadanym limicie fałszywych alarmów na procedurę.
-
-Pozostałe miary: Opóźnienie detekcji, F1 błędów, czas korekty, błędy po korekcie, dostępność śladu decyzyjnego.
+**Główny estymand projektowy:** Różnica czułości wykrycia pominięć przy projektowym budżecie 0,1 fałszywego alarmu/procedurę; SESOI 5 p.p.
 
 ## Podejście statystyczne
 
-Podział danych według uczestnika, sesji i procedury; analiza metryk zdarzeniowych, a nie tylko klas klatkowych; przedziały ufności klastrowane po sesji.
+Próg tylko na walidacji; dopasowanie zdarzeń jeden do jednego; bootstrap po niezależnych procedurach/źródłowych osobach. Raport przekroczeń budżetu na teście, nie dostrajać progu. Brak obserwacji nie oznacza poprawności.
 
-Kontrasty, poziom istotności, korekta wielokrotnych porównań, reguły braków danych i miary niepewności wymagają wcześniejszego ustalenia. Zweryfikować założenia modelu oraz skuteczną liczebność niezależnych jednostek. Nie traktować wielu klatek tej samej sesji jako niezależnych uczestników.
+Jeden kontrast potwierdzający, dwustronne alfa 0,05, przedział ufności 95%; pozostałe kontrasty eksploracyjne (Holm w razie formalnego testowania rodziny hipotez). Planistyczne założenia liczebności oraz osobny pilotaż zgodnie z [planem wspólnym](../../mvp_plan.md). Ostateczne kryteria jakości, braków i liczebność zamrozić przed testem końcowym. Protokół kanoniczny dla warunków: [protokół](../protocol/README.md).
 
 ## Kontrole i odporność
 

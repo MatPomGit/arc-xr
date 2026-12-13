@@ -4,7 +4,7 @@
 
 ## Cel
 
-Jak kontrolowane błędy okluzji i asynchronii wpływają na komfort, jakość doświadczenia i wydajność użytkowników podczas długich sesji HMD AR?
+Czy jeden kontrolowany poziom opóźnienia względem renderowania referencyjnego zwiększa dyskomfort okulomotoryczny?
 
 ## Uczestnicy / jednostki obserwacji
 
@@ -35,8 +35,8 @@ Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z lud�
 | Decyzja | Stan |
 | --- | --- |
 | Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
-| Liczebność i analiza mocy | Planistyczna reguła w ../../mvp_plan.md; finalna kwalifikacja przed testem |
+| Liczebność i analiza mocy | Planistyczna reguła w [mvp_plan.md](../../mvp_plan.md); finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
-| Zamrożony plan analiz | DO USTALENIA |
+| Zamrożony plan analiz | [Projekt analizy](../analyses/README.md); zamrożenie oczekujące |
 | Ewentualny identyfikator prerejestracji | BRAK |

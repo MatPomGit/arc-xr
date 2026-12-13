@@ -4,17 +4,15 @@
 
 ## Pytanie i efekt
 
-Czy integracja VLM z geometrią 3D ogranicza błędy wskazania obiektu referencyjnego i pozycjonowania wskazówek AR względem podejścia wyłącznie obrazowego?
+Czy dodanie niezależnie kalibrowanej geometrii 3D do identycznego VLM poprawia trafność referencji?
 
-Kandydat na punkt końcowy główny: Odsetek poprawnie rozstrzygniętych referencji oraz błąd położenia wskazówki w centymetrach (wybrać metrykę główną przed testem).
-
-Pozostałe miary: Błąd kątowy, skuteczność abstencji, czas inferencji, opóźnienie kotwiczenia, stabilność śledzenia.
+**Główny estymand projektowy:** Różnica odsetka poprawnych referencji na identycznych scenach, 3D minus obraz, SESOI 5 p.p.
 
 ## Podejście statystyczne
 
-Grupowanie wyników według sceny i przedmiotu, ocena na niewidzianych scenach; bootstrap klastrowy oraz analizowanie kalibracji niepewności.
+Średnia sparowanych różnic per scena, 95% CI bootstrap po niezależnych rodzinach scen. Odmowa i błędny format jako niepoprawne; awarie infrastruktury odrębnie. Development/test rozłączne po rodzinie/geometrii. N techniczne z precyzji, bez rekrutacji. Kotwiczenie i abstencja rozszerzenia.
 
-Kontrasty, poziom istotności, korekta wielokrotnych porównań, reguły braków danych i miary niepewności wymagają wcześniejszego ustalenia. Zweryfikować założenia modelu oraz skuteczną liczebność niezależnych jednostek. Nie traktować wielu klatek tej samej sesji jako niezależnych uczestników.
+Jeden kontrast potwierdzający, dwustronne alfa 0,05, przedział ufności 95%; pozostałe kontrasty eksploracyjne (Holm w razie formalnego testowania rodziny hipotez). Planistyczne założenia liczebności oraz osobny pilotaż zgodnie z [planem wspólnym](../../mvp_plan.md). Ostateczne kryteria jakości, braków i liczebność zamrozić przed testem końcowym. Protokół kanoniczny dla warunków: [protokół](../protocol/README.md).
 
 ## Kontrole i odporność
 

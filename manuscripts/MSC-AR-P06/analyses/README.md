@@ -4,17 +4,15 @@
 
 ## Pytanie i efekt
 
-Jak forma reprezentacji i modalność komunikatów agenta AR wpływają na współdzielenie uwagi, sprawność zadaniową i zaufanie użytkownika?
+Czy awatar względem kursora, przy identycznej treści i czasie wskazówki, zmienia czas prawidłowego ustalenia referencji?
 
-Kandydat na punkt końcowy główny: Czas prawidłowego ustalenia wspólnego punktu odniesienia w zadaniu referencyjnym.
-
-Pozostałe miary: Poprawność wyboru obiektu, czas reakcji, subiektywne zaufanie na zwalidowanej skali, NASA-TLX, fiksacje na celu i agencie.
+**Główny estymand projektowy:** Różnica median czasu do pierwszego poprawnego wyboru (awatar minus kursor); SESOI 10% mediany referencyjnej.
 
 ## Podejście statystyczne
 
-Model mieszany dla efektów postaci agenta, modalności i interakcji; prerejestrowane kontrasty, analiza wielokrotnych testów i efektów kolejności.
+Estymować mediany metodą Kaplana–Meiera przy administracyjnym cenzurowaniu prób bez sukcesu w limicie, z klastrowym bootstrapem po osobach. Jeżeli mediana nieidentyfikowalna, raportować to i ograniczony średni czas jako pomocniczy. Nie usuwać nieudanych prób. Gesty, mowa i okulometria odłożone.
 
-Kontrasty, poziom istotności, korekta wielokrotnych porównań, reguły braków danych i miary niepewności wymagają wcześniejszego ustalenia. Zweryfikować założenia modelu oraz skuteczną liczebność niezależnych jednostek. Nie traktować wielu klatek tej samej sesji jako niezależnych uczestników.
+Jeden kontrast potwierdzający, dwustronne alfa 0,05, przedział ufności 95%; pozostałe kontrasty eksploracyjne (Holm w razie formalnego testowania rodziny hipotez). Planistyczne założenia liczebności oraz osobny pilotaż zgodnie z [planem wspólnym](../../mvp_plan.md). Ostateczne kryteria jakości, braków i liczebność zamrozić przed testem końcowym. Protokół kanoniczny dla warunków: [protokół](../protocol/README.md).
 
 ## Kontrole i odporność
 
