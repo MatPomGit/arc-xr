@@ -6,9 +6,9 @@
 
 **Przedmiot:** Wierne przenoszenie naturalnych zachowań społecznych z nagrań na awatary o zróżnicowanym realizmie.
 
-- **Proponowany wynik główny:** Zgodność czasowa i percepcyjna retargetingu przy zmianie realizmu postaci
+- **Proponowany wynik główny:** Różnica średniego bezwzględnego błędu synchronizacji zdarzeń (ms) względem prostego retargetingu.
 - **Odrębność i ograniczenia:** Nowość metodologiczna i wierność transferu; nie skutki psychologiczne oglądania
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** sparowane sekwencje i niezależne anotacje; bootstrap po osobach źródłowych. Weryfikacja praw i jakości przed użyciem danych. Warianty wyglądu to kwalifikacja techniczna, nie wynik psychologiczny. IDEA/HOLD bez zmian. [ROADMAP](ROADMAP.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

@@ -60,3 +60,7 @@ Uzupełnienie wcześniejszej macierzy, przegląd ukierunkowany (nie systematyczn
 **Decyzja wykonawcza:** HOLD/NO-GO dla uruchomienia badania na obecnych dowodach; T01 pozostaje NOT_VERIFIED w zakresie wykonalności stanowiska, T02 BLOCKED. Następna czynność: jednorazowe potwierdzenie dostępności ST-03 i obu trybów instrukcji, z dowodem technicznym lub udokumentowaną decyzją właściciela o odroczeniu. Bez powtarzania przeglądu literatury przy niezmienionym pytaniu badawczym. Status concept/deferred pozostaje bez zmian. Brak autoryzacji rekrutacji, pomiarów, publikacji i merge.
 
 Baza: `0fafb5785c4743f080087efb878946dcad1b5887`. Weryfikacja dokumentacyjna: odczyt źródeł i zgodności z roadmapą; test fizyczny NOT_RUN, CI NOT_RUN przed zapisem.
+
+## Decyzja projektowa T02 (2026-12-14)
+
+AB/BA, równoważne sekwencje AR i 2D; główny kontrast to średnia sparowanych różnic odsetka poprawnych przydzielonych kroków (pierwsza próba) per osoba, bootstrap osób, SESOI 5 p.p. Oddzielny pilotaż 20 po zgodach. Nie zmienia HOLD ani kwalifikacji T01/ST-03.

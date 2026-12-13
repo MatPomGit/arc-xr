@@ -1,5 +1,4 @@
-# Structured prospective summary of existing source sections at 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Hypothesis identifiers and numerical margins are not inferred; separate trials require separate preregistrations.
+# Local companion planning note; canonical source remains unverified, 2026-12-14.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P04",
@@ -36,7 +35,8 @@
       "Mixed models with order, session and challenge covariates; generalized mixed model for binary accuracy. Estimate E-S and A-E, with A-S descriptive of combined intervention.",
       "Non-inferiority requires prespecified justified margin and confidence interval; multiplicity hierarchy if both contrasts confirmatory.",
       "Mixed survival or accelerated failure-time model for recovery; distinguish pre-monitoring and total elapsed times and intercurrent safety events.",
-      "Baseline-adjusted randomized-arm model for independent transfer; sensitivity analyses for differential missingness, technical failures and missing-not-at-random outcomes."
+      "Baseline-adjusted randomized-arm model for independent transfer; sensitivity analyses for differential missingness, technical failures and missing-not-at-random outcomes.",
+      "Local companion planning proposal only, pending source-owner reconciliation: 20 feasibility participants allocated 3–4 per sequence; balanced six-sequence main recruitment in multiples of 60; separate transfer trial in multiples of 20. No change to canonical protocol or frozen margins."
     ],
     "validation": "Task equivalence, tolerability, technical coverage and cognitive non-inferiority gates precede longitudinal trial; independent external transfer endpoint. Sample size requires pilot estimates. Source: sections/00_abstract.tex, 04_study_design.tex, 05_analysis.tex, 05a_identification_transfer.tex, 05b_analysis_plan.tex."
   },

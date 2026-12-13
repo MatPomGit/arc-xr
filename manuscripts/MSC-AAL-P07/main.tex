@@ -27,7 +27,7 @@
 % orcid_verified:
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.9.1, 23 listopada 2026}
+\date{Wersja 0.10.0, 14 grudnia 2026}
 
 \begin{document}
 
@@ -95,7 +95,7 @@ Możliwe jest uzyskanie podobnej poprawności w obu warunkach, przewagi instrukc
 Niniejszy rozdział stanowi \emph{projekt protokołu}, nie dokumentację wykonanego eksperymentu. Nie rozpoczęto rekrutacji, nie zatwierdzono próby, stanowiska ani procedury. Przed badaniem należy zatwierdzić scenariusze, instrukcje, plan analizy i wymagania etyczne oraz utrwalić ich wersje.
 
 \subsection{Schemat badania i jednostka wnioskowania}
-Rozważany jest kontrolowany eksperyment porównujący dwa sposoby przedstawienia tej samej instrukcji: ekranowy 2D i przestrzenny AR. Preferowany do oceny wykonalności jest wariant wewnątrzosobniczy, w którym każdy uczestnik realizowałby porównywalne, lecz nieidentyczne sekwencje w obu warunkach. Dobór tego wariantu wymaga pilotażowej oceny transferu uczenia się; alternatywą pozostaje plan międzyosobniczy, jeśli efekt treningu uniemożliwi wiarygodne porównanie. Wybór schematu należy zatwierdzić przed rekrutacją.
+Projekt zakłada kontrolowany układ wewnątrzosobniczy AB/BA: ekranowy 2D i przestrzenny AR. Losować zrównoważoną kolejność i równoważne, nieidentyczne zestawy sekwencji niezależnie od kolejności interfejsów. Pilotaż sprawdza przeniesienie uczenia i równoważność; niepowodzenie wymaga rewizji przed badaniem potwierdzającym.
 
 Jednostką manipulacji byłby przydział sposobu prezentacji instrukcji do sekwencji zadania, a pojedynczy krok stanowiłby jednostkę zapisu wyniku. Kroki są zagnieżdżone w sekwencjach, a sekwencje mogą powtarzać się u uczestników; analiza musi odzwierciedlać te zależności. Nie wolno utożsamiać liczby kroków z liczebnością niezależnej próby.
 
@@ -104,7 +104,7 @@ Pierwotną populacją odniesienia mogą być dorośli ochotnicy zdolni do zrozum
 
 Proponowane kryteria włączenia obejmują pełnoletność, świadomą zgodę, zdolność zrozumienia instrukcji i możliwość wykonania zadania w obu porównywanych warunkach, z uwzględnieniem dostępnych udogodnień. Wyłączenia powinny dotyczyć wyłącznie przeciwwskazań bezpośrednio związanych z bezpieczeństwem procedury lub niemożnością uzyskania ważnego pomiaru. Nie należy automatycznie wykluczać osób z niepełnosprawnością ani przyjmować rozpoznań klinicznych bez uzasadnienia. Kryteria przerwania próby i ewentualnego wycofania danych muszą być odrębnie opisane w informacji dla uczestnika.
 
-Liczebność próby badania właściwego nie jest określona. Należałoby ją wyznaczyć na podstawie precyzji oszacowania lub analizy mocy dla przyjętego estymandu, zależności pomiarów, realistycznej zmienności międzyosobniczej i efektu istotnego praktycznie. Wstępna ocena wykonalności nie może być traktowana jako test potwierdzający H1. Rekrutacja i liczebność wymagają zatwierdzenia.
+Oddzielny pilotaż 20 dorosłych po uzyskaniu zgód. Liczebność próby właściwej wyznaczyć dla docelowej różnicy odsetków na podstawie wariancji różnic i braków; zaokrąglić w górę do wielokrotności 20. Nie włączać pilotażu do próby potwierdzającej.
 
 \subsection{Materiał zadaniowy i równoważność warunków}
 Zadania powinny wykorzystywać wyłącznie niegroźne przedmioty, takie jak pojemniki, etykiety i elementy do układania, bez zasilania, ostrych krawędzi i gorących powierzchni. Każda sekwencja wymaga jawnej listy kroków, stanu początkowego, oczekiwanego rezultatu, reguły poprawności oraz informacji o tym, czy krok wymaga odniesienia przestrzennego. Zestawy porównawcze należy przygotować przed badaniem, a ich trudność sprawdzić w odrębnej ocenie wykonalności.
@@ -142,20 +142,18 @@ Poniższy plan jest prospektywną propozycją dla badania porównawczego AR--2D.
 \subsection{Populacja, jednostki analizy i estymand pierwszorzędowy}
 Zmienną wynikową na poziomie kroku będzie binarna poprawność według zamrożonej rubryki. Rozważa się estymand w postaci marginalnej różnicy prawdopodobieństwa poprawnego wykonania kroku pomiędzy interwencją AR i interfejsem 2D, wyrażonej w punktach procentowych. Dodatni znak będzie oznaczał przewagę AR. Populacja odniesienia miałaby obejmować osoby spełniające zatwierdzone kryteria kwalifikacji i zaplanowaną pulę neutralnych zadań.
 
-Uśrednianie po osobach, sekwencjach i krokach należy zdefiniować przed badaniem. Preferowane jest nadanie każdemu uczestnikowi porównywalnej wagi oraz jawne określenie wag typów zadań, tak aby osoba wykonująca więcej kroków nie dominowała automatycznie w estymandzie. Kroki stanowią obserwacje powtarzane, a nie niezależne jednostki losowania. Wariant wewnątrzosobniczy wymaga uwzględnienia korelacji pomiarów, okresu i kolejności warunków. Dla wariantu międzyosobniczego należy osobno opisać mechanizm przydziału i populację uśredniania.
+Każda osoba ma taką samą wagę w kontrakcie głównym. Zestawy zawierają równą liczbę i typy kroków. Uczestnik jest jednostką niezależną, kroki i sekwencje są zagnieżdżone.
 
 \subsection{Zdarzenia po przydziale i mianownik wyniku}
-Przed rekrutacją należy rozstrzygnąć, czy poprawność oznacza wykonanie kroku za pierwszą próbą, czy dopuszcza korektę błędu. Dla przerwania sekwencji trzeba ustalić, które zaplanowane kroki należą do mianownika, oraz odróżnić brak wykonania od nieobserwowalności z przyczyn technicznych. Kandydacką strategią jest traktowanie pominiętego lub niewykonanego kroku z przyczyn zadaniowych jako niepoprawnego, a utraty obserwacji wskutek awarii sprzętu jako brakującej, z osobnym raportem zdarzenia i analizą wrażliwości. Są to propozycje, nie zatwierdzone reguły.
+Poprawność oznacza wykonanie przydzielonego kroku za pierwszą próbą zgodnie z zamrożoną rubryką. Pominięte lub niewykonane z przyczyn zadaniowych kroki liczą się jako niepoprawne. Brak obserwowalności z powodu awarii i wycofania zgody wymaga osobnego kodu oraz analizy wrażliwości; nie wolno imputować sukcesu.
 
 Zgłoszenia dyskomfortu, rezygnacje uczestnika, utraty sygnału, awarie rejestracji AR i odstępstwa od procedury wymagają oddzielnych kodów przyczyn. Nie wolno usuwać takich sekwencji wyłącznie dlatego, że zmieniają oszacowanie efektu. Konieczne jest zdefiniowanie populacji analitycznej według pierwotnego przydziału i zasad dopuszczalnych wyłączeń jeszcze przed oceną wyników.
 
 \subsection{Model pierwszorzędowy i wielkości efektu}
-Dla binarnej poprawności przewiduje się model regresji logistycznej z efektami mieszanymi. Stały efekt warunku AR--2D byłby uzupełniony o uprzednio określone czynniki projektowe, takie jak kolejność lub okres, typ kroku i zestaw scenariuszy. Efekty losowe uczestnika i sekwencji powinny odpowiadać rzeczywistemu zagnieżdżeniu lub skrzyżowaniu pomiarów; dobór ich struktury musi poprzedzać analizę potwierdzającą, z zachowaniem możliwości identyfikacji parametrów przy planowanej liczebności.
-
-Wynikiem głównym ma być standaryzowana marginalna różnica prawdopodobieństw AR minus 2D, wyznaczona z przewidywań modelu dla zdefiniowanej populacji i wag. Iloraz szans z modelu można przedstawić pomocniczo, lecz nie należy utożsamiać go z różnicą ryzyka ani interpretować jako względnej zmiany prawdopodobieństwa. Niepewność oszacowania należy podać w przedziałach ufności zgodnych z przyjętym planem testowania. Jeśli zastosowany zostanie bootstrap, jednostką ponownego losowania powinien być uczestnik lub jednostka przydziału, z zachowaniem zależności kroków i sekwencji; schemat bootstrapu wymaga zatwierdzenia przed analizą.
+Główny estymator: średnia sparowanych różnic odsetka poprawnych przydzielonych kroków per osoba (AR minus 2D), 95\% przedział ufności z bootstrapu osób. Analiza kolejności i typu kroku pomocniczo; bez warunkowania na czasie ukończenia, będącym wynikiem po przydziale. Przy brakach raportować kompletność i skrajne scenariusze dla nieobserwowanych kroków.
 
 \subsection{Precyzja, liczebność i kontrola błędu pierwszego rodzaju}
-Liczebność należy ustalić na podstawie analizy mocy lub wymaganej szerokości przedziału ufności dla pierwszorzędowego kontrastu marginalnego, uwzględniając liczbę uczestników, liczbę sekwencji, zależności wewnątrzosobnicze i spodziewaną niekompletność obserwacji. Parametry projektowe można uzyskać ze źródeł lub odrębnego pilotażu wykonalności, ale danych pilotażowych nie wolno przedstawiać jako niezależnego potwierdzenia H1. Nie przypisuje się obecnie żadnych wartości mocy, efektu minimalnego, liczebności ani przedziałów ufności.
+Liczebność należy ustalić na podstawie analizy mocy lub wymaganej szerokości przedziału ufności dla pierwszorzędowego kontrastu marginalnego, uwzględniając liczbę uczestników, liczbę sekwencji, zależności wewnątrzosobnicze i spodziewaną niekompletność obserwacji. Parametry projektowe można uzyskać ze źródeł lub odrębnego pilotażu wykonalności, ale danych pilotażowych nie wolno przedstawiać jako niezależnego potwierdzenia H1. Projektowy SESOI wynosi 5 punktów procentowych; wymaga uzasadnienia przed zamrożeniem. Nie przypisuje się obecnie uzyskanej mocy, finalnej liczebności ani empirycznych przedziałów ufności.
 
 H1 pozostaje kandydatem na jedyną hipotezę konfirmacyjną. Przed badaniem należy ustalić, czy test będzie jedno- czy dwustronny, poziom błędu pierwszego rodzaju oraz regułę decyzji. Jeśli jedynym testem potwierdzającym będzie uprzednio zdefiniowana H1, nie wymaga on korekty za eksploracyjne analizy dodatkowe. Jeśli H2, H3 lub dodatkowe punkty końcowe zostaną podniesione do rangi konfirmacyjnej, należy wcześniej określić rodzinę testów, hierarchię lub metodę korekty, np. procedurę Holma. Po obejrzeniu wyników nie wolno zmieniać rodzin hipotez ani poziomu istotności. Same wartości \emph{p} nie zastępują oszacowania efektu i jego niepewności.
 
@@ -221,7 +219,7 @@ Liczby osób, sekwencji i kroków do uzupełnienia.
 \end{figure}
 
 \subsection{Wynik pierwszorzędowy i estymand}
-Tabela~\ref{tab:aal07-primary} przewiduje zestawienie poprawności w obu warunkach i marginalnego kontrastu AR minus 2D. Odsetki mają być podawane w procentach, a różnica prawdopodobieństw w punktach procentowych. Wynik modelowy i jego przedział ufności należy powiązać z planem wag uczestników i sekwencji, z uwzględnieniem zależności pomiarów. Surowy udział kroków poprawnych nie zastępuje marginalnego oszacowania modelowego.
+Tabela~\ref{tab:aal07-primary} przewiduje zestawienie poprawności w obu warunkach i marginalnego kontrastu AR minus 2D. Odsetki mają być podawane w procentach, a różnica prawdopodobieństw w punktach procentowych. Średnią różnicę po osobach i jej przedział ufności należy powiązać z jawnym mianownikiem. Surowy łączny odsetek kroków nie zastępuje średniej sparowanych różnic.
 
 \begin{table}[htbp]
 \centering
