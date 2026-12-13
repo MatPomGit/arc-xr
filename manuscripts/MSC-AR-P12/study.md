@@ -6,9 +6,9 @@
 
 **Przedmiot:** Emocjonalne lustro XR wizualizujące oszacowany stan afektywny.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica odsetka zgodnych kategorii wcześniejszego i późniejszego samoopisu na dopasowanych próbach..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Dwa warunki AB/BA: neutralny HUD i jawnie niepewna informacja zwrotna, równoważne próby. Niezależny samoopis afektu przed feedbackiem; bez ukrytej manipulacji, diagnozy i terapii. Sparowana różnica per osoba i bootstrap osób; SESOI 5 p.p. Zgodność deklaracji nie jest obiektywną trafnością emocji. Przy braku stabilnej referencji projekt potwierdzający wymaga rewizji przed pomiarem; analiza zmian deklaracji ma charakter eksploracyjny. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

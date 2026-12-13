@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu. Czy informacja o szacowanym obciążeniu poprawia metapoznawczą kalibrację użytkownika? Protokół przewiduje dwie formy informacji zwrotnej: neutralny HUD i prezentację estymacji obciążenia, przy identycznych zadaniach poznawczych. Głównym punktem końcowym jest błąd kalibracji między pewnością deklarowaną a rzeczywistą poprawnością decyzji. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Informacja o oszacowanym obciążeniu zmniejsza błąd kalibracji deklarowanej pewności względem neutralnego HUD. AB/BA, oszacowanie obciążenia ze zweryfikowanego i zamrożonego estymatora vs neutralny HUD; identyczne zadania. Pewność 0--100 przed informacją o poprawności. Wynik główny: Różnica ECE między warunkami, pięć z góry ustalonych równych przedziałów pewności, ważenie częstościami prób w danym warunku.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy informacja o szacowanym obciążeniu poprawia metapoznawczą kalibrację uż
 \section{Zakres i odrębny wkład naukowy}
 Wpływ informacji zwrotnej o oszacowanym obciążeniu na kalibrację subiektywnej pewności decyzji; skuteczność predykatora i przyczynowy efekt wyświetlenia są odrębne. Efekt sprawdzalnej informacji zwrotnej na kalibrację, nie diagnoza obciążenia albo sama trafność estymacji.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Prawidłowo opisana informacja o obciążeniu zmniejsza błąd metapoznawczej kalibracji pewności względem neutralnego HUD.
+\paragraph{H1.} Informacja o oszacowanym obciążeniu zmniejsza błąd kalibracji deklarowanej pewności względem neutralnego HUD.
 \paragraph{H2.} Zysk nie występuje przy odwróconej lub nieinformatywnej informacji, co wskazuje efekt trafnej informacji, nie samej sugestii.
 \paragraph{H3.} Skuteczność metapoznawcza nie pogarsza trafności zadania lub czasu wykonania poza ustalony margines.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Wpływ informacji zwrotnej o oszacowanym obciążeniu na kalibrację subiektywnej pewności decyzji; skuteczność predykatora i przyczynowy efekt wyświetlenia są odrębne. Jednostka wnioskowania: uczestnik × decyzja z deklarowaną pewnością i niezależnym wynikiem poprawności. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
 \subsection{B. Eksperyment porównawczy}
-Losować neutralną, trafną i kontrolną nieinformatywną wskazówkę z jednakową widocznością; blokować wynik poprawności do niezależnej ewaluacji. Estymand pierwszorzędowy: różnica z góry określonego błędu kalibracji między informacyjnym i neutralnym HUD. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.
+AB/BA, oszacowanie obciążenia ze zweryfikowanego i zamrożonego estymatora vs neutralny HUD; identyczne zadania. Pewność 0--100 przed informacją o poprawności. Główny estymand: Różnica ECE między warunkami, pięć z góry ustalonych równych przedziałów pewności, ważenie częstościami prób w danym warunku.
 \subsection{C. Kontrole i analiza odporności}
 Zabezpieczyć przed tym, aby badacz znał etykiety w chwili generowania wskazówek; wykazać wiarygodność estymatora na odrębnym materiale. Zmierzyć wpływ informacji na samoopis i wykrywać zgadywanie hipotezy przez uczestnika. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
 \subsection{D. Walidacja na niezależnym materiale}
-Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Błąd kalibracji Brier lub wcześniej wybrany ECE z bootstrapem na uczestnikach; przed pilotażem zamrozić binning i margines. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
+Bootstrap po osobach, ECE obliczane ponownie w każdej replice; SESOI 0,05. Brier pomocniczo jako trafność probabilistyczna, nie czysta kalibracja. Raport liczności przedziałów i braków; wrażliwość na rozkład pewności. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica z góry określonego błędu kalibracji między informacyjnym i neutralnym HUD. Jednostka: uczestnik × decyzja z deklarowaną pewnością i niezależnym wynikiem poprawności. Błąd kalibracji Brier lub wcześniej wybrany ECE z bootstrapem na uczestnikach; przed pilotażem zamrozić binning i margines. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
+Różnica ECE między warunkami, pięć z góry ustalonych równych przedziałów pewności, ważenie częstościami prób w danym warunku. Jednostka niezależna: osoba; decyzje zagnieżdżone. Bootstrap po osobach, ECE obliczane ponownie w każdej replice; SESOI 0,05. Brier pomocniczo jako trafność probabilistyczna, nie czysta kalibracja. Raport liczności przedziałów i braków; wrażliwość na rozkład pewności. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Efekt sprawdzalnej informacji zwrotnej na kalibrację, nie diagnoza obciążenia
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
 \section{Materiał i metody}
-
-Protokół przewiduje dwie formy informacji zwrotnej: neutralny HUD i prezentację estymacji obciążenia, przy identycznych zadaniach poznawczych. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+AB/BA, oszacowanie obciążenia ze zweryfikowanego i zamrożonego estymatora vs neutralny HUD; identyczne zadania. Pewność 0--100 przed informacją o poprawności. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Błąd kalibracji między pewnością deklarowaną a rzeczywistą poprawnością decyzji. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica ECE między warunkami, pięć z góry ustalonych równych przedziałów pewności, ważenie częstościami prób w danym warunku.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Zestawić miary kalibracji i trafności przy uwzględnieniu uczestnika, trudności i kolejności prób. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Bootstrap po osobach, ECE obliczane ponownie w każdej replice; SESOI 0,05. Brier pomocniczo jako trafność probabilistyczna, nie czysta kalibracja. Raport liczności przedziałów i braków; wrażliwość na rozkład pewności. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

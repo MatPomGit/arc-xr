@@ -6,9 +6,9 @@
 
 **Przedmiot:** Generatywna Neuroadaptive Art Therapy w środowisku XR.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica zadaniowej oceny sprawczości 0--100 po bloku, reakcja minus odtwarzanie..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, generator reagujący na sygnał vs odtwarzanie dopasowanej wcześniejszej sekwencji niezależnie od uczestnika; identyczna estetyka i czas. Sparowana średnia różnic, bootstrap osób, SESOI 10 punktów. Ocena pojedynczego zadania nie jest zwalidowaną skalą cechy ani miarą skuteczności terapii. Komfort i zaangażowanie dodatkowo. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze
