@@ -72,7 +72,7 @@ def generate(source, output, sigma=0.0, fraction=0.0, seed=42):
         for kind in ("rgb","geometry"):
             row[kind+"_sha256"]=digest((output/row[kind]).read_bytes())
         scenes.append(row)
-    result=dict(manifest,version="0.3.0",fixture="perspective_perturbed",scenes=scenes,
+    result=dict(manifest,version="0.3.0" if manifest.get("version") == "0.2.0" else "0.4.0",fixture="perspective_perturbed",scenes=scenes,
                 perturbation={"sigma_m":sigma,"image_band_fraction":fraction,"seed":seed},
                 source_manifest_sha256=digest(raw),ground_truth_sha256=digest(truth))
     (output/"manifest.json").write_text(json.dumps(result,indent=2),encoding="utf-8")

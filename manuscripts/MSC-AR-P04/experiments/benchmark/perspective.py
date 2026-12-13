@@ -73,7 +73,7 @@ def generate(root, seed=42, n=30):
                        "geometry_sha256":hashlib.sha256(geo.read_bytes()).hexdigest(),
                        "prompts":[{"id":k,"text":p} for k,p,_ in prompts]})
         truth.extend({"scene":sid,"prompt":k,"target":o["id"]} for k,_,o in prompts)
-    (root/"manifest.json").write_text(json.dumps({"version":"0.2.0","fixture":"perspective_cuboids","seed":seed,"scenes":scenes},indent=2),encoding="utf-8")
+    (root/"manifest.json").write_text(json.dumps({"version":"0.4.0","fixture":"perspective_cuboids","seed":seed,"scenes":scenes},indent=2),encoding="utf-8")
     (root/"ground_truth.json").write_text(json.dumps(truth,indent=2),encoding="utf-8")
 
 if __name__=="__main__":

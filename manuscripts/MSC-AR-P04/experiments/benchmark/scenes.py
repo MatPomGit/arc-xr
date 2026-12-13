@@ -40,7 +40,7 @@ def generate(root, seed=42, n=30):
         prompts = [('left','Which object is leftmost? Return A, B or C.',min(objects,key=lambda o:o['x_px'])),('high','Which object has the greatest height (z)? Return A, B or C.',max(objects,key=lambda o:o['z_m']))]
         manifest.append({'scene':sid,'family':sid,'split':'development' if i < n//3 else 'test','rgb':image_path.name,'geometry':geo_path.name,'prompts':[{'id':k,'text':p} for k,p,_ in prompts], 'rgb_sha256':hashlib.sha256(image_path.read_bytes()).hexdigest(),'geometry_sha256':hashlib.sha256(geo_path.read_bytes()).hexdigest()})
         truth.extend({'scene':sid,'prompt':k,'target':o['id']} for k,_,o in prompts)
-    (root/'manifest.json').write_text(json.dumps({'version':'0.1.0','seed':seed,'scenes':manifest},indent=2),encoding='utf-8')
+    (root/'manifest.json').write_text(json.dumps({'version':'0.4.0','seed':seed,'scenes':manifest},indent=2),encoding='utf-8')
     (root/'ground_truth.json').write_text(json.dumps(truth,indent=2),encoding='utf-8')
 
 if __name__ == '__main__':
