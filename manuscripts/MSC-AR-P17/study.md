@@ -6,9 +6,9 @@
 
 **Przedmiot:** Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR.
 
-- **Proponowany wynik główny:** różnica ryzyka błędu selekcji według niepewności względem losowej selekcji przy 80% pokrycia, z bootstrapem po osobach.
+- **Proponowany wynik główny:** różnica ryzyka błędu selekcji według niepewności względem losowej selekcji przy docelowym pokryciu 80%, z bootstrapem po osobach. Na niezależnym zbiorze testowym z co najmniej dwiema kwalifikującymi się decyzjami (n >= 2) wybierać k = floor(0,8*n) decyzji o najmniejszej niepewności; faktyczne pokrycie k/n może być niższe niż 0,8. Każda kwalifikująca się decyzja ma jednakową wagę, więc osoby z większą liczbą decyzji wnoszą większą wagę; jest to estymand decyzjowy, nie średnia ryzyk po osobach. Ryzyko selekcji to liczba błędów wśród k wybranych podzielona przez k. Oczekiwane ryzyko losowej selekcji bez zwracania wynosi liczba błędów wśród n podzielona przez n. Kontrast to pierwsze ryzyko minus drugie; ujemna wartość oznacza przewagę. Remisy rozstrzygać deterministycznie identyfikatorem niezależnym od etykiety, unikalnym w obrębie testu. Bootstrap losuje osoby ze zwracaniem i zachowuje wszystkie ich decyzje; powtórzona osoba otrzymuje numer kopii, a klucz remisu składa się z identyfikatora oryginalnej decyzji i numeru kopii. W każdej replice ponownie obliczyć n, k, selekcję i kontrast; raportować odrębnie faktyczne pokrycie progu zamrożonego na walidacji. Koszty abstencji i interwencji wymagają dodatkowych założeń i nie stanowią głównego wyniku.
 - **Odrębność i ograniczenia:** Metoda selekcji / ocena prawdopodobieństwa abstencji; nie efekt behawioralny odrzucenia adaptacji.
-- **Plan metodologii:** [ROADMAP.md](ROADMAP.md), [main.tex](main.tex); monotoniczna kalibracja nie zmienia AURC. Próg wdrożeniowy ustalany na walidacji, faktyczne pokrycie raportowane odrębnie.
+- **Plan metodologii:** [ROADMAP.md](ROADMAP.md), [main.tex](main.tex); ściśle rosnąca kalibracja nie zmienia AURC. Próg wdrożeniowy ustalany na walidacji, faktyczne pokrycie raportowane odrębnie.
 - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P25`.
 
 ## Stanowisko badawcze

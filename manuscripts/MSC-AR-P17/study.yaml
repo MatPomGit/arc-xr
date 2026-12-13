@@ -3,7 +3,7 @@
   "schema_version": 1,
   "paper_id": "MSC-AR-P17",
   "study_type": "methods",
-  "research_question": "Czy abstencja przy wysokiej niepewności modelu zmniejsza koszt błędnych interwencji XR?",
+  "research_question": "Czy selekcja według rankingu niepewności zmniejsza ryzyko błędnej decyzji XR względem losowej selekcji przy jednakowym pokryciu?",
   "hypotheses": [
     {
       "id": "H1",
@@ -29,16 +29,16 @@
   },
   "outcomes": {
     "primary": {
-      "name": "Różnica ryzyka przy pokryciu 80%",
+      "name": "Różnica ryzyka przy docelowym pokryciu 80%",
       "unit": null,
-      "definition": "Ryzyko błędu selekcji według rankingu minus oczekiwane ryzyko losowej selekcji przy tym samym pokryciu"
+      "definition": "Różnica ryzyka błędu na k=floor(0,8*n) decyzjach wybranych rankingiem i oczekiwanego ryzyka losowej selekcji tych samych k decyzji; każda kwalifikująca się decyzja ma równą wagę."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Bootstrap po osobach; AURC pomocniczo, monotoniczna kalibracja nie zmienia rankingu. Brier i wykres kalibracji osobno. Liczba wybranych decyzji: floor(0,8*n); remisy według identyfikatora niezależnego od etykiet; ryzyko losowe w oczekiwaniu równe ryzyku wszystkich decyzji. Bootstrap powtarza selekcję.",
-      "H1 potwierdzająca, H2/H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
+      "Na niezależnym zbiorze testowym z co najmniej dwiema kwalifikującymi się decyzjami (n >= 2) wybierać k = floor(0,8*n) decyzji o najmniejszej niepewności; faktyczne pokrycie k/n może być niższe niż 0,8. Każda kwalifikująca się decyzja ma jednakową wagę, więc osoby z większą liczbą decyzji wnoszą większą wagę; jest to estymand decyzjowy, nie średnia ryzyk po osobach. Ryzyko selekcji to liczba błędów wśród k wybranych podzielona przez k. Oczekiwane ryzyko losowej selekcji bez zwracania wynosi liczba błędów wśród n podzielona przez n. Kontrast to pierwsze ryzyko minus drugie; ujemna wartość oznacza przewagę. Remisy rozstrzygać deterministycznie identyfikatorem niezależnym od etykiety, unikalnym w obrębie testu. Bootstrap losuje osoby ze zwracaniem i zachowuje wszystkie ich decyzje; powtórzona osoba otrzymuje numer kopii, a klucz remisu składa się z identyfikatora oryginalnej decyzji i numeru kopii. W każdej replice ponownie obliczyć n, k, selekcję i kontrast; raportować odrębnie faktyczne pokrycie progu zamrożonego na walidacji. Koszty abstencji i interwencji wymagają dodatkowych założeń i nie stanowią głównego wyniku.",
+      "Ściśle rosnąca kalibracja nie zmienia rankingu ani AURC; Brier i wykres kalibracji pomocniczo. H1 jedyny planowany kontrast potwierdzający; H2/H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
     "validation": "Podział po osobach; brak doboru na etykietach testowych; faktyczne pokrycie zamrożonego progu wdrożeniowego raportować odrębnie."
   },
