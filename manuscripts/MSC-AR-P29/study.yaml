@@ -1,5 +1,4 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P29",
@@ -8,7 +7,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Fuzja kinetyki dłoni, sygnału spojrzenia i EEG zmniejsza błąd predykcji deklarowanej pewności względem najsilniejszego predyktora jednomodalnego.",
+      "statement": "Fuzja kinematyki dłoni, spojrzenia i EEG zmniejsza MAE predykcji deklarowanej pewności względem silniejszej pojedynczej modalności.",
       "status": "proposed"
     },
     {
@@ -23,25 +22,25 @@
     }
   ],
   "design": {
-    "type": "Na stanowisku ekranowym zsynchronizować sygnał Tobii Eye Tracker 5, kinematykę i EEG; mieć niezależną deklarację pewności oraz stan zadania. Wynik pierwszorzędowy: różnica średniego błędu przewidywania skali pewności między modelem fuzji a najsilniejszym pojedynczym źródłem na niewidzianych osobach. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
-    "unit_of_analysis": "uczestnik × decyzja z odrębnym zgłoszeniem pewności",
+    "type": "Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge.",
+    "unit_of_analysis": "osoba; decyzje zagnieżdżone",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Błąd predykcji deklarowanej pewności: multimodalny vs pojedynczy sygnał",
+      "name": "Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.",
       "unit": null,
-      "definition": "Błąd predykcji deklarowanej pewności: multimodalny vs pojedynczy sygnał"
+      "definition": "Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "różnica średniego błędu przewidywania skali pewności między modelem fuzji a najsilniejszym pojedynczym źródłem na niewidzianych osobach. Jednostka: uczestnik × decyzja z odrębnym zgłoszeniem pewności. Bootstrap uczestnikowy MAE/RMSE w skali pewności i błąd kalibracji przewidywanych przedziałów. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
-      "Walidacja rozdzielona według uczestników, analiza braków modalności i jakości sygnałów. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością.",
+      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
     ],
-    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Bootstrap uczestnikowy MAE/RMSE w skali pewności i błąd kalibracji przewidywanych przedziałów. Raportować wyniki negatywne i rozbieżności z założeniami."
+    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

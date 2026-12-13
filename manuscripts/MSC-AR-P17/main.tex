@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 13 grudnia 2026}
+\date{Wersja 0.5.0, 14 grudnia 2026}
 
 \begin{document}
 
@@ -47,10 +47,10 @@ Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adapt
 \section{Hipotezy badawcze}
 \paragraph{H1.} Abstencja oparta na rankingu niepewności zmniejsza ryzyko błędnej adaptacji względem losowej abstencji przy ustalonym pokryciu decyzji.
 \paragraph{H2.} Zysk utrzymuje się na niezależnych sesjach, bez dobierania progu i kalibratora po analizie końcowej.
-\paragraph{H3.} Metoda kalibracyjna utrzymuje ograniczenia błędu w podgrupach nowych użytkowników, a nie jedynie w próbie średniej.
+\paragraph{H3.} Eksploracyjnie oceniana jest zmienność ryzyka selektywnego między podgrupami; brak precyzji nie potwierdza równoważności.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
-Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Jednostka wnioskowania: sesja testowa i błędna decyzja adaptacyjna w jej obrębie. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
+Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Jednostka wnioskowania: osoba, z sesjami i decyzjami zagnieżdżonymi. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
 \subsection{B. Eksperyment porównawczy}
 Na identycznym zamrożonym modelu porównać selekcję według rankingu niepewności i losową abstencję przy identycznym pokryciu. Dane kalibracyjne rozdzielić od testu. Estymand pierwszorzędowy: różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.
 \subsection{C. Kontrole i analiza odporności}
@@ -58,8 +58,8 @@ Definiować błędną adaptację względem niezależnej oceny zadania, a nie prz
 \subsection{D. Walidacja na niezależnym materiale}
 Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Jednostka: sesja testowa i błędna decyzja adaptacyjna w jej obrębie. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
-W analizie offline wybierać z góry ustalone 80\% przypadków według rankingu bez znajomości etykiet, porównać z oczekiwanym ryzykiem losowej selekcji na identycznych przypadkach. Ustalić regułę zaokrąglenia i remisów przed testem. Dla wdrożeniowego progu zamrożonego na walidacji raportować rzeczywiste pokrycie odrębnie. Ściśle monotoniczna kalibracja nie zmienia rankingu ani AURC; Brier i wykres kalibracji są dodatkowymi miarami. Nie wnioskować o skutku behawioralnym. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Jednostka: osoba, z sesjami i decyzjami zagnieżdżonymi. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
+W analizie offline wybierać z góry ustalone 80\% przypadków według rankingu bez znajomości etykiet, porównać z oczekiwanym ryzykiem losowej selekcji na identycznych przypadkach. Wybierać dolne 80\% niepewności (liczba decyzji zaokrąglona w dół), remisy rozstrzygać deterministycznym identyfikatorem niezależnym od etykiet. Oczekiwane ryzyko losowej selekcji równa się ryzyku wszystkich ocenianych decyzji; bootstrap powtarza selekcję na replikach osób. Dla wdrożeniowego progu zamrożonego na walidacji raportować rzeczywiste pokrycie odrębnie. Ściśle rosnąca kalibracja nie zmienia rankingu ani AURC; Brier i wykres kalibracji są dodatkowymi miarami. Nie wnioskować o skutku behawioralnym. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}

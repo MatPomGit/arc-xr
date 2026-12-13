@@ -1,4 +1,4 @@
-# Prospektywna aktualizacja na podstawie main.tex, blob 762d3e6216ca728333f085bfc290fdf6b349db83, 2026-12-13.
+# Prospektywna aktualizacja, 2026-12-14.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P17",
@@ -17,7 +17,7 @@
     },
     {
       "id": "H3",
-      "statement": "Metoda kalibracyjna utrzymuje ograniczenia błędu w podgrupach nowych użytkowników, a nie jedynie w próbie średniej.",
+      "statement": "Eksploracyjna zmienność ryzyka selektywnego między podgrupami; bez twierdzenia o równoważności.",
       "status": "proposed"
     }
   ],
@@ -37,7 +37,7 @@
   },
   "analysis": {
     "methods": [
-      "Bootstrap po osobach; AURC pomocniczo, monotoniczna kalibracja nie zmienia rankingu. Brier i wykres kalibracji osobno.",
+      "Bootstrap po osobach; AURC pomocniczo, monotoniczna kalibracja nie zmienia rankingu. Brier i wykres kalibracji osobno. Liczba wybranych decyzji: floor(0,8*n); remisy według identyfikatora niezależnego od etykiet; ryzyko losowe w oczekiwaniu równe ryzyku wszystkich decyzji. Bootstrap powtarza selekcję.",
       "H1 potwierdzająca, H2/H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
     "validation": "Podział po osobach; brak doboru na etykietach testowych; faktyczne pokrycie zamrożonego progu wdrożeniowego raportować odrębnie."
