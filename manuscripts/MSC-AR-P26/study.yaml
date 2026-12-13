@@ -17,7 +17,7 @@
     },
     {
       "id": "H3",
-      "statement": "Zysk pozostaje po uwzględnieniu faktycznego czasu dostarczenia instrukcji i błędu detekcji początku ruchu.",
+      "statement": "Eksploracyjnie opisać związek rzeczywistego momentu dostarczenia instrukcji i błędu detekcji z poprawnością; analiza warunkowa nie identyfikuje efektu przyczynowego przydziału.",
       "status": "proposed"
     }
   ],

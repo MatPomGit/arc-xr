@@ -1,6 +1,6 @@
 # ARC-XR: minimalny plan badań P01–P06
 
-**Wersja:** 0.3.0 (2026-12-14). **Status:** kierunek uproszczenia zaakceptowany, ale hipotezy i protokoły nie są zamrożone. Brak zweryfikowanych danych empirycznych, prerejestracji i decyzji etycznej. Kierunek zintegrowano w PR #11; indywidualne roadmapy są kanonicznymi rejestrami wykonania.
+**Wersja:** 0.3.1 (2026-12-14). **Status:** kierunek uproszczenia zaakceptowany, ale hipotezy i protokoły nie są zamrożone. Brak zweryfikowanych danych empirycznych, prerejestracji i decyzji etycznej. Kierunek zintegrowano w PR #11; indywidualne roadmapy są kanonicznymi rejestrami wykonania.
 
 ## Zasada minimum viable research
 
@@ -12,7 +12,7 @@ Pilotaż z udziałem 20 osób, odrębny od próby głównej, może ocenić wykon
 
 | ID | Porównanie minimalne | Proponowany wynik główny | Odłożone rozszerzenie |
 | --- | --- | --- | --- |
-| P01 | Statyczny HUD vs HUD z prostą regułą adaptacji zachowania | Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu | Multimodalny estymator i trzy warunki; pilotaż nie testuje dotychczasowych H1/H2 |
+| P01 | Statyczny HUD vs HUD z prostą regułą adaptacji zachowania | Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu | Multimodalny estymator i trzy warunki odłożone; pilotaż ocenia wykonalność aktualnej H1, nie potwierdza jej |
 | P02 | Predyktor globalny vs model indywidualnie kalibrowany na kolejnych sesjach | Macro-F1 względem niezależnych samoopisów frustracji | Uczenie ciągłe i mikrointerwencje |
 | P03 | Renderowanie referencyjne vs jeden kontrolowany poziom opóźnienia | Zmiana podskali okulomotorycznej SSQ | Pełny układ okluzja × opóźnienie |
 | P04 | Ten sam VLM 2D vs VLM z jawną geometrią 3D | Odsetek poprawnie wskazanych obiektów | Precyzyjne kotwiczenie, abstencja i złożone sceny |
@@ -49,7 +49,7 @@ Stan naukowy: [PROJECT_STATE.yaml](../PROJECT_STATE.yaml).
 
 ## Wspólne kryteria odbioru
 
-Przed zamrożeniem sprawdzić zgodność głównego wyniku w README, hipotezach, protokole, analizach i main.tex; nie zmieniać H1 bez decyzji autora. Rozdzielić zasoby sprawdzone i opcjonalne, kohorty oraz pomiary; raportować współdzielenie uczestników, zachować bibliografię i uzasadnienia wariantów rozszerzonych. Sprawdzić linki i exact-SHA CI. WIP: 4 PR i 4 aktywne gałęzie na ARC, bez sumowania portfela. Brak rekrutacji i pomiarów bez zgód. Statusy oraz dowody aktualizować w indywidualnych roadmapach, nie w odrębnej kolejce.
+Przed zamrożeniem sprawdzić zgodność głównego wyniku w README, hipotezach, protokole, analizach i main.tex; nie zmieniać H1 bez decyzji autora. Rozdzielić zasoby sprawdzone i opcjonalne, kohorty oraz pomiary; raportować współdzielenie uczestników, zachować bibliografię i uzasadnienia wariantów rozszerzonych. Sprawdzić linki i exact-SHA CI. WIP: 4 PR i 4 aktywne gałęzie na ARC dla pozostałych kolejek, bez sumowania portfela; kolejka artykułów AutoCzat ma wyjątek od limitu liczbowego zgodnie z AGENTS.md (2026-12-13). Zachować bramki, exact-SHA CI, zgody i zasadę jednego PR na zadanie. Brak rekrutacji i pomiarów bez zgód. Statusy oraz dowody aktualizować w indywidualnych roadmapach, nie w odrębnej kolejce.
 
 ## Wspólna reguła planowania liczebności (2026-12-13)
 

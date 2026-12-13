@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P25, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Ocena T01 poniżej; GO dla przygotowania T02, kwalifikacja ST-03 NOT_VERIFIED |
-| T02 | Porównać abstencję, adaptację statyczną i reaktywną; określić koszt behawioralny i warunki porównywalności. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | Projekt T02 dopuszczalny; zamrożenie wymaga decyzji właściciela |
-| T03 | Zbudować trzy polityki adaptacji z jednolitymi regułami kosztu i logowania. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać abstencję zależną od niepewności ze stałą regułą reaktywną przy identycznej dostępności pomocy; kontrola statyczna jedynie opisowa. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | Projekt T02 dopuszczalny; zamrożenie wymaga decyzji właściciela |
+| T03 | Zbudować dwie polityki głównego kontrastu z identycznymi okazjami do pomocy i wspólnym logowaniem; kontrola statyczna nie jest dodatkowym wymaganym ramieniem. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić równoważność bodźców i scenariusze błędnej abstencji. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Oszacować koszt behawioralny każdej polityki i analizę wrażliwości. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować sparowaną różnicę odsetka błędów na przydzielony krok, bez warunkowania na dostarczonej pomocy. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: przygotować T02 do decyzji właściciela. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.

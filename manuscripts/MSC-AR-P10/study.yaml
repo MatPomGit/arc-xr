@@ -12,7 +12,7 @@
     },
     {
       "id": "H2",
-      "statement": "Przewaga utrzymuje się po uwzględnieniu natychmiastowego wyniku testu i czasu ekspozycji.",
+      "statement": "Eksploracyjnie opisać zależność wyników natychmiastowych i odroczonych w ramionach; nie warunkować całkowitego efektu przydziału na wyniku natychmiastowym ani faktycznym czasie ekspozycji.",
       "status": "proposed"
     },
     {
