@@ -6,9 +6,9 @@
 
 **Przedmiot:** Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego.
 
-- **Proponowany wynik główny:** Dodatkowe błędy zadań i liczba niepożądanych zmian HUD w funkcji opóźnienia/dropout i bramkowania jakości
+- **Proponowany wynik główny:** Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony..
 - **Odrębność i ograniczenia:** Robustness adaptacji na błędnych sygnałach, zamiast zwykłej skuteczności statycznego vs adaptacyjnego HUD w MSC-AR-P01.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem. Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P07`.
 
 ## Stanowisko badawcze

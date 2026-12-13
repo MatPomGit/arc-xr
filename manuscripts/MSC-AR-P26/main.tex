@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR. Czy moment wyświetlenia wskazówki przed ruchem powoduje mniej błędów niż podczas ruchu? W neutralnej scenie AR porównane zostaną wskazówki wyświetlane przed rozpoczęciem ruchu i podczas jego wykonywania, przy identycznej treści instrukcji. Głównym punktem końcowym jest odsetek błędnych kroków sekwencji manualnej. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Podanie tej samej wskazówki przed rozpoczęciem ruchu zwiększa poprawność kroków względem prezentacji w jego trakcie. AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze. Wynik główny: Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy moment wyświetlenia wskazówki przed ruchem powoduje mniej błędów niż p
 \section{Zakres i odrębny wkład naukowy}
 Znaczenie fazy wykonania ruchu dla czasu podania instrukcji AR przy identycznej treści, odróżnione od szybkości prezentacji instrukcji i korekty gestu. Nowość musi dotyczyć efektu fazy ruchu na poprawność procedury, nie twierdzenia, że sama synchronizacja AR jest niespotykana.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Podanie tej samej wskazówki przed rozpoczęciem ruchu powoduje mniej błędów kroków niż prezentacja w jego trakcie.
+\paragraph{H1.} Podanie tej samej wskazówki przed rozpoczęciem ruchu zwiększa poprawność kroków względem prezentacji w jego trakcie.
 \paragraph{H2.} Efekt jest największy w krokach wymagających precyzji chwytu i integracji wzrokowo-ruchowej, nie w prostych krokach.
 \paragraph{H3.} Zysk pozostaje po uwzględnieniu faktycznego czasu dostarczenia instrukcji i błędu detekcji początku ruchu.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Znaczenie fazy wykonania ruchu dla czasu podania instrukcji AR przy identycznej treści, odróżnione od szybkości prezentacji instrukcji i korekty gestu. Jednostka wnioskowania: uczestnik × krok sekwencji manualnej z niezależną fazą ruchu. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
-Przygotować sekwencje chwytu z niezależnie rejestrowaną fazą ruchu; warunki wskazówka przed rozpoczęciem i w trakcie, z tym samym czasem widoczności. Wynik pierwszorzędowy: różnica odsetka błędnych kroków: wskazówka przed ruchem vs wskazówka w trakcie ruchu. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.
+AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze. Główny estymand: Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.
 \subsection{C. Kontrole i analiza odporności}
 Kalibrować wideo/kinematykę i czas renderowania, ustalić reguły nieklasyfikowalnych ruchów i nie wybierać wygodniejszego momentu po obserwacji błędów. Zbadać przypadki błędnego wykrycia momentu rozpoczęcia ruchu, bez wnioskowania o klinicznej rehabilitacji. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
-Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Model logistyczny błędu kroku z klastrowaniem po uczestniku i typie chwytu; analiza latencji jako czynnik zakłócający. Raportować wyniki negatywne i rozbieżności z założeniami.
+Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica odsetka błędnych kroków: wskazówka przed ruchem vs wskazówka w trakcie ruchu. Jednostka: uczestnik × krok sekwencji manualnej z niezależną fazą ruchu. Model logistyczny błędu kroku z klastrowaniem po uczestniku i typie chwytu; analiza latencji jako czynnik zakłócający. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.
+Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu. Jednostka niezależna: osoba; kroki zagnieżdżone. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item AR guidance timing has already been manipulated experimentally; novelty needs phase-specific step errors, not generic scheduling. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Nowość musi dotyczyć efektu fazy ruchu na poprawność procedury, nie twierdz
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
-
-W neutralnej scenie AR porównane zostaną wskazówki wyświetlane przed rozpoczęciem ruchu i podczas jego wykonywania, przy identycznej treści instrukcji. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem, jeżeli dotyczą.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Odsetek błędnych kroków sekwencji manualnej. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Model mieszany dla prób i uczestników, osobno ocenić czas reakcji i faktyczną latencję renderowania. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

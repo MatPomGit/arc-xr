@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej. Czy czasowe wstrzymanie adaptacji poprawia wynik zadania względem adaptacji statycznej i reaktywnej? Przewidziano trzy polityki sterowania HUD: statyczną, reaktywną i selektywną z jawnym wstrzymywaniem adaptacji. Głównym punktem końcowym jest odsetek błędów zadań oraz liczba niepożądanych przerwań użytkownika. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Selektywne wstrzymanie interwencji zmniejsza odsetek błędów zadania względem reaktywnego adaptatora przy identycznej dostępności pomocy. AB/BA, abstencja zależna od niepewności vs stała reguła reaktywna, identyczna liczba okazji do pomocy; kontrola statyczna jedynie opisowa, poza głównym kontrastem. Wynik główny: Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy czasowe wstrzymanie adaptacji poprawia wynik zadania względem adaptacji sta
 \section{Zakres i odrębny wkład naukowy}
 Behawioralny koszt oraz zysk wstrzymania interwencji adaptatora XR, odrębny od kalibracji niepewności predykatora P17. Test skutku abstencji na zachowanie człowieka, nie kolejna krzywa jakości selektywnego predyktora.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Selektywne wstrzymanie interwencji zmniejsza liczbę błędów zadania względem reaktywnego adaptatora przy wyrównanej częstotliwości dostępu do wskazówek.
+\paragraph{H1.} Selektywne wstrzymanie interwencji zmniejsza odsetek błędów zadania względem reaktywnego adaptatora przy identycznej dostępności pomocy.
 \paragraph{H2.} Wstrzymanie zmniejsza liczbę niepożądanych przerwań, ale nie zwiększa pominięć wymaganej pomocy ponad ustalony margines.
 \paragraph{H3.} Zysk zachowuje się przy fałszywych sygnałach obciążenia, o ile pokrycie decyzji przekracza określone minimum.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Behawioralny koszt oraz zysk wstrzymania interwencji adaptatora XR, odrębny od kalibracji niepewności predykatora P17. Jednostka wnioskowania: uczestnik × zadanie z możliwością interwencji lub jej odmowy. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
-Porównać trzy polityki na tej samej scenie i przy identycznym źródle estymacji: brak adaptacji, adaptacja reaktywna i selektywna. Wynik pierwszorzędowy: różnica odsetka błędnych kroków zadania między polityką selektywnej odmowy adaptacji a silniejszą ze statycznej lub reaktywnej. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.
+AB/BA, abstencja zależna od niepewności vs stała reguła reaktywna, identyczna liczba okazji do pomocy; kontrola statyczna jedynie opisowa, poza głównym kontrastem. Główny estymand: Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła.
 \subsection{C. Kontrole i analiza odporności}
 Raportować odmowy i brak udzielenia wymaganej wskazówki, wraz z niezależną etykietą błędu czynności. Ustalony próg nie może zostać wybrany na podstawie wyników uczestników w teście; rozdzielić koszt pominięcia od kosztu nadmiarowej zmiany. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
-Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Próbny model hierarchiczny poprawności i liczby interwencji z uczestnikiem i zadaniem; analiza ryzyka przy pokryciu. Raportować wyniki negatywne i rozbieżności z założeniami.
+Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica odsetka błędnych kroków zadania między polityką selektywnej odmowy adaptacji a silniejszą ze statycznej lub reaktywnej. Jednostka: uczestnik × zadanie z możliwością interwencji lub jej odmowy. Próbny model hierarchiczny poprawności i liczby interwencji z uczestnikiem i zadaniem; analiza ryzyka przy pokryciu. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.
+Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. Jednostka niezależna: osoba; kroki zagnieżdżone. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Test skutku abstencji na zachowanie człowieka, nie kolejna krzywa jakości sele
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
-
-Przewidziano trzy polityki sterowania HUD: statyczną, reaktywną i selektywną z jawnym wstrzymywaniem adaptacji. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+AB/BA, abstencja zależna od niepewności vs stała reguła reaktywna, identyczna liczba okazji do pomocy; kontrola statyczna jedynie opisowa, poza głównym kontrastem. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem, jeżeli dotyczą.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Odsetek błędów zadań oraz liczba niepożądanych przerwań użytkownika. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Porównanie kontrastów polityk z kontrolą gęstości komunikatów, kolejności i trudności zadania. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 
