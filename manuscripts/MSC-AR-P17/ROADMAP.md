@@ -37,6 +37,6 @@ Ocena ukierunkowana na podstawie abstraktów i stron wydawców, bez twierdzenia 
 
 ### Decyzja projektowa T02 (2026-12-13)
 
-Nie utożsamiać kalibracji monotonicznej z poprawą rankingu niepewności (AURC pozostaje niezmienne przy ściśle monotonicznej transformacji tego samego wyniku). Główny kontrast projektowy: ryzyko błędu przy 80% pokrycia vs losowa abstencja przy takim samym pokryciu; porównywać na tych samych przypadkach, raportować faktyczne pokrycie i jego odchylenie po zamrożeniu progu na walidacji. AURC pomocniczo tylko dla porównywalnych rankingów, Brier i wykres kalibracji osobno. Test po osobach, przedziały z resamplingu osób. Zmiana estymandu AURC w main.tex wymaga uzgodnienia z tym zapisem przed zamrożeniem.
+Nie utożsamiać kalibracji monotonicznej z poprawą rankingu niepewności (AURC pozostaje niezmienne przy ściśle monotonicznej transformacji tego samego wyniku). Główny kontrast projektowy: ryzyko błędu przy 80% pokrycia vs losowa abstencja przy takim samym pokryciu; porównywać na tych samych przypadkach, offline wybierać z góry ustaloną część przypadków według rankingu bez etykiet, odrębnie raportować faktyczne pokrycie progu zamrożonego na walidacji. AURC pomocniczo tylko dla porównywalnych rankingów, Brier i wykres kalibracji osobno. Test po osobach, przedziały z resamplingu osób. Estymand główny zaktualizowano w main.tex; przed zamrożeniem zweryfikować regułę remisów i precyzję.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

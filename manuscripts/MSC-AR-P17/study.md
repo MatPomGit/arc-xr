@@ -6,9 +6,9 @@
 
 **Przedmiot:** Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR.
 
-- **Proponowany wynik główny:** Krzywa selektywnego ryzyka i pokrycia decyzji o adaptacji
+- **Proponowany wynik główny:** różnica ryzyka błędu selekcji według niepewności względem losowej selekcji przy 80% pokrycia, z bootstrapem po osobach.
 - **Odrębność i ograniczenia:** Metoda selekcji / ocena prawdopodobieństwa abstencji; nie efekt behawioralny odrzucenia adaptacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** [ROADMAP.md](ROADMAP.md), [main.tex](main.tex); monotoniczna kalibracja nie zmienia AURC. Próg wdrożeniowy ustalany na walidacji, faktyczne pokrycie raportowane odrębnie.
 - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P25`.
 
 ## Stanowisko badawcze

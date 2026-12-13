@@ -1,5 +1,5 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywna aktualizacja na podstawie main.tex, blob 60125e8862214af3bf094782a77c202dcd1752c1, 2026-12-13.
+# Null oznacza brak zamrożonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P06",
@@ -23,25 +23,25 @@
     }
   ],
   "design": {
-    "type": "Kontrbalansowana prezentacja kursora i awatara przy tym samym celu, czasie pokazania, sygnale i skali obiektu. Estymand pierwszorzędowy: różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.",
+    "type": "AB/BA, kursor vs awatar; identyczny cel, treść, chwila prezentacji, skala i limit czasu.",
     "unit_of_analysis": "uczestnik i próba ustanowienia referencji obiektu",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Czas do poprawnego wspólnego wskazania obiektu: awatar vs kursor",
+      "name": "Różnica median czasu do pierwszego poprawnego wyboru, awatar minus kursor",
       "unit": null,
-      "definition": "różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor"
+      "definition": "Różnica median czasu do pierwszego poprawnego wyboru, awatar minus kursor"
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Główny estymand: różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor. Jednostką powtarzalności jest uczestnik i próba ustanowienia referencji obiektu. Model czasu do zdarzenia z cenzurowaniem nieukończonych prób i losowymi efektami uczestnika; raport błędów odniesienia. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.",
-      "Model mieszany dla czasu ukończenia z korektą błędnych wskazań, kolejności warunków i doświadczenia XR. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Kaplan–Meier i bootstrap po osobach; próby bez sukcesu do limitu cenzurowane; próg planistyczny 10% mediany referencyjnej; pilotaż 20",
+      "H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
-    "validation": "Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Model czasu do zdarzenia z cenzurowaniem nieukończonych prób i losowymi efektami uczestnika; raport błędów odniesienia. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane."
+    "validation": "Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

@@ -1,5 +1,5 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywna aktualizacja na podstawie main.tex, blob 2a7f87e22b4296fecd368fb0dd661d811171df6c, 2026-12-13.
+# Null oznacza brak zamrożonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P04",
@@ -23,25 +23,25 @@
     }
   ],
   "design": {
-    "type": "Zamrozić VLM, prompty, listę kandydatów, obrazy i reguły dopasowania; zmieniać jedynie obecność geometrii 3D. Estymand pierwszorzędowy: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.",
+    "type": "Identyczny VLM, obraz, lista obiektów i prompt; tylko kalibrowana geometria 3D zmienna. Odmowy i zły format jako niepoprawne.",
     "unit_of_analysis": "scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Poprawna przestrzenna referencja obiektu: ten sam VLM z 3D vs 2D",
+      "name": "Różnica odsetka poprawnych referencji na identycznych scenach, 3D minus obraz",
       "unit": null,
-      "definition": "różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D"
+      "definition": "Różnica odsetka poprawnych referencji na identycznych scenach, 3D minus obraz"
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Główny estymand: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Jednostką powtarzalności jest scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie. Parowany model Bernoulliego z efektem sceny, podziałem po geometrii scen i przedziałem różnicy trafności. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.",
-      "Porównać dokładność na poziomie sceny i obiektu, analizować klasy pomyłek, abstencję i wpływ błędu kalibracji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Średnia sparowanych różnic per scena, bootstrap po niezależnych rodzinach; SESOI 5 p.p., liczba scen z precyzji; bez rekrutacji",
+      "H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
-    "validation": "Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Parowany model Bernoulliego z efektem sceny, podziałem po geometrii scen i przedziałem różnicy trafności. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane."
+    "validation": "Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

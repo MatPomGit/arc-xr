@@ -1,5 +1,5 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywna aktualizacja na podstawie main.tex, blob 02cdf84c8a112e56cddbd42e3c5bc6f5720cd5fd, 2026-12-13.
+# Null oznacza brak zamrożonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P02",
@@ -23,25 +23,25 @@
     }
   ],
   "design": {
-    "type": "Ten sam zestaw cech i architektura modelu; porównać trening globalny z predefiniowaną liczbą etykiet personalizacyjnych bez użycia przyszłej sesji. Estymand pierwszorzędowy: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.",
+    "type": "Regresja logistyczna globalna vs indywidualne przesunięcie interceptu; samoopis 0–100, kandydacki próg 60 zamrozić przed testem.",
     "unit_of_analysis": "uczestnik i niezależna sesja testowa; próbki czasowe z tej samej sesji nie są niezależne",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Macro-F1 deklarowanej frustracji: model kalibrowany vs globalny, przyszłe sesje",
+      "name": "Różnica macro-F1 klasyfikacji frustracji na późniejszej sesji: kalibrowany minus globalny model",
       "unit": null,
-      "definition": "różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach"
+      "definition": "Różnica macro-F1 klasyfikacji frustracji na późniejszej sesji: kalibrowany minus globalny model"
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Główny estymand: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Jednostką powtarzalności jest uczestnik i niezależna sesja testowa; próbki czasowe z tej samej sesji nie są niezależne. Uczestnikowo-klastrowy bootstrap różnicy macro-F1, analiza czułości na częstość klasy; dobór progów wyłącznie na treningu. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.",
-      "Zestawić Macro-F1 z przedziałami ufności po uczestnikach, porównywalne budżety danych oraz ocenę kalibracji predykcji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Bootstrap po osobach, zewnętrzny split po osobach; kalibracja na pierwszej sesji, test na drugiej; pilotaż 20, SESOI 0,05",
+      "H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
-    "validation": "Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Uczestnikowo-klastrowy bootstrap różnicy macro-F1, analiza czułości na częstość klasy; dobór progów wyłącznie na treningu. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane."
+    "validation": "Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",
