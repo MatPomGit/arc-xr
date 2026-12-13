@@ -6,9 +6,9 @@
 
 **Przedmiot:** Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań.
 
-- **Proponowany wynik główny:** Odroczona poprawność/transfer wykonania zadania przy poziomach wyzwania
+- **Proponowany wynik główny:** Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola..
 - **Odrębność i ograniczenia:** Wynik wykonania zadania, nie subiektywne doświadczenie flow.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Randomizacja równoległa 1:1, adaptacja na podstawie ostatnich prób vs stały poziom, wyrównany czas i zasób ćwiczeń; po 24 h niezależne nowe zadanie bez adaptacji. Odsetek per osoba, regresja liniowa z przydziałem i ustalonym wynikiem bazowym, bootstrap osób stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Bez wnioskowania o retencji treści lub flow. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P23`.
 
 ## Stanowisko badawcze

@@ -5,10 +5,10 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from random import Random
 from statistics import mean
 from perturbations import generate
-from run_vlm import run
+from run_vlm import run, scene_families
+from paired_eval import cluster_interval
 
 LEVELS = [(s,o) for o in (0,10,25) for s in (0,2,5)]
 def cell(s,o):
@@ -62,6 +62,7 @@ def read_cell(path,s,o):
     model,digest,split,limit=next(iter(metadata))
     if split!="development" or type(limit) is not int or limit<2 or not model or not digest:
         raise ValueError("Development-only matrix required")
+    families=scene_families(m)
     scenes=[x for x in m["scenes"] if x["split"]==split][:limit]
     expected={(x["scene"],p["id"],c) for x in scenes for p in x["prompts"] for c in ("rgb","rgb3d")}
     if set(records)!=expected or len(scenes)<2:
@@ -72,15 +73,21 @@ def read_cell(path,s,o):
         if sid in values or not x["prompts"]:
             raise ValueError("Invalid scene")
         values[sid]=tuple(mean(records[sid,p["id"],c] for p in x["prompts"]) for c in ("rgb","rgb3d"))
-    signature=(model,digest,split,limit,m["source_manifest_sha256"],m["ground_truth_sha256"],params["seed"],tuple(sorted(expected)))
+    signature=(model,digest,split,limit,m["source_manifest_sha256"],m["ground_truth_sha256"],params["seed"],tuple(sorted(expected)),
+               tuple(sorted((sid,families[sid]) for sid in values)))
     return signature,values
 
-def interval(values,seed=42,replicates=2000):
-    if len(values)<2 or replicates<100:
-        raise ValueError("Insufficient scenes or replicates")
-    rng=Random(seed); n=len(values)
-    draws=sorted(mean(rng.choices(values,k=n)) for _ in range(replicates))
-    return mean(values),draws[int(.025*(replicates-1))],draws[int(.975*(replicates-1))]
+def interval(values,seed=42,replicates=2000,*,families=None):
+    """Retain equal scene weights while resampling independent families."""
+    if families is None:
+        families=list(range(len(values)))
+    if len(families)!=len(values):
+        raise ValueError("Incomplete scene-family mapping")
+    keys=[str(i) for i in range(len(values))]
+    result=cluster_interval(dict(zip(keys,values)),
+                            families=dict(zip(keys,map(str,families))),
+                            seed=seed,replicates=replicates)
+    return result["difference"],*result["ci95_percentile"]
 
 def analyze(root):
     root=Path(root); signature=None; data={}
@@ -90,14 +97,16 @@ def analyze(root):
             raise ValueError("Matrix cells do not share model, references and paired trials")
         signature=sig; data[s,o]=values
     ids=sorted(data[0,0])
+    family_map=dict(signature[-1])
+    families=[family_map[i] for i in ids]
     rows=[]
     for s,o in LEVELS:
         pairs=data[s,o]
         d=[pairs[i][1]-pairs[i][0] for i in ids]
-        gain,lo,hi=interval(d)
+        gain,lo,hi=interval(d,families=families)
         # Difference-in-differences of the geometry advantage on matched scenes.
         interaction=[(pairs[i][1]-pairs[i][0])-(data[s,0][i][1]-data[s,0][i][0])-(data[0,o][i][1]-data[0,o][i][0])+(data[0,0][i][1]-data[0,0][i][0]) for i in ids]
-        effect,il,ih=interval(interaction)
+        effect,il,ih=interval(interaction,families=families)
         rows.append(dict(sigma_cm=s,occlusion_pct=o,n_scenes=len(ids),
                          rgb_accuracy=mean(pairs[i][0] for i in ids),
                          rgb3d_accuracy=mean(pairs[i][1] for i in ids),

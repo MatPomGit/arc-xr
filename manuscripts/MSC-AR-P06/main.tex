@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 13 grudnia 2026}
 
 \begin{document}
 
@@ -61,10 +61,12 @@ Kontrbalansowana prezentacja kursora i awatara przy tym samym celu, czasie pokaz
 Jednakowa latencja i kąt widzenia, obiektywne oznaczanie momentu wskazania; bez fikcyjnego eye-trackingu na standardowym Quest 3. Sceny o różnej liczbie obiektów i podobieństwie przestrzennym oraz indywidualne doświadczenie XR. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
 \subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Model czasu do zdarzenia z cenzurowaniem nieukończonych prób i losowymi efektami uczestnika; raport błędów odniesienia. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Mediany Kaplana--Meiera przy administracyjnym cenzurowaniu nieukończonych prób, bootstrap po uczestnikach; raport błędów odniesienia. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
 
 \section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor. Jednostką powtarzalności jest uczestnik i próba ustanowienia referencji obiektu. Model czasu do zdarzenia z cenzurowaniem nieukończonych prób i losowymi efektami uczestnika; raport błędów odniesienia. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+Główny estymand: różnica mediany czasu do pierwszego poprawnego ustanowienia wspólnej referencji: awatar minus kursor. Jednostką powtarzalności jest uczestnik i próba ustanowienia referencji obiektu. Mediany Kaplana--Meiera przy administracyjnym cenzurowaniu nieukończonych prób, bootstrap po uczestnikach; raport błędów odniesienia. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+
+Jeżeli mediana nieidentyfikowalna, raportować ten fakt; ograniczony średni czas jako wynik pomocniczy. Planistyczny próg 10\% mediany referencyjnej, pilotaż 20 po zgodach. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}
@@ -86,7 +88,7 @@ Czas poprawnego ustanowienia wspólnego odniesienia do obiektu. Pomiar powinien 
 
 \section{Plan analizy}
 
-Model mieszany dla czasu ukończenia z korektą błędnych wskazań, kolejności warunków i doświadczenia XR. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Porównanie median czasu do pierwszego poprawnego wyboru z cenzurowaniem prób bez sukcesu do limitu; kolejność i doświadczenie w analizach dodatkowych. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
 
 \section{Wyniki}
 

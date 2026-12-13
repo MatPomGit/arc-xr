@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P12 — Emocjonalne lustro XR wizualizujące oszacowany stan afektywny
+# ROADMAP — MSC-AR-P12 — Niepewna informacja zwrotna XR a zgodność samoopisów afektu
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P12, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja T01 poniżej (2026-12-10); ocena dokumentacyjna |
-| T02 | Porównać wizualizację estymowanego afektu z neutralną kontrolą; analizować konsekwencje błędnego oszacowania bez twierdzeń diagnostycznych. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać jawnie niepewną informację zwrotną z neutralnym HUD; wynik główny: zgodność wcześniejszego i późniejszego samoopisu. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Zbudować neutralną kontrolę i wizualizację estymowanego afektu z oznaczeniem niepewności. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić scenariusze błędnych estymacji, zrozumiałość i bezpieczeństwo. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Raportować reakcje na feedback i błędne oszacowania bez diagnozy. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować sparowaną różnicę zgodności samoopisów; reakcje i sugestia opisowo, bez twierdzeń o trafności. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: T02, przygotować projekt estymandu i analizy; formalne zamrożenie wymaga decyzji właściciela. T02 pozostaje BLOCKED dla zamrożenia do kwalifikacji ST-03 i zatwierdzenia protokołu. Statusy dalszych zadań pozostają bez zmian. Publikacja i pomiary wymagają odrębnych zgód.
@@ -35,3 +35,7 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Baza main: 0fafb5785c4743f08
 **Najmniejsza wykonalna ścieżka:** identyczne środowisko XR, czas i forma prezentacji, neutralny komunikat versus oszacowanie afektu z jawną niepewnością. Samoopis zarejestrowany przed wskazówką i ukryty przed estymatorem może stanowić referencję zgodności późniejszej deklaracji, lecz nie prawdę o emocji ani dowód wzrostu samoświadomości. T02 rozstrzygnie trafność konstruktu i alternatywę w postaci osobnego zadania transferowego; efekt sugestii analizować oddzielnie. Błędne wskazania najpierw sprawdzić offline na jawnie syntetycznych scenariuszach; scenariusze z ludźmi wyłącznie po ocenie etycznej i autoryzacji. Prosty lokalny renderer oraz odtwarzanie ustalonych wejść wystarczą do testu technicznego; nie są dowodem skuteczności estymacji w rzeczywistych sesjach.
 
 ST-03: NOT_VERIFIED (study.md); app-xr opcjonalna i PLANNED_NOT_CREATED. Protokół README: UNAVAILABLE (404). Przed zamrożeniem T02 potwierdzić dostępność stanowiska, źródło estymacji, niezależność kryterium, miarę, jednostkę, moc/precyzję, zakres zgód i bezpieczne postępowanie z błędną wskazówką. Status IDEA/concept pozostaje bez zmian. Pomiary, wyniki, test aparatury i testy repozytorium: NOT_RUN. Walidacja T01: porównanie dokumentacji i źródeł; brak niezależnej recenzji, brak autoryzacji merge/publikacji. Wycofanie: revert wyłącznie zmiany ROADMAP.md przez uprawnionego właściciela.
+
+## Decyzja projektowa T02 (2026-12-13)
+
+Warunkowe GO dla nieklinicznego projektu: neutralny HUD vs jawnie niepewna informacja zwrotna, bez pozorowanej pewności i ukrytej manipulacji. Trafność operacjonalizować jako zgodność z własną niezależną oceną afektu zarejestrowaną przed feedbackiem na dopasowanych próbach, nie obiektywną prawdę emocji; bez stabilnej referencji ograniczyć do zmiany deklaracji. Wynik główny: różnica odsetka zgodnych kategorii na późniejszym zadaniu, bootstrap po osobach. Pilotaż 20 po zgodach, SESOI 5 p.p. Zgłosić sugestię i dyskomfort; bez diagnozy lub terapii. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.

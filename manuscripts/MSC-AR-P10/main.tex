@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.1, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Adaptacyjne uczenie w VR i odroczona retencja pamięciowa. Czy adaptacja procesu nauczania w VR wiąże się z lepszą odroczoną retencją niż nauka o stałym poziomie trudności? Zaplanowano porównanie adaptacyjnego i stałego scenariusza nauczania przy jednakowej ekspozycji na treść oraz późniejszym teście retencji. Głównym punktem końcowym jest odsetek poprawnych odpowiedzi w odroczonym teście pamięciowym. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Adaptacja kolejności lub trudności nauczania zwiększa poprawność odroczonego testu pamięciowego względem stałego scenariusza. Randomizacja równoległa 1:1; identyczny zakres treści i czas, odroczony test po 7 dniach z nowymi równoważnymi pytaniami. Wynik główny: Różnica odsetka poprawnych odpowiedzi po 7 dniach, adaptacja minus kontrola.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy adaptacja procesu nauczania w VR wiąże się z lepszą odroczoną retencją
 \section{Zakres i odrębny wkład naukowy}
 Odroczona retencja materiału nauczanego w VR przy adaptacyjnej lub stałej strategii. Kluczowa jest pamięć treści, nie sprawność przenoszenia ruchu z P08. Retencja poznawcza na niećwiczonym teście, nie powielenie efektu transferu motorycznego P08.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Adaptacja scenariusza nauczania podnosi odsetek poprawnych odpowiedzi w odroczonym teście w porównaniu z wersją stałą.
-\paragraph{H2.} Przewaga utrzymuje się po uwzględnieniu natychmiastowego wyniku testu i czasu ekspozycji.
+\paragraph{H1.} Adaptacja kolejności lub trudności nauczania zwiększa poprawność odroczonego testu pamięciowego względem stałego scenariusza.
+\paragraph{H2.} Eksploracyjnie opisać zależność wyników natychmiastowych i odroczonych w ramionach; nie warunkować całkowitego efektu przydziału na wyniku natychmiastowym ani faktycznym czasie ekspozycji.
 \paragraph{H3.} Efekt jest większy przy trudniejszym materiale niż przy łatwym, ale bez zmiany łącznej treści instrukcji.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Odroczona retencja materiału nauczanego w VR przy adaptacyjnej lub stałej strategii. Kluczowa jest pamięć treści, nie sprawność przenoszenia ruchu z P08. Jednostka wnioskowania: uczestnik × zrównoważony zestaw pytań pamięciowych po ustalonym odroczeniu. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
 \subsection{B. Eksperyment porównawczy}
-Wyrównać materiał, zakres i czas; losować formę sesji VR, sprawdzić wiedzę bazową i badać odroczoną pamięć na nowych pytaniach. Estymand pierwszorzędowy: różnica prawdopodobieństwa poprawnej odpowiedzi na nowy test retencji po jednakowym czasie ekspozycji. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.
+Randomizacja równoległa 1:1; identyczny zakres treści i czas, odroczony test po 7 dniach z nowymi równoważnymi pytaniami. Główny estymand: Różnica odsetka poprawnych odpowiedzi po 7 dniach, adaptacja minus kontrola.
 \subsection{C. Kontrole i analiza odporności}
 Oddzielić czas odroczenia od czasu reakcji oraz efekty uprzedniego doświadczenia VR. Uwzględnić osoby, które nie ukończyły sesji, bez zastępowania wyniku odroczonego wynikiem natychmiastowym. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
 \subsection{D. Walidacja na niezależnym materiale}
-Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Hierarchiczny model poprawności itemu z uczestnikiem i materiałem, porównanie interwencji oraz korekta dla wyniku bazowego. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
+Odsetki per osoba, regresja liniowa z przydziałem i wynikiem bazowym, bootstrap stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Wynik natychmiastowy drugorzędowy, nie współzmienna dla efektu całkowitego. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica prawdopodobieństwa poprawnej odpowiedzi na nowy test retencji po jednakowym czasie ekspozycji. Jednostka: uczestnik × zrównoważony zestaw pytań pamięciowych po ustalonym odroczeniu. Hierarchiczny model poprawności itemu z uczestnikiem i materiałem, porównanie interwencji oraz korekta dla wyniku bazowego. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
+Różnica odsetka poprawnych odpowiedzi po 7 dniach, adaptacja minus kontrola. Jednostka niezależna: osoba; pytania zagnieżdżone. Odsetki per osoba, regresja liniowa z przydziałem i wynikiem bazowym, bootstrap stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Wynik natychmiastowy drugorzędowy, nie współzmienna dla efektu całkowitego. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item XR personalization methods exist; a claim needs a defined multi-session or transfer contrast. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Retencja poznawcza na niećwiczonym teście, nie powielenie efektu transferu mot
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
 \section{Materiał i metody}
-
-Zaplanowano porównanie adaptacyjnego i stałego scenariusza nauczania przy jednakowej ekspozycji na treść oraz późniejszym teście retencji. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Randomizacja równoległa 1:1; identyczny zakres treści i czas, odroczony test po 7 dniach z nowymi równoważnymi pytaniami. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Odsetek poprawnych odpowiedzi w odroczonym teście pamięciowym. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica odsetka poprawnych odpowiedzi po 7 dniach, adaptacja minus kontrola.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Model mieszany uwzględniający poziom bazowy, opóźnienie testu oraz ewentualną różnicę liczby powtórek. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Odsetki per osoba, regresja liniowa z przydziałem i wynikiem bazowym, bootstrap stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Wynik natychmiastowy drugorzędowy, nie współzmienna dla efektu całkowitego. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

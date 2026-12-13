@@ -18,53 +18,51 @@
 
 % Portfolio: MSC-AR-P07; source: prospective ARC-XR research scope.
 
-\title{Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR}
+\title{Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.1, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR. Czy ostrzeżenie o przewidywanym przeciążeniu może poprzedzać błąd w zadaniu AR bez nadmiaru alarmów? W planie przewidziano porównanie predykcji przyszłego błędu z oceną wyłącznie bieżącego przeciążenia na sesjach rozłącznych między treningiem a testem. Głównym punktem końcowym jest czas wyprzedzenia prawidłowego ostrzeżenia przy z góry ustalonym limicie fałszywych alarmów. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów. Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Wynik główny: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
 
 \section{Cel pracy i pytanie badawcze}
 
-Czy ostrzeżenie o przewidywanym przeciążeniu może poprzedzać błąd w zadaniu AR bez nadmiaru alarmów? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Czy historia telemetrii zwiększa użyteczny czas wyprzedzenia błędów w zadaniu AR względem reguły reaktywnej przy porównywalnym budżecie alarmów? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
 
 \section{Zakres i odrębny wkład naukowy}
-Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01.
+Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia, bez wnioskowania o przeciążeniu poznawczym bez niezależnej etykiety. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01.
 
 \section{Hipotezy badawcze}
-\paragraph{H1.} Model wykorzystujący wcześniejszy przebieg zadania umożliwia dłuższy czas wyprzedzenia niż reguła reagująca dopiero na aktualne przeciążenie przy tej samej liczbie alarmów.
+\paragraph{H1.} Model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów.
 \paragraph{H2.} Przewaga predykcji utrzymuje się po usunięciu wszystkich cech obliczonych po granicy przyszłego zdarzenia.
 \paragraph{H3.} Czułość wyprzedzenia pozostaje dodatnia na sesjach niewykorzystywanych do kalibracji, bez uczenia na etykietach okien przyszłych.
 
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
-Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Jednostka wnioskowania: niezależna sekwencja zadania i przyszłe okno zdarzenia; predykcje w oknach tego samego zadania są zależne. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Jednostka niezależna: osoba; sesje, zdarzenia i okna predykcji zagnieżdżone. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
 
 \subsection{B. Eksperyment porównawczy}
-Zadania z niezależnym oznaczeniem błędu, predefiniowanym horyzontem prognozy i buforem czasu oddzielającym dane wejściowe od celu. Estymand pierwszorzędowy: średni lead time prawidłowego ostrzeżenia przed błędem przy z góry ustalonym limicie fałszywych alarmów na godzinę. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Główny estymand: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.
 
 \subsection{C. Kontrole i analiza odporności}
 Wykluczyć przeciek przyszłego stanu, nie liczyć ostrzeżeń wielokrotnych dla jednego błędu jako niezależnych trafień. Zmienność trudności, przesunięcie osoby i sesji, raport odsetka odmów i fałszywych ostrzeżeń. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
 \subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Bootstrap na całych sesjach; krzywe lead-time versus false alerts/hour i porównanie przy stałym budżecie alarmów. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: średni lead time prawidłowego ostrzeżenia przed błędem przy z góry ustalonym limicie fałszywych alarmów na godzinę. Jednostką powtarzalności jest niezależna sekwencja zadania i przyszłe okno zdarzenia; predykcje w oknach tego samego zadania są zależne. Bootstrap na całych sesjach; krzywe lead-time versus false alerts/hour i porównanie przy stałym budżecie alarmów. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych. Jednostka niezależna: osoba; sesje i błędy zagnieżdżone. Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}
@@ -77,16 +75,13 @@ Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji re
 Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
 
 \section{Materiał i metody}
-
-W planie przewidziano porównanie predykcji przyszłego błędu z oceną wyłącznie bieżącego przeciążenia na sesjach rozłącznych między treningiem a testem. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Czas wyprzedzenia prawidłowego ostrzeżenia przy z góry ustalonym limicie fałszywych alarmów. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Ocena krzywych czułości i czasu wyprzedzenia, zgodność zegarów i walidacja bez przecieku przyszłych obserwacji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

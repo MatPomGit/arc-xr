@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 26 listopada 2026}
+\date{Wersja 0.5.0, 13 grudnia 2026}
 
 \begin{document}
 
@@ -61,10 +61,12 @@ Zamrozić VLM, prompty, listę kandydatów, obrazy i reguły dopasowania; zmieni
 Niezależnie pomierzyć kotwiczenie i współrzędne referencyjne, nie traktować samego syntetycznego pokrycia 2D jako ground truth. Okluzje, niejednoznaczne nazwy i podobne obiekty; raportować odmowy wskazania i błędne identyfikacje. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
 \subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Parowany model Bernoulliego z efektem sceny, podziałem po geometrii scen i przedziałem różnicy trafności. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Średnia sparowanych różnic trafności per scena, podział po rodzinie/geometrii scen i bootstrap po niezależnych rodzinach. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
 
 \section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Jednostką powtarzalności jest scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie. Parowany model Bernoulliego z efektem sceny, podziałem po geometrii scen i przedziałem różnicy trafności. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+Główny estymand: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Jednostką powtarzalności jest scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie. Średnia sparowanych różnic trafności per scena, podział po rodzinie/geometrii scen i bootstrap po niezależnych rodzinach. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+
+Odmowy i błędny format jako niepoprawne; awarie infrastruktury raportowane osobno. Planistyczny próg 5 p.p., liczba scen według precyzji na development. Brak rekrutacji w benchmarku. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}

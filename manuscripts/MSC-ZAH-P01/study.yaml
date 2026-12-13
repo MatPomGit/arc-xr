@@ -14,19 +14,19 @@ hypotheses:
     status: proposed
 design:
   type: "Walidacja wierności retargetingu na archiwalnych sekwencjach"
-  unit_of_analysis: "Anotowane zdarzenie w klipie"
+  unit_of_analysis: "Osoba źródłowa; klipy, zdarzenia i rig zagnieżdżone"
   population: null
   sample_size: null
 outcomes:
   primary:
     name: "Temporal event reconstruction error"
     unit: ms
-    definition: "Błąd czasu zdarzeń względem anotacji źródłowych"
+    definition: "Średnia sparowanych różnic bezwzględnego błędu czasu zdarzeń względem niezależnych anotacji, retargeting minus prosty baseline"
   secondary: []
 analysis:
   methods:
-    - "Porównanie baseline, efektów klipu i riga w modelu mieszanym"
-  validation: "Held-out source identities, expert perceptual fidelity ratings and source quality"
+    - "Sparowana średnia różnic per osoba źródłowa, bootstrap osób; H2 i H3 eksploracyjne; liczba źródeł z precyzji."
+  validation: "Rozłączne osoby źródłowe, niezależna anotacja, kwalifikacja praw i jakości; oceny percepcyjne odrębne. IDEA/HOLD bez zmian."
 evidence:
   empirical_results: not_available
   protocol_frozen: false

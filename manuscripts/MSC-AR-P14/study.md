@@ -6,9 +6,9 @@
 
 **Przedmiot:** Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, skryptowane komunikaty adaptowane prostą regułą vs stałe, identyczna semantyka, liczba i długość komunikatów. Stan pobudzenia wymaga niezależnej kwalifikacji. Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P06`.
 
 ## Stanowisko badawcze

@@ -6,9 +6,9 @@
 
 **Przedmiot:** Adaptacyjne uczenie w VR i odroczona retencja pamięciowa.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica odsetka poprawnych odpowiedzi po 7 dniach, adaptacja minus kontrola..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Randomizacja równoległa 1:1; identyczny zakres treści i czas, odroczony test po 7 dniach z nowymi równoważnymi pytaniami. Odsetki per osoba, regresja liniowa z przydziałem i wynikiem bazowym, bootstrap stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Wynik natychmiastowy drugorzędowy, nie współzmienna dla efektu całkowitego. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

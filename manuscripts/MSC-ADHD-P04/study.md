@@ -6,9 +6,9 @@
 
 **Przedmiot:** Transfer regulacji do ucieleśnionej interakcji i AR.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** w crossover dokładność kontroli poznawczej dla E−S oraz A−E; w odrębnym badaniu transferowym niezależny wynik transferu.
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** lokalna propozycja do uzgodnienia z właścicielem źródła: trzy warunki S/E/A, pilotaż 20 osób rozłożony 3–4 na sekwencję; dokładnie zrównoważone N główne w wielokrotnościach 60, odrębne N transferu w wielokrotnościach 20. Nie zmieniać kanonicznego manuskryptu ani zamrażać marginesów bez uzgodnienia (#33).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

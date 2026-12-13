@@ -2,21 +2,19 @@
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
-## H1 (robocza)
+## H1 (projekt potwierdzający)
 
-Model VLM z temporalnym grafem stanu procedury skuteczniej identyfikuje pominięte kroki niż VLM bez jawnego modelu sekwencji.
+Automat skończony kroków zwiększa czułość wykrywania pominięć względem detektora bez pamięci przy porównywalnym budżecie alarmów.
 
-## H2 (robocza)
+## Estymand i analiza
 
-Wizualne wskazówki AR wyzwalane po potwierdzeniu błędu poprawiają odsetek poprawnych korekt względem informacji wyłącznie tekstowej.
+Budżet projektowy 0,1 fałszywego alarmu/procedurę, próg tylko na walidacji, dopasowanie 1:1, bootstrap po niezależnych procedurach lub osobach źródłowych. SESOI 5 p.p.
 
-## Pytanie główne i pomiar
+## Wyniki dodatkowe i granice zakresu
 
-Czy rozumowanie oparte na temporalnym grafie procedury zmniejsza liczbę pominiętych błędów i fałszywych alarmów względem analizy samego strumienia wideo?
+Opóźnienie, faktyczny budżet alarmów, błędy etykiet. Interwencje odłożone. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Planowany główny punkt końcowy: Czułość wykrywania pominiętych kroków przy zadanym limicie fałszywych alarmów na procedurę.
-
-Dodatkowe punkty końcowe: Opóźnienie detekcji, F1 błędów, czas korekty, błędy po korekcie, dostępność śladu decyzyjnego.
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
 
 ## Warunki zamrożenia hipotez
 

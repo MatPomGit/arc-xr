@@ -2,21 +2,19 @@
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
-## H1 (robocza)
+## H1 (projekt potwierdzający)
 
-Reprezentacja agenta dopasowana do celu wskazania przestrzennego skraca czas ustanowienia wspólnej uwagi względem mniej jednoznacznej formy wskazania.
+Czas do pierwszego poprawnego wyboru różni się między prostym awatarem i kursorem przy identycznej treści i czasie wskazówki.
 
-## H2 (robocza)
+## Estymand i analiza
 
-Skalibrowana, wielomodalna komunikacja poprawia poprawność odczytania intencji agenta, ale może zwiększać obciążenie informacyjne przy nadmiarze bodźców.
+AB/BA, różnica median Kaplana–Meiera, cenzurowanie w limicie, bootstrap osób. SESOI 10% mediany referencyjnej.
 
-## Pytanie główne i pomiar
+## Wyniki dodatkowe i granice zakresu
 
-Jak forma reprezentacji i modalność komunikatów agenta AR wpływają na współdzielenie uwagi, sprawność zadaniową i zaufanie użytkownika?
+Błędy, niepowodzenia, ograniczony średni czas, jeżeli mediana nieidentyfikowalna. Bez okulometrii HMD. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Planowany główny punkt końcowy: Czas prawidłowego ustalenia wspólnego punktu odniesienia w zadaniu referencyjnym.
-
-Dodatkowe punkty końcowe: Poprawność wyboru obiektu, czas reakcji, subiektywne zaufanie na zwalidowanej skali, NASA-TLX, fiksacje na celu i agencie.
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
 
 ## Warunki zamrożenia hipotez
 

@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika. Czy awatar dostosowujący styl komunikacji do pobudzenia poprawia rozumienie wskazówek w XR? Projekt obejmuje porównanie stałego i adaptowanego stylu komunikatów awatara AI przy tej samej treści oraz liczbie wskazówek. Głównym punktem końcowym jest poprawność odczytania wskazówki, ocena odbioru i liczba błędnych adaptacji. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Adaptowany styl komunikatu zwiększa odsetek poprawnie wykonanych instrukcji względem stylu stałego. AB/BA, skryptowane komunikaty adaptowane prostą regułą vs stałe, identyczna semantyka, liczba i długość komunikatów. Stan pobudzenia wymaga niezależnej kwalifikacji. Wynik główny: Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy awatar dostosowujący styl komunikacji do pobudzenia poprawia rozumienie wsk
 \section{Zakres i odrębny wkład naukowy}
 Adaptacja sposobu wypowiedzi awatara XR do sygnału pobudzenia; zawartość instrukcji i liczba komunikatów pozostają identyczne. Pobudzenie nie jest etykietą emocji. Przyczynowy wpływ formy komunikacji przy równej treści, nie jakość wykrywania emocji.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Adaptowany styl komunikatu awatara zwiększa poprawność zrozumienia wskazówki w porównaniu ze stylem stałym.
+\paragraph{H1.} Adaptowany styl komunikatu zwiększa odsetek poprawnie wykonanych instrukcji względem stylu stałego.
 \paragraph{H2.} Zysk nie wynika wyłącznie z wyższej oceny empatii, gdyż utrzymuje się po kontroli treści, szybkości i częstotliwości komunikatów.
 \paragraph{H3.} Przy niepewnym sygnale pobudzenia adaptacja może pogarszać skuteczność, więc jawna abstencja zmniejsza niekorzystne błędy dopasowania.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Adaptacja sposobu wypowiedzi awatara XR do sygnału pobudzenia; zawartość instrukcji i liczba komunikatów pozostają identyczne. Pobudzenie nie jest etykietą emocji. Jednostka wnioskowania: uczestnik × kompletna instrukcja lub epizod dialogu. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
 \subsection{B. Eksperyment porównawczy}
-Porównać warunek stały, adaptację ze zweryfikowanym sygnałem i kontrolę o tej samej długości wypowiedzi; nie dopuszczać generowania innych instrukcji. Estymand pierwszorzędowy: różnica prawdopodobieństwa poprawnego wykonania wskazówki dla adaptowanego vs stałego stylu komunikatu. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.
+AB/BA, skryptowane komunikaty adaptowane prostą regułą vs stałe, identyczna semantyka, liczba i długość komunikatów. Stan pobudzenia wymaga niezależnej kwalifikacji. Główny estymand: Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały.
 \subsection{C. Kontrole i analiza odporności}
 Oddzielnie zebrać deklarowaną ocenę komunikatu i obiektywny wynik zadania oraz niezależnie kontrolować trafność sygnału. Analizować błędy w zależności od braku danych i odsetka odrzuconych adaptacji. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
 \subsection{D. Walidacja na niezależnym materiale}
-Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Model Bernoulliego wykonania wskazówki z uczestnikiem i treścią instrukcji; analiza warunkowa przy opóźnieniu. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
+Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica prawdopodobieństwa poprawnego wykonania wskazówki dla adaptowanego vs stałego stylu komunikatu. Jednostka: uczestnik × kompletna instrukcja lub epizod dialogu. Model Bernoulliego wykonania wskazówki z uczestnikiem i treścią instrukcji; analiza warunkowa przy opóźnieniu. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
+Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały. Jednostka niezależna: osoba; instrukcje zagnieżdżone. Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item Proactive LMM-based AR assistance exists; evaluate the behavioural difference under a fixed number of interventions. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Przyczynowy wpływ formy komunikacji przy równej treści, nie jakość wykrywan
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
 \section{Materiał i metody}
-
-Projekt obejmuje porównanie stałego i adaptowanego stylu komunikatów awatara AI przy tej samej treści oraz liczbie wskazówek. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+AB/BA, skryptowane komunikaty adaptowane prostą regułą vs stałe, identyczna semantyka, liczba i długość komunikatów. Stan pobudzenia wymaga niezależnej kwalifikacji. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Poprawność odczytania wskazówki, ocena odbioru i liczba błędnych adaptacji. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Analiza efektu interfejsu oddzielona od błędu modelu stanu afektywnego, z kontrolą saliencji przekazu. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

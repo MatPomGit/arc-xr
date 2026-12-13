@@ -1,5 +1,4 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P18",
@@ -8,7 +7,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Prawdziwe, krótkie wyjaśnienie przyczyny zmiany HUD zwiększa adekwatne zaufanie względem braku wyjaśnienia.",
+      "statement": "Wierne wyjaśnienie rekomendacji zwiększa rozróżnianie poprawnych i błędnych rekomendacji względem braku wyjaśnienia.",
       "status": "proposed"
     },
     {
@@ -23,25 +22,25 @@
     }
   ],
   "design": {
-    "type": "Kontrbalansować brak wyjaśnień, neutralny komunikat i wyjaśnienie zgodne ze śladem decyzyjnym; osobno w pilotażu ocenić konieczność kontroli niezgodności. Wynik pierwszorzędowy: różnica zwalidowanej miary adekwatnego zaufania do systemu przy prawdziwym wyjaśnieniu i neutralnej informacji. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
-    "unit_of_analysis": "uczestnik × zdarzenie adaptacji × sesja",
+    "type": "AB/BA, identyczne rekomendacje, zadanie i czas; wierne wyjaśnienie vs brak wyjaśnienia; zrównoważona poprawność rekomendacji i jawna omylność systemu.",
+    "unit_of_analysis": "osoba; rekomendacje zagnieżdżone",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Adekwatne zaufanie po wiernym wyjaśnieniu adaptacji vs neutralna informacja",
+      "name": "Różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji.",
       "unit": null,
-      "definition": "Adekwatne zaufanie po wiernym wyjaśnieniu adaptacji vs neutralna informacja"
+      "definition": "Różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "różnica zwalidowanej miary adekwatnego zaufania do systemu przy prawdziwym wyjaśnieniu i neutralnej informacji. Jednostka: uczestnik × zdarzenie adaptacji × sesja. Hierarchiczny model skalowanego zaufania i błędów korzystania z systemu, powtórzenia w obrębie uczestnika; analiza nie gorszości immersji wymaga marginesu. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
-      "Model z warunkiem prezentacji i kontrolą trafności adaptacji, ocena zrozumiałości wyjaśnień. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Sparowany kontrast per osoba, bootstrap osób, SESOI 0,10. Samoopis zaufania oraz immersja pomocniczo; bez wniosku o równoważności immersji.",
+      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
     ],
-    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Hierarchiczny model skalowanego zaufania i błędów korzystania z systemu, powtórzenia w obrębie uczestnika; analiza nie gorszości immersji wymaga marginesu. Raportować wyniki negatywne i rozbieżności z założeniami."
+    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

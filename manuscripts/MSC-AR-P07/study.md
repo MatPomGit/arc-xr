@@ -1,14 +1,14 @@
-# MSC-AR-P07 — Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR
+# MSC-AR-P07 — Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii
 
 **Program:** `arc-xr` · **obszar:** `adaptive-cognitive-load` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
 
 ## Projekt badania
 
-**Przedmiot:** Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR.
+**Przedmiot:** Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii.
 
-- **Proponowany wynik główny:** Czas wyprzedzenia wykrycia przeciążenia i trafność ostrzeżenia przed błędem
+- **Proponowany wynik główny:** Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.
 - **Odrębność i ograniczenia:** Predykcja przed zdarzeniem vs reaktywny adaptacyjny HUD z XR P01. Dodatkowa niezależność wymaga testu foresight bez przecieku etykiet.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P27`.
 
 ## Stanowisko badawcze

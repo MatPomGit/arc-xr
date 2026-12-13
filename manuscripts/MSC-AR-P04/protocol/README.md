@@ -4,25 +4,23 @@
 
 ## Cel
 
-Czy integracja VLM z geometrią 3D ogranicza błędy wskazania obiektu referencyjnego i pozycjonowania wskazówek AR względem podejścia wyłącznie obrazowego?
+Czy dodanie niezależnie kalibrowanej geometrii 3D do identycznego VLM poprawia trafność referencji?
 
 ## Uczestnicy / jednostki obserwacji
 
 Zestaw obiektów i scen montażowych z niezależną referencją geometryczną; ocena użytkowników możliwa jako odrębny etap.
 
-Dokładne kryteria włączenia, wyłączenia, liczebność i analizę mocy należy określić przed rekrutacją.
+Kryteria kwalifikacji scen/procedur, liczebność techniczną i analizę precyzji określić przed odblokowaniem zbioru testowego.
 
 ## Schemat i warunki
 
-Benchmark scen z kontrolowaną geometrią i zestawem niejednoznacznych instrukcji; bazowe VLM 2D, VLM + głębia oraz model z mechanizmem abstencji.
-
-Manipulacja / porównania: Reprezentacja przestrzenna, poziom niejednoznaczności instrukcji oraz rodzaj zakłóceń sensora.
+Offline: identyczny VLM, obraz, lista obiektów i prompt; zmienia się wyłącznie obecność niezależnie kalibrowanej geometrii 3D. Sceny development i test rozłączne po rodzinie/geometrii. Kotwiczenie i abstencja odłożone jako osobne rozszerzenia.
 
 ## Pomiar
 
-- **Kandydat na punkt końcowy główny:** Odsetek poprawnie rozstrzygniętych referencji oraz błąd położenia wskazówki w centymetrach (wybrać metrykę główną przed testem).
-- **Punkty końcowe dodatkowe:** Błąd kątowy, skuteczność abstencji, czas inferencji, opóźnienie kotwiczenia, stabilność śledzenia.
-- **Kontrola zakłóceń:** Niedokładna kalibracja kamera–głębia–świat, dryf kotwic AR, zasłanianie obiektów, niejednoznaczność języka i błąd niezależnej referencji.
+Sparowana różnica odsetka poprawnych referencji; odmowa i błędny format jako niepoprawne, awarie infrastruktury raportowane osobno. Średnia różnic per scena, bootstrap po niezależnych rodzinach scen. Planistyczny SESOI 5 p.p., precyzja na podstawie development. Brak rekrutacji w benchmarku.
+
+Użyć istniejącego experiments/benchmark. Nie zakładać surowej głębi HMD ani traktować syntetycznej prawdy jako empirycznej walidacji VLM.
 
 ## Przebieg i jakość danych
 
@@ -36,9 +34,9 @@ Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z lud�
 
 | Decyzja | Stan |
 | --- | --- |
-| Ostateczny punkt końcowy | DO USTALENIA |
-| Liczebność i analiza mocy | DO USTALENIA |
+| Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
+| Liczebność i analiza mocy | Planistyczna reguła w [mvp_plan.md](../../mvp_plan.md); finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
-| Zamrożony plan analiz | DO USTALENIA |
+| Zamrożony plan analiz | [Projekt analizy](../analyses/README.md); zamrożenie oczekujące |
 | Ewentualny identyfikator prerejestracji | BRAK |

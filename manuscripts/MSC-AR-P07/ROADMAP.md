@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P07 — Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR
+# ROADMAP — MSC-AR-P07 — Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P07, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja GO dla przygotowania T02 poniżej; 2026-12-10 |
-| T02 | Zamrozić horyzont predykcji przed błędem; wykluczyć przeciek przyszłych zdarzeń i porównać z telemetrią. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_VERIFIED | NOT_RUN; przygotowanie projektu dopuszczalne, zamrożenie po zatwierdzeniu właściciela |
+| T02 | Porównać historię telemetrii z regułą reaktywną: horyzont 2 s, budżet 2 alarmów fałszywych/h na walidacji; użyteczne wyprzedzenie ze zerem dla niewykrytych. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_VERIFIED | NOT_RUN; przygotowanie projektu dopuszczalne, zamrożenie po zatwierdzeniu właściciela |
 | T03 | Zbudować replay zdarzeń i cech dostępnych przed błędem, z podziałem po osobach. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Testować przesunięcie okien, brak sygnału i przeciek zdarzeń. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Ocenić trafność wyprzedzającej predykcji i kalibrację względem telemetrii. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować średni użyteczny czas wyprzedzenia wszystkich błędów, bootstrap osób; raportować czułość i faktyczne alarmy/h. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: przygotować T02 do zatwierdzenia przez właściciela; pomiary i zamrożenie protokołu wymagają właściwych decyzji. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
@@ -35,3 +35,7 @@ Ukierunkowany przegląd dokumentacyjny, bez roszczenia do kompletności systemat
 **Wskazania T02 (propozycje, nie zamrożony protokół):** porównać telemetrię, regułę reaktywną i model wzbogacony o dostępne wcześniej wskaźniki obciążenia przy identycznym horyzoncie oraz podziale po osobach. Zdefiniować bufor opóźnienia akwizycji i przetwarzania, alarmy na godzinę, dopasowanie alarmu do błędu jeden do jednego oraz czułość i kalibrację. Średni lead time wśród trafień może premiować model wykrywający jedynie łatwe zdarzenia; uwzględnić wszystkie kwalifikujące się błędy (np. zero dla niewykrytych) lub jawnie powiązać lead time z czułością. Próg wyznaczać wyłącznie na danych treningowych/walidacyjnych. Plan mocy zależy od częstości błędów i korelacji wewnątrzosobniczej; brak podstaw do przyjęcia liczebności bez pilotażu lub uzasadnionych założeń.
 
 **Walidacja:** PASS dla kryterium dokumentacyjnego T01 (macierz, kontrast, warunkowe GO); sprawdzono stan źródeł i istniejące szkice. Protokół P07 pod ścieżką protocol/README.md: UNAVAILABLE (404). Test aparatury, dane empiryczne, testy repozytorium i CI exact HEAD: NOT_RUN w chwili opracowania. Status concept/planned i IDEA_UNREVIEWED bez zmian; decyzja o zamrożeniu protokołu, pomiarach i publikacji należy do właściciela.
+
+## Decyzja projektowa T02 (2026-12-13)
+
+Predykcja pasywna: regresja logistyczna z historią telemetrii vs reguła reaktywna; cechy dostępne przed rzeczywistą chwilą alarmu, bez danych po błędzie. Horyzont projektowy 2 s, budżet 2 fałszywe alarmy/h na walidacji, jeden alarm na błąd. Średni użyteczny lead time po wszystkich błędach (0 dla niewykrytych); uwzględnić opóźnienie end-to-end. Bootstrap po osobach/sesjach, podział po osobach; raport także czułość i alarmy/h. Próg 0,25 s jako projektowy SESOI; pilotaż 20, liczebność na podstawie częstości błędów. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.

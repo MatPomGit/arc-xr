@@ -10,7 +10,7 @@
 % Portfolio: MSC-ZAH-P01; source: prospective ST-08 research programme.
 \title{Wierna rekonstrukcja naturalnych zachowań społecznych na awatarach o różnym stopniu realizmu}
 \author{Mateusz Pomianek}
-\date{Wersja 0.1.0, 21 listopada 2026}
+\date{Wersja 0.2.0, 14 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,10 +35,10 @@ Dla każdej sekwencji należy wyznaczyć oś czasu wypowiedzi, położenie głow
 \subsection{Wspólna reprezentacja animacji}
 Przewiduje się parametryczny rig z kontraktem mapowania gestów i ekspresji niezależnym od wizualnego materiału postaci. Będzie on sterować przynajmniej trzema wariantami wyglądu w tym samym kadrze, z kontrolowanym oświetleniem i czasem trwania filmu. Dla wersji robotycznej należy wyraźnie oznaczyć ruchy fizycznie niewykonalne przez realny sprzęt; niniejszy eksperyment nie potwierdza transferu na robota fizycznego.
 \subsection{Walidacja techniczna}
-Porównane zostaną anotowane referencyjne zdarzenia, rekonstrukcja źródłowa i odtworzenie na docelowym rigu. Pierwszorzędowy błąd synchronizacji będzie wyrażony w jednostkach czasu. Dodatkowymi miarami są odległości kinematyczne, zgodność dynamiki mimiki i niezależna ocena wierności ekspresji. Przewiduje się pilotaż macierzy trzy warianty wyglądu razy trzy warianty dynamiki na wspólnej sekwencji.
+Porównane zostaną anotowane referencyjne zdarzenia, rekonstrukcja źródłowa i odtworzenie na docelowym rigu. Główny wynik to bezwzględny błąd synchronizacji zdarzenia w milisekundach względem niezależnej anotacji, porównany z prostym transferem bez kontroli zgodności czasowej. Dodatkowymi miarami są odległości kinematyczne, zgodność dynamiki mimiki i niezależna ocena wierności ekspresji. Przewiduje się pilotaż macierzy trzy warianty wyglądu razy trzy warianty dynamiki na wspólnej sekwencji.
 \section{Plan analizy}
-Jednostką analizy jest anotowane zdarzenie w sekwencji wideo, z uwzględnieniem osoby źródłowej, klipu i kanału ruchu. Modele hierarchiczne powinny oddzielać zmienność między źródłowymi nagraniami od różnic między wariantami riga. Zbiór testowy musi obejmować inne osoby i konteksty niż materiał służący do kalibracji. Należy oceniać rozkłady błędów, a nie tylko średnią, ponieważ duże opóźnienia pojedynczych gestów mogą być szczególnie widoczne.
-Zamrożenie estymandu, marginesu równoważności, sposobu obliczania niepewności i listy wyłączeń nastąpi po technicznym pilotażu i przed oceną konfirmacyjną. Wynik należy porównać z prostym baseline niezależnego retargetingu oraz statycznym transferem mimiki. Żaden wskaźnik nie powinien zostać uznany za percepcyjnie istotny bez niezależnego potwierdzenia przez obserwatorów technicznych.
+Jednostką niezależną jest osoba źródłowa; klipy, zdarzenia i warianty riga są zagnieżdżone. Główny estymator to średnia sparowanych różnic średniego bezwzględnego błędu per osoba (retargeting minus prosty wzorzec), 95\% CI z bootstrapu osób. Wygląd jest warunkiem kwalifikacji technicznej, nie dowodem równoważności psychologicznej. Zbiór testowy musi obejmować inne osoby i konteksty niż materiał służący do kalibracji. Należy oceniać rozkłady błędów, a nie tylko średnią, ponieważ duże opóźnienia pojedynczych gestów mogą być szczególnie widoczne.
+Zamrożenie estymandu, marginesu równoważności, sposobu obliczania niepewności i listy wyłączeń nastąpi po technicznym pilotażu i przed oceną konfirmacyjną. Główny komparator to prosty baseline niezależnego retargetingu. Statyczny transfer mimiki i ocena percepcyjna pozostają rozszerzeniem. H2 i H3 eksploracyjne. Status IDEA/HOLD pozostaje bez zmian; przed użyciem nagrań wymagana kwalifikacja licencji i anotacji. Żaden wskaźnik nie powinien zostać uznany za percepcyjnie istotny bez niezależnego potwierdzenia przez obserwatorów technicznych.
 \section{Wyniki}
 Brak danych z przeprowadzonej walidacji. Nie uzyskano dotąd błędów czasowych, ocen zgodności ani statystyk pozwalających stwierdzić przewagę metody. Dokument ten opisuje zamierzoną procedurę badawczą, nie dowód jej skuteczności.
 \section{Ograniczenia badania}

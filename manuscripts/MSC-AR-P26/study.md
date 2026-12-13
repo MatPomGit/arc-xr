@@ -6,9 +6,9 @@
 
 **Przedmiot:** Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P05`, `MSC-AFFECT-P05`, `MSC-AR-P28`.
 
 ## Stanowisko badawcze

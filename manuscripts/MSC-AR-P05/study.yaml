@@ -1,5 +1,5 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywna aktualizacja na podstawie main.tex, blob fa79f3a89c9a4d6d1a3884e283371f64cac53956, 2026-12-13.
+# Null oznacza brak zamrożonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P05",
@@ -23,25 +23,25 @@
     }
   ],
   "design": {
-    "type": "Niezależnie oznaczyć poprawne, niepełne i przestawione procedury; ten sam detektor obiektów jest wejściem obu metod. Estymand pierwszorzędowy: czułość wykrycia pominiętych kroków przy ustalonej liczbie fałszywych alarmów na kompletną procedurę. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.",
+    "type": "Detektor bez pamięci vs automat skończony kroków na identycznym strumieniu dowodów; rozłączne procedury/osoby.",
     "unit_of_analysis": "cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Czułość wykrycia pominiętych kroków przy stałym budżecie alarmów",
+      "name": "Różnica czułości wykrycia pominięć przy budżecie 0,1 fałszywego alarmu/procedurę",
       "unit": null,
-      "definition": "czułość wykrycia pominiętych kroków przy ustalonej liczbie fałszywych alarmów na kompletną procedurę"
+      "definition": "Różnica czułości wykrycia pominięć przy budżecie 0,1 fałszywego alarmu/procedurę"
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Główny estymand: czułość wykrycia pominiętych kroków przy ustalonej liczbie fałszywych alarmów na kompletną procedurę. Jednostką powtarzalności jest cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.",
-      "Analiza zdarzeniowa dla niezależnych procedur i sesji, z przedziałami ufności dla czułości, alarmów i opóźnienia. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Bootstrap po niezależnych procedurach/źródłowych osobach; próg na walidacji, dopasowanie zdarzeń 1:1; SESOI 5 p.p.",
+      "H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
-    "validation": "Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane."
+    "validation": "Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

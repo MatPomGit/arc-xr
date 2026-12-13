@@ -1,4 +1,4 @@
-# MSC-AR-P04 — benchmark techniczny v0.4.0
+# MSC-AR-P04 — benchmark techniczny v0.5.1
 
 Scientific owner: Mateusz Pomianek (MatPomGit).
 Powiązane zadanie: [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10).
@@ -32,7 +32,7 @@ Wybierz dokładną nazwę już zainstalowanego modelu multimodalnego. Adapter ni
 
 ## Projekt i ograniczenia
 
-Ten sam VLM porównywany w warunkach RGB i RGB+geometry. Estymator: średnia po scenach z parowanych różnic trafności, przedział bootstrapowy przez resampling scen. Abstencja liczona jako niepoprawne wskazanie; błąd wykonania blokuje estymację. Pilotaż dwóch scen to osiem żądań, nie badanie potwierdzające. Zbiór testowy stosować dopiero po ustaleniu modelu, promptów i reguł oceny. Geometria zawiera wysokość celowo niewidoczną w RGB, więc obecne fixtures sprawdzają mechanizm techniczny, a nie przewagę w rzeczywistym AR. Model digest rejestrowany na początku; nie zmieniać modelu podczas wykonania. Seed i temperatura nie gwarantują deterministyczności GPU.
+Ten sam VLM porównywany w warunkach RGB i RGB+geometry. Estymator: średnia po scenach z parowanych różnic trafności, przedział bootstrapowy przez resampling niezależnych rodzin scen (z zachowaniem ważenia scen). Generator oznacza każdą niezależnie wylosowaną geometrię jako własną rodzinę; perturbacje dziedziczą rodzinę. Adapter odrzuca rodzinę przecinającą podział development/test. Starsze generatory syntetyczne mają jawnie ograniczony fallback do identyfikatora sceny; nie stosować go do nowych zbiorów empirycznych. Abstencja liczona jako niepoprawne wskazanie; błąd wykonania blokuje estymację. Pilotaż dwóch scen to osiem żądań, nie badanie potwierdzające. Zbiór testowy stosować dopiero po ustaleniu modelu, promptów i reguł oceny. Geometria zawiera wysokość celowo niewidoczną w RGB, więc obecne fixtures sprawdzają mechanizm techniczny, a nie przewagę w rzeczywistym AR. Model digest rejestrowany na początku; nie zmieniać modelu podczas wykonania. Seed i temperatura nie gwarantują deterministyczności GPU.
 
 ## Dowody wcześniejsze
 
@@ -55,3 +55,7 @@ Model kamery otworkowej: 640 × 480 px, ogniskowa 440 px, osie x w prawo, y w g�
     python run_vlm.py score generated_noise noise-pilot.jsonl
 
 Proponowane poziomy: sigma = 0, 0.02, 0.05 m; zasłonięcie 0, 0.10, 0.25 szerokości obrazu. Każda konfiguracja powstaje z tego samego źródłowego manifestu, z identycznym seed. Szum dotyczy x, głębokości i wysokości, nie zmienia referencji; zasłonięcie jest sztucznym pasem obrazu, nie fizyczną okluzją obiektów. Odrębne strumienie pseudolosowe dla geometrii i obrazu. Nie traktować powtórzonych scen z różnych konfiguracji jako niezależnych jednostek; analiza interakcji wymaga parowania po scenie i osobnego planu. Pięć nowych testów, wykonanie na exact SHA NOT_RUN. Nie uruchomiono inferencji.
+
+### Niepewność macierzy odporności (v0.5.1)
+
+`robustness.py` wykorzystuje ten sam bootstrap rodzin scen co główny ewaluator. W każdej komórce macierzy sprawdza się identyczność mapowania scen na rodziny i rozłączność development/test. Różnice trafności i interakcje różnic są liczone na sparowanych scenach, z równą wagą scen; resampling zachowuje wszystkie sceny z wylosowanej rodziny. Co najmniej dwie niezależne rodziny są wymagane. Macierz nadal ma charakter eksploracyjny i działa wyłącznie na development. Nie uruchomiono inferencji VLM.

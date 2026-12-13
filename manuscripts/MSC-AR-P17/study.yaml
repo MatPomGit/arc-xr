@@ -1,14 +1,13 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywna aktualizacja, 2026-12-14.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P17",
   "study_type": "methods",
-  "research_question": "Czy abstencja przy wysokiej niepewności modelu zmniejsza koszt błędnych interwencji XR?",
+  "research_question": "Czy selekcja według rankingu niepewności zmniejsza ryzyko błędnej decyzji XR względem losowej selekcji przy jednakowym pokryciu?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Kalibracja niepewności wraz z abstencją zmniejsza ryzyko błędnej adaptacji przy ustalonym pokryciu decyzji.",
+      "statement": "Abstencja oparta na rankingu niepewności zmniejsza ryzyko względem losowej abstencji przy ustalonym pokryciu.",
       "status": "proposed"
     },
     {
@@ -18,30 +17,30 @@
     },
     {
       "id": "H3",
-      "statement": "Metoda kalibracyjna utrzymuje ograniczenia błędu w podgrupach nowych użytkowników, a nie jedynie w próbie średniej.",
+      "statement": "Eksploracyjna zmienność ryzyka selektywnego między podgrupami; bez twierdzenia o równoważności.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Na identycznym zamrożonym modelu porównać wymuszony wybór, próg globalny i selekcję zależną od kalibracji; dane kalibracyjne rozdzielić od testu. Estymand pierwszorzędowy: pole pod krzywą ryzyko–pokrycie decyzji dla kalibrowanego adaptatora vs adaptatora bez selekcji. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.",
-    "unit_of_analysis": "sesja testowa i błędna decyzja adaptacyjna w jej obrębie",
+    "type": "Ten sam zamrożony model; selekcja 80% decyzji według rankingu niepewności vs losowa selekcja przy tym samym pokryciu. Próg wdrożeniowy na walidacji.",
+    "unit_of_analysis": "osoba; sesje i decyzje zagnieżdżone",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Krzywa ryzyko–pokrycie selektywnej abstencji adaptatora XR",
+      "name": "Różnica ryzyka przy docelowym pokryciu 80%",
       "unit": null,
-      "definition": "Krzywa ryzyko–pokrycie selektywnej abstencji adaptatora XR"
+      "definition": "Różnica ryzyka błędu na k=floor(0,8*n) decyzjach wybranych rankingiem i oczekiwanego ryzyka losowej selekcji tych samych k decyzji; każda kwalifikująca się decyzja ma równą wagę."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "pole pod krzywą ryzyko–pokrycie decyzji dla kalibrowanego adaptatora vs adaptatora bez selekcji. Jednostka: sesja testowa i błędna decyzja adaptacyjna w jej obrębie. Przedziały krzywej ryzyko–pokrycie bootstrapem po sesjach; konfrontacja na stałym minimalnym pokryciu. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.",
-      "Ocena selective-risk i coverage na rozłącznych scenariuszach testowych i uczestnikach; raportować także liczbę decyzji wstrzymanych. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Na niezależnym zbiorze testowym z co najmniej dwiema kwalifikującymi się decyzjami (n >= 2) wybierać k = floor(0,8*n) decyzji o najmniejszej niepewności; faktyczne pokrycie k/n może być niższe niż 0,8. Każda kwalifikująca się decyzja ma jednakową wagę, więc osoby z większą liczbą decyzji wnoszą większą wagę; jest to estymand decyzjowy, nie średnia ryzyk po osobach. Ryzyko selekcji to liczba błędów wśród k wybranych podzielona przez k. Oczekiwane ryzyko losowej selekcji bez zwracania wynosi liczba błędów wśród n podzielona przez n. Kontrast to pierwsze ryzyko minus drugie; ujemna wartość oznacza przewagę. Remisy rozstrzygać deterministycznie identyfikatorem niezależnym od etykiety, unikalnym w obrębie testu. Bootstrap losuje osoby ze zwracaniem i zachowuje wszystkie ich decyzje; powtórzona osoba otrzymuje numer kopii, a klucz remisu składa się z identyfikatora oryginalnej decyzji i numeru kopii. W każdej replice ponownie obliczyć n, k, selekcję i kontrast; raportować odrębnie faktyczne pokrycie progu zamrożonego na walidacji. Koszty abstencji i interwencji wymagają dodatkowych założeń i nie stanowią głównego wyniku.",
+      "Ściśle rosnąca kalibracja nie zmienia rankingu ani AURC; Brier i wykres kalibracji pomocniczo. H1 jedyny planowany kontrast potwierdzający; H2/H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia."
     ],
-    "validation": "Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Przedziały krzywej ryzyko–pokrycie bootstrapem po sesjach; konfrontacja na stałym minimalnym pokryciu. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia."
+    "validation": "Podział po osobach; brak doboru na etykietach testowych; faktyczne pokrycie zamrożonego progu wdrożeniowego raportować odrębnie."
   },
   "evidence": {
     "empirical_results": "not_available",

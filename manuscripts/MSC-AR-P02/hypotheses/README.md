@@ -2,21 +2,19 @@
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
-## H1 (robocza)
+## H1 (projekt potwierdzający)
 
-Model aktualizowany na danych danego użytkownika osiąga lepszą jakość na jego przyszłych sesjach niż model globalny, przy kontrolowanym koszcie aktualizacji.
+Model z indywidualnym przesunięciem interceptu na wcześniejszej sesji osiąga większy macro-F1 na późniejszej sesji niż model globalny.
 
-## H2 (robocza)
+## Estymand i analiza
 
-Dobrze skalibrowane mikrointerwencje AR ograniczają błędy proceduralne względem wariantu bez interwencji, bez nadmiernego wzrostu liczby fałszywych alertów.
+Globalna regresja logistyczna, rozłączność osób w ocenie zewnętrznej, bootstrap osób, samoopis frustracji 0–100; próg etykiety ustalić przed testem. SESOI 0,05.
 
-## Pytanie główne i pomiar
+## Wyniki dodatkowe i granice zakresu
 
-Czy personalizacja i uczenie ciągłe poprawiają rozpoznawanie deklarowanej frustracji oraz skuteczność wspierających mikrointerwencji AR?
+Kalibracja, częstość klas, braki i abstencja. Interwencje odłożone. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Planowany główny punkt końcowy: Jakość predykcji względem niezależnych samoopisowych etykiet frustracji na przyszłych sesjach (metryka pierwotna do wskazania).
-
-Dodatkowe punkty końcowe: Fałszywe alerty na godzinę, błąd wykonania, czas ukończenia, kalibracja modelu, zapominanie katastroficzne i akceptowalność wsparcia.
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
 
 ## Warunki zamrożenia hipotez
 

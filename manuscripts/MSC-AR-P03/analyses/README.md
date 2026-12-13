@@ -4,17 +4,15 @@
 
 ## Pytanie i efekt
 
-Jak kontrolowane błędy okluzji i asynchronii wpływają na komfort, jakość doświadczenia i wydajność użytkowników podczas długich sesji HMD AR?
+Czy jeden kontrolowany poziom opóźnienia względem renderowania referencyjnego zwiększa dyskomfort okulomotoryczny?
 
-Kandydat na punkt końcowy główny: Zmiana standaryzowanej skali subiektywnego zmęczenia od wartości początkowej (konkretny instrument do uzasadnienia).
-
-Pozostałe miary: Częstość mrugania, stabilność fiksacji, błędy zadaniowe, opóźnienie end-to-end, ocena QoE.
+**Główny estymand projektowy:** Sparowana różnica zmian podskali okulomotorycznej SSQ (Kennedy i in., 1993) przed i po ekspozycji.
 
 ## Podejście statystyczne
 
-Model mieszany z czynnikami okluzji, asynchronii, czasu i ich interakcji; do oceny prognostycznej walidacja rozdzielająca uczestników.
+Średnia różnic zmian i 95% CI bootstrap po osobach, pomiar przy przerwaniu za zgodą; osobno przerwania i brakujące wyniki, wrażliwość na braki zależne od dyskomfortu. Rejestrować rzeczywistą latencję i jitter. Okluzja stała, pełny schemat czynnikowy odłożony.
 
-Kontrasty, poziom istotności, korekta wielokrotnych porównań, reguły braków danych i miary niepewności wymagają wcześniejszego ustalenia. Zweryfikować założenia modelu oraz skuteczną liczebność niezależnych jednostek. Nie traktować wielu klatek tej samej sesji jako niezależnych uczestników.
+Jeden kontrast potwierdzający, dwustronne alfa 0,05, przedział ufności 95%; pozostałe kontrasty eksploracyjne (Holm w razie formalnego testowania rodziny hipotez). Planistyczne założenia liczebności oraz osobny pilotaż zgodnie z [planem wspólnym](../../mvp_plan.md). Ostateczne kryteria jakości, braków i liczebność zamrozić przed testem końcowym. Protokół kanoniczny dla warunków: [protokół](../protocol/README.md).
 
 ## Kontrole i odporność
 

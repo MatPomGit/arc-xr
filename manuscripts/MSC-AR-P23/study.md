@@ -6,9 +6,9 @@
 
 **Przedmiot:** Adaptacja poziomu wyzwania XR a dynamika subiektywnego doświadczenia flow.
 
-- **Proponowany wynik główny:** Wynik flow mierzony poprawnie dobranym narzędziem w czasie i po zadaniu
+- **Proponowany wynik główny:** Różnica średniego wyniku Flow Short Scale, obliczanego zgodnie z kluczem po weryfikacji wersji językowej i praw użycia..
 - **Odrębność i ograniczenia:** Konstrukt flow, nie skuteczność wykonania; drugi artykuł tylko przy osobnej hipotezie i niezależnej analizie.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, adaptacja trudności vs stała trudność, identyczne zadanie i czas; pomiar flow po bloku. Sparowana różnica per osoba i bootstrap osób; SESOI planistyczny d_z=0,4. Dynamika przebiegu, poprawność i czas pomocniczo. Nie utożsamiać flow z transferem P08 ani retencją P10. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P08`.
 
 ## Stanowisko badawcze

@@ -6,9 +6,9 @@
 
 **Przedmiot:** Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych.
 
-- **Proponowany wynik główny:** Odsetek wykrytych błędów kolejności działań i błędnych alarmów
+- **Proponowany wynik główny:** Różnica czułości wykrycia pominięć przy budżecie 0,1 fałszywego alarmu/procedurę, niezależne procedury/osoby źródłowe.
 - **Odrębność i ograniczenia:** Weryfikacja etapów procedury, nie grounding obiektów P04 ani faza podania wskazówki MSC-AR-P25.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [reguła liczebności](../mvp_plan.md). Projekt prospektywny; warunki zamrożenia i weryfikacji pozostają otwarte.
 - **Powiązane MSC:** `MSC-AR-P28`.
 
 ## Stanowisko badawcze

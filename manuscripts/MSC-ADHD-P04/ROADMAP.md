@@ -20,3 +20,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Zachować równoważne zadania embodied/non-AR/AR, oddzielne miary transferu, kontrolę zakłóceń i akceptację urządzeń. Badanie empiryczne wymaga osobnej zgody.
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Lokalny companion źródła zewnętrznego: nie zmieniać kanonicznego protokołu bez weryfikacji właściciela i źródła. Zachować trzy warunki S/E/A (kontrasty E−S i A−E rozdzielają ucieleśnienie i AR) oraz odrębny randomizowany transfer. Dla dokładnie równych sześciu sekwencji przy wymaganiu wielokrotności 20 używać wielokrotności 60; pilotaż 20 może być rozłożony 3–4 osoby na sekwencję i nie służy testowaniu hipotez. Ostateczne N z wariancji właściwego kontrastu, nie z liczby obserwacji. Statusy bez zmian; najpierw ustalić kanoniczne źródło (#33).
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

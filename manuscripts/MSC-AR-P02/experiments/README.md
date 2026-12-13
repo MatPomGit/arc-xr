@@ -4,14 +4,14 @@
 
 ## Projekt wykonywalnych etapów
 
-1. Ustalić definicje operacyjne frustracji i dekoncentracji oraz harmonogram samoopisów.
-2. Zbudować oddzielne protokoły walidacji personalizacji i uczenia ciągłego.
-3. Zmierzyć zapominanie oraz zdolność wycofania nietrafionej adaptacji.
-4. Opracować zasady minimalizacji danych i wyłączenia mikrointerwencji.
+1. Zdefiniować samoopis frustracji i niezależnie dekoncentracji.
+2. Przygotować dwie sesje ekranowe i globalny model regresji logistycznej.
+3. Kalibrować tylko intercept na wcześniejszej sesji; późniejsza sesja pozostaje testowa.
+4. Po zgodach przeprowadzić pilotaż 20 osób; sprawdzić etykiety, braki i częstości klas.
 
 ## Proponowana konfiguracja
 
-Badanie wielosesyjne: bazowy model globalny, model spersonalizowany, model aktualizowany ciągle; w osobnym etapie porównanie interwencji z warunkiem kontrolnym.
+Porównanie pasywnej predykcji, nie interwencja; podział zewnętrzny po osobach. Uczenie ciągłe odłożone.
 
 Jednostki rejestrowane: uczestnik/scena, sesja, warunek, próba, znacznik czasu, wersja konfiguracji, status jakości pomiaru. Nazwy narzędzi, wersje urządzeń i konkretne parametry nie zostały jeszcze ustalone.
 

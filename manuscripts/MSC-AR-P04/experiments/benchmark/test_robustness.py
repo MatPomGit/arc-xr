@@ -76,6 +76,31 @@ class RobustnessTest(unittest.TestCase):
             self.assertTrue(all(c.kwargs["split"]=="development" for c in run.call_args_list))
         with self.assertRaises(ValueError): execute("unused","mock",1)
 
+    def test_family_interval(self):
+        effect,lo,hi=interval([1,1,-1],families=["f","f","g"],replicates=1000)
+        self.assertAlmostEqual(effect,1/3)
+        self.assertEqual((lo,hi),(-1,1))
+        with self.assertRaises(ValueError):
+            interval([1,0],families=["f","f"])
+        with self.assertRaises(ValueError):
+            interval([1,0],families=["f"])
+
+    def test_inconsistent_family_mapping_across_cells(self):
+        with tempfile.TemporaryDirectory() as d:
+            matrix=fixture(Path(d)); path=matrix/cell(5,25)
+            manifest_path=path/"manifest.json"
+            m=json.loads(manifest_path.read_text())
+            m["scenes"][0]["family"]="changed-family"
+            raw=json.dumps(m).encode()
+            manifest_path.write_bytes(raw)
+            log=path/"pilot.jsonl"
+            lines=[json.loads(line) for line in log.read_text().splitlines()]
+            for record in lines:
+                record["manifest_sha256"]=sha(raw)
+            log.write_text("\n".join(map(json.dumps,lines)))
+            with self.assertRaises(ValueError):
+                analyze(matrix)
+
     def test_interval(self):
         self.assertEqual(interval([1,1]),(1,1,1))
         self.assertEqual(interval([-1,1]),interval([-1,1]))

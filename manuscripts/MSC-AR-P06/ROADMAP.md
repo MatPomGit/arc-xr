@@ -21,3 +21,7 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Uzgodnić minimalny kontrast kursor przestrzenny vs prosty awatar; identyczne komunikaty i opóźnienie. Kandydat: czas poprawnego ustanowienia wspólnego obiektu, bez pełnego agenta konwersacyjnego. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+## Decyzja projektowa T02 (2026-12-13)
+
+Dwa warunki AB/BA: kursor i prosty awatar o tej samej informacji, chwili prezentacji, skali celu i limicie czasu. Zegar od faktycznej prezentacji do pierwszego poprawnego wyboru; niepowodzenie do limitu traktowane jako cenzurowane. Mediana czasu i 95% CI po uczestnikach; gdy mediana nieidentyfikowalna, jawnie raportować brak estymacji, ograniczony średni czas do zdarzenia jako analiza pomocnicza. Pilotaż 20, próg praktyczny 10% czasu referencyjnego (założenie projektowe). Przed T02 zakończyć T01; bez okulometrii HMD. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.

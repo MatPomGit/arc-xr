@@ -68,12 +68,12 @@ def generate(root, seed=42, n=30):
         geo.write_text(json.dumps(geometry,sort_keys=True),encoding="utf-8")
         prompts=[("near","Which object is nearest to the camera?",min(objects,key=lambda o:o["depth_m"])),
                  ("high","Which object has the greatest physical height?",max(objects,key=lambda o:o["height_m"]))]
-        scenes.append({"scene":sid,"split":"development" if i<n//3 else "test","rgb":rgb.name,"geometry":geo.name,
+        scenes.append({"scene":sid,"family":sid,"split":"development" if i<n//3 else "test","rgb":rgb.name,"geometry":geo.name,
                        "rgb_sha256":hashlib.sha256(rgb.read_bytes()).hexdigest(),
                        "geometry_sha256":hashlib.sha256(geo.read_bytes()).hexdigest(),
                        "prompts":[{"id":k,"text":p} for k,p,_ in prompts]})
         truth.extend({"scene":sid,"prompt":k,"target":o["id"]} for k,_,o in prompts)
-    (root/"manifest.json").write_text(json.dumps({"version":"0.2.0","fixture":"perspective_cuboids","seed":seed,"scenes":scenes},indent=2),encoding="utf-8")
+    (root/"manifest.json").write_text(json.dumps({"version":"0.4.0","fixture":"perspective_cuboids","seed":seed,"scenes":scenes},indent=2),encoding="utf-8")
     (root/"ground_truth.json").write_text(json.dumps(truth,indent=2),encoding="utf-8")
 
 if __name__=="__main__":

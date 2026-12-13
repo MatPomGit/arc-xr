@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P03 — Okluzja i asynchronia renderowania AR a zmęczenie
+# ROADMAP — MSC-AR-P03 — Opóźnienie renderowania AR a dyskomfort okulomotoryczny
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MVP](../mvp_plan.md); wariant rozszerzony wymaga odrębnej decyzji.
@@ -7,7 +7,7 @@ Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MV
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P03, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz źródeł i decyzja GO dla T02 poniżej (2026-12-10); kwalifikacja sprzętu pozostaje NOT_VERIFIED |
-| T02 | Porównać renderowanie referencyjne z jednym kontrolowanym poziomem opóźnienia; główny wynik: zmiana wcześniej wybranej skali dyskomfortu wzrokowego. Pełny układ okluzja × opóźnienie pozostaje rozszerzeniem. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać renderowanie referencyjne z jednym kontrolowanym poziomem opóźnienia; główny wynik: zmiana podskali okulomotorycznej SSQ. Pełny układ okluzja × opóźnienie pozostaje rozszerzeniem. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Zbudować scenę Unity z kontrolowanym opóźnieniem; zmierzyć rzeczywistą latencję, ustalić limit ekspozycji i reguły przerwania. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Technicznie zweryfikować latencję, potem po zgodach ocenić wykonalność dwóch warunków; pilotaż nie jest testem potwierdzającym. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
@@ -41,3 +41,7 @@ Podstawa: main `0fafb5785c4743f080087efb878946dcad1b5887`, aktualne AGENTS.md, s
 **Wykonalność warunkowa:** ST-03 NOT_VERIFIED, app-xr według study.md PLANNED_NOT_CREATED. Minimalna metoda nie wymaga okulometrii ani płatnego API. T03 musi potwierdzić dostęp do urządzenia, możliwość niezależnej manipulacji warstwą wirtualną, optyczny pomiar rzeczywistej latencji i powtarzalność. Znaczniki Unity same nie są pomiarem motion-to-photon; przy VST trzeba odróżnić camera-to-display, motion-to-photon i różnicę czasową warstw. Bez rozdzielenia efektów wnioski ograniczyć do manipulacji aplikacyjnej albo NO-GO dla eksperymentu w T04. Nie dobierać dawki opóźnienia ani czasu ekspozycji z cudzych prac bez oceny ryzyka. Rozbieżność: starszy protokół opisuje układ czynnikowy i zmęczenie ogólne, natomiast aktualny MVP i main.tex wskazują dwa warunki i dyskomfort wzrokowy; T02 ma przygotować spójny projekt do akceptacji, bez cichej zmiany protokołu.
 
 Walidacja T01: odczyt źródeł i porównanie dokumentów PASS (przegląd własny, dokumentacyjny); fizyczna kwalifikacja NOT_VERIFIED, pomiary uczestników NOT_RUN, zgody NOT_VERIFIED. Nie zmieniono statusu PLANNED ani hipotez. Ryzyko R1 dokumentacyjne, rollback przez odwrócenie zmiany tego pliku. Testy repozytorium i CI wymagają odrębnego dowodu.
+
+## Decyzja projektowa T02 (2026-12-13)
+
+Dwa warunki AB/BA, okluzja stała; poziom opóźnienia ustalony wyłącznie po pomiarze technicznym i ocenie bezpieczeństwa. Wynik główny: zmiana podskali okulomotorycznej SSQ (Kennedy i in., 1993, https://doi.org/10.1207/s15327108ijap0303_3) od przed do po ekspozycji; pomiar również przy wcześniejszym przerwaniu, jeśli uczestnik wyrazi zgodę. Sparowany kontrast zmian i 95% CI; analiza braków zależnych od dyskomfortu. Pilotaż n=20 wyłącznie po zgodach; progi ekspozycji do kwalifikacji, bez automatycznego zwiększania opóźnienia. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.

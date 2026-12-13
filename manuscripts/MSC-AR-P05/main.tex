@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 13 grudnia 2026}
 
 \begin{document}
 
@@ -55,7 +55,7 @@ Weryfikacja pominięcia kroku procedury na podstawie dowodów wizualnych; niezal
 Weryfikacja pominięcia kroku procedury na podstawie dowodów wizualnych; niezależnym mechanizmem jest pamięć kolejności stanów, a nie generowanie instrukcji przez agenta. Jednostka wnioskowania: cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
 
 \subsection{B. Eksperyment porównawczy}
-Niezależnie oznaczyć poprawne, niepełne i przestawione procedury; ten sam detektor obiektów jest wejściem obu metod. Estymand pierwszorzędowy: czułość wykrycia pominiętych kroków przy ustalonej liczbie fałszywych alarmów na kompletną procedurę. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+Niezależnie oznaczyć poprawne, niepełne i przestawione procedury; ten sam detektor obiektów jest wejściem obu metod. Estymand pierwszorzędowy: różnica czułości wykrycia pominiętych kroków przy budżecie projektowym 0,1 fałszywego alarmu na procedurę. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
 
 \subsection{C. Kontrole i analiza odporności}
 Dopasować próg fałszywych alarmów do całych procedur, zabezpieczyć etykiety przed przeciekiem z przyszłych klatek. Zasłonięte dłonie i obiekty, nagrania z przerwami, trudniejsze kroki, fałszywe ukończenia. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
@@ -64,7 +64,9 @@ Dopasować próg fałszywych alarmów do całych procedur, zabezpieczyć etykiet
 Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
 
 \section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: czułość wykrycia pominiętych kroków przy ustalonej liczbie fałszywych alarmów na kompletną procedurę. Jednostką powtarzalności jest cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+Główny estymand: różnica czułości wykrycia pominiętych kroków przy budżecie projektowym 0,1 fałszywego alarmu na procedurę. Jednostką powtarzalności jest cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+
+Dopasowanie zdarzeń jeden do jednego; raportować przekroczenie budżetu alarmów na teście bez dostrajania. Planistyczny próg 5 p.p.; N procedur z precyzji, bez traktowania kadr jako niezależnych jednostek. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}

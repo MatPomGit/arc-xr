@@ -6,9 +6,9 @@
 
 **Przedmiot:** Wyprzedzające wykrywanie ryzyka błędu manipulacji z kinematyki dłoni i VLM.
 
-- **Proponowany wynik główny:** Czułość wykrycia niewłaściwego chwytu przed kontaktem przy ustalonym limicie fałszywych alarmów i czasie wyprzedzenia
+- **Proponowany wynik główny:** Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem..
 - **Odrębność i ograniczenia:** Predykcja ryzyka przed wykonaniem czynności, nie przestrzenne przypisanie VLM MSC-AR-P04 lub detekcja pominiętych kroków MSC-AR-P05.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Pasywna predykcja: kinematyka dłoni vs te same dane z VLM, niezależne etykiety kontaktu i błędnego chwytu. Alert musi dotrzeć przed kontaktem z uwzględnieniem opóźnień end-to-end. Podział po osobach, jeden alert na chwyt, bootstrap osób z sesjami zagnieżdżonymi. Próg na walidacji, raport rzeczywistego budżetu i opóźnień. Dane współdzielone wyłącznie z rozłącznym testem. Brak wnioskowania o redukcji błędów użytkownika. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P04`, `MSC-AR-P05`.
 
 ## Stanowisko badawcze

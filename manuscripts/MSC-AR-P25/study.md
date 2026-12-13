@@ -6,9 +6,9 @@
 
 **Przedmiot:** Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej.
 
-- **Proponowany wynik główny:** Odsetek błędów zadań i koszt zbędnych interwencji u użytkownika
+- **Proponowany wynik główny:** Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła..
 - **Odrębność i ograniczenia:** Weryfikacja skutku polityki odmowy w badaniu użytkowników; osobne pytanie wobec kalibracji predykatora XR-IDEA-11.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, abstencja zależna od niepewności vs stała reguła reaktywna, identyczna liczba okazji do pomocy; kontrola statyczna jedynie opisowa, poza głównym kontrastem. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P17`, `MSC-AR-P01`.
 
 ## Stanowisko badawcze

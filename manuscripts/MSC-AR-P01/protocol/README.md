@@ -4,25 +4,23 @@
 
 ## Cel
 
-Czy multimodalna estymacja obciążenia poznawczego poprawia adaptację interfejsu AR względem interfejsu statycznego i adaptacji opartej na jednej modalności?
+Czy jawna adaptacja zagęszczania informacji według fazy zadania zmniejsza odsetek błędnych lub nieukończonych prób względem statycznego HUD?
 
 ## Uczestnicy / jednostki obserwacji
 
 Dorośli użytkownicy wykonywający standaryzowane zadania wymagające selekcji informacji w AR; kryteria i liczebność do uzasadnienia analizą mocy.
 
-Dokładne kryteria włączenia, wyłączenia, liczebność i analizę mocy należy określić przed rekrutacją.
+Dorośli uczestnicy zdolni do świadomej zgody i realizacji zadania; dodatkowe kryteria bezpieczeństwa i kwalifikacja aparatury przed rekrutacją. Wszyscy mogą przerwać udział bez konsekwencji.
 
 ## Schemat i warunki
 
-Kontrolowane badanie z powtarzanymi pomiarami: HUD statyczny, adaptacja jednomodalna, adaptacja multimodalna; kolejność warunków zrównoważona. Oddzielna walidacja algorytmu i ocena wpływu interwencji na zachowanie.
-
-Manipulacja / porównania: Typ interfejsu, trudność zadania i gęstość informacji; rzeczywiste manipulacje należy skalibrować przed badaniem.
+Statyczny HUD vs jawna adaptacja zagęszczania informacji według bieżącej fazy zadania; AB/BA w obrębie uczestnika, losowanie zrównoważone, identyczne wymagane wskazówki i czas. Fuzja multimodalna i izolacja mechanizmu timing vs gęstość pozostają rozszerzeniem.
 
 ## Pomiar
 
-- **Kandydat na punkt końcowy główny:** odsetek błędnych prób zadaniowych. Definicja błędu, mianownik i postępowanie z próbami nieukończonymi wymagają zatwierdzenia; czas poprawnego wykonania pozostaje proponowanym wynikiem dodatkowym.
-- **Punkty końcowe dodatkowe:** NASA-TLX, dokładność estymacji obciążenia na zewnętrznych etykietach, opóźnienie adaptacji, FPS, zużycie energii, wskaźniki okoruchowe.
-- **Kontrola zakłóceń:** Oświetlenie i luminancja (pupilometria), kalibracja eye trackera, akomodacja, okulary, zmęczenie, efekt uczenia; mikroekspresje nie stanowią zweryfikowanej samodzielnej miary obciążenia.
+Odsetek rozpoczętych prób zakończonych błędem lub nieukończonych do ustalonego limitu; awaria przed ekspozycją odrębna. Estymand: adaptacja minus statyczny HUD, średnia sparowanych różnic per uczestnik, 95% CI bootstrap po osobach. Planistyczny SESOI 5 p.p., oddzielny pilotaż 20 osób po zgodach. W razie braków po ekspozycji analiza skrajnych scenariuszy.
+
+Nie wymaga okulometrii HMD; NASA-TLX dodatkowo po sprawdzeniu wersji i warunków użycia.
 
 ## Przebieg i jakość danych
 
@@ -32,7 +30,7 @@ Zarejestrować czas próby, identyfikator sesji, parametry urządzenia, synchron
 
 Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z ludźmi. Minimalizować zbieranie danych biometrycznych; rozdzielić identyfikatory od zapisów pomiarowych. Zapewnić możliwość przerwania sesji AR w razie dyskomfortu i kontrolę nad działaniami asystenta.
 
-## Proponowane decyzje metodologiczne M2 (niezatwierdzone)
+## Historyczne propozycje M2 (wariant rozszerzony, nie dotyczy minimalnego kontrastu powyżej)
 
 Na podstawie przeglądu M1 proponuje się poniższe definicje. Nie stanowią zamrożonego protokołu, prerejestracji ani uprawnienia do rozpoczęcia pomiarów.
 
@@ -48,9 +46,9 @@ Na podstawie przeglądu M1 proponuje się poniższe definicje. Nie stanowią zam
 
 | Decyzja | Stan |
 | --- | --- |
-| Ostateczny punkt końcowy | DO USTALENIA |
-| Liczebność i analiza mocy | DO USTALENIA |
+| Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
+| Liczebność i analiza mocy | Planistyczna reguła w [mvp_plan.md](../../mvp_plan.md); finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
-| Zamrożony plan analiz | DO USTALENIA |
+| Zamrożony plan analiz | [Projekt analizy](../analyses/README.md); zamrożenie oczekujące |
 | Ewentualny identyfikator prerejestracji | BRAK |

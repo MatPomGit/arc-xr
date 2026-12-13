@@ -6,9 +6,9 @@
 
 **Przedmiot:** Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG.
 
-- **Proponowany wynik główny:** Błąd przewidywania subiektywnej pewności 1–5 i kalibracja rozkładu ocen przy walidacji na niezależnych uczestnikach
+- **Proponowany wynik główny:** Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej..
 - **Odrębność i ograniczenia:** Metodologiczny wynik dotyczący pewności decyzji, nie przeciążenia w MSC-AR-P01 ani proxy wymagań zadania w MSC-AFFECT-P05.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge. Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AFFECT-P05`.
 
 ## Stanowisko badawcze

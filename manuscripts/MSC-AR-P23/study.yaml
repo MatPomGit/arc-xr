@@ -1,5 +1,4 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P23",
@@ -8,7 +7,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Przy wyrównanej ekspozycji adaptacja trudności zmienia średni wynik flow względem stałego poziomu wyzwania.",
+      "statement": "Adaptacja trudności zmienia zadaniowy stan flow względem stałej trudności przy wyrównanej ekspozycji.",
       "status": "proposed"
     },
     {
@@ -23,25 +22,25 @@
     }
   ],
   "design": {
-    "type": "Randomizować warunki trudności i równoważyć zadania; zebrać flow po całych blokach zamiast zakłócać immersję ciągłym sondowaniem. Wynik pierwszorzędowy: różnica wyniku wcześniej określonej skali flow: adaptowana vs stała trudność przy wyrównanym czasie. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
-    "unit_of_analysis": "uczestnik × sesja z oceną flow po zadaniu",
+    "type": "AB/BA, adaptacja trudności vs stała trudność, identyczne zadanie i czas; pomiar flow po bloku.",
+    "unit_of_analysis": "osoba; bloki zagnieżdżone",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Zwalidowana miara flow przy adaptowanej vs stałej trudności, nie transfer",
+      "name": "Różnica średniego wyniku Flow Short Scale, obliczanego zgodnie z kluczem po weryfikacji wersji językowej i praw użycia.",
       "unit": null,
-      "definition": "Zwalidowana miara flow przy adaptowanej vs stałej trudności, nie transfer"
+      "definition": "Różnica średniego wyniku Flow Short Scale, obliczanego zgodnie z kluczem po weryfikacji wersji językowej i praw użycia."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "różnica wyniku wcześniej określonej skali flow: adaptowana vs stała trudność przy wyrównanym czasie. Jednostka: uczestnik × sesja z oceną flow po zadaniu. Model mieszany wyników zwalidowanej skali i bloku zadania; oddzielna analiza wyników behawioralnych. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
-      "Zestawić zależności nieliniowe między trudnością, biegłością i flow, analizując zmiany w czasie. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Sparowana różnica per osoba i bootstrap osób; SESOI planistyczny d_z=0,4. Dynamika przebiegu, poprawność i czas pomocniczo. Nie utożsamiać flow z transferem P08 ani retencją P10.",
+      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
     ],
-    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Model mieszany wyników zwalidowanej skali i bloku zadania; oddzielna analiza wyników behawioralnych. Raportować wyniki negatywne i rozbieżności z założeniami."
+    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

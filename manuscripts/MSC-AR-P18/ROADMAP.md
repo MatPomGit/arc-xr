@@ -14,3 +14,9 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Projekt dwóch warunków AB/BA: wierne wyjaśnienie vs brak wyjaśnienia, identyczna rekomendacja, czas i zadanie; jawna omylność systemu. Adekwatne zaufanie operacjonalizować jako różnicę prawdopodobieństwa przyjęcia poprawnej i niepoprawnej rekomendacji przy zbalansowanej poprawności; główny efekt to różnica tej miary między warunkami, bootstrap uczestników. Samoopis zaufania i immersja pomocniczo; nie wnioskować o równoważności immersji bez mocy. Pilotaż 20 osób po zgodach, planistyczny SESOI 0,10 dla efektu różnicy różnic.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

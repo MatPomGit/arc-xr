@@ -6,9 +6,9 @@
 
 **Przedmiot:** Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica ECE między warunkami, pięć z góry ustalonych równych przedziałów pewności, ważenie częstościami prób w danym warunku..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, oszacowanie obciążenia ze zweryfikowanego i zamrożonego estymatora vs neutralny HUD; identyczne zadania. Pewność 0--100 przed informacją o poprawności. Bootstrap po osobach, ECE obliczane ponownie w każdej replice; SESOI 0,05. Brier pomocniczo jako trafność probabilistyczna, nie czysta kalibracja. Raport liczności przedziałów i braków; wrażliwość na rozkład pewności. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

@@ -22,16 +22,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 14 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Przedmiotem opracowania jest Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG. Czy ruch dłoni, okulografia i EEG pozwalają prognozować subiektywną pewność decyzji? Zestawione zostaną modele pojedynczych modalności i model łączący EEG, okulografię i kinematykę dłoni, z oceną na niezależnych uczestnikach. Głównym punktem końcowym jest błąd predykcji skali pewności oraz kalibracja prawdopodobieństw ocen. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
-
+Fuzja kinematyki dłoni, spojrzenia i EEG zmniejsza MAE predykcji deklarowanej pewności względem silniejszej pojedynczej modalności. Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge. Wynik główny: Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.. Projekt prospektywny, bez wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -45,20 +43,21 @@ Czy ruch dłoni, okulografia i EEG pozwalają prognozować subiektywną pewnoś�
 \section{Zakres i odrębny wkład naukowy}
 Modelowanie jawnie raportowanej pewności decyzji z kinematyki, spojrzenia i EEG; nie klasyfikacja obciążenia poznawczego P01 ani diagnoza psychologiczna. Predykcja ilościowa samoopisu na osobach spoza treningu, nie odczyt myśli ani ten sam konstrukt co obciążenie.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Fuzja kinetyki dłoni, sygnału spojrzenia i EEG zmniejsza błąd predykcji deklarowanej pewności względem najsilniejszego predyktora jednomodalnego.
+\paragraph{H1.} Fuzja kinematyki dłoni, spojrzenia i EEG zmniejsza MAE predykcji deklarowanej pewności względem silniejszej pojedynczej modalności.
 \paragraph{H2.} Zysk utrzymuje się przy kontroli poprawności decyzji i trudności zadania, nie tylko przez odgadywanie tego czy odpowiedź jest poprawna.
 \paragraph{H3.} Kalibracja wyjściowego rozkładu pewności zachowuje poprawne pokrycie na niewidzianych uczestnikach i sesjach.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Modelowanie jawnie raportowanej pewności decyzji z kinematyki, spojrzenia i EEG; nie klasyfikacja obciążenia poznawczego P01 ani diagnoza psychologiczna. Jednostka wnioskowania: uczestnik × decyzja z odrębnym zgłoszeniem pewności. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
-Na stanowisku ekranowym zsynchronizować sygnał Tobii Eye Tracker 5, kinematykę i EEG; mieć niezależną deklarację pewności oraz stan zadania. Wynik pierwszorzędowy: różnica średniego błędu przewidywania skali pewności między modelem fuzji a najsilniejszym pojedynczym źródłem na niewidzianych osobach. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.
+Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge. Główny estymand: Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.
 \subsection{C. Kontrole i analiza odporności}
 Wykluczyć przeciek etykiet ze zbioru testowego; dokumentować artefakty EEG i braki sygnału, bez twierdzenia o zintegrowanym eye-trackingu Quest 3. Rozdzielać poprawność decyzji od jej subiektywnej pewności oraz przejść przez odrębny przegląd zgód biometrycznych. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
-Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Bootstrap uczestnikowy MAE/RMSE w skali pewności i błąd kalibracji przewidywanych przedziałów. Raportować wyniki negatywne i rozbieżności z założeniami.
+Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 \section{Estymand, analiza statystyczna i decyzje}
-różnica średniego błędu przewidywania skali pewności między modelem fuzji a najsilniejszym pojedynczym źródłem na niewidzianych osobach. Jednostka: uczestnik × decyzja z odrębnym zgłoszeniem pewności. Bootstrap uczestnikowy MAE/RMSE w skali pewności i błąd kalibracji przewidywanych przedziałów. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.
+Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej. Jednostka niezależna: osoba; decyzje zagnieżdżone. Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item EEG/VR time alignment and experimental validity must be explicitly documented before any multimodal inference claim. \cite{xrprior1}.
@@ -68,16 +67,13 @@ Predykcja ilościowa samoopisu na osobach spoza treningu, nie odczyt myśli ani 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
-
-Zestawione zostaną modele pojedynczych modalności i model łączący EEG, okulografię i kinematykę dłoni, z oceną na niezależnych uczestnikach. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-
-Błąd predykcji skali pewności oraz kalibracja prawdopodobieństw ocen. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.. Zachować jawne mianowniki, czasy i reguły braków.
 
 \section{Plan analizy}
-
-Walidacja rozdzielona według uczestników, analiza braków modalności i jakości sygnałów. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Wyniki}
 

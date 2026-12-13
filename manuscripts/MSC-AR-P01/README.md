@@ -1,28 +1,22 @@
-# P01 — Multimodalna ocena obciążenia poznawczego i adaptacja interfejsu AR
+# P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
 
-**Proponowany tytuł angielski:** *Multimodal Cognitive-Load Estimation for Adaptive Information Density in Augmented Reality*
+**Proponowany tytuł angielski:** *Adaptive HUD Information Density and Task Errors in Augmented Reality*
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
 ## Cel i wkład
 
-Okulometria (średnica źrenicy, fiksacje, sakkady), opcjonalnie sygnały mimiczne i lekkie modele Edge AI do sterowania zagęszczeniem HUD oraz poziomem szczegółowości obiektów 3D.
+Przyczynowy efekt jawnej reguły zagęszczania HUD na poprawność zadania. Fuzja biometryczna i estymacja obciążenia pozostają odłożonym rozszerzeniem.
 
 ## Pytanie badawcze
 
-Czy multimodalna estymacja obciążenia poznawczego poprawia adaptację interfejsu AR względem interfejsu statycznego i adaptacji opartej na jednej modalności?
-
-## Wariant minimalny (19.11.2026)
-
-Pilotaż: statyczny HUD kontra HUD sterowany prostą regułą zachowania. Wynik: odsetek błędnych prób. To nie test hipotez multimodalnych H1/H2, które wymagają osobnego badania. Standardowy Quest 3 nie śledzi wzroku; Tobii Eye Tracker 5 mierzy przy monitorze, a nie w Quest 3.
-
-Jest to propozycja pilotażu, a nie zatwierdzona zmiana protokołu, prerejestracja czy wynik badania. [Plan minimalny](../mvp_plan.md).
+Czy prosta adaptacja zagęszczenia informacji HUD w AR ogranicza błędy względem stałego interfejsu?
 
 ## Projekt metodologiczny
 
-Kontrolowane badanie z powtarzanymi pomiarami: HUD statyczny, adaptacja jednomodalna, adaptacja multimodalna; kolejność warunków zrównoważona. Oddzielna walidacja algorytmu i ocena wpływu interwencji na zachowanie.
+AB/BA: statyczny HUD vs jawna reguła zagęszczania według fazy zadania, przy tej samej wymaganej treści i czasie. Wynik główny: odsetek rozpoczętych prób błędnych lub nieukończonych do limitu per osoba; sparowana różnica i bootstrap osób. Pilotaż 20 osób po zgodach, odrębny od próby głównej.
 
-Główna grupa badana: Dorośli użytkownicy wykonywający standaryzowane zadania wymagające selekcji informacji w AR; kryteria i liczebność do uzasadnienia analizą mocy.
+Projekt prospektywny, bez zamrożenia protokołu i bez zgody na rekrutację. [Plan minimalny](../mvp_plan.md).
 
 ## Struktura
 

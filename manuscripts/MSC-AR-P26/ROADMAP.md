@@ -10,7 +10,13 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T03 | Zsynchronizować trajektorie dłoni i zdarzenia wyświetlenia instrukcji. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić błąd fazy i opóźnienie w replay; potwierdzić równoważność procedur. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Oszacować kontrast momentu wskazówki z uwzględnieniem błędu synchronizacji. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować kontrast według przydziału; błędy synchronizacji opisać osobno, bez warunkowania głównego efektu na rzeczywistym momencie instrukcji. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+AB/BA, te same instrukcje i zadania, zmienia się wyłącznie przydzielony czas wyświetlenia (przed ruchem vs podczas). Potwierdzić detekcję początku ruchu i rzeczywisty timestamp prezentacji, spójny zegar. Główna analiza według przydziału, także błędnie zsynchronizowane próby, odsetek poprawnych kroków; odsetek uchybień czasowych dodatkowo. SESOI 5 p.p., pilotaż 20.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

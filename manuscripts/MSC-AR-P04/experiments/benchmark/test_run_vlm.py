@@ -3,9 +3,19 @@ import tempfile
 import unittest
 from pathlib import Path
 from scenes import generate
-from run_vlm import run,score,payload
+from run_vlm import run,score,payload,scene_families
 
 class AdapterTest(unittest.TestCase):
+    def test_family_leakage(self):
+        manifest = {'version':'0.4.0','scenes':[
+            {'scene':'a','family':'f','split':'development'},
+            {'scene':'b','family':'f','split':'test'}]}
+        with self.assertRaises(ValueError): scene_families(manifest)
+        manifest['scenes'][1]['family'] = 'g'
+        self.assertEqual(scene_families(manifest), {'a':'f','b':'g'})
+        del manifest['scenes'][1]['family']
+        with self.assertRaises(ValueError): scene_families(manifest)
+
     def test_isolation(self):
         a=payload('m',b'image','question'); b=payload('m',b'image','question',b'{"z":2}')
         self.assertNotIn('Spatial measurements',a['messages'][0]['content'])

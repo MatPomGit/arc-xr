@@ -1,5 +1,4 @@
-# Prospektywna ekstrakcja z main.tex, źródło 48f1d718eac30463cf61ad3afd56449aa72ad184.
-# Null oznacza brak bezpiecznie wyodrębnionej wartości; nie zastępuje źródłowego protokołu.
+# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P27",
@@ -8,7 +7,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Zabezpieczony filtr lub watchdog zmian HUD zmniejsza nadmiarowe błędy przy opóźnionym i brakującym sygnale względem prostego reaktywnego regulatora.",
+      "statement": "Prosty watchdog zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony.",
       "status": "proposed"
     },
     {
@@ -23,25 +22,25 @@
     }
   ],
   "design": {
-    "type": "Zamrozić adaptator i generator sygnału, a następnie wstrzykiwać opóźnienie, brak danych, skoki i dryf do jednakowych odtworzonych sesji. Wynik pierwszorzędowy: różnica dodatkowych błędów zadania względem warunku referencyjnego przy określonym profilu opóźnienia lub utraty sygnału. Zamrozić losowanie warunków, progi, mianownik punktu końcowego i kryteria wyłączeń bez dostępu do oceny końcowej.",
-    "unit_of_analysis": "scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę",
+    "type": "Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem.",
+    "unit_of_analysis": "niezależny scenariusz replay; kroki i warianty zakłóceń zagnieżdżone",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Nadmiarowe błędy HUD przy opóźnieniu i utracie sygnału obciążenia",
+      "name": "Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.",
       "unit": null,
-      "definition": "Nadmiarowe błędy HUD przy opóźnieniu i utracie sygnału obciążenia"
+      "definition": "Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "różnica dodatkowych błędów zadania względem warunku referencyjnego przy określonym profilu opóźnienia lub utraty sygnału. Jednostka: scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę. Model porównań per niezależna scena z kontrastem odporny-regulator minus reaktywny; bootstrap po scenach i profilach zakłócenia. H1 jest planowanym kontrastem głównym; H2 i H3 pozostają pomocnicze do zatwierdzenia hierarchii testów oraz kontroli wielokrotności. Wartości marginesów, mocy, minimalnego efektu istotnego praktycznie i liczebności mają wynikać z pilotażu, a nie z post hoc wyboru wyniku.",
-      "Analiza funkcji degradacji względem parametrów błędu i reguły bramkowania jakości, w porównywalnych scenach. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego."
+      "Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach.",
+      "Pilotaż z ludźmi nie dotyczy replay. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
     ],
-    "validation": "Walidacja musi zachować podział po uczestniku, sesji, scenie lub zadaniu. Model porównań per niezależna scena z kontrastem odporny-regulator minus reaktywny; bootstrap po scenach i profilach zakłócenia. Raportować wyniki negatywne i rozbieżności z założeniami."
+    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
   },
   "evidence": {
     "empirical_results": "not_available",

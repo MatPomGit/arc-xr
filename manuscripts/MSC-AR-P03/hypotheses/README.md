@@ -2,21 +2,19 @@
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
-## H1 (robocza)
+## H1 (projekt potwierdzający)
 
-Większa intensywność zakłóceń geometrycznych lub czasowych wiąże się ze wzrostem subiektywnego zmęczenia w porównaniu z referencyjnym warunkiem renderowania.
+Kontrolowany poziom opóźnienia zwiększa zmianę podskali okulomotorycznej SSQ od przed do po ekspozycji względem renderowania referencyjnego.
 
-## H2 (robocza)
+## Estymand i analiza
 
-Połączenie metryk błędów renderowania i okulometrii pozwala trafniej prognozować deklarowany dyskomfort niż metryki samego renderowania.
+AB/BA, stała okluzja, średnia sparowanych różnic zmian, bootstrap osób. Kwalifikacja bezpieczeństwa przed ekspozycją.
 
-## Pytanie główne i pomiar
+## Wyniki dodatkowe i granice zakresu
 
-Jak kontrolowane błędy okluzji i asynchronii wpływają na komfort, jakość doświadczenia i wydajność użytkowników podczas długich sesji HMD AR?
+Przerwania, jitter, rzeczywiste opóźnienie i braki zależne od dyskomfortu. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Planowany główny punkt końcowy: Zmiana standaryzowanej skali subiektywnego zmęczenia od wartości początkowej (konkretny instrument do uzasadnienia).
-
-Dodatkowe punkty końcowe: Częstość mrugania, stabilność fiksacji, błędy zadaniowe, opóźnienie end-to-end, ocena QoE.
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
 
 ## Warunki zamrożenia hipotez
 

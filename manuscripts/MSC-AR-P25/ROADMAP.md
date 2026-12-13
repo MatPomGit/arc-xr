@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P25, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Ocena T01 poniżej; GO dla przygotowania T02, kwalifikacja ST-03 NOT_VERIFIED |
-| T02 | Porównać abstencję, adaptację statyczną i reaktywną; określić koszt behawioralny i warunki porównywalności. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | Projekt T02 dopuszczalny; zamrożenie wymaga decyzji właściciela |
-| T03 | Zbudować trzy polityki adaptacji z jednolitymi regułami kosztu i logowania. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać abstencję zależną od niepewności ze stałą regułą reaktywną przy identycznej dostępności pomocy; kontrola statyczna jedynie opisowa. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | Projekt T02 dopuszczalny; zamrożenie wymaga decyzji właściciela |
+| T03 | Zbudować dwie polityki głównego kontrastu z identycznymi okazjami do pomocy i wspólnym logowaniem; kontrola statyczna nie jest dodatkowym wymaganym ramieniem. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić równoważność bodźców i scenariusze błędnej abstencji. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Oszacować koszt behawioralny każdej polityki i analizę wrażliwości. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować sparowaną różnicę odsetka błędów na przydzielony krok, bez warunkowania na dostarczonej pomocy. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: przygotować T02 do decyzji właściciela. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
@@ -32,3 +32,9 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Baza main: `0fafb5785c4743f0
 **Wykonalność koncepcyjna:** jeden bezpieczny scenariusz manualny, trzy polityki w obrębie uczestnika, losowana kolejność, identyczny interfejs bazowy, wspólne wejście estymatora, rejestr każdej okazji interwencji i niezależna ocena błędu kroku. W T02 należy rozstrzygnąć dwa uprzednio określone kontrasty z kontrolą wielokrotności zamiast wyboru silniejszego komparatora po obserwacji wyników; rozdzielić odmowę od awarii sygnału, odroczenia i pominięcia potrzebnej pomocy. Wyrównanie budżetu wskazówek wymaga ustalenia przed badaniem; faktyczna liczba interwencji może być mediatorem, więc korekta post hoc grozi obciążeniem estymandu. Zapis jest rekomendacją metodologiczną, nie zmianą zatwierdzonego protokołu.
 
 **Bramki:** ST-03 NOT_VERIFIED; aplikacje i integracje niezweryfikowane; protokół/README.md UNAVAILABLE (404); zgody, pilotaż, pomiary i wyniki NOT_RUN. T01 PASS wyłącznie w zakresie dokumentacyjnego kryterium odbioru. R1: odwracalna aktualizacja roadmapy, bez zmian hipotez, statusu naukowego, kodu lub danych. Testy repozytorium NOT_RUN; hosted CI bez wymaganej autoryzacji pozostaje niewykonane, merge zabroniony do spełnienia bramek. Odwrócenie: wycofanie wyłącznie tej zmiany przez uprawnionego właściciela.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Główny kontrast: abstencja zależna od niepewności vs stała reguła reaktywna, oba warunki z identyczną liczbą okazji i dostępnością pomocy; kontrola statyczna jedynie opisowa. Nie warunkować efektu na faktycznie dostarczonej pomocy (zmienna po randomizacji). Błędy na przydzielony krok, sparowana różnica per osoba, planistyczny SESOI 5 p.p., pilotaż 20 po zgodach. Próg wyznaczyć na niezależnej walidacji.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

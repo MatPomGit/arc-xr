@@ -4,14 +4,14 @@
 
 ## Projekt wykonywalnych etapów
 
-1. Zdefiniować ramy współrzędnych i procedurę kalibracji transformacji.
-2. Przygotować zestaw instrukcji i referencyjne anotacje obiektów 3D.
-3. Zaimplementować trzy warianty porównawcze bez przecieku scen.
-4. Dodać stan abstencji i komunikat o potrzebie doprecyzowania polecenia.
+1. Zdefiniować ramy współrzędnych i niezależną referencję geometrii.
+2. Przygotować identyczne instrukcje i obrazy dla obu wariantów.
+3. Zapisać rodziny scen i rozłączność development/test.
+4. Uruchomić istniejący benchmark po kwalifikacji zasobów; awarie wykonania nie mogą być po cichu pomijane.
 
 ## Proponowana konfiguracja
 
-Benchmark scen z kontrolowaną geometrią i zestawem niejednoznacznych instrukcji; bazowe VLM 2D, VLM + głębia oraz model z mechanizmem abstencji.
+Offline, identyczny VLM RGB vs RGB+geometria; odmowa i błędny format jako niepoprawne; bootstrap rodzin. Bez rekrutacji. Kotwiczenie i polityka abstencji jako rozszerzenia.
 
 Jednostki rejestrowane: uczestnik/scena, sesja, warunek, próba, znacznik czasu, wersja konfiguracji, status jakości pomiaru. Nazwy narzędzi, wersje urządzeń i konkretne parametry nie zostały jeszcze ustalone.
 
@@ -23,4 +23,4 @@ Nie umieszczać w repozytorium surowych nagrań uczestników. Etapy z ludźmi re
 
 ## Implementacja techniczna v0.2.0
 
-[Benchmark Python i instrukcja odtworzenia](benchmark/README.md) zawierają generator scen, adapter Ollama i ewaluator parowany. Wariant techniczny realizuje minimalne porównanie RGB vs RGB+geometria; rozszerzony wariant trójwarunkowy powyżej nie jest częścią tego prototypu. Prototyp nie zamraża protokołu badania. Scientific owner: Mateusz Pomianek (MatPomGit).
+[Benchmark Python i instrukcja odtworzenia](benchmark/README.md) zawierają generator scen, adapter Ollama i ewaluator parowany. Wariant techniczny realizuje minimalne porównanie RGB vs RGB+geometria; wariant trójwarunkowy pozostaje odłożonym rozszerzeniem. Prototyp nie zamraża protokołu badania. Scientific owner: Mateusz Pomianek (MatPomGit).

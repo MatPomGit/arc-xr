@@ -1,6 +1,6 @@
 {
   "id": "MSC-AR-P07",
-  "title": "Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR",
+  "title": "Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii",
   "area": "adaptation",
   "research_state": "planned",
   "publication_stage": "concept",

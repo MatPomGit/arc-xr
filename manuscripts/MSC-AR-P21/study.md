@@ -6,9 +6,9 @@
 
 **Przedmiot:** Agent XR uczący się preferencji użytkownika w czasie.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** AB/BA, stała reguła vs pamięć najczęściej wybieranej preferencji z wcześniejszych prób, bez RL. Dwadzieścia przydzielonych wyborów w każdej sesji, oddzielna historia warunków. Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.
 
 ## Stanowisko badawcze

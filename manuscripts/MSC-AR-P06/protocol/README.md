@@ -4,25 +4,23 @@
 
 ## Cel
 
-Jak forma reprezentacji i modalność komunikatów agenta AR wpływają na współdzielenie uwagi, sprawność zadaniową i zaufanie użytkownika?
+Czy awatar względem kursora, przy identycznej treści i czasie wskazówki, zmienia czas prawidłowego ustalenia referencji?
 
 ## Uczestnicy / jednostki obserwacji
 
 Uczestnicy wykonujący zadania wymagające wspólnego wskazywania przedmiotów i przestrzennego podejmowania decyzji.
 
-Dokładne kryteria włączenia, wyłączenia, liczebność i analizę mocy należy określić przed rekrutacją.
+Dorośli uczestnicy zdolni do świadomej zgody i realizacji zadania; dodatkowe kryteria bezpieczeństwa i kwalifikacja aparatury przed rekrutacją. Wszyscy mogą przerwać udział bez konsekwencji.
 
 ## Schemat i warunki
 
-Zrównoważone badanie z powtarzanymi pomiarami: awatar lub kursor × wariant gest/mowa/wskaźnik; kontrola identycznej treści komunikatów i opóźnienia.
-
-Manipulacja / porównania: Reprezentacja agenta, kanał komunikatu oraz trudność zadania.
+Losowany AB/BA: prosty kursor vs prosty awatar, identyczny cel, treść, chwila prezentacji, skala i limit czasu. Gesty, mowa i okulometria HMD odłożone.
 
 ## Pomiar
 
-- **Kandydat na punkt końcowy główny:** Czas prawidłowego ustalenia wspólnego punktu odniesienia w zadaniu referencyjnym.
-- **Punkty końcowe dodatkowe:** Poprawność wyboru obiektu, czas reakcji, subiektywne zaufanie na zwalidowanej skali, NASA-TLX, fiksacje na celu i agencie.
-- **Kontrola zakłóceń:** Wygląd i antropomorfizacja awatara, saliencja sygnałów, ruch oraz opóźnienie animacji, przyzwyczajenie do XR i różnice w dostępie percepcyjnym.
+Mediana czasu od faktycznego wyświetlenia do pierwszego poprawnego wyboru, awatar minus kursor. Próby bez sukcesu do limitu cenzurowane; 95% CI klastrowane po uczestnikach; gdy mediana nieidentyfikowalna, raportować ten fakt i ograniczony średni czas jako wynik pomocniczy. Pilotaż 20 osób po zgodach, planistyczny próg praktyczny 10% czasu referencyjnego.
+
+Rejestrować błędne wskazania, opóźnienie i rzeczywisty moment prezentacji; nie interpretować referencji jako bezpośredniego pomiaru spojrzenia.
 
 ## Przebieg i jakość danych
 
@@ -36,9 +34,9 @@ Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z lud�
 
 | Decyzja | Stan |
 | --- | --- |
-| Ostateczny punkt końcowy | DO USTALENIA |
-| Liczebność i analiza mocy | DO USTALENIA |
+| Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
+| Liczebność i analiza mocy | Planistyczna reguła w [mvp_plan.md](../../mvp_plan.md); finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
-| Zamrożony plan analiz | DO USTALENIA |
+| Zamrożony plan analiz | [Projekt analizy](../analyses/README.md); zamrożenie oczekujące |
 | Ewentualny identyfikator prerejestracji | BRAK |

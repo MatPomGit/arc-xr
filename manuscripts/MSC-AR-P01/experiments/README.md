@@ -4,14 +4,14 @@
 
 ## Projekt wykonywalnych etapów
 
-1. Zdefiniować etykiety obciążenia niezależne od sygnałów użytych do predykcji.
-2. Zaprojektować manipulację gęstością HUD i mechanizm bezpiecznej zmiany LoD.
-3. Zmierzyć opóźnienie całego toru akwizycja–inferencja–renderowanie.
-4. Przygotować test międzyosobniczy oraz zrównoważony eksperyment z użytkownikami.
+1. Zaimplementować statyczny HUD oraz jawną regułę zagęszczania informacji według fazy zadania.
+2. Sprawdzić równoważność wymaganej treści i rzeczywiste czasy prezentacji.
+3. Przetestować przypisanie AB/BA oraz rejestrację prób, błędów, przerwań i awarii.
+4. Po zgodach przeprowadzić odrębny pilotaż 20 osób.
 
 ## Proponowana konfiguracja
 
-Kontrolowane badanie z powtarzanymi pomiarami: HUD statyczny, adaptacja jednomodalna, adaptacja multimodalna; kolejność warunków zrównoważona. Oddzielna walidacja algorytmu i ocena wpływu interwencji na zachowanie.
+Dwa warunki AB/BA, nie trzy; fuzja i walidacja predyktora obciążenia pozostają rozszerzeniem.
 
 Jednostki rejestrowane: uczestnik/scena, sesja, warunek, próba, znacznik czasu, wersja konfiguracji, status jakości pomiaru. Nazwy narzędzi, wersje urządzeń i konkretne parametry nie zostały jeszcze ustalone.
 

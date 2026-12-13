@@ -6,9 +6,9 @@
 
 **Przedmiot:** Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** Różnica average precision (AP) fuzji i silniejszej pojedynczej modalności wybranej w walidacji wewnętrznej..
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** Stanowisko ekranowe EEG i Tobii; losowe sondy uwagi co 30--60 s, odpowiedź o stanie tuż przed sondą, cechy z 5 s poprzedzających sondę. Regresja logistyczna z tym samym przetwarzaniem cech. Zewnętrzny podział po osobach, bootstrap po osobach; raport częstości klas i braków modalności. SESOI AP 0,05. Samoopis jako referencja, nie EEG ani obiektywna prawda o myślach. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** `MSC-AR-P01`.
 
 ## Stanowisko badawcze

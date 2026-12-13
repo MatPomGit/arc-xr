@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P13 — Generatywna Neuroadaptive Art Therapy w środowisku XR
+# ROADMAP — MSC-AR-P13 — Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P13, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja GO dla opracowania T02 poniżej (2026-12-10); ocena dokumentacyjna |
-| T02 | Porównać adaptacyjne i nieadaptacyjne doświadczenie artystyczne przy równoważnych bodźcach; określić bezpieczeństwo i wynik afektywny. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać adaptacyjne i nieadaptacyjne doświadczenie artystyczne przy równoważnych bodźcach; określić bezpieczeństwo i zadaniową ocenę sprawczości. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Przygotować równoważne bodźce artystyczne i kontrolę nieadaptacyjną. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić tolerancję, kryteria przerwania i wierność bodźców. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Oszacować wynik afektywny bez utożsamiania go ze skutecznością terapii. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować wynik sprawczości, bez wnioskowania o skuteczności terapii. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: przygotować projekt T02 do zatwierdzenia przez właściciela; formalne zamrożenie protokołu pozostaje BLOCKED do autoryzacji. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
@@ -33,3 +33,7 @@ Ocena ukierunkowana (nie przegląd systematyczny), zgodnie z polityką wkładu p
 **GO dla przygotowania T02:** najprostszy kandydat to dwuwarunkowy kontrast wewnątrzosobniczy z losowaną kolejnością: generator reagujący na sygnał versus dynamiczny odtwarzany przebieg niezależny od aktualnego sygnału (np. yoked replay); ten sam renderer, zakres parametrów, czas i instrukcje. Konieczna kontrola rozkładu parametrów, opóźnień i zależności wejście–wyjście, a nie deklaracja identyczności pojedynczych klatek. Jeden główny wynik sprawczości; afekt, komfort i zaangażowanie jako wyniki wtórne. To propozycja do T02, nie zamrożony protokół. Jawny sygnał ruchowy/sterowania wystarczy do testu interakcji; określenie neuroadaptacja wymaga zweryfikowanego sygnału neuronalnego, a bioadaptacja — fizjologicznego. Bez niego zawęzić terminologię po decyzji właściciela. Wykorzystać lokalny deterministyczny generator proceduralny bez płatnych API; nie wymagać DRL ani generowania dyfuzyjnego. ST-03 NOT_VERIFIED; aplikacja opcjonalna; dostęp do protokołu README: UNAVAILABLE (404). Przed pomiarami wymagane kwalifikacja stanowiska, zgody, kontrola dyskomfortu i bezpieczne przerwanie sesji. Status concept/planned i zgody bez zmian.
 
 **Walidacja:** PASS kryterium dokumentacyjnego T01 (macierz sześciu źródeł, luka, decyzja i odrębność); ocena własna, nie niezależna recenzja. Pełne teksty pozostałych pozycji do sprawdzenia przed finalną bibliografią; brak twierdzenia o wyczerpującym przeglądzie. Pomiary, testy sprzętu i kodu NOT_RUN. Testy repozytorium i CI exact HEAD niepotwierdzone. T02 wymaga zatwierdzenia przed zamrożeniem; żadnych pomiarów, publikacji, merge ani wydatków.
+
+## Decyzja projektowa T02 (2026-12-13)
+
+Kontrast AB/BA: kontyngentny generator wizualny vs odtwarzanie dopasowanej wcześniej sekwencji niezależnie od uczestnika, ta sama estetyka i ekspozycja. Główny wynik: bezpośrednia zadaniowa ocena sprawczości 0–100 po bloku, nie nowa skala psychometryczna i nie ogólna cecha sprawczości (SoAS mierzy konstrukt przekrojowy: https://doi.org/10.3389/fpsyg.2017.01552). Sparowana różnica i bootstrap po osobach; pilotaż 20, SESOI 10 punktów jako założenie projektowe. Bez efektów terapeutycznych; warunkowy projekt po ocenie etycznej. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.

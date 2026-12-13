@@ -4,28 +4,28 @@
 
 | ID | Temat artykułu |
 | --- | --- |
-| [P01](MSC-AR-P01/README.md) | Multimodalna ocena obciążenia poznawczego i adaptacja interfejsu AR |
+| [P01](MSC-AR-P01/README.md) | Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR |
 | [P02](MSC-AR-P02/README.md) | Detekcja frustracji i dekoncentracji podczas procedur manualnych w AR |
-| [P03](MSC-AR-P03/README.md) | Wpływ okluzji i asynchronii renderowania AR na zmęczenie wzrokowo-poznawcze |
+| [P03](MSC-AR-P03/README.md) | Opóźnienie renderowania AR a dyskomfort okulomotoryczny |
 | [P04](MSC-AR-P04/README.md) | Grounding przestrzenny 3D modeli VLM w zadaniach manipulacyjnych AR |
 | [P05](MSC-AR-P05/README.md) | Autonomiczny asystent AR do weryfikacji procedur manualnych |
 | [P06](MSC-AR-P06/README.md) | Multimodalna komunikacja człowiek–agent oraz współdzielenie uwagi w AR |
 
 ## Źródła LaTeX i pozostałe tematy publikacyjne
 
-Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym w wersji 0.3.0. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
+Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym; aktualne wersje podano w źródłach. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
 
 | Identyfikator MSC | Temat | Źródło LaTeX | Etap |
 | --- | --- | --- | --- |
 | `MSC-AAL-P07` | Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych | [main.tex](MSC-AAL-P07/main.tex) | Koncepcja badawcza |
 | `MSC-ADHD-P04` | Transfer regulacji do ucieleśnionej interakcji i AR | [main.tex](MSC-ADHD-P04/main.tex) | Planowany manuskrypt przekrojowy |
-| `MSC-AR-P07` | Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR | [main.tex](MSC-AR-P07/main.tex) | Koncepcja badawcza |
+| `MSC-AR-P07` | Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii | [main.tex](MSC-AR-P07/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P08` | Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań | [main.tex](MSC-AR-P08/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P09` | Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii | [main.tex](MSC-AR-P09/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P10` | Adaptacyjne uczenie w VR i odroczona retencja pamięciowa | [main.tex](MSC-AR-P10/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P11` | Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu | [main.tex](MSC-AR-P11/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P12` | Emocjonalne lustro XR wizualizujące oszacowany stan afektywny | [main.tex](MSC-AR-P12/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P13` | Generatywna Neuroadaptive Art Therapy w środowisku XR | [main.tex](MSC-AR-P13/main.tex) | Koncepcja badawcza |
+| `MSC-AR-P12` | Niepewna informacja zwrotna XR a zgodność samoopisów afektu | [main.tex](MSC-AR-P12/main.tex) | Koncepcja badawcza |
+| `MSC-AR-P13` | Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości | [main.tex](MSC-AR-P13/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P14` | Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika | [main.tex](MSC-AR-P14/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P15` | Adaptacyjna ekspozycja na stresory w XR | [main.tex](MSC-AR-P15/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P17` | Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR | [main.tex](MSC-AR-P17/main.tex) | Koncepcja badawcza |

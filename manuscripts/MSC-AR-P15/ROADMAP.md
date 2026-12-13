@@ -14,3 +14,9 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Warunkowo: najpierw kwalifikacja bezpieczeństwa technicznego i etycznego, bez samodzielnego nasilania stresora. Dwa ramiona równoległe ograniczające habituację; łagodne bodźce, identyczny docelowy czas, nie wymuszać ukończenia. Raportować wszystkie przerwania i zdarzenia niepożądane, główny wynik ukończenia bez naruszenia kryteriów bezpieczeństwa z przedziałem ufności; brak zdarzeń w małej próbie nie dowodzi bezpieczeństwa. Pilotaż 20 dopiero po odrębnych zgodach. Bez zmiany HOLD ani statusu kwalifikacji.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

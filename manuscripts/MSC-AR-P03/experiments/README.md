@@ -4,14 +4,14 @@
 
 ## Projekt wykonywalnych etapów
 
-1. Zdefiniować powtarzalną procedurę wstrzykiwania zakłóceń i rejestr ich natężenia.
-2. Skalibrować obiektywne pomiary opóźnienia oraz błędu geometrycznego.
-3. Ustalić progi przerywania ekspozycji i ocenę dyskomfortu.
-4. Przeprowadzić pilotaż czasu trwania oraz odpoczynku między blokami.
+1. Przygotować referencyjny tor renderowania i jeden kontrolowany profil opóźnienia.
+2. Zmierzyć rzeczywistą latencję i jitter; utrzymać okluzję i treść stałe.
+3. Ustalić kryteria bezpieczeństwa, przerwania i sposób punktowania SSQ przed ekspozycją.
+4. Po kwalifikacji technicznej i zgodach przeprowadzić pilotaż 20 osób.
 
 ## Proponowana konfiguracja
 
-Zrównoważony, kontrolowany układ czynnikowy okluzja × asynchronia, z pomiarem na początku, w trakcie i po sesji oraz warunkiem odniesienia.
+AB/BA, pomiar podskali okulomotorycznej SSQ przed i po ekspozycji; pełny układ czynnikowy odłożony.
 
 Jednostki rejestrowane: uczestnik/scena, sesja, warunek, próba, znacznik czasu, wersja konfiguracji, status jakości pomiaru. Nazwy narzędzi, wersje urządzeń i konkretne parametry nie zostały jeszcze ustalone.
 
