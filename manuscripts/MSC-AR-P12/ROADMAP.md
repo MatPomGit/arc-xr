@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P12 — Emocjonalne lustro XR wizualizujące oszacowany stan afektywny
+# ROADMAP — MSC-AR-P12 — Niepewna informacja zwrotna XR a zgodność samoopisów afektu
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P12, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja T01 poniżej (2026-12-10); ocena dokumentacyjna |
-| T02 | Porównać wizualizację estymowanego afektu z neutralną kontrolą; analizować konsekwencje błędnego oszacowania bez twierdzeń diagnostycznych. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać jawnie niepewną informację zwrotną z neutralnym HUD; wynik główny: zgodność wcześniejszego i późniejszego samoopisu. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Zbudować neutralną kontrolę i wizualizację estymowanego afektu z oznaczeniem niepewności. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Sprawdzić scenariusze błędnych estymacji, zrozumiałość i bezpieczeństwo. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Raportować reakcje na feedback i błędne oszacowania bez diagnozy. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować sparowaną różnicę zgodności samoopisów; reakcje i sugestia opisowo, bez twierdzeń o trafności. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: T02, przygotować projekt estymandu i analizy; formalne zamrożenie wymaga decyzji właściciela. T02 pozostaje BLOCKED dla zamrożenia do kwalifikacji ST-03 i zatwierdzenia protokołu. Statusy dalszych zadań pozostają bez zmian. Publikacja i pomiary wymagają odrębnych zgód.

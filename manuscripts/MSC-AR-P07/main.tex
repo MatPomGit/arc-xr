@@ -18,11 +18,11 @@
 
 % Portfolio: MSC-AR-P07; source: prospective ARC-XR research scope.
 
-\title{Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR}
+\title{Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 14 grudnia 2026}
+\date{Wersja 0.4.1, 14 grudnia 2026}
 
 \begin{document}
 
@@ -34,14 +34,14 @@ Model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzeni
 
 \section{Wprowadzenie}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
 
 \section{Cel pracy i pytanie badawcze}
 
-Czy ostrzeżenie o przewidywanym przeciążeniu może poprzedzać błąd w zadaniu AR bez nadmiaru alarmów? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Czy historia telemetrii zwiększa użyteczny czas wyprzedzenia błędów w zadaniu AR względem reguły reaktywnej przy porównywalnym budżecie alarmów? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
 
 \section{Zakres i odrębny wkład naukowy}
-Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01.
+Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia, bez wnioskowania o przeciążeniu poznawczym bez niezależnej etykiety. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01.
 
 \section{Hipotezy badawcze}
 \paragraph{H1.} Model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów.
@@ -50,7 +50,7 @@ Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wy
 
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
-Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Jednostka wnioskowania: niezależna sekwencja zadania i przyszłe okno zdarzenia; predykcje w oknach tego samego zadania są zależne. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Jednostka niezależna: osoba; sesje, zdarzenia i okna predykcji zagnieżdżone. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
 
 \subsection{B. Eksperyment porównawczy}
 Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Główny estymand: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.

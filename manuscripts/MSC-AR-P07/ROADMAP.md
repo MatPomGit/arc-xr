@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P07 — Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR
+# ROADMAP — MSC-AR-P07 — Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
@@ -6,11 +6,11 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P07, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja GO dla przygotowania T02 poniżej; 2026-12-10 |
-| T02 | Zamrozić horyzont predykcji przed błędem; wykluczyć przeciek przyszłych zdarzeń i porównać z telemetrią. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_VERIFIED | NOT_RUN; przygotowanie projektu dopuszczalne, zamrożenie po zatwierdzeniu właściciela |
+| T02 | Porównać historię telemetrii z regułą reaktywną: horyzont 2 s, budżet 2 alarmów fałszywych/h na walidacji; użyteczne wyprzedzenie ze zerem dla niewykrytych. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_VERIFIED | NOT_RUN; przygotowanie projektu dopuszczalne, zamrożenie po zatwierdzeniu właściciela |
 | T03 | Zbudować replay zdarzeń i cech dostępnych przed błędem, z podziałem po osobach. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Testować przesunięcie okien, brak sygnału i przeciek zdarzeń. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
-| T06 | Ocenić trafność wyprzedzającej predykcji i kalibrację względem telemetrii. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T06 | Oszacować średni użyteczny czas wyprzedzenia wszystkich błędów, bootstrap osób; raportować czułość i faktyczne alarmy/h. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: przygotować T02 do zatwierdzenia przez właściciela; pomiary i zamrożenie protokołu wymagają właściwych decyzji. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.

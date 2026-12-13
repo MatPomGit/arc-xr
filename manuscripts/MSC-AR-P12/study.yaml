@@ -3,7 +3,7 @@
   "schema_version": 1,
   "paper_id": "MSC-AR-P12",
   "study_type": "empirical",
-  "research_question": "Czy wizualizacja oszacowanego stanu emocjonalnego zmienia samoświadomość w porównaniu z neutralną prezentacją?",
+  "research_question": "Czy jawnie niepewna informacja zwrotna w XR zmienia zgodność wcześniejszego i późniejszego samoopisu afektu względem neutralnego HUD?",
   "hypotheses": [
     {
       "id": "H1",
@@ -12,12 +12,12 @@
     },
     {
       "id": "H2",
-      "statement": "Efekt zanika lub odwraca się przy wskazówce jawnie obarczonej dużą niepewnością lub losowej.",
+      "statement": "Eksploracyjnie opisać zmiany kategorii deklaracji i ich związek z deklarowaną niepewnością informacji zwrotnej.",
       "status": "proposed"
     },
     {
       "id": "H3",
-      "statement": "Subiektywna zmiana samoopisu nie musi poprawiać niezależnej późniejszej poprawności rozpoznania, ujawniając wpływ sugestii.",
+      "statement": "Zgodność deklaracji nie jest dowodem trafności emocjonalnej; komfort i reakcje na informację raportować opisowo.",
       "status": "proposed"
     }
   ],

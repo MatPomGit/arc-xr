@@ -1,12 +1,12 @@
-# MSC-AR-P12 — Emocjonalne lustro XR wizualizujące oszacowany stan afektywny
+# MSC-AR-P12 — Niepewna informacja zwrotna XR a zgodność samoopisów afektu
 
 **Program:** `arc-xr` · **obszar:** `affective-xr` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
 
 ## Projekt badania
 
-**Przedmiot:** Emocjonalne lustro XR wizualizujące oszacowany stan afektywny.
+**Przedmiot:** Niepewna informacja zwrotna XR a zgodność samoopisów afektu.
 
-- **Proponowany wynik główny:** Różnica odsetka zgodnych kategorii wcześniejszego i późniejszego samoopisu na dopasowanych próbach..
+- **Proponowany wynik główny:** Różnica odsetka zgodnych kategorii wcześniejszego i późniejszego samoopisu na dopasowanych próbach.
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
 - **Plan metodologii:** Dwa warunki AB/BA: neutralny HUD i jawnie niepewna informacja zwrotna, równoważne próby. Niezależny samoopis afektu przed feedbackiem; bez ukrytej manipulacji, diagnozy i terapii. Sparowana różnica per osoba i bootstrap osób; SESOI 5 p.p. Zgodność deklaracji nie jest obiektywną trafnością emocji. Przy braku stabilnej referencji projekt potwierdzający wymaga rewizji przed pomiarem; analiza zmian deklaracji ma charakter eksploracyjny. [ROADMAP](ROADMAP.md), [plan liczebności](../mvp_plan.md).
 - **Powiązane MSC:** nie wskazano jawnej relacji.

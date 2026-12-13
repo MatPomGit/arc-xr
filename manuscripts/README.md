@@ -19,12 +19,12 @@ Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01.
 | --- | --- | --- | --- |
 | `MSC-AAL-P07` | Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych | [main.tex](MSC-AAL-P07/main.tex) | Koncepcja badawcza |
 | `MSC-ADHD-P04` | Transfer regulacji do ucieleśnionej interakcji i AR | [main.tex](MSC-ADHD-P04/main.tex) | Planowany manuskrypt przekrojowy |
-| `MSC-AR-P07` | Wyprzedzająca predykcja przeciążenia poznawczego przed błędem w zadaniu AR | [main.tex](MSC-AR-P07/main.tex) | Koncepcja badawcza |
+| `MSC-AR-P07` | Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii | [main.tex](MSC-AR-P07/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P08` | Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań | [main.tex](MSC-AR-P08/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P09` | Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii | [main.tex](MSC-AR-P09/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P10` | Adaptacyjne uczenie w VR i odroczona retencja pamięciowa | [main.tex](MSC-AR-P10/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P11` | Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu | [main.tex](MSC-AR-P11/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P12` | Emocjonalne lustro XR wizualizujące oszacowany stan afektywny | [main.tex](MSC-AR-P12/main.tex) | Koncepcja badawcza |
+| `MSC-AR-P12` | Niepewna informacja zwrotna XR a zgodność samoopisów afektu | [main.tex](MSC-AR-P12/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P13` | Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości | [main.tex](MSC-AR-P13/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P14` | Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika | [main.tex](MSC-AR-P14/main.tex) | Koncepcja badawcza |
 | `MSC-AR-P15` | Adaptacyjna ekspozycja na stresory w XR | [main.tex](MSC-AR-P15/main.tex) | Koncepcja badawcza |
