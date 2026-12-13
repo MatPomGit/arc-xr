@@ -1,12 +1,12 @@
 # ARC-XR: minimalny plan badań P01–P06
 
-**Wersja:** 0.1.0 (2026-11-19). **Status:** kierunek uproszczenia zaakceptowany, ale hipotezy i protokoły nie są zamrożone. Brak zweryfikowanych danych empirycznych, prerejestracji i decyzji etycznej. Kierunek zintegrowano w PR #11; indywidualne roadmapy są kanonicznymi rejestrami wykonania.
+**Wersja:** 0.2.0 (2026-12-13). **Status:** kierunek uproszczenia zaakceptowany, ale hipotezy i protokoły nie są zamrożone. Brak zweryfikowanych danych empirycznych, prerejestracji i decyzji etycznej. Kierunek zintegrowano w PR #11; indywidualne roadmapy są kanonicznymi rejestrami wykonania.
 
 ## Zasada minimum viable research
 
 W każdym badaniu przewidzieć jeden główny kontrast, jeden zdefiniowany przed analizą wynik główny i najprostszy adekwatny model. W pilotażu preferować dwa warunki. Nie dodawać nowych czujników, ciężkich sieci ani autonomicznych agentów bez wykazanej konieczności.
 
-Pilotaż około 5–8 osób może ocenić wykonalność, ergonomię i rejestrowanie danych, ale nie zastępuje właściwego badania potwierdzającego, analizy mocy/precyzji ani wymaganej oceny etycznej. Warianty uproszczone nie potwierdzają automatycznie rozbudowanych hipotez z istniejących szkiców manuskryptów.
+Pilotaż z udziałem 20 osób, odrębny od próby głównej, może ocenić wykonalność, ergonomię i rejestrowanie danych po właściwych zgodach. Benchmarki P04/P05 mają niezależne jednostki scen/procedur, nie wymagają rekrutacji w pierwszym etapie. Pilotaż nie zastępuje badania potwierdzającego, analizy mocy/precyzji ani wymaganej oceny etycznej. Warianty uproszczone nie potwierdzają automatycznie rozbudowanych hipotez z istniejących szkiców manuskryptów.
 
 ## Minimalne eksperymenty
 
@@ -50,3 +50,9 @@ Stan naukowy: [PROJECT_STATE.yaml](../PROJECT_STATE.yaml).
 ## Wspólne kryteria odbioru
 
 Przed zamrożeniem sprawdzić zgodność głównego wyniku w README, hipotezach, protokole, analizach i main.tex; nie zmieniać H1 bez decyzji autora. Rozdzielić zasoby sprawdzone i opcjonalne, kohorty oraz pomiary; raportować współdzielenie uczestników, zachować bibliografię i uzasadnienia wariantów rozszerzonych. Sprawdzić linki i exact-SHA CI. WIP: 4 PR i 4 aktywne gałęzie na ARC, bez sumowania portfela. Brak rekrutacji i pomiarów bez zgód. Statusy oraz dowody aktualizować w indywidualnych roadmapach, nie w odrębnej kolejce.
+
+## Wspólna reguła planowania liczebności (2026-12-13)
+
+Dla badań z udziałem osób: osobny pilotaż n=20 po zgodach; docelową liczbę rekrutowanych zaokrąglać w górę do wielokrotności 20 z zachowaniem równowagi grup i sekwencji. Założenie planistyczne 15% utraty wyników, dwustronne α=0,05, moc ≥0,80. Obliczenie w Python/SciPy (niecentralny rozkład t): dla d=0,30/0,40/0,50 odpowiednio 120/80/40 rekrutowanych w układzie parowanym oraz 420/240/160 w układzie dwóch równych grup. Są to scenariusze czułości dla ciągłego wyniku na poziomie osoby, nie dowód mocy dla danych binarnych, klastrowych ani predykcji. Dla takich wyników symulować docelowy estymator przy rozkładzie, częstości i korelacjach z danych rozwojowych; nie używać d jako automatycznego substytutu. Ostateczne N i SESOI uzasadnić niezależnie od obserwowanej wielkości efektu pilotażu i zamrozić przed testem. Dla układu dyad liczyć niezależne dyady. W badaniach scen bez uczestników liczebność wyznaczać z dokładności przedziału na poziomie niezależnej rodziny scen/procedur.
+
+H1: kontrast główny z dwustronnym 95% przedziałem; H2/H3 eksploracyjne, bez potwierdzających twierdzeń. Dla dodatkowych formalnie potwierdzających kontrastów uprzednio ustalić rodzinę i korektę Holma. Wszędzie zachować intencję przydziału, jawne przyczyny braków, analizę wrażliwości i rozdzielenie wyników uczestników od testów syntetycznych. Rejestrować monotoniczne znaczniki czasu, identyfikatory warunku/sceny/sesji, SHA, wersję aparatury, zdarzenia utraty śledzenia, rzeczywiste opóźnienie i przyczyny przerwania; replay deterministyczny dla tego samego logu i konfiguracji. Nie powielać bibliotek ani zakładać niezweryfikowanej integracji.

@@ -10,19 +10,17 @@ Czy rozumowanie oparte na temporalnym grafie procedury zmniejsza liczbę pomini�
 
 Standaryzowane zadania montażowe o odwracalnych błędach; uczestnicy o zarejestrowanym doświadczeniu.
 
-Dokładne kryteria włączenia, wyłączenia, liczebność i analizę mocy należy określić przed rekrutacją.
+Kryteria kwalifikacji scen/procedur, liczebność techniczną i analizę precyzji określić przed odblokowaniem zbioru testowego.
 
 ## Schemat i warunki
 
-Zbiór referencyjnych przebiegów prawidłowych i nieprawidłowych procedur z anotacją kroków i czasu; offline benchmark detekcji, następnie kontrolowane badanie interwencji.
-
-Manipulacja / porównania: Model procedury (brak grafu/graf temporalny) oraz sposób komunikatu (tekst/wizualna wskazówka AR).
+Offline: detektor bez pamięci vs automat skończony kroków korzystający z tego samego strumienia dowodów. Podział całych procedur i źródłowych osób; interwencja odłożona.
 
 ## Pomiar
 
-- **Kandydat na punkt końcowy główny:** Czułość wykrywania pominiętych kroków przy zadanym limicie fałszywych alarmów na procedurę.
-- **Punkty końcowe dodatkowe:** Opóźnienie detekcji, F1 błędów, czas korekty, błędy po korekcie, dostępność śladu decyzyjnego.
-- **Kontrola zakłóceń:** Niejednoznaczne granice kroków, brak widoczności dłoni, częściowa obserwowalność stanu, opóźnienia inferencji i błędne ostrzeżenia generowane przez VLM.
+Różnica czułości wykrycia pominięć przy budżecie projektowym 0,1 fałszywego alarmu/procedurę; próg wyznaczony tylko na walidacji. Alarmy i pominięcia dopasowane jeden do jednego; raportować rzeczywiste przekroczenia budżetu. Bootstrap po procedurach/źródłowych osobach, SESOI 5 p.p., precyzja z danych rozwojowych.
+
+Bezpieczne, odwracalne czynności; brak obserwacji nie oznacza poprawnego wykonania kroku.
 
 ## Przebieg i jakość danych
 
@@ -36,8 +34,8 @@ Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z lud�
 
 | Decyzja | Stan |
 | --- | --- |
-| Ostateczny punkt końcowy | DO USTALENIA |
-| Liczebność i analiza mocy | DO USTALENIA |
+| Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
+| Liczebność i analiza mocy | Planistyczna reguła w ../../mvp_plan.md; finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
 | Zamrożony plan analiz | DO USTALENIA |

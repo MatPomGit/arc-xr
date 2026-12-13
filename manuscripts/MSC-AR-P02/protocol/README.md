@@ -10,19 +10,17 @@ Czy personalizacja i uczenie ciągłe poprawiają rozpoznawanie deklarowanej fru
 
 Osoby wykonujące powtarzalne zadania montażowe lub precyzyjne; poziom doświadczenia i zmienność między sesjami do rejestracji.
 
-Dokładne kryteria włączenia, wyłączenia, liczebność i analizę mocy należy określić przed rekrutacją.
+Dorośli uczestnicy zdolni do świadomej zgody i realizacji zadania; dodatkowe kryteria bezpieczeństwa i kwalifikacja aparatury przed rekrutacją. Wszyscy mogą przerwać udział bez konsekwencji.
 
 ## Schemat i warunki
 
-Badanie wielosesyjne: bazowy model globalny, model spersonalizowany, model aktualizowany ciągle; w osobnym etapie porównanie interwencji z warunkiem kontrolnym.
-
-Manipulacja / porównania: Strategia uczenia i sposób interwencji (podświetlenie, kontrast, komunikat).
+Dwie czasowo odrębne sesje ekranowe; porównanie globalnej regresji logistycznej z tym samym modelem kalibrowanym przez indywidualne przesunięcie interceptu na pierwszej sesji; zewnętrzny podział po osobach. Uczenie ciągłe i interwencje odłożone.
 
 ## Pomiar
 
-- **Kandydat na punkt końcowy główny:** Jakość predykcji względem niezależnych samoopisowych etykiet frustracji na przyszłych sesjach (metryka pierwotna do wskazania).
-- **Punkty końcowe dodatkowe:** Fałszywe alerty na godzinę, błąd wykonania, czas ukończenia, kalibracja modelu, zapominanie katastroficzne i akceptowalność wsparcia.
-- **Kontrola zakłóceń:** Frustracja nie jest tożsama z koncentracją, błędem manualnym ani rozpoznaniem klinicznym; ryzyko stronniczych etykiet, dryfu, przecieku danych czasowych i nadmiernej ingerencji w zadanie.
+Różnica macro-F1 na późniejszej sesji dla deklarowanej frustracji (samoopis 0–100; kandydacki próg ≥60, ustalony przed testem); bootstrap po osobach. Raport częstości klas, kalibracji, odsetka braków i abstencji. Pilotaż 20 osób po zgodach, planistyczny SESOI ΔF1=0,05; symulacja precyzji po osobach po kwalifikacji etykiet.
+
+Dekoncentracja nie jest etykietą frustracji. Jednakowy budżet informacji, bez przecieku przyszłej sesji; brak etykiety nie jest klasą negatywną.
 
 ## Przebieg i jakość danych
 
@@ -36,8 +34,8 @@ Ocena etyczna i świadoma zgoda wymagają rozstrzygnięcia przed badaniem z lud�
 
 | Decyzja | Stan |
 | --- | --- |
-| Ostateczny punkt końcowy | DO USTALENIA |
-| Liczebność i analiza mocy | DO USTALENIA |
+| Ostateczny punkt końcowy | Projekt wybrany powyżej; zamrożenie i zatwierdzenie oczekujące |
+| Liczebność i analiza mocy | Planistyczna reguła w ../../mvp_plan.md; finalna kwalifikacja przed testem |
 | Kryteria wykluczeń i braków danych | DO USTALENIA |
 | Etyka, zgoda i retencja | DO USTALENIA |
 | Zamrożony plan analiz | DO USTALENIA |
