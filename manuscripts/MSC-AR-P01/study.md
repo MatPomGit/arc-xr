@@ -1,10 +1,10 @@
-# MSC-AR-P01 — Multimodalne obciążenie poznawcze i adaptacja interfejsu AR
+# MSC-AR-P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
 
 **Program:** `arc-xr` · **obszar:** `immersive-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
 
 ## Projekt badania
 
-**Przedmiot:** Multimodalne obciążenie poznawcze i adaptacja interfejsu AR.
+**Przedmiot:** Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR.
 
 - **Proponowany wynik główny:** Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; różnica adaptacja minus statyczny HUD, per uczestnik.
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.

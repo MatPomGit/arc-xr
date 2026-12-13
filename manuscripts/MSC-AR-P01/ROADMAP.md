@@ -1,4 +1,4 @@
-# Roadmap: MSC-AR-P01 — Multimodalne obciążenie poznawcze i adaptacja interfejsu AR
+# Roadmap: MSC-AR-P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
 
 Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 

@@ -1,5 +1,4 @@
 # Prospektywna aktualizacja na podstawie main.tex, blob 5cffe6d62d39d4da8324e31ecca128af7f09470c, 2026-12-13.
-# Null oznacza brak zamrożonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P03",
@@ -24,7 +23,7 @@
   ],
   "design": {
     "type": "AB/BA, referencyjna latencja vs jeden kontrolowany poziom, okluzja stała; kwalifikacja bezpieczeństwa przed badaniem.",
-    "unit_of_analysis": "uczestnik × ekspozycja o określonym czasie, z kolejnymi pomiarami wewnątrz osoby",
+    "unit_of_analysis": "osoba; ekspozycje i pomiary zagnieżdżone",
     "population": null,
     "sample_size": null
   },

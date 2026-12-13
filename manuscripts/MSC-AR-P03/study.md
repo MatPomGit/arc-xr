@@ -1,10 +1,10 @@
-# MSC-AR-P03 — Okluzja i asynchronia renderowania AR a zmęczenie
+# MSC-AR-P03 — Opóźnienie renderowania AR a dyskomfort okulomotoryczny
 
 **Program:** `arc-xr` · **obszar:** `immersive-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
 
 ## Projekt badania
 
-**Przedmiot:** Okluzja i asynchronia renderowania AR a zmęczenie.
+**Przedmiot:** Opóźnienie renderowania AR a dyskomfort okulomotoryczny.
 
 - **Proponowany wynik główny:** Sparowana różnica zmian podskali okulomotorycznej SSQ, z pomiarem przed i po ekspozycji.
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.

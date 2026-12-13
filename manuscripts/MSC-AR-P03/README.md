@@ -1,28 +1,22 @@
-# P03 — Wpływ okluzji i asynchronii renderowania AR na zmęczenie wzrokowo-poznawcze
+# P03 — Opóźnienie renderowania AR a dyskomfort okulomotoryczny
 
-**Proponowany tytuł angielski:** *Visual and Cognitive Fatigue Under Occlusion Errors and Rendering Asynchrony in AR Head-Mounted Displays*
+**Proponowany tytuł angielski:** *Rendering Latency and Oculomotor Discomfort in Augmented Reality*
 
 **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
 
 ## Cel i wkład
 
-Pomiar związku błędów okluzji, rozbieżności geometrycznych i opóźnienia renderowania z odczuwanym zmęczeniem oraz wskaźnikami okulometrycznymi.
+Porównanie wpływu jednego kontrolowanego opóźnienia renderowania na zmianę podskali okulomotorycznej SSQ. Okluzja pozostaje stała; pełny układ czynnikowy odłożono.
 
 ## Pytanie badawcze
 
-Jak kontrolowane błędy okluzji i asynchronii wpływają na komfort, jakość doświadczenia i wydajność użytkowników podczas długich sesji HMD AR?
-
-## Wariant minimalny (19.11.2026)
-
-Pilotaż: referencyjne renderowanie kontra jeden kontrolowany, zmierzony poziom opóźnienia. Wynik: zmiana wcześniej wybranej skali dyskomfortu wzrokowego. Okluzję odłożyć, przestrzegać bezpiecznej długości ekspozycji i zasad przerwania.
-
-Jest to propozycja pilotażu, a nie zatwierdzona zmiana protokołu, prerejestracja czy wynik badania. [Plan minimalny](../mvp_plan.md).
+Czy kontrolowane opóźnienie renderowania AR zmienia dyskomfort wzrokowy względem poziomu referencyjnego?
 
 ## Projekt metodologiczny
 
-Zrównoważony, kontrolowany układ czynnikowy okluzja × asynchronia, z pomiarem na początku, w trakcie i po sesji oraz warunkiem odniesienia.
+AB/BA: referencyjne renderowanie vs jeden kontrolowany poziom opóźnienia, ta sama treść i okluzja. Pomiar SSQ przed i po ekspozycji; sparowana różnica zmian i bootstrap osób. Pilotaż 20 osób po kwalifikacji bezpieczeństwa i zgodach.
 
-Główna grupa badana: Użytkownicy HMD AR z kontrolą korekcji wzroku, wcześniejszej ekspozycji i podatności na dyskomfort; zdefiniowane kryteria wycofania.
+Projekt prospektywny, bez zamrożenia protokołu i bez zgody na rekrutację. [Plan minimalny](../mvp_plan.md).
 
 ## Struktura
 

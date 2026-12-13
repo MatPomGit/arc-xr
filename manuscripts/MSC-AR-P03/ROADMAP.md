@@ -1,4 +1,4 @@
-# ROADMAP — MSC-AR-P03 — Okluzja i asynchronia renderowania AR a zmęczenie
+# ROADMAP — MSC-AR-P03 — Opóźnienie renderowania AR a dyskomfort okulomotoryczny
 
 Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MVP](../mvp_plan.md); wariant rozszerzony wymaga odrębnej decyzji.
@@ -7,7 +7,7 @@ Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MV
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zweryfikować nowość i wykonalność MSC-AR-P03, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz źródeł i decyzja GO dla T02 poniżej (2026-12-10); kwalifikacja sprzętu pozostaje NOT_VERIFIED |
-| T02 | Porównać renderowanie referencyjne z jednym kontrolowanym poziomem opóźnienia; główny wynik: zmiana wcześniej wybranej skali dyskomfortu wzrokowego. Pełny układ okluzja × opóźnienie pozostaje rozszerzeniem. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+| T02 | Porównać renderowanie referencyjne z jednym kontrolowanym poziomem opóźnienia; główny wynik: zmiana podskali okulomotorycznej SSQ. Pełny układ okluzja × opóźnienie pozostaje rozszerzeniem. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T03 | Zbudować scenę Unity z kontrolowanym opóźnieniem; zmierzyć rzeczywistą latencję, ustalić limit ekspozycji i reguły przerwania. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T04 | Technicznie zweryfikować latencję, potem po zgodach ocenić wykonalność dwóch warunków; pilotaż nie jest testem potwierdzającym. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
