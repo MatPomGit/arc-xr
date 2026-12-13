@@ -1,5 +1,7 @@
 # Multimodal Cognitive-Load Estimation for Adaptive Information Density in Augmented Reality
 
+> **Archiwalny szkic M1/M2:** zachowano poprzednią koncepcję i bibliografię jako historię. Bieżące metody i hipotezy określają [main.tex](main.tex), [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [ROADMAP](ROADMAP.md). Nie stosować niżej opisanych rozszerzeń jako protokołu minimalnego.
+
 > Draft v0.2.0. Prospective research design only. NOT SUBMITTED. No empirical results are reported.
 
 ## Abstract

@@ -5,7 +5,7 @@ Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](stu
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-AR-P01 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | PASS |
-| T02 | Porównać adaptację multimodalną ze statycznym interfejsem i prostą adaptacją; zdefiniować wynik wykonania i koszt poznawczy. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | NOT_RUN |
+| T02 | Porównać statyczny HUD z prostą jawną regułą zagęszczania; fuzja multimodalna jest odłożonym rozszerzeniem. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | NOT_RUN |
 | T03 | Zweryfikować dostępność narzędzi, danych, licencji i wymaganych zgód z protokołu; przygotować minimalny reprodukowalny pipeline | Manifest wersji, test syntetyczny lub uzasadnienie braku potrzeby | T02 | BLOCKED |
 | T04 | Pilotaż lub symulacja kontrastu T02, ocena wykonalności i precyzji | Raport z kryteriami GO/NO-GO, bez traktowania symulacji jako danych empirycznych | T03 | BLOCKED |
 | T05 | Wykonać zatwierdzony protokół z kontrolą jakości | Manifest danych i log wykonania albo jawna blokada | T04 GO i wymagane zgody | BLOCKED |
@@ -52,3 +52,7 @@ Odrębność w portfolio: MSC-AR-P07 dotyczy predykcji przed błędem (trafnoś�
 Wykonalność: ST-03 pozostaje NOT_VERIFIED, app-xr według study.md PLANNED_NOT_CREATED; stan rzeczywisty narzędzi sprawdzić w T03. Minimalna reguła nie wymaga okulometrii HMD, fuzji ani płatnych API. Quest 3 i Tobii Eye Tracker 5 nie stanowią zintegrowanego okulometru HMD według mvp_plan.md. Brak zweryfikowanej zgody etycznej, danych i zamrożonego protokołu (PROJECT_STATE.yaml). Fizyczne uruchomienie, licencje i zgody: NOT_RUN/NOT_VERIFIED; T02 może być projektowany bez pomiarów. T03 weryfikuje sprzęt oraz oprogramowanie, T05 wymaga odpowiednich zgód.
 
 Walidacja T01: odczyt źródeł w zakresie wskazanym w macierzy, porównanie z related_work.md, references.bib, main.tex, protocol/README.md, mvp_plan.md oraz study.md P07/P27. Kryterium dokumentacyjne spełnione; weryfikacja kompletnych tekstów pozycji dostępnych jedynie bibliograficznie, bibliografia docelowa i kompilacja pozostają otwarte. Brak wyników empirycznych. T02: NOT_RUN. Status naukowy draft/planned pozostaje bez zmian.
+
+## Decyzja projektowa T02 (2026-12-14)
+
+AB/BA, ten sam czas i wymagana treść. Główny estymand: średnia sparowanych różnic per osoba odsetka rozpoczętych prób błędnych lub nieukończonych do limitu; bootstrap osób. SESOI 5 p.p., odrębny pilotaż 20 po zgodach. Efekt dotyczy całej reguły, nie izolowanego timingu ani fuzji. Status T02 i bramki bez zmian.

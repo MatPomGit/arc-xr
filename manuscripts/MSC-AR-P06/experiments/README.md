@@ -4,14 +4,14 @@
 
 ## Projekt wykonywalnych etapów
 
-1. Zdefiniować operacyjnie 'shared attention' oraz punkt zakończenia próby.
-2. Ujednolicić semantykę i harmonogram komunikatów między wariantami.
-3. Przygotować zadania referencyjne i testy poprawności interpretacji.
-4. Skalibrować skale zaufania, obciążenia i harmonogram zrównoważenia warunków.
+1. Przygotować kursor i prosty awatar z identyczną treścią wskazówki i opóźnieniem.
+2. Rejestrować rzeczywisty moment prezentacji, poprawny wybór, błędy i limit czasu.
+3. Sprawdzić randomizację AB/BA i równoważne zestawy celów.
+4. Po kwalifikacji i zgodach przeprowadzić pilotaż 20 osób.
 
 ## Proponowana konfiguracja
 
-Zrównoważone badanie z powtarzanymi pomiarami: awatar lub kursor × wariant gest/mowa/wskaźnik; kontrola identycznej treści komunikatów i opóźnienia.
+Dwa warunki; cenzurowanie niepowodzeń do limitu. Gesty, mowa i okulometria HMD odłożone.
 
 Jednostki rejestrowane: uczestnik/scena, sesja, warunek, próba, znacznik czasu, wersja konfiguracji, status jakości pomiaru. Nazwy narzędzi, wersje urządzeń i konkretne parametry nie zostały jeszcze ustalone.
 

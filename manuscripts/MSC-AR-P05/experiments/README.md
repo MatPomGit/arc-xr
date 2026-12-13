@@ -4,14 +4,14 @@
 
 ## Projekt wykonywalnych etapów
 
-1. Zdefiniować formalny graf stanów, warunki wstępne i przejścia procedury.
-2. Przygotować anonimizowane strumienie egocentryczne z adnotacjami zdarzeń.
-3. Wdrożyć poziomy pewności i możliwość potwierdzenia przez operatora.
-4. Porównać skuteczność i bezpieczeństwo interwencji AR na odwracalnych zadaniach.
+1. Zdefiniować prosty automat skończony kroków i detektor bez pamięci z identycznym wejściem.
+2. Przygotować legalne dane referencyjne z niezależnymi etykietami pominięć.
+3. Ustalić próg na walidacji przy budżecie 0,1 fałszywego alarmu/procedurę.
+4. Dopasować alarmy jeden do jednego; ocenić na rozłącznych procedurach/osobach.
 
 ## Proponowana konfiguracja
 
-Zbiór referencyjnych przebiegów prawidłowych i nieprawidłowych procedur z anotacją kroków i czasu; offline benchmark detekcji, następnie kontrolowane badanie interwencji.
+Wyłącznie benchmark offline; interwencje i złożony graf odłożone.
 
 Jednostki rejestrowane: uczestnik/scena, sesja, warunek, próba, znacznik czasu, wersja konfiguracji, status jakości pomiaru. Nazwy narzędzi, wersje urządzeń i konkretne parametry nie zostały jeszcze ustalone.
 

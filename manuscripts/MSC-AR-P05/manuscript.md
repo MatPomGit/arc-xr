@@ -1,5 +1,7 @@
 # Temporal Knowledge Graphs and Egocentric Vision–Language Models for AR Procedure Verification
 
+> **Archiwalny szkic M1/M2:** zachowano poprzednią koncepcję i bibliografię jako historię. Bieżące metody i hipotezy określają [main.tex](main.tex), [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [ROADMAP](ROADMAP.md). Nie stosować niżej opisanych rozszerzeń jako protokołu minimalnego.
+
 > Draft v0.1.0 — prospective structure only; NOT SUBMITTED. No empirical results are reported.
 
 ## Abstract
