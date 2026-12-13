@@ -31,10 +31,32 @@ def payload(model, image, prompt, geometry=None):
         text += '\nSpatial measurements: ' + geometry.decode('utf-8')
     return {'model':model,'stream':False,'messages':[{'role':'user','content':text,'images':[base64.b64encode(image).decode('ascii')]}], 'options':{'temperature':0,'seed':42,'num_predict':32}}
 
+def scene_families(manifest):
+    """Require explicit family provenance; known legacy synthetic fixtures are singleton layouts."""
+    families, splits = {}, {}
+    for scene in manifest['scenes']:
+        sid, split = scene['scene'], scene['split']
+        family = scene.get('family')
+        if family is None and (manifest.get('version'), manifest.get('fixture')) in {
+            ('0.1.0', None), ('0.2.0', 'perspective_cuboids'),
+            ('0.3.0', 'perspective_perturbed'),
+        }:
+            family = sid
+        if not isinstance(family, str) or not family.strip() or sid in families:
+            raise ValueError('Invalid or missing scene-family provenance')
+        if split not in ('development', 'test'):
+            raise ValueError('Invalid scene split')
+        if family in splits and splits[family] != split:
+            raise ValueError('Scene family crosses development/test')
+        families[sid] = family
+        splits[family] = split
+    return families
+
 def run(root, out, model, split='development', limit=None, call=api):
     root, out = Path(root), Path(out)
     if out.exists(): raise FileExistsError(out)
     manifest = json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+    scene_families(manifest)
     scenes = [s for s in manifest['scenes'] if s['split']==split]
     if limit is not None:
         if limit < 1: raise ValueError('limit must be positive')
@@ -77,6 +99,7 @@ def score(root, log):
     if len(metadata)!=1: raise ValueError('Mixed or empty run')
     split, model, digest, limit = next(iter(metadata))
     manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+    families=scene_families(manifest)
     selected=[s for s in manifest['scenes'] if s['split']==split]
     if limit is not None: selected=selected[:limit]
     expected={(s['scene'],p['id']) for s in selected for p in s['prompts']}
@@ -85,7 +108,7 @@ def score(root, log):
     for key,g in groups.items():
         if set(g)!= {'rgb','rgb3d'} or any(r['status']=='execution_error' for r in g.values()): raise ValueError('Incomplete execution; no effect estimate')
         trials.append(Trial(*key,truth[key],g['rgb']['answer'],g['rgb3d']['answer']))
-    return {'status_counts':counts,'split':split,'limit':limit,'model':model,'model_digest':digest, 'paired_prompts':len(trials),**estimate(trials)}
+    return {'status_counts':counts,'split':split,'limit':limit,'model':model,'model_digest':digest, 'paired_prompts':len(trials),**estimate(trials, families={s['scene']:families[s['scene']] for s in selected})}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='command',required=True)

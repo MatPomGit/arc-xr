@@ -1,4 +1,4 @@
-# MSC-AR-P04 — benchmark techniczny v0.4.0
+# MSC-AR-P04 — benchmark techniczny v0.5.0
 
 Scientific owner: Mateusz Pomianek (MatPomGit).
 Powiązane zadanie: [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10).
@@ -32,7 +32,7 @@ Wybierz dokładną nazwę już zainstalowanego modelu multimodalnego. Adapter ni
 
 ## Projekt i ograniczenia
 
-Ten sam VLM porównywany w warunkach RGB i RGB+geometry. Estymator: średnia po scenach z parowanych różnic trafności, przedział bootstrapowy przez resampling scen. Abstencja liczona jako niepoprawne wskazanie; błąd wykonania blokuje estymację. Pilotaż dwóch scen to osiem żądań, nie badanie potwierdzające. Zbiór testowy stosować dopiero po ustaleniu modelu, promptów i reguł oceny. Geometria zawiera wysokość celowo niewidoczną w RGB, więc obecne fixtures sprawdzają mechanizm techniczny, a nie przewagę w rzeczywistym AR. Model digest rejestrowany na początku; nie zmieniać modelu podczas wykonania. Seed i temperatura nie gwarantują deterministyczności GPU.
+Ten sam VLM porównywany w warunkach RGB i RGB+geometry. Estymator: średnia po scenach z parowanych różnic trafności, przedział bootstrapowy przez resampling niezależnych rodzin scen (z zachowaniem ważenia scen). Generator oznacza każdą niezależnie wylosowaną geometrię jako własną rodzinę; perturbacje dziedziczą rodzinę. Adapter odrzuca rodzinę przecinającą podział development/test. Starsze generatory syntetyczne mają jawnie ograniczony fallback do identyfikatora sceny; nie stosować go do nowych zbiorów empirycznych. Abstencja liczona jako niepoprawne wskazanie; błąd wykonania blokuje estymację. Pilotaż dwóch scen to osiem żądań, nie badanie potwierdzające. Zbiór testowy stosować dopiero po ustaleniu modelu, promptów i reguł oceny. Geometria zawiera wysokość celowo niewidoczną w RGB, więc obecne fixtures sprawdzają mechanizm techniczny, a nie przewagę w rzeczywistym AR. Model digest rejestrowany na początku; nie zmieniać modelu podczas wykonania. Seed i temperatura nie gwarantują deterministyczności GPU.
 
 ## Dowody wcześniejsze
 
