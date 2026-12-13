@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 13 grudnia 2026}
 
 \begin{document}
 
@@ -61,10 +61,12 @@ Wewnątrzosobowy układ kontrbalansowany: ta sama liczba i jakość wskazówek, 
 Rozdzielić błąd zadania od samoopisu obciążenia; rejestrować skokowe zmiany HUD, liczbę informacji i rzeczywisty czas renderowania. Ocenić osoby o różnym doświadczeniu XR oraz proste i bardziej złożone kroki; nie włączać niezweryfikowanej okulometrii HMD. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
 \subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Hierarchiczny model logistyczny błędu próby z uczestnikiem i sceną jako czynnikami losowymi, przedziały dla różnicy ryzyka. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Średnia sparowanych różnic odsetka błędnych lub nieukończonych do limitu rozpoczętych prób per uczestnik; przedział ufności z bootstrapu osób. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
 
 \section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Jednostką powtarzalności jest uczestnik × z góry ustalony scenariusz, z próbami zagnieżdżonymi w uczestniku. Hierarchiczny model logistyczny błędu próby z uczestnikiem i sceną jako czynnikami losowymi, przedziały dla różnicy ryzyka. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+Główny estymand: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Jednostką powtarzalności jest uczestnik × z góry ustalony scenariusz, z próbami zagnieżdżonymi w uczestniku. Średnia sparowanych różnic odsetka błędnych lub nieukończonych do limitu rozpoczętych prób per uczestnik; przedział ufności z bootstrapu osób. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+
+Schemat AB/BA, ta sama treść wymaganych wskazówek i czas. Próg praktyczny 5 p.p., oddzielny pilotaż 20 osób po zgodach. Braki po ekspozycji oceniać w skrajnych scenariuszach. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}
@@ -82,11 +84,11 @@ Przewidziano zrównoważone próby ze stałym HUD oraz z HUD adaptowanym według
 
 \subsection{Wynik główny i kryteria jakości}
 
-Odsetek prób z błędnym wykonaniem zadania, przy jednoznacznym mianowniku. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; awarie przed ekspozycją raportowane osobno. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
 
 \section{Plan analizy}
 
-Hierarchiczny model dwumianowy dla poprawności prób, kontrast adaptacyjny wobec stałego HUD; osobno badać trafność estymatora. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Sparowane odsetki niepoprawnych prób; trafność estymatora pozostaje odrębnym rozszerzeniem. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
 
 \section{Wyniki}
 

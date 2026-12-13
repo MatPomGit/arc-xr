@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 13 grudnia 2026}
 
 \begin{document}
 
@@ -30,7 +30,7 @@
 
 \begin{abstract}
 
-Przedmiotem opracowania jest Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR. Czy abstencja przy wysokiej niepewności modelu zmniejsza koszt błędnych interwencji XR? Porównane zostaną dwie polityki adaptatora XR: obowiązkowe podjęcie decyzji oraz powstrzymanie zmiany interfejsu przy niepewnych danych. Głównym punktem końcowym jest krzywa ryzyka błędnej adaptacji względem pokrycia decyzji. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
+Przedmiotem opracowania jest Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR. Czy abstencja przy wysokiej niepewności modelu zmniejsza koszt błędnych interwencji XR? Porównane zostaną dwie polityki adaptatora XR: losowa abstencja oraz abstencja oparta na rankingu niepewności przy takim samym pokryciu. Głównym punktem końcowym jest różnica ryzyka przy pokryciu 80\%. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
 
 \end{abstract}
 
@@ -45,20 +45,22 @@ Czy abstencja przy wysokiej niepewności modelu zmniejsza koszt błędnych inter
 \section{Zakres i odrębny wkład naukowy}
 Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Walidacja niepewności i selekcji, nie behawioralny wynik użytkownika w programie P25.
 \section{Hipotezy badawcze}
-\paragraph{H1.} Kalibracja niepewności wraz z abstencją zmniejsza ryzyko błędnej adaptacji przy ustalonym pokryciu decyzji.
+\paragraph{H1.} Abstencja oparta na rankingu niepewności zmniejsza ryzyko błędnej adaptacji względem losowej abstencji przy ustalonym pokryciu decyzji.
 \paragraph{H2.} Zysk utrzymuje się na niezależnych sesjach, bez dobierania progu i kalibratora po analizie końcowej.
 \paragraph{H3.} Metoda kalibracyjna utrzymuje ograniczenia błędu w podgrupach nowych użytkowników, a nie jedynie w próbie średniej.
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Jednostka wnioskowania: sesja testowa i błędna decyzja adaptacyjna w jej obrębie. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
 \subsection{B. Eksperyment porównawczy}
-Na identycznym zamrożonym modelu porównać wymuszony wybór, próg globalny i selekcję zależną od kalibracji; dane kalibracyjne rozdzielić od testu. Estymand pierwszorzędowy: pole pod krzywą ryzyko–pokrycie decyzji dla kalibrowanego adaptatora vs adaptatora bez selekcji. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.
+Na identycznym zamrożonym modelu porównać selekcję według rankingu niepewności i losową abstencję przy identycznym pokryciu. Dane kalibracyjne rozdzielić od testu. Estymand pierwszorzędowy: różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Przed testem zdefiniować randomizację, próbę, punkt końcowy i warunki wykluczenia bez selekcji wyniku post hoc.
 \subsection{C. Kontrole i analiza odporności}
 Definiować błędną adaptację względem niezależnej oceny zadania, a nie przekonania modelu o poprawności własnej decyzji. Raportować ryzyko wraz z pokryciem i odsetkiem abstencji, aby algorytm nie wygrywał przez wstrzymywanie wszystkiego. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
 \subsection{D. Walidacja na niezależnym materiale}
-Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Przedziały krzywej ryzyko–pokrycie bootstrapem po sesjach; konfrontacja na stałym minimalnym pokryciu. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
+Weryfikować na niezależnych sesjach lub osobach, bez dostępu modelu do danych końcowych. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
 \section{Estymand, analiza statystyczna i decyzje}
-pole pod krzywą ryzyko–pokrycie decyzji dla kalibrowanego adaptatora vs adaptatora bez selekcji. Jednostka: sesja testowa i błędna decyzja adaptacyjna w jej obrębie. Przedziały krzywej ryzyko–pokrycie bootstrapem po sesjach; konfrontacja na stałym minimalnym pokryciu. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
+różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Jednostka: sesja testowa i błędna decyzja adaptacyjna w jej obrębie. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
+W analizie offline wybierać z góry ustalone 80\% przypadków według rankingu bez znajomości etykiet, porównać z oczekiwanym ryzykiem losowej selekcji na identycznych przypadkach. Ustalić regułę zaokrąglenia i remisów przed testem. Dla wdrożeniowego progu zamrożonego na walidacji raportować rzeczywiste pokrycie odrębnie. Ściśle monotoniczna kalibracja nie zmienia rankingu ani AURC; Brier i wykres kalibracji są dodatkowymi miarami. Nie wnioskować o skutku behawioralnym. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+
 \section{Stan badań i granica nowości}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
@@ -69,11 +71,11 @@ Walidacja niepewności i selekcji, nie behawioralny wynik użytkownika w program
 Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
 \section{Materiał i metody}
 
-Porównane zostaną dwie polityki adaptatora XR: obowiązkowe podjęcie decyzji oraz powstrzymanie zmiany interfejsu przy niepewnych danych. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Porównane zostaną dwie polityki adaptatora XR: losowa abstencja oraz abstencja oparta na rankingu niepewności przy takim samym pokryciu. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
 
 \subsection{Wynik główny i kryteria jakości}
 
-Krzywa ryzyka błędnej adaptacji względem pokrycia decyzji. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Różnica ryzyka przy pokryciu 80\%. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
 
 \section{Plan analizy}
 

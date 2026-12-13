@@ -22,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.3.0, 21 listopada 2026}
+\date{Wersja 0.4.0, 13 grudnia 2026}
 
 \begin{document}
 
@@ -55,7 +55,7 @@ Predykcja deklarowanej frustracji w zadaniu manualnym AR, odrębna od skuteczno�
 Predykcja deklarowanej frustracji w zadaniu manualnym AR, odrębna od skuteczności jakiejkolwiek interwencji emocjonalnej. Wariant minimalny ocenia personalizację między sesjami. Jednostka wnioskowania: uczestnik i niezależna sesja testowa; próbki czasowe z tej samej sesji nie są niezależne. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
 
 \subsection{B. Eksperyment porównawczy}
-Ten sam zestaw cech i architektura modelu; porównać trening globalny z predefiniowaną liczbą etykiet personalizacyjnych bez użycia przyszłej sesji. Estymand pierwszorzędowy: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+Globalna regresja logistyczna vs ten sam model z indywidualnym przesunięciem interceptu oszacowanym z wcześniejszej sesji; identyczne cechy i zewnętrzny podział po osobach. Estymand pierwszorzędowy: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
 
 \subsection{C. Kontrole i analiza odporności}
 Zdefiniować niezależny samoopis, próg etykiety i odsetek klas; brak diagnozy klinicznej lub obiektywnego pomiaru emocji. Zmienność osoby i sesji, odrębny czas i światło, jakość sygnału oraz brakujące modalności. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
@@ -65,6 +65,8 @@ Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnik
 
 \section{Estymand, analiza statystyczna i decyzje}
 Główny estymand: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Jednostką powtarzalności jest uczestnik i niezależna sesja testowa; próbki czasowe z tej samej sesji nie są niezależne. Uczestnikowo-klastrowy bootstrap różnicy macro-F1, analiza czułości na częstość klasy; dobór progów wyłącznie na treningu. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+
+Samoopis frustracji 0--100; kandydacki próg 60 zamrozić przed testem. Główny kontrast macro-F1, planistyczny próg różnicy 0,05; pilotaż 20 osób. Brak etykiety nie jest klasą ujemną. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}
