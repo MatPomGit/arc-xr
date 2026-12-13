@@ -14,3 +14,7 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+## Decyzja projektowa T02 (2026-12-13)
+
+Stanowisko ekranowe EEG + Tobii, nie HMD. Losowo rozmieszczone sondy uwagi (projektowo 30–60 s), odpowiedź o stanie tuż przed sondą; cechy wyłącznie z 5 s poprzedzających sondę. Regresja logistyczna z tą samą procedurą cech; silniejsza pojedyncza modalność wybrana w wewnętrznej walidacji. AUPRC jako average precision, różnica i bootstrap po osobach, zewnętrzny split po osobach. Pilotaż 20, SESOI ΔAP=0,05, precyzja z częstości etykiet. Osobno braki modalności; bez etykiety z EEG ani twierdzeń o odczycie myśli. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.

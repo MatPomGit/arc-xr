@@ -6,9 +6,9 @@
 
 **Przedmiot:** Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych.
 
-- **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+- **Proponowany wynik główny:** różnica odsetka poprawnych rozpoczętych kroków między pakietem wskazówek AR a 2D; jednostka niezależna to osoba, kroki zagnieżdżone. SESOI projektowy 5 p.p.
 - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** prospektywny AB/BA z równoważnymi sekwencjami bezpiecznych czynności, identyczną treścią instrukcji, kontrolą kolejności i rejestracją przerwań; efekt dotyczy pakietu AR vs 2D, nie izolowanego medium. Sparowana różnica per osoba i przedział ufności. Pilotaż 20 dorosłych po zgodach, bez osób wymagających opieki do czasu odrębnej kwalifikacji. Brak wnioskowania klinicznego i działań niebezpiecznych. N główne według [planu wspólnego](../mvp_plan.md). HOLD pozostaje bez zmian.
 - **Powiązane MSC:** `MSC-AAL-P02`, `MSC-AR-P05`, `MSC-AR-P06`.
 
 ## Stanowisko badawcze

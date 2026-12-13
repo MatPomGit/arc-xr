@@ -21,3 +21,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Audyt licencji UDIVA/RECOLA i assetów 3D; ekstrakcja mimiki, głowy, dłoni, ciała, szacowanego wzroku, prozodii i opóźnień reakcji. Wierny retargeting tej samej sekwencji na skalibrowane awatary Unreal/MetaHuman i modele mechaniczne Blender. Zachować techniczną odrębność od ARC Neuro P02–P04, ARC Robo P05, ARC AI P06. Nie publikować nagrań pochodnych bez praw.
 
 Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Warunkowo, bez zmiany IDEA_HOLD: techniczny kontrast avatarów na identycznych sekwencjach względem prostego wzorca, główny błąd bezwzględny synchronizacji (ms) dla zdarzeń anotowanych niezależnie; resampling po osobie źródłowej/klipie. Wygląd robota i fotorealistyczny jako warunki kwalifikacji technicznej, nie dowód równoważności psychologicznej. Weryfikacja praw do danych oraz jakości anotacji przed użyciem. Brak założenia dostępu do realnego robota; oddzielna zgoda dla późniejszego badania ludzkiego.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

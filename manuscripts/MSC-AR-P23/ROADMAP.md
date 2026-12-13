@@ -35,3 +35,9 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Zakres: celowany przegląd �
 **Minimalna ścieżka (propozycja, nie zamrożony protokół):** dwa randomizowane warunki, wspólna kalibracja wyjściowych umiejętności, identyczny czas oraz harmonogram przerw i pomiarów, prosta reguła DDA bazująca na poprawności poprzedniego bloku. Stały warunek wykorzystuje skalibrowany poziom początkowy. Model mieszany: warunek, blok, interakcja warunek × blok oraz efekt uczestnika, z kontrolą kolejności przy crossover. Główny kontrast i hierarchię dynamiki ustalić w T02; unikać traktowania poprawności po randomizacji jako zwykłego konfudera (potencjalny mediator). Wnioskowanie dotyczy uczestników, nie liczby bloków. Ustalić wersję językową FSS, zasady braków, minimalny efekt i moc/precyzję przed pomiarem. Odrębnie rejestrować frustrację, zmęczenie oraz przerwania.
 
 **Wykonalność:** ST-03 NOT_VERIFIED (study.md); realizacja wymaga kwalifikacji stanowiska, scenariusza, bezpieczeństwa i zatwierdzonego protokołu. EEG, eye tracking i modele ML nie są niezbędne do minimalnego kontrastu. Brak danych, zgód i pomiarów: NOT_VERIFIED/NOT_RUN. Dokumentacyjny T01 PASS; nie jest to potwierdzenie efektu empirycznego ani autoryzacja zmiany statusu naukowego, protokołu, pomiarów, publikacji lub merge. Testy repozytorium i CI exact HEAD: NOT_RUN w chwili zapisu.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Dwa warunki AB/BA: adaptacja trudności vs stała trudność; ten sam czas i zadanie. Główny wynik stan flow po bloku, Flow Short Scale (Rheinberg i in., 2003), po sprawdzeniu wersji językowej i praw użycia; średnia zgodna z kluczem, sparowana różnica, SESOI planistyczny d_z=0,4. Dynamika przebiegu, poprawność i czas pomocniczo. Nie utożsamiać z transferem P08 ani retencją P10. Pilotaż 20.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

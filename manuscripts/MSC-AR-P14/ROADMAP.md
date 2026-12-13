@@ -35,3 +35,9 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Baza main: `0fafb5785c4743f0
 **Wskazania T02 (propozycje):** rozstrzygnąć czy główny wynik to poprawność pierwszego wykonania instrukcji; zdefiniować mianownik, timeout, jednostkę uczestnik × instrukcja i klastrowanie po uczestniku, randomizację i kolejność, z góry ustalony próg praktycznej istotności oraz analizę mocy/precyzji. Raportować różnicę prawdopodobieństw z przedziałem ufności; akceptacja, błąd adaptacji i odsetek abstencji jako wyniki dodatkowe. Percepcja empatii jest wynikiem po interwencji i jej kontrolowanie w modelu efektu całkowitego może obciążyć estymand; ewentualną mediację analizować eksploracyjnie. Protokół, liczebność i progi do zatwierdzenia; stan IDEA_UNREVIEWED pozostaje bez zmian.
 
 **Ograniczenia i walidacja:** T01 spełnia dokumentacyjne kryterium macierzy, odrębności i decyzji. Nie potwierdza aparatury, danych, etyki, skuteczności ani gotowości publikacyjnej. Testy repozytorium i CI na historycznym zapisie: NOT_RUN. Odzyskano opracowany przegląd 13.12.2026 z gałęzi work/autoczat-full-p14 do aktualnej bazy main; integracja przez PR po pozytywnych kontrolach. Bez zmiany protokołu, aktywacji badań ani publikacji.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Porównanie wewnątrzosobnicze AB/BA: krótkie skryptowane komunikaty adaptowane prostą regułą vs stałe, przy identycznej semantyce, liczbie i długości komunikatów. Główny wynik: odsetek poprawnie wykonanych instrukcji (wszystkie rozpoczęte instrukcje w mianowniku), różnica 5 p.p. jako planistyczny SESOI; analiza sparowana po uczestniku. Stan pobudzenia musi zostać niezależnie zweryfikowany; bez takiej walidacji nie interpretować reguły jako detekcji emocji. Oddzielny pilotaż 20 osób po zgodach.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.

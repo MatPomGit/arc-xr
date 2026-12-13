@@ -14,3 +14,9 @@ Plan prospektywny; [projekt badania](study.md), [manuskrypt](main.tex). Nie zmie
 | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+### Decyzja projektowa T02 (2026-12-13)
+
+Pasywna predykcja chwytu: kinematyka dłoni vs te same dane + VLM. Alert musi rzeczywiście dotrzeć przed kontaktem po uwzględnieniu opóźnień end-to-end. Jeden alert na chwyt, budżet fałszywych alertów/min ustalony na walidacji, podział po osobach, resampling osób/sesji; nie traktować chwytów jako niezależnych uczestników. Dane P04/P05 wyłącznie z rozłącznym testem. Brak wnioskowania o redukcji błędów przez pasywną predykcję. Pilotaż 20 po zgodach.
+
+Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
