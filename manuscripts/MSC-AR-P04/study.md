@@ -6,9 +6,9 @@
 
 **Przedmiot:** Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM.
 
-- **Proponowany wynik główny:** Błąd lokalizacji/powiązania opisu VLM z obiektem w scenie
+- **Proponowany wynik główny:** Różnica odsetka poprawnych referencji na tych samych scenach, 3D minus obraz, klaster rodzina scen.
 - **Odrębność i ograniczenia:** Prawidłowe przypisanie przestrzenne, odrębne od weryfikacji kolejności kroków P05.
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+- **Plan metodologii:** [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [reguła liczebności](../mvp_plan.md). Projekt prospektywny; warunki zamrożenia i weryfikacji pozostają otwarte.
 - **Powiązane MSC:** `MSC-AR-P28`.
 
 ## Stanowisko badawcze
