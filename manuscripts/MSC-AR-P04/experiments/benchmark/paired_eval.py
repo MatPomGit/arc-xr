@@ -28,7 +28,7 @@ def scene_differences(trials):
         raise ValueError('Empty benchmark')
     return {scene: mean(groups[scene]) for scene in sorted(groups)}
 
-def estimate(trials, *, families=None, seed=42, replicates=10000):
+def cluster_interval(differences, *, families=None, seed=42, replicates=10000):
     """Equal-scene weighted difference; resample independent scene families.
 
     Without a family map, the caller declares each scene independently sampled.
@@ -37,7 +37,6 @@ def estimate(trials, *, families=None, seed=42, replicates=10000):
     """
     if type(replicates) is not int or replicates < 100:
         raise ValueError('At least 100 bootstrap replicates required')
-    differences = scene_differences(trials)
     if families is None:
         families = {scene: scene for scene in differences}
     if set(families) != set(differences) or any(
@@ -63,3 +62,9 @@ def estimate(trials, *, families=None, seed=42, replicates=10000):
             'ci95_percentile': [draws[int(.025*(replicates-1))],
                                 draws[int(.975*(replicates-1))]],
             'seed': seed, 'replicates': replicates}
+
+
+def estimate(trials, *, families=None, seed=42, replicates=10000):
+    """Paired accuracy contrast, with family-clustered uncertainty."""
+    return cluster_interval(scene_differences(trials), families=families,
+                            seed=seed, replicates=replicates)
