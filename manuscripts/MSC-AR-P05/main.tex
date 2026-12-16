@@ -57,6 +57,8 @@ Weryfikacja pominięcia kroku procedury na podstawie dowodów wizualnych; niezal
 \subsection{B. Eksperyment porównawczy}
 Niezależnie oznaczyć poprawne, niepełne i przestawione procedury; ten sam detektor obiektów jest wejściem obu metod. Estymand pierwszorzędowy: różnica czułości wykrycia pominiętych kroków przy budżecie projektowym 0,1 fałszywego alarmu na procedurę. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
 
+Warianty mają otrzymać te same obserwacje detektora, ale różnić się dostępem do historii. Pominięcie rozpoznaje się wobec niezależnej etykiety kompletnej sekwencji, nie na podstawie tezy, że brak oczekiwanego obrazu zawsze oznacza brak czynności. Punkt pracy należy porównywać przy tym samym budżecie fałszywych alarmów.
+
 \subsection{C. Kontrole i analiza odporności}
 Dopasować próg fałszywych alarmów do całych procedur, zabezpieczyć etykiety przed przeciekiem z przyszłych klatek. Zasłonięte dłonie i obiekty, nagrania z przerwami, trudniejsze kroki, fałszywe ukończenia. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
@@ -74,6 +76,8 @@ Dopasowanie zdarzeń jeden do jednego; raportować przekroczenie budżetu alarm�
 \item AI-generated AR work instructions are prior art; measure the specific temporal error/omission mechanism. \cite{xrprior2}.
 \end{itemize}
 Pomiar wykrycia brakującego kroku w porównaniu z bezpamięciowym detektorem, a nie kolejny generator instrukcji AR. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+
+Prace nad instrukcjami montażowymi AR stanowią punkt odniesienia dla sposobu wspomagania zadania \cite{xrprior1,xrprior2}. Odrębnym problemem jest wykrycie, że uczestnik pominął wymagany krok. Informacja wystarczająca do wyświetlenia instrukcji może być zbyt uboga, aby rozstrzygnąć, co nastąpiło wcześniej.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
@@ -96,7 +100,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Dodatnia różnica czułości wspierałaby wartość historii w wykrywaniu pominięć, bez wniosku o poprawie manualnego wykonania. Należy odróżnić pominięcie od zmiany kolejności lub utraty obserwacji: detektor może mylić te stany mimo poprawnego rozpoznawania pojedynczych ujęć.
 
 \section{Ograniczenia badania}
 

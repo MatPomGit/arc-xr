@@ -55,6 +55,8 @@ Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wy
 \subsection{B. Eksperyment porównawczy}
 Plan zakłada porównanie pasywnej regresji logistycznej wykorzystującej wcześniejsze pomiary telemetryczne z regułą reaktywną. Przyjęto horyzont 2 s i budżet 2 fałszywych alarmów na godzinę, ustalany na zbiorze walidacyjnym. Do predykcji posłużą wyłącznie cechy dostępne przed rzeczywistą chwilą alarmu. Każdy alarm przypisuje się do błędu według jednoznacznej reguły. Główny estymand: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.
 
+Na osi czasu należy rozdzielić dostępność cechy, emisję alarmu oraz oznaczony błąd. Użyteczne wyprzedzenie będzie liczone na wszystkich błędach, w tym tych bez dopasowanego alarmu. Wyeliminowanie niewykrytych zdarzeń dawałoby przewagę wariantowi reagującemu wcześnie tylko w łatwych przypadkach.
+
 \subsection{C. Kontrole i analiza odporności}
 Wykluczyć przeciek przyszłego stanu, nie liczyć ostrzeżeń wielokrotnych dla jednego błędu jako niezależnych trafień. Zmienność trudności, przesunięcie osoby i sesji, raport odsetka odmów i fałszywych ostrzeżeń. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
@@ -70,6 +72,8 @@ Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w 
 \item Proactive LMM-based AR assistance exists; evaluate the behavioural difference under a fixed number of interventions. \cite{xrprior2}.
 \end{itemize}
 Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+
+Projekty adaptacyjnego feedbacku i proaktywnych agentów uzasadniają badanie chwili udzielenia pomocy, ale nie ustalają jakości predykcji błędu przy stałym budżecie alertów \cite{xrprior1,xrprior2}. Automatyczne uprzedzenie o ryzyku może być użyteczne dopiero wtedy, gdy jest dostarczone na czas i nie zużywa uwagi wieloma błędnymi alarmami.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
@@ -89,7 +93,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Zysk czasowy w analizie pasywnej informowałby o możliwym oknie na reakcję. Nie potwierdzi zapobiegania błędom, ponieważ użytkownik nie otrzymuje w tej ocenie interwencji. Przeniesienie punktu pracy na inne zadania wymagałoby odrębnej kontroli rozkładu błędów i alertów.
 
 \section{Ograniczenia badania}
 

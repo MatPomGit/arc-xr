@@ -51,6 +51,8 @@ Robustność dynamicznego HUD względem kontrolowanych błędów estymatora obci
 Robustność dynamicznego HUD względem kontrolowanych błędów estymatora obciążenia i opóźnienia sygnału. Wpływ standardowej adaptacji wobec HUD statycznego to P01. Jednostka wnioskowania: scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
 W deterministycznym odtwarzaniu logu o znanym referencyjnym stanie HUD zostaną porównane dwa warianty: brak ochrony oraz mechanizm utrzymujący ostatni bezpieczny stan i przywracający statyczny HUD po przekroczeniu limitu czasu. Profile opóźnień i zaników sygnału wymagają zamrożenia przed testem. Główny estymand: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
+Dla tego samego kroku replay oba warianty powinny widzieć te same zakłócone zdarzenia. Stan referencyjny musi być określony niezależnie od odczytu regulatora, zarówno podczas zakłócenia, jak i po odzyskaniu sygnału. Rozdzielenie kroków błędnych od momentu powrotu pomaga zrozumieć awarię zamiast jedynie policzyć alarmy.
+
 \subsection{C. Kontrole i analiza odporności}
 Ustalić referencję bez błędów, policyjny licznik zmian i rzeczywistą opóźnioną reakcję; nie przedstawiać syntetycznych zakłóceń jako pomiaru fizycznego. Z osobna raportować błędy i efekt stabilizacji, przy nieakceptowalnych warunkach system ma wracać do bezpiecznego statycznego HUD. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -64,6 +66,8 @@ Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak och
 \item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior2}.
 \end{itemize}
 Odporność przy konkretnych awariach wejścia, nie przyczynowy efekt wprowadzenia adaptacji w P01. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
+Adaptacyjne wyświetlanie informacji i fizjologiczne dostrajanie w VR stanowią punkt odniesienia dla torów sprzężenia zwrotnego \cite{xrprior1,xrprior2}. Nie wyznaczają zachowania interfejsu przy utracie lub opóźnieniu danych; ocena watchdog dotyczy właśnie przejścia między stanami w warunkach uszkodzenia wejścia.
+
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
@@ -81,7 +85,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Mniejszy odsetek błędnych stanów w odtwarzaniu świadczyłby o poprawności obsługi określonych profili. Nie wykaże, że rzeczywisty użytkownik zorientuje się szybciej ani że tor spełnia wymogi bezpieczeństwa poza przebadanymi zakłóceniami.
 
 \section{Ograniczenia badania}
 

@@ -51,6 +51,8 @@ Modelowanie jawnie raportowanej pewności decyzji z kinematyki, spojrzenia i EEG
 Modelowanie jawnie raportowanej pewności decyzji z kinematyki, spojrzenia i EEG; nie klasyfikacja obciążenia poznawczego P01 ani diagnoza psychologiczna. Jednostka wnioskowania: uczestnik × decyzja z odrębnym zgłoszeniem pewności. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
 Na stanowisku ekranowym przewidziano rejestrację EEG, okulometrię z użyciem urządzenia Tobii oraz pomiar kinematyki dłoni. Uczestnicy zadeklarują pewność w skali 0--100 po decyzji, a przed poznaniem wyniku. Regresja grzbietowa będzie wykorzystywała wyłącznie cechy dostępne przed deklaracją. Główny estymand: Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.
+Trzeba zachować chronologię decyzji, pobrania cech i samoopisu tak, aby model nie miał dostępu do informacji po deklaracji lub do wyniku zadania. Warianty fuzji i pojedynczej modalności muszą być ocenione na tym samym materiale testowym, z wyborem komparatora w walidacji wewnętrznej.
+
 \subsection{C. Kontrole i analiza odporności}
 Wykluczyć przeciek etykiet ze zbioru testowego; dokumentować artefakty EEG i braki sygnału, bez twierdzenia o zintegrowanym eye-trackingu Quest 3. Rozdzielać poprawność decyzji od jej subiektywnej pewności oraz przejść przez odrębny przegląd zgód biometrycznych. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -64,6 +66,8 @@ Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojed
 \item Eye tracking in immersive VR requires explicit validity and construct assumptions; device integration cannot be presumed. \cite{xrprior2}.
 \end{itemize}
 Predykcja ilościowa samoopisu na osobach spoza treningu, nie odczyt myśli ani ten sam konstrukt co obciążenie. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
+Wytyczne dotyczące integracji EEG i trafności okulometrii wskazują na znaczenie wspólnej osi czasu i ograniczenia interpretacji cech \cite{xrprior1,xrprior2}. Zmierzone sygnały nie są bezpośrednią miarą pewności; wartość fuzji wymaga oceny na później zadeklarowanym wyniku tej samej próby.
+
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
@@ -81,7 +85,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Niższy MAE będzie dotyczył przewidywania deklaracji, a nie kalibracji pewności względem poprawności lub pomiaru stanu neurologicznego. Braki w strumieniach i zróżnicowanie sposobu korzystania ze skali ograniczają uogólnienie poza badany protokół.
 
 \section{Ograniczenia badania}
 
