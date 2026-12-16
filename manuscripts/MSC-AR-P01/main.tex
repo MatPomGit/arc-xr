@@ -57,6 +57,8 @@ Przyczynowy wpływ prostej, jawnej reguły zagęszczania HUD na błędy wykonywa
 \subsection{B. Eksperyment porównawczy}
 Wewnątrzosobowy układ kontrbalansowany: ta sama liczba i jakość wskazówek, dwa poziomy HUD, wspólny czas ekspozycji. Estymand pierwszorzędowy: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
 
+Porównanie dotyczy prezentacji, a nie liczby otrzymanych wskazówek. W dopasowanych próbach należy odnotować przydział HUD, rzeczywisty moment zmiany widoku oraz rozstrzygnięcie zadania według tej samej reguły. Pozwala to odróżnić błąd mimo dostępnej wskazówki od braku wskazówki wskutek problemu technicznego.
+
 \subsection{C. Kontrole i analiza odporności}
 Rozdzielić błąd zadania od samoopisu obciążenia; rejestrować skokowe zmiany HUD, liczbę informacji i rzeczywisty czas renderowania. Ocenić osoby o różnym doświadczeniu XR oraz proste i bardziej złożone kroki; nie włączać niezweryfikowanej okulometrii HMD. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
@@ -74,6 +76,8 @@ Schemat AB/BA, ta sama treść wymaganych wskazówek i czas. Próg praktyczny 5 
 \item Average reductions in learning load do not establish gains from the particular adaptive controller in a new scene. \cite{xrprior2}.
 \end{itemize}
 Dodatkowa wartość to efekt zdefiniowanej i powtarzalnej zmiany HUD, a nie ponowna deklaracja, że AR zmniejsza obciążenie. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+
+Prace nad adaptacją informacji zwrotnej w AR i synteza badań nad obciążeniem w uczeniu stanowią dwa odrębne punkty odniesienia \cite{xrprior1,xrprior2}. Pierwszy dotyczy doboru formy wskazówki, drugi oceny obciążenia w szerszej klasie zastosowań. Żaden nie rozstrzyga, czy zmiana gęstości HUD poprawia wykonanie konkretnej sekwencji przy takim samym zasobie informacji.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
@@ -96,7 +100,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Mniejszy odsetek błędów przy niezmienionym samoopisie obciążenia wspierałby użyteczność konkretnego HUD, ale nie mechanizm redukcji obciążenia. Zmiana samego samoopisu bez różnicy wykonania nie rozstrzyga o skuteczności zadaniowej. Wynik będzie odnosić się do zastosowanej reguły, treści i aparatury.
 
 \section{Ograniczenia badania}
 

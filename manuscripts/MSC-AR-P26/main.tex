@@ -51,6 +51,8 @@ Znaczenie fazy wykonania ruchu dla czasu podania instrukcji AR przy identycznej 
 Znaczenie fazy wykonania ruchu dla czasu podania instrukcji AR przy identycznej treści, odróżnione od szybkości prezentacji instrukcji i korekty gestu. Jednostka wnioskowania: uczestnik × krok sekwencji manualnej z niezależną fazą ruchu. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
 W układzie AB/BA wskazówka będzie prezentowana przed rozpoczęciem ruchu albo w jego trakcie. Instrukcje, zadania i czas widoczności pozostaną identyczne. Kwalifikacji wymaga wykrywanie początku ruchu i pomiar rzeczywistej chwili prezentacji na wspólnej osi czasu. Główny estymand: Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.
+Położenie wskazówki względem początku ruchu należy sprawdzić na podstawie zmierzonej, nie zadanej chwili wyświetlenia. Przydział pozostaje podstawą kontrastu, a niewłaściwą synchronizację należy odnotować jako odstępstwo, aby nie utożsamiać jej z błędem kroku uczestnika.
+
 \subsection{C. Kontrole i analiza odporności}
 Kalibrować wideo/kinematykę i czas renderowania, ustalić reguły nieklasyfikowalnych ruchów i nie wybierać wygodniejszego momentu po obserwacji błędów. Zbadać przypadki błędnego wykrycia momentu rozpoczęcia ruchu, bez wnioskowania o klinicznej rehabilitacji. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -64,6 +66,8 @@ Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas 
 \item Prior hand-gesture AR guidance has tested error feedback; establish a distinct motor-phase or procedural endpoint. \cite{xrprior2}.
 \end{itemize}
 Nowość musi dotyczyć efektu fazy ruchu na poprawność procedury, nie twierdzenia, że sama synchronizacja AR jest niespotykana. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
+Badania chwili podania wskazówki AR oraz wizualnej informacji o błędzie gestu rozdzielają moment ekspozycji i funkcję komunikatu \cite{xrprior1,xrprior2}. Test fazy ruchu wymaga tego samego znaczenia wskazówek, aby możliwy efekt nie oznaczał porównania instrukcji z korektą.
+
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
@@ -81,7 +85,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Przewaga wskazówki wcześniejszej dotyczyłaby przygotowania do tych kroków, nie uniwersalnie optymalnego czasu komunikatu. Opóźnienie renderowania lub detekcji ruchu może zniwelować różnicę warunków; stąd kwalifikacja zegarów jest istotna dla interpretacji wyniku ujemnego lub nierozstrzygającego.
 
 \section{Ograniczenia badania}
 

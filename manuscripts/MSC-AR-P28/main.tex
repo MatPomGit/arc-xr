@@ -51,6 +51,8 @@ Przedkontaktowa predykcja niepoprawnego chwytu na podstawie kinematyki dłoni i 
 Przedkontaktowa predykcja niepoprawnego chwytu na podstawie kinematyki dłoni i opisu relacji obiektów z VLM; nie jest to identyfikacja obiektu 3D (P04) ani wykrywanie brakującego kroku po wykonaniu (P05). Jednostka wnioskowania: niezależna próba chwytu z oznaczonym pierwszym kontaktem i poprawnością. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
 W pasywnej predykcji zostaną porównane dwa wejścia: sama kinematyka dłoni oraz kinematyka uzupełniona danymi z VLM. Kontakt i błędny chwyt zostaną oznaczone niezależnie. Ostrzeżenie musi dotrzeć przed kontaktem po uwzględnieniu opóźnienia całego toru. Główny estymand: Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem.
+Zapis zdarzeń powinien umożliwić odtworzenie czasu dostępności danych, wygenerowania alertu i niezależnie oznaczonego kontaktu. Główny kontrast obejmuje tę samą pulę oznaczonych zdarzeń i budżet fałszywych alertów; wyższa czułość bez uwzględnienia dostarczenia przed kontaktem nie wystarcza.
+
 \subsection{C. Kontrole i analiza odporności}
 Bez dostępu do obrazu po momencie predykcji, z jawnym ograniczeniem opóźnienia obliczeniowego i niepewności głębi. Ocenić fałszywe alarmy, utratę śledzenia dłoni i błąd segmentacji, oraz podział po osobie i obiekcie. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -64,6 +66,8 @@ Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych aler
 \item Prior hand-gesture AR guidance has tested error feedback; establish a distinct motor-phase or procedural endpoint. \cite{xrprior2}.
 \end{itemize}
 Rzeczywista prognoza ryzyka manipulacji przed zdarzeniem, a nie wyjaśnienie błędu po wykonaniu kroku. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
+Prace o osadzaniu odniesień 3D i wizualnym feedbacku gestu dotyczą dwóch elementów związku ruchu z celem \cite{xrprior1,xrprior2}. Precyzyjne rozpoznanie obiektu lub wykrycie błędu po fakcie nie oznacza jednak, że ostrzeżenie dotrze przed kontaktem.
+
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
@@ -81,7 +85,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Przewaga dodatkowych cech VLM pomimo kosztu opóźnienia wspierałaby użyteczność fuzji dla pasywnego ostrzegania. Wniosek nie obejmuje zapobiegania błędom przez człowieka, gdyż w tej ocenie nie jest testowana reakcja na alert. Odrębne rodziny działań wymagają osobnego sprawdzenia.
 
 \section{Ograniczenia badania}
 

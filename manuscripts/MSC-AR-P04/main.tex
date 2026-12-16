@@ -57,6 +57,8 @@ Przestrzenne wskazanie poprawnego obiektu referencyjnego przez ten sam VLM w wer
 \subsection{B. Eksperyment porównawczy}
 Zamrozić VLM, prompty, listę kandydatów, obrazy i reguły dopasowania; zmieniać jedynie obecność geometrii 3D. Estymand pierwszorzędowy: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
 
+W obu wariantach zapis decyzji powinien odnosić się do tego samego identyfikatora obiektu referencyjnego. Zgodność identyfikatora i jakość kotwiczenia należy oceniać oddzielnie: model może wybrać właściwy obiekt, mimo że kotwica zostanie odsunięta od jego położenia. Grupowanie po rodzinie scen zachowuje zależność między wariantami tej samej konfiguracji.
+
 \subsection{C. Kontrole i analiza odporności}
 Niezależnie pomierzyć kotwiczenie i współrzędne referencyjne, nie traktować samego syntetycznego pokrycia 2D jako ground truth. Okluzje, niejednoznaczne nazwy i podobne obiekty; raportować odmowy wskazania i błędne identyfikacje. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
@@ -74,6 +76,8 @@ Odmowy i błędny format jako niepoprawne; awarie infrastruktury raportowane oso
 \item Task-adaptive spatial language retrieval and meter-accurate anchors are already proposed, narrowing independent novelty. \cite{xrprior2}.
 \end{itemize}
 Test przyrostu poprawności kotwic w określonej scenie przy identycznym VLM, nie deklaracja wynalezienia grounding 3D. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+
+SeeGround formułuje problem otwartego rozpoznawania odniesień w 3D, a Words into World rozważa wyszukiwanie przestrzenne sterowane językiem w AR \cite{xrprior1,xrprior2}. W niniejszym projekcie przedmiotem porównania nie jest cały system agenta, tylko wartość dodana geometrii do tego samego modelu, na tej samej scenie i przy tej samej instrukcji.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
@@ -139,7 +143,7 @@ Nie przedstawiono wyników potwierdzającego porównania wariantów modelu VLM. 
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Przewaga geometrii w porównaniu potwierdzającym dotyczyłaby niezależnych rodzin scen i zamrożonej konfiguracji modelu. Próby rozwojowe nie pozwalają ocenić takiej przewagi, a poprawne wskazanie obiektu nie dowodzi jeszcze użyteczności na stanowisku AR ani poprawnego wykonania instrukcji.
 
 \section{Ograniczenia badania}
 

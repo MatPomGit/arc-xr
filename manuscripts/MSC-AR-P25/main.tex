@@ -51,6 +51,8 @@ Behawioralny koszt oraz zysk wstrzymania interwencji adaptatora XR, odrębny od 
 Behawioralny koszt oraz zysk wstrzymania interwencji adaptatora XR, odrębny od kalibracji niepewności predykatora P17. Jednostka wnioskowania: uczestnik × zadanie z możliwością interwencji lub jej odmowy. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
 W układzie AB/BA porównane zostaną wstrzymywanie interwencji zależne od niepewności i stała reguła reaktywna, przy identycznej liczbie okazji do pomocy. Warunek statyczny posłuży jedynie do porównań opisowych. Główny estymand: Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła.
+Log powinien oddzielić przydzieloną okazję, decyzję o wstrzymaniu i obserwowany błąd. Mianownik obejmuje wszystkie przydzielone kroki, a nie tylko te ze wskazówką. Równa liczba okazji do pomocy nie oznacza identycznej liczby faktycznie podanych komunikatów; trzeba mieć możliwość odtworzenia obu wielkości.
+
 \subsection{C. Kontrole i analiza odporności}
 Raportować odmowy i brak udzielenia wymaganej wskazówki, wraz z niezależną etykietą błędu czynności. Ustalony próg nie może zostać wybrany na podstawie wyników uczestników w teście; rozdzielić koszt pominięcia od kosztu nadmiarowej zmiany. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -64,6 +66,8 @@ Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna regu
 \item Explanation design in adaptive interfaces is prior art; response to veridical versus spurious explanations needs separate evaluation. \cite{xrprior2}.
 \end{itemize}
 Test skutku abstencji na zachowanie człowieka, nie kolejna krzywa jakości selektywnego predyktora. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
+Prace nad adaptacyjnym feedbackiem i wyjaśnieniami jego działania opisują sposób udzielania wsparcia \cite{xrprior1,xrprior2}. W tym projekcie przedmiotem badania jest koszt niewysłania pomocy, kiedy adaptator jest niepewny. Ocena samych poprawnych, wyświetlonych porad pomijałaby właśnie te kroki, w których polityki się różnią.
+
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
 \section{Materiał i metody}
@@ -81,7 +85,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Wynik dotyczyłby skuteczności polityk dla wszystkich przydzielonych kroków, nie tylko trafności podanych porad. Ograniczeniem jest koszt niewydania przydatnej instrukcji. Trzeci scenariusz statyczny nie wchodzi do głównego kontrastu, nawet jeśli jego wynik okaże się korzystny.
 
 \section{Ograniczenia badania}
 

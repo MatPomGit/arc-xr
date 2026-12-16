@@ -53,6 +53,8 @@ Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adapt
 Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Jednostka wnioskowania: osoba, z sesjami i decyzjami zagnieżdżonymi. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
 \subsection{B. Eksperyment porównawczy}
 Na identycznym zamrożonym modelu porównać selekcję według rankingu niepewności i losową abstencję przy identycznym pokryciu. Dane kalibracyjne rozdzielić od testu. Estymand pierwszorzędowy: różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Przed testem zamrozić reguły kwalifikacji decyzji i podział po osobach; losowa selekcja jest komparatorem analitycznym, nie interwencją.
+Kwalifikacja decyzji, ranking i zasady zaokrąglenia muszą mieć jawne odpowiedniki w odtwarzanym zbiorze. Losowy komparator z tym samym modelem stanowi punkt odniesienia dla selekcji, a nie alternatywną interwencję. Kalibracja i test pozostają rozdzielone na poziomie osób.
+
 \subsection{C. Kontrole i analiza odporności}
 Definiować błędną adaptację względem niezależnej oceny zadania, a nie przekonania modelu o poprawności własnej decyzji. Raportować ryzyko wraz z pokryciem i odsetkiem abstencji, aby algorytm nie wygrywał przez wstrzymywanie wszystkiego. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -67,6 +69,8 @@ Na niezależnym zbiorze testowym z co najmniej dwiema kwalifikującymi się decy
 \item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior2}.
 \end{itemize}
 Walidacja niepewności i selekcji, nie behawioralny wynik użytkownika w programie P25. Odrębność od wcześniejszych publikacji i innych tematów programu należy sprawdzić przed rejestracją badania.
+Przywołane prace adaptują sprzężenie zwrotne na podstawie dostępnych sygnałów \cite{xrprior1,xrprior2}. Niezależnym problemem jest decyzja, kiedy model ma nie odpowiadać. Przy mniejszym pokryciu można mechanicznie obniżyć ryzyko, dlatego obie polityki należy porównać przy identycznym pokryciu.
+
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
 \section{Materiał i metody}
@@ -87,7 +91,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Niższe ryzyko przy docelowym pokryciu wskazywałoby, że ranking zachowuje bardziej trafne decyzje w ocenianej populacji przypadków. Nie dowodziłoby równoważnej jakości przy innym progu ani poprawy bezpieczeństwa człowieka. Użyteczność polityki zależy też od kosztu odmowy.
 
 \section{Ograniczenia badania}
 

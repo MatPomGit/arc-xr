@@ -57,6 +57,8 @@ Wpływ faktycznie mierzonej asynchronii renderowania AR na subiektywny dyskomfor
 \subsection{B. Eksperyment porównawczy}
 Losowana kolejność dwóch sesji o tej samej treści, czasie i szybkości ruchu; profil opóźnienia instrumentalnie zapisany. Estymand pierwszorzędowy: średnia wewnątrzosobowa różnica zmiany podskali okulomotorycznej SSQ od przed do po ekspozycji: kontrolowany lag minus warunek referencyjny. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
 
+Każdy wynik po ekspozycji należy zestawić z wynikiem zebranym przed daną sesją. Zapis narzuconego i rzeczywiście zmierzonego opóźnienia oraz przerwania pozwoli sprawdzić, czy porównywane sesje realizowały założone warunki, bez przypisywania awarii działania samej manipulacji.
+
 \subsection{C. Kontrole i analiza odporności}
 Rejestrować faktyczną latencję i jitter; przeprowadzić kontrolę zmęczenia, próby treningowej i wyjściowego dyskomfortu. Wrażliwość na cyberchorobę i ograniczenie ekspozycji; natychmiastowe przerwanie po spełnieniu reguł bezpieczeństwa. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
 
@@ -74,6 +76,8 @@ SSQ: \url{https://doi.org/10.1207/s15327108ijap0303_3}. Okluzja stała, pomiar f
 \item AR guidance timing has already been manipulated experimentally; novelty needs phase-specific step errors, not generic scheduling. \cite{xrprior2}.
 \end{itemize}
 Manipulacja faktyczną latencją HMD i rezultatem dyskomfortu, bez utożsamiania okluzji z opóźnieniem. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+
+Badanie chwili prezentowania wskazówki AR i synteza prac o obciążeniu poznawczym nie odpowiadają bezpośrednio na pytanie o opóźnienie toru renderowania \cite{xrprior1,xrprior2}. Użytkownik może otrzymać wskazówkę we właściwej fazie zadania, a mimo to widzieć obraz opóźniony względem własnego ruchu. Tych manipulacji nie należy utożsamiać.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
@@ -96,7 +100,7 @@ W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani
 
 \section{Dyskusja}
 
-Interpretacja przyszłych wyników musi uwzględnić alternatywne mechanizmy i zależność wniosków od jakości danych, warunków zadania oraz ograniczeń sprzętu. Wartość potencjalnego rozwiązania zależy nie tylko od trafności modelu, lecz także od jego opóźnienia, stabilności i wpływu na zachowanie człowieka. Wyniki testów syntetycznych nie mogą być automatycznie uogólniane na populację uczestników.
+Różnica w podskali okulomotorycznej SSQ dotyczyłaby danego profilu ekspozycji. Nie byłaby równoważna różnicy w całkowitym nasileniu objawów ani wyznaczeniu uniwersalnego progu tolerancji. Przerwania oraz ich rozkład między warunkami są ważne dla interpretacji wyniku po ekspozycji.
 
 \section{Ograniczenia badania}
 
