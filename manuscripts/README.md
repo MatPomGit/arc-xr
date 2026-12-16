@@ -13,7 +13,7 @@
 
 ## Źródła LaTeX i pozostałe tematy publikacyjne
 
-Katalog obejmuje **28 pozycji**, w tym 27 historycznych i dodatkowy MSC-ZAH-P01. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym; aktualne wersje podano w źródłach. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
+Katalog obejmuje **30 pozycji**, w tym 27 historycznych i trzy dodatkowe koncepcje. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym; aktualne wersje podano w źródłach. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
 
 | Identyfikator MSC | Temat | Źródło LaTeX | Etap |
 | --- | --- | --- | --- |
@@ -85,3 +85,8 @@ Historyczne 27 źródeł `main.tex` zawiera po **trzy hipotezy** i **cztery etap
 ## Nowa seria ST-08: Social Uncanny Valley
 
 [MSC-ZAH-P01 — retargeting naturalnych zachowań na awatary](MSC-ZAH-P01/README.md) ([main.tex](MSC-ZAH-P01/main.tex)) jest dodatkowym szkicem koncepcyjnym po historycznej migracji 27 pozycji.
+
+## Wspomaganie neuropsychologiczne i neurorehabilitacja
+
+- [MSC-AGN-P01: Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR](MSC-AGN-P01/README.md). Koncepcja badawcza.
+- [MSC-STROKE-P01: Neurorehabilitacja poznawczo-ruchowa po udarze z wykorzystaniem VR](MSC-STROKE-P01/README.md). Koncepcja badawcza.
