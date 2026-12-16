@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-Połączenie VLM i kinematyki zwiększa czułość ostrzeżeń o błędnym chwycie przed rzeczywistym kontaktem przy porównywalnym budżecie alarmów. Pasywna predykcja: kinematyka dłoni vs te same dane z VLM, niezależne etykiety kontaktu i błędnego chwytu. Alert musi dotrzeć przed kontaktem z uwzględnieniem opóźnień end-to-end. Wynik główny: Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem.. Projekt prospektywny, bez wyników empirycznych.
+Hipoteza główna zakłada, że połączenie VLM i kinematyki zwiększa czułość ostrzeżeń o błędnym chwycie przed rzeczywistym kontaktem przy porównywalnym budżecie alarmów. W pasywnej predykcji zostaną porównane dwa wejścia: sama kinematyka dłoni oraz kinematyka uzupełniona danymi z VLM. Kontakt i błędny chwyt zostaną oznaczone niezależnie. Ostrzeżenie musi dotrzeć przed kontaktem po uwzględnieniu opóźnienia całego toru. Głównym wynikiem będzie różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Wyprzedzające wykrywanie ryzyka błędu manipulacji z kinematyki dłoni i VLM, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Wyprzedzające wykrywanie ryzyka błędu manipulacji z kinematyki dłoni i VLM” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
 
 \section{Cel pracy i pytanie badawcze}
 
@@ -50,7 +50,7 @@ Przedkontaktowa predykcja niepoprawnego chwytu na podstawie kinematyki dłoni i 
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Przedkontaktowa predykcja niepoprawnego chwytu na podstawie kinematyki dłoni i opisu relacji obiektów z VLM; nie jest to identyfikacja obiektu 3D (P04) ani wykrywanie brakującego kroku po wykonaniu (P05). Jednostka wnioskowania: niezależna próba chwytu z oznaczonym pierwszym kontaktem i poprawnością. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
-Pasywna predykcja: kinematyka dłoni vs te same dane z VLM, niezależne etykiety kontaktu i błędnego chwytu. Alert musi dotrzeć przed kontaktem z uwzględnieniem opóźnień end-to-end. Główny estymand: Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem.
+W pasywnej predykcji zostaną porównane dwa wejścia: sama kinematyka dłoni oraz kinematyka uzupełniona danymi z VLM. Kontakt i błędny chwyt zostaną oznaczone niezależnie. Ostrzeżenie musi dotrzeć przed kontaktem po uwzględnieniu opóźnienia całego toru. Główny estymand: Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem.
 \subsection{C. Kontrole i analiza odporności}
 Bez dostępu do obrazu po momencie predykcji, z jawnym ograniczeniem opóźnienia obliczeniowego i niepewności głębi. Ocenić fałszywe alarmy, utratę śledzenia dłoni i błąd segmentacji, oraz podział po osobie i obiekcie. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -70,7 +70,7 @@ To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik em
 Pasywna predykcja: kinematyka dłoni vs te same dane z VLM, niezależne etykiety kontaktu i błędnego chwytu. Alert musi dotrzeć przed kontaktem z uwzględnieniem opóźnień end-to-end. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem.. Zachować jawne mianowniki, czasy i reguły braków.
+Różnica czułości ostrzeżeń przed kontaktem przy budżecie fałszywych alertów na minutę ustalonym przed testem. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
 
 \section{Plan analizy}
 Podział po osobach, jeden alert na chwyt, bootstrap osób z sesjami zagnieżdżonymi. Próg na walidacji, raport rzeczywistego budżetu i opóźnień. Dane współdzielone wyłącznie z rozłącznym testem. Brak wnioskowania o redukcji błędów użytkownika. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
