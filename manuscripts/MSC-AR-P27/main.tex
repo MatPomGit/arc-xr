@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-Prosty watchdog zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony. Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem. Wynik główny: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.. Projekt prospektywny, bez wyników empirycznych.
+Hipoteza główna zakłada, że prosty watchdog zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony. W deterministycznym odtwarzaniu logu o znanym referencyjnym stanie HUD zostaną porównane dwa warianty: brak ochrony oraz mechanizm utrzymujący ostatni bezpieczny stan i przywracający statyczny HUD po przekroczeniu limitu czasu. Profile opóźnień i zaników sygnału wymagają zamrożenia przed testem. Głównym wynikiem będzie różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
 
 \section{Cel pracy i pytanie badawcze}
 
@@ -50,7 +50,7 @@ Robustność dynamicznego HUD względem kontrolowanych błędów estymatora obci
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Robustność dynamicznego HUD względem kontrolowanych błędów estymatora obciążenia i opóźnienia sygnału. Wpływ standardowej adaptacji wobec HUD statycznego to P01. Jednostka wnioskowania: scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
 \subsection{B. Eksperyment porównawczy}
-Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem. Główny estymand: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
+W deterministycznym odtwarzaniu logu o znanym referencyjnym stanie HUD zostaną porównane dwa warianty: brak ochrony oraz mechanizm utrzymujący ostatni bezpieczny stan i przywracający statyczny HUD po przekroczeniu limitu czasu. Profile opóźnień i zaników sygnału wymagają zamrożenia przed testem. Główny estymand: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
 \subsection{C. Kontrole i analiza odporności}
 Ustalić referencję bez błędów, policyjny licznik zmian i rzeczywistą opóźnioną reakcję; nie przedstawiać syntetycznych zakłóceń jako pomiaru fizycznego. Z osobna raportować błędy i efekt stabilizacji, przy nieakceptowalnych warunkach system ma wracać do bezpiecznego statycznego HUD. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
@@ -70,7 +70,7 @@ To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik em
 Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem, jeżeli dotyczą.
 
 \subsection{Wynik główny i kryteria jakości}
-Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.. Zachować jawne mianowniki, czasy i reguły braków.
+Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
 
 \section{Plan analizy}
 Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach. Pilotaż z ludźmi nie dotyczy replay. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.

@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-Model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów. Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Wynik główny: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.. Projekt prospektywny, bez wyników empirycznych.
+Hipoteza główna zakłada, że model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów. Plan zakłada porównanie pasywnej regresji logistycznej wykorzystującej wcześniejsze pomiary telemetryczne z regułą reaktywną. Przyjęto horyzont 2 s i budżet 2 fałszywych alarmów na godzinę, ustalany na zbiorze walidacyjnym. Do predykcji posłużą wyłącznie cechy dostępne przed rzeczywistą chwilą alarmu. Każdy alarm przypisuje się do błędu według jednoznacznej reguły. Głównym wynikiem będzie różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W rozpatrywanym zagadnieniu, Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii, kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
 
 \section{Cel pracy i pytanie badawcze}
 
@@ -53,7 +53,7 @@ Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia, be
 Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Jednostka niezależna: osoba; sesje, zdarzenia i okna predykcji zagnieżdżone. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
 
 \subsection{B. Eksperyment porównawczy}
-Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Główny estymand: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.
+Plan zakłada porównanie pasywnej regresji logistycznej wykorzystującej wcześniejsze pomiary telemetryczne z regułą reaktywną. Przyjęto horyzont 2 s i budżet 2 fałszywych alarmów na godzinę, ustalany na zbiorze walidacyjnym. Do predykcji posłużą wyłącznie cechy dostępne przed rzeczywistą chwilą alarmu. Każdy alarm przypisuje się do błędu według jednoznacznej reguły. Główny estymand: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.
 
 \subsection{C. Kontrole i analiza odporności}
 Wykluczyć przeciek przyszłego stanu, nie liczyć ostrzeżeń wielokrotnych dla jednego błędu jako niezależnych trafień. Zmienność trudności, przesunięcie osoby i sesji, raport odsetka odmów i fałszywych ostrzeżeń. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
@@ -78,7 +78,7 @@ Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedur
 Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
 
 \subsection{Wynik główny i kryteria jakości}
-Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.. Zachować jawne mianowniki, czasy i reguły braków.
+Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
 
 \section{Plan analizy}
 Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
