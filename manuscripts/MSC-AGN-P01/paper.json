@@ -1,0 +1,31 @@
+{
+  "id": "MSC-AGN-P01",
+  "title": "Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR",
+  "area": "perception",
+  "research_state": "deferred",
+  "publication_stage": "concept",
+  "relation": "primary",
+  "owner": {
+    "mode": "local",
+    "repository": "MatPomGit/arc-xr",
+    "project_id": null
+  },
+  "manuscript": {
+    "path": "manuscripts/MSC-AGN-P01/main.tex",
+    "format": "latex"
+  },
+  "study_plan": "manuscripts/MSC-AGN-P01/study.md",
+  "public_listing": false,
+  "public_summary": null,
+  "doi": null,
+  "preprint_url": null,
+  "preregistration_url": null,
+  "publication_url": null,
+  "stage_evidence": null,
+  "schema_version": 3,
+  "dependencies": {
+    "tools": [],
+    "equipment": [],
+    "datasets": []
+  }
+}

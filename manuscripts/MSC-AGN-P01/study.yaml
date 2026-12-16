@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AGN-P01",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "empirical",
+  "research_question": "Czy zakotwiczone przestrzennie wskazówki AR wspomagają prawidłowy wybór przedmiotów względem równoważnych wskazówek ekranowych?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "AR zwiększa udział prawidłowych wyborów przedmiotu względem 2D przy identycznej treści wskazówek i porównywalnej dostępności.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Porównanie kontrbalansowane AR i 2D w bezpiecznych zadaniach wyboru przedmiotów. Najpierw kwalifikacja detektora, rejestracji przestrzennej i interfejsu na scenach testowych.",
+    "unit_of_analysis": "Osoba; wybory obiektów zagnieżdżone",
+    "population": "Osoby z klinicznie rozpoznaną agnozją wzrokową; podtyp i kryteria do ustalenia",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Poprawny wybór przedmiotu przy pierwszej próbie",
+      "unit": "proporcja",
+      "definition": "Liczba prawidłowych pierwszych wyborów podzielona przez liczbę przydzielonych prób; awarie detekcji i brak obserwacji oddzielnie."
+    },
+    "secondary": [
+      {
+        "name": "Czas wyboru, pomyłki oznaczenia, obciążenie i dyskomfort",
+        "unit": null,
+        "definition": "Ustalić osobne definicje i sposób raportowania w protokole."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Sparowane różnice poprawności z przedziałami niepewności na poziomie osoby; odrębna analiza błędów detektora i interfejsu."
+    ],
+    "validation": "Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
