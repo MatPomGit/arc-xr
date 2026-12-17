@@ -38,6 +38,14 @@ Rozpoznawanie przedmiotu wymaga integracji cech wzrokowych oraz dostępu do wied
 W obu warunkach należy zapewnić równoważną treść wskazówek, zachowując różnicę w ich przestrzennej prezentacji. Pierwszorzędowy wynik $Y_{ij}$ oznacza prawidłowy pierwszy wybór przedmiotu w przydzielonej próbie. Należy rozdzielić błąd klasyfikatora, błąd zakotwiczenia, nieprawidłowy wybór oraz brak obserwacji. Pomiar czasu wyboru i obciążenia wzrokowego uzupełnia ocenę poprawności. Kwalifikacja techniczna powinna poprzedzać udział pacjentów, a nieprawidłowe oznaczenie nie może prowadzić do ryzykownego działania. Kontrast ocenia cały interfejs AR względem 2D; przypisanie efektu pojedynczej właściwości prezentacji wymagałoby dodatkowego eksperymentu.
 \section{Hipotezy mechanistyczne i wkład naukowy}
 Hipoteza mechanistyczna zakłada ograniczenie kosztu przyporządkowania wskazówki do obiektu dzięki zakotwiczeniu przestrzennemu. Można wyróżnić czas interpretacji wskazówki, lokalizacji obiektu i decyzji, jednak ich suma nie musi odpowiadać niezależnym etapom przetwarzania. Przewidywanie dotyczy poprawności pierwszego wyboru przy równoważnej treści pomocy. Jeżeli AR skraca czas wyboru bez poprawy trafności, hipoteza główna pozostaje niepotwierdzona. Wkład względem strategii kompensacyjnych opisanych w \cite{heutink2019,gobbo2022} dotyczy kontrolowanego kontrastu sposobu prezentacji, a nie nowości samego oznaczania obiektów. Oryginalność wymaga dalszej kwerendy.
+\section{Plan analiz statystycznych (SAP)}
+\subsection{Operacjonalizacja zmiennych}
+Poprawny pierwszy wybór przedmiotu (0/1); AR lub 2D; okres, scena i trudność. Drugorzędowo czas wyboru, awarie detekcji i rejestracji oraz obciążenie wzrokowe.
+\subsection{Hipotezy i estymandy}
+$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla marginalnej różnicy poprawności pierwszego wyboru; oczekiwany kierunek dodatni. GLMM z efektami uczestnika i sceny. Awarie uniemożliwiające poprawny wybór są niepowodzeniami interfejsu, nie automatycznie brakami danych. Analiza warunkowa poprawnej detekcji jest pomocnicza.
+\subsection{Planowanie liczebności}
+Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja, z oceną dostępności rzadkiej populacji; ostateczne N wymaga symulacji GLMM.
+Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
