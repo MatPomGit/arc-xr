@@ -18,6 +18,10 @@ Czy trening VR łączący zadania poznawcze i motoryczne poprawia wykonanie niez
 Trening VR zmniejsza koszt zadania podwójnego przy zachowaniu poprawności ruchowej w odroczonej próbie względem treningu 2D.
 \section{Proponowana metoda}
 Prospektywne porównanie randomizowane ze zrównanymi dawką, trudnością i zakresem ruchu; najpierw ocena bezpieczeństwa, dostępności i tolerancji VR w warunkach nadzorowanych. Osoby po udarze zakwalifikowane klinicznie do odpowiednich zadań ruchowych
+\subsection{Procedura eksperymentalna}
+Po kwalifikacji klinicznej i pomiarze wyjściowym uczestników przydziela się losowo do treningu VR lub 2D. Obie grupy realizują porównywalną dawkę, zakres ruchu i zadania poznawcze. Należy dokumentować faktyczną ekspozycję, trudność, przerwy i tolerancję interfejsu. Niezależny pomiar odroczony obejmuje zadania pojedyncze i podwójne, bez aktywnej adaptacji. Ocena powinna być zaślepiona względem przydziału, gdy jest to możliwe.
+\subsection{Architektura i analiza}
+System obejmuje harmonogram bodźców, rejestr ruchu, moduł trudności, renderer oraz synchronizację zdarzeń. Podstawowy model ANCOVA ma postać $D_{i1}=\beta_0+\beta_1 A_i+\beta_2 D_{i0}+\epsilon_i$, gdzie $D$ oznacza koszt poznawczy, a $A$ przydział do VR. Efekt $\beta_1$ należy interpretować wraz z przedziałem ufności i odrębnym kontrastem wykonania ruchowego. Dopuszczalny margines pogorszenia ruchowego wymaga uzasadnienia klinicznego przed badaniem. Analiza główna zachowuje przydział randomizacyjny; braki pomiarów wymagają jawnych założeń i analizy wrażliwości. Liczebność należy wyznaczyć dla wspólnego kryterium sukcesu, nie tylko dla efektu poznawczego.
 \section{Wskaźnik i analiza}
 Koszt zadania podwójnego w niezależnej próbie. Zmiana wykonania poznawczego między zadaniem pojedynczym i podwójnym w jednakowych warunkach; poprawność ruchowa jako ograniczenie interpretacji. Porównać zmiany między grupami z uwzględnieniem wartości wyjściowej; ustalić definicję kosztu, klinicznie istotny kontrast i obsługę braków przed zamrożeniem.
 \section{Zakres i ograniczenia}
