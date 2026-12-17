@@ -18,6 +18,10 @@ Czy zakotwiczone przestrzennie wskazówki AR wspomagają prawidłowy wybór prze
 AR zwiększa udział prawidłowych wyborów przedmiotu względem 2D przy identycznej treści wskazówek i porównywalnej dostępności.
 \section{Proponowana metoda}
 Porównanie kontrbalansowane AR i 2D w bezpiecznych zadaniach wyboru przedmiotów. Najpierw kwalifikacja detektora, rejestracji przestrzennej i interfejsu na scenach testowych. Osoby z klinicznie rozpoznaną agnozją wzrokową; podtyp i kryteria do ustalenia
+\subsection{Procedura eksperymentalna}
+Przed udziałem pacjentów należy zweryfikować detekcję obiektów, opóźnienie i stabilność zakotwiczenia. Po kwalifikacji klinicznej uczestnik wykonuje kontrbalansowane bloki AR i 2D na równoważnych scenach. Treść etykiet, instrukcje i dostępność wskazówek są kontrolowane. Rejestruje się pierwszy wybór, czas, błędy interfejsu i przerwania. Próby dotyczą wyłącznie bezpiecznych przedmiotów.
+\subsection{Architektura i analiza}
+System obejmuje detektor, rejestrację przestrzenną, generator wskazówek, renderer AR lub 2D oraz dziennik zdarzeń. Oba interfejsy powinny korzystać z porównywalnego źródła informacji o obiekcie. Model logistyczny uwzględnia warunek, okres, trudność sceny oraz efekty losowe uczestnika i sceny. Estymandem jest marginalna różnica poprawności pierwszego wyboru w przydzielonych próbach. Awarie systemu należy uwzględnić w ocenie skuteczności całego interfejsu, odróżniając je od braków obserwacji. Analiza warunkowa dla poprawnej detekcji ma charakter pomocniczy. Należy ocenić wpływ podtypu agnozji i jakości rejestracji bez interpretowania małych podgrup jako rozstrzygających. Liczebność wymaga oszacowania po pilotażu.
 \section{Wskaźnik i analiza}
 Poprawny wybór przedmiotu przy pierwszej próbie. Liczba prawidłowych pierwszych wyborów podzielona przez liczbę przydzielonych prób; awarie detekcji i brak obserwacji oddzielnie. Sparowane różnice poprawności z przedziałami niepewności na poziomie osoby; odrębna analiza błędów detektora i interfejsu.
 \section{Zakres i ograniczenia}
