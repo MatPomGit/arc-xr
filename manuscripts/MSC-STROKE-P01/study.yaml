@@ -33,7 +33,8 @@
   },
   "analysis": {
     "methods": [
-      "Porównać zmiany między grupami z uwzględnieniem wartości wyjściowej; ustalić definicję kosztu, klinicznie istotny kontrast i obsługę braków przed zamrożeniem."
+      "Porównać zmiany między grupami z uwzględnieniem wartości wyjściowej; ustalić definicję kosztu, klinicznie istotny kontrast i obsługę braków przed zamrożeniem.",
+      "Dedykowana analiza wrażliwości dla właściwego estymandu: zob. study.md."
     ],
     "validation": "Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu."
   },

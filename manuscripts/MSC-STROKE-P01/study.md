@@ -35,3 +35,7 @@ Porównać zmiany między grupami z uwzględnieniem wartości wyjściowej; ustal
 Nie włączyć osób do treningu bez kwalifikacji klinicznej i procedury zatrzymania. W odróżnieniu od MSC-STROKE-P02 głównym mechanizmem jest trening podwójnego zadania, nie okulograficzny trening przestrzenny.
 
 Protokół i etyka: Niepotwierdzone; plan nie upoważnia do rekrutacji, pomiarów ani publikacji. Plan maszynowy: [study.yaml](study.yaml).
+
+## Dedykowana analiza wrażliwości (E1.19)
+
+Kalibracja GLMM E1.18 dotyczy binarnego wykrywania celów w MSC-STROKE-P02 i nie wyznacza mocy dla treningu VR. Plan wymaga dwuwymiarowego generatora kosztu poznawczego i wyniku ruchowego, uwzględniającego korelację między wynikami, wartości bazowe, heterogeniczność resztową i utratę obserwacji. Moc należy wyznaczyć dla wspólnego kryterium: istotna poprawa poznawcza oraz niepogorszenie ruchowe przy uprzednio uzasadnionym marginesie. Marginesu i liczebności nie przyjęto bez uzasadnienia klinicznego.
