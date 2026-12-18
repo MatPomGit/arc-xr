@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Neurorehabilitacja poznawczo-ruchowa po udarze z wykorzystaniem VR}
 \author{Mateusz Pomianek}
-\date{Szkic koncepcyjny, wersja 0.1.0, 2026-12-16}
+\date{Szkic koncepcyjny, wersja 0.2.0, 2026-12-18}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -49,6 +49,8 @@ Referencyjny test dwóch niezależnych grup przy $d=0{,}30;0{,}40;0{,}50$ wymaga
 Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \subsection{Wstępna symulacja Monte Carlo}
 W referencyjnym modelu ANCOVA z efektem -0,3 lub 0,3 (symulowano dodatni kontrast), współczynnikiem bazowym 0,6 i odchyleniem resztowym 0,8 wykonano po 10000 replikacji pod hipotezą zerową i alternatywną dla każdej liczebności. Dla N=240 moc wyniosła 0,8258, a empiryczny błąd pierwszego rodzaju 0,0451. Przy 15\% utraty i zaokrągleniu do 20 orientacyjna rekrutacja wynosi 300 osób plus odrębny pilotaż 20. Nie uwzględniono wspólnego kryterium ruchowego; liczebność nie jest ostateczna.
+\subsection{Dedykowana analiza wrażliwości}
+Kalibracja GLMM E1.18 dotyczy binarnego wykrywania celów w MSC-STROKE-P02 i nie wyznacza mocy dla treningu VR. Plan wymaga dwuwymiarowego generatora kosztu poznawczego i wyniku ruchowego, uwzględniającego korelację między wynikami, wartości bazowe, heterogeniczność resztową i utratę obserwacji. Moc należy wyznaczyć dla wspólnego kryterium: istotna poprawa poznawcza oraz niepogorszenie ruchowe przy uprzednio uzasadnionym marginesie. Marginesu i liczebności nie przyjęto bez uzasadnienia klinicznego.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
