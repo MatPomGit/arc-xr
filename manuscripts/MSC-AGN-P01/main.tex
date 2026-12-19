@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR}
 \author{Mateusz Pomianek}
-\date{Szkic koncepcyjny, wersja 0.1.0, 2026-12-16}
+\date{Szkic koncepcyjny, wersja 0.3.0, 2026-12-19}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -44,10 +44,20 @@ Poprawny pierwszy wybór przedmiotu (0/1); AR lub 2D; okres, scena i trudność.
 \subsection{Hipotezy i estymandy}
 $H_0:\Delta=0$, $H_1:\Delta\ne0$ dla marginalnej różnicy poprawności pierwszego wyboru; oczekiwany kierunek dodatni. GLMM z efektami uczestnika i sceny. Awarie uniemożliwiające poprawny wybór są niepowodzeniami interfejsu, nie automatycznie brakami danych. Analiza warunkowa poprawnej detekcji jest pomocnicza.
 \subsection{Planowanie liczebności}
-Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja, z oceną dostępności rzadkiej populacji; ostateczne N wymaga symulacji GLMM.
+Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja, z oceną dostępności rzadkiej populacji; wynik właściwej kalibracji przedstawiono poniżej.
 Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \subsection{Wstępna symulacja Monte Carlo}
 Referencyjna symulacja dwóch warunków z 20 próbami binarnymi na osobę w każdym warunku, wyjściowym logitem 0, odchyleniem efektu losowego osoby 0,8 i kontrastem logitowym 0,3 dała dla N=60 moc 0,9211 oraz empiryczny błąd pierwszego rodzaju 0,0506 (po 10000 replikacji). Zastosowano test sparowanych średnich uczestników, nie docelowy GLMM. Przy 15\% utraty i zaokrągleniu do 20 orientacyjna rekrutacja wynosi 80 osób plus odrębny pilotaż 20. Efekty bodźców, okresu i braki wymagają dalszej symulacji. Liczebność nie jest ostateczna.
+\subsection{Kalibracja planowanego modelu mieszanego}
+W symulacji E1.18 zastosowano logistyczny GLMM z losowymi wyrazami wolnymi uczestnika i bodźca (odchylenia standardowe 0,7 i 0,4), 20 próbami łącznie na osobę, kontrbalansowaniem warunku i okresu oraz współzmienną trudności bodźca. Przyjęto logit bazowy $-0{,}3$, efekt warunku $\beta=0{,}4$ (warunkowy iloraz szans ok. 1,49), efekt okresu 0,2 i współczynnik trudności 0,25. Niezależne awarie interfejsu o prawdopodobieństwie 0,03 kodowano jako błędy (0), co może osłabiać kontrast logitowy. Braki obserwacji pozostają odrębnym problemem. Model wykorzystuje przybliżenie wariacyjne; statystyka $|\widehat\beta/\widehat{\mathrm{SD}}(\beta)|$ nie jest interpretowana jako standardowy test Walda. Próg wyznaczono jako empiryczny 95. percentyl pod hipotezą zerową, a błąd pierwszego rodzaju i moc oceniono na dwóch odrębnych zbiorach replikacji (po 10000 na etap).
+
+W raporcie obliczeń pierwsza kwalifikująca się liczebność na siatce co 20 wynosi $N=60$. Próg to 2,8058; oszacowany błąd pierwszego rodzaju wyniósł 0,0442 (dokładny 95\% CI: [0,0403; 0,0484]), a moc 0,8764 (95\% CI: [0,8698; 0,8828]). Nie zgłoszono nieudanych dopasowań. Kryterium: cały przedział błędu pierwszego rodzaju w zakresie 0,04--0,06 oraz dolna granica przedziału mocy co najmniej 0,80. Średni estymowany efekt pod alternatywą wyniósł 0,3874. Przy założeniu 15\% utraty i zaokrągleniu w górę do 20 kandydat rekrutacyjny to 80 osób, dodatkowo odrębny pilotaż 20 osób.
+
+Wynik dotyczy wyłącznie określonego generatora danych, nie stanowi pomiaru klinicznego. W SAP należy rozróżnić warunkowy kontrast logitowy, stanowiący podstawę skalibrowanego testu, oraz marginalną różnicę prawdopodobieństw raportowaną po standaryzacji. Odporność progu oceniono w analizie wrażliwości opisanej poniżej. Przed zamrożeniem protokołu należy ocenić także przeniesienie między okresami i adekwatność modelu efektów losowych; liczebność pozostaje kandydatem.
+\subsection{Analiza wrażliwości planowanego badania}
+W analizie wrażliwości E1.19 przeprowadzonej przez autora (raport konsolowy z 19.12.2026) zastosowano próg E1.18 bez ponownej kalibracji, po 10000 replikacji pod hipotezą zerową i alternatywną dla każdego scenariusza. Dla $N=60$ w scenariuszu referencyjnym moc wyniosła 0,8706 (dokładny 95\% CI: [0,8639; 0,8771]), a błąd I rodzaju 0,0481 (95\% CI: [0,0440; 0,0525]). Na podstawie przekazanych częstości 6 z 10 scenariuszy spełniło oba kryteria przedziałowe. Liczby nieudanych dopasowań i pełna konfiguracja obliczeń wymagają jeszcze potwierdzenia w pliku wynikowym.
+
+Przy zmianie efektu na 0,3 i 0,2 uzyskano odpowiednio moc 0,6403 i 0,3403. Zmiana liczby prób z 20 do 12 oraz 40 dała odpowiednio 0,6538 i 0,9927. W scenariuszu 15\% brakujących prób MCAR moc wyniosła 0,8151, w łącznym scenariuszu niekorzystnym 0,2828. Wszystkie przedziały błędu I rodzaju mieściły się w ustalonym zakresie. Przy 10\% awarii interfejsu moc wyniosła 0,8125. Zwiększenie liczby prób wymaga oceny wykonalności i efektów zmęczenia. Nie zmieniono roboczego N: dalsza symulacja powinna skalibrować próg oddzielnie dla liczebności i liczby prób, a następnie ocenić moc dla efektu 0,3 oraz 0,2, także w warunkach braków.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
