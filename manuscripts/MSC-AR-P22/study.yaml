@@ -38,7 +38,8 @@
   "analysis": {
     "methods": [
       "Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji.",
-      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
+      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.",
+      "Propozycja przed zamrożeniem: binarny błąd na przypisany cel, 20 celów na blok; bootstrap pełnych dyad stratyfikowany wg sekwencji; granice braków [e/m,(e+u)/m]. Dokładna analiza modelowa 225 konfiguracji marginesów nie jest dowodem empirycznym."
     ],
     "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
   },

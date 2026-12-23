@@ -13,6 +13,7 @@
 \geometry{a4paper,margin=27mm}
 
 \usepackage{microtype}
+\usepackage{amsmath}
 
 \usepackage[hidelinks]{hyperref}
 
@@ -22,19 +23,24 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 14 grudnia 2026}
+\date{Wersja 0.5.0, 23 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że adaptowany styl komunikatu zwiększa odsetek poprawnie wykonanych instrukcji względem stylu stałego. W układzie AB/BA przewidziano odtwarzanie komunikatów o stylu dostosowywanym według prostej reguły lub o stylu stałym. Treść, liczba i długość komunikatów będą identyczne. Pomiar pobudzenia wymaga niezależnej kwalifikacji. Głównym wynikiem będzie różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+Hipoteza główna zakłada, że adaptowany styl komunikatu zwiększa odsetek poprawnie wykonanych instrukcji względem stylu stałego. W układzie AB/BA przewidziano odtwarzanie komunikatów o stylu dostosowywanym według prostej reguły lub o stylu stałym. Treść, liczba i długość komunikatów będą identyczne. Pomiar pobudzenia wymaga niezależnej kwalifikacji. Głównym wynikiem będzie różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały. Rozdzielono algebraicznie zysk całkowity od zysku dopasowania, sprawdzając 243 kombinacje syntetyczne. Projekt empiryczny pozostaje prospektywny; obliczenia nie są wynikami pomiarów.
 \end{abstract}
 
 \section{Wprowadzenie}
 
 Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+
+\section{Podstawy teoretyczne}
+Empatyczna forma wypowiedzi jest właściwością komunikatu, natomiast poczucie bycia rozumianym stanowi reakcję odbiorcy. Zadanie instruktażowe wymaga ponadto poprawnego powiązania wskazówki z działaniem. Te trzy aspekty nie muszą zmieniać się równocześnie. Ranjbartabar i współautorzy \cite{ranjbartabar2020}, porównując rozmowę neutralną, empatyczną i dostosowaną do użytkownika, wykazali istotną redukcję stresu w dwóch pierwszych grupach, lecz nie w grupie adaptacyjnej (sekcje 5--7). Wynik uzasadnia osobną ocenę polityki wyboru wypowiedzi, a nie założenie o wyższości personalizacji. Stallmann i współautorzy \cite{stallmann2022} opisali paradygmat immersyjnego wsparcia społecznego, łączący samoopis i fizjologię. Ich cel dotyczył regulacji emocji; poprawność wykonania instrukcji stanowi odrębny konstrukt. Nie przenosimy wyników dotyczących wsparcia emocjonalnego na sprawność zadania.
+
+Pobudzenie autonomiczne jest zmienną dynamiczną, której wskaźnik zależy również od ruchu, wysiłku, oddychania oraz wcześniejszego stanu. Wysokie pobudzenie nie rozstrzyga walencji emocji ani potrzeby empatycznej wypowiedzi. Styl powinien być definiowany przez obserwowalne cechy komunikatu, takie jak ton i prozodia, bez zmiany przekazanej informacji, czasu prezentacji, wymagań zadania i liczby wskazówek. Wersje skryptu są kontrolowane przed pomiarem. Dobór słów wymaga niezależnej kontroli równoważności semantycznej, a odtwarzanie kontroli rzeczywistej długości i głośności. Przy niepewnym sygnale wariant neutralny pozostaje stałym punktem odniesienia.
 
 \section{Cel pracy i pytanie badawcze}
 
@@ -46,6 +52,17 @@ Adaptacja sposobu wypowiedzi awatara XR do sygnału pobudzenia; zawartość inst
 \paragraph{H1.} Adaptowany styl komunikatu zwiększa odsetek poprawnie wykonanych instrukcji względem stylu stałego.
 \paragraph{H2.} Zysk nie wynika wyłącznie z wyższej oceny empatii, gdyż utrzymuje się po kontroli treści, szybkości i częstotliwości komunikatów.
 \paragraph{H3.} Przy niepewnym sygnale pobudzenia adaptacja może pogarszać skuteczność, więc jawna abstencja zmniejsza niekorzystne błędy dopasowania.
+\section{Model efektu polityki i dopasowania}
+Niech $Z\in\{0,1\}$ oznacza stan odniesienia, nie etykietę emocji; $p=P(Z=1)$. Przyjmijmy dla ilustracji pojedynczą instrukcję, brak efektów przeniesienia i dwa skryptowane style $A=0$ (neutralny), $A=1$ (wspierający). Oznaczmy $q_{za}=P(Y(a)=1\mid Z=z)$, czyli warunkowe prawdopodobieństwo poprawnego wykonania pod daną formą, oraz $d_z=q_{z1}-q_{z0}$. Niech $s=P(A=1\mid Z=1)$, $f=P(A=1\mid Z=0)$ opisują łącznie estymację i decyzję polityki, także abstencję jako wybór $A=0$. Nie są to parametry walidacji emocji. Przy warunkowej niezależności wyboru od potencjalnego wyniku po uwzględnieniu $Z$ efekt polityki względem neutralnego stylu wynosi
+\begin{equation}
+D=p s d_1+(1-p) f d_0.
+\end{equation}
+Komparator odtwarzający styl wspierający z tą samą marginalną częstością $r=ps+(1-p)f$, ale niezależnie od bieżącego $Z$, miałby efekt $D_\mathrm{mix}=r[pd_1+(1-p)d_0]$. Stąd
+\begin{equation}
+D-D_\mathrm{mix}=p(1-p)(s-f)(d_1-d_0).
+\end{equation}
+Wynik ten rozróżnia efekt całej polityki od korzyści ze sprzężenia stylu ze stanem. Nawet przy $s=f$ może wystąpić dodatni efekt względem neutralnego wariantu; wtedy korzyść wynika z udziału stylu wspierającego. Z kolei przy idealnej klasyfikacji stanów efekt zależy od tego, czy styl rzeczywiście pomaga w stanie $Z=1$. Równość $d_1=d_0$ wyklucza przewagę dopasowania nad porównywalną mieszaniną. W modelu dynamicznym poprzedni komunikat może wpływać na kolejny stan; wyprowadzone równanie nie jest wówczas identyfikacją efektu bezpośredniego. Układ AB/BA ocenia całkowity efekt polityki, łącznie z takimi następstwami. Dodatkowy komparator z niezależnym lub sparowanym rozkładem stylów pozostaje propozycją rozszerzenia, nie warunkiem głównego kontrastu.
+
 \section{Projekt badania i plan eksperymentów}
 \subsection{A. Operacjonalizacja i kwalifikacja danych}
 Adaptacja sposobu wypowiedzi awatara XR do sygnału pobudzenia; zawartość instrukcji i liczba komunikatów pozostają identyczne. Pobudzenie nie jest etykietą emocji. Jednostka wnioskowania: uczestnik × kompletna instrukcja lub epizod dialogu. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
@@ -57,35 +74,29 @@ Dla każdej rozpoczętej instrukcji należy powiązać faktycznie odtworzony war
 Oddzielnie zebrać deklarowaną ocenę komunikatu i obiektywny wynik zadania oraz niezależnie kontrolować trafność sygnału. Analizować błędy w zależności od braku danych i odsetka odrzuconych adaptacji. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
 \subsection{D. Walidacja na niezależnym materiale}
 Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{Plan rejestracji i wiarygodność pomiaru}
+Proponuje się pary równoważnych instrukcji w nieszkodliwym zadaniu manipulowania wirtualnymi obiektami. Kolejność AB/BA zrównoważona, zestawy zadań rozłączne, ale porównywalne pod względem trudności; żadna osoba nie powtarza identycznego zadania. Z góry ustalony limit czasu obejmuje pierwszą kompletną próbę. Rozpoczętą instrukcję bez poprawnego wykonania do limitu zalicza się do niepowodzeń, zachowując oddzielny kod przyczyny. Brak danych o wyniku przez awarię rejestracji raportuje się osobno; dolną i górną granicę różnicy wyznacza skrajne przypisanie braków w przeciwnych kierunkach w obu warunkach. Nie usuwa się przypadków niepoprawnego wyboru stylu, gdyż są częścią ocenianej polityki. Log zawiera identyfikator epizodu, wersję skryptu, jakość sygnału przed interwencją, decyzję o abstencji, rzeczywiście odtworzony styl oraz niezależnie oceniony wynik. Osoba oceniająca wykonanie nie otrzymuje decyzji polityki ani samoopisu. Pilotaż kwalifikuje aparaturę i tolerancję uczestników, ale nie rozstrzyga H1.
+
 \section{Estymand, analiza statystyczna i decyzje}
 Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały. Jednostka niezależna: osoba; instrukcje zagnieżdżone. Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}
-\item Proactive LMM-based AR assistance exists; evaluate the behavioural difference under a fixed number of interventions. \cite{xrprior1}.
-\item Human reliance on AR-provided AI instructions is already studied; measuring trust alone does not establish correct guidance. \cite{xrprior2}.
+\item Badano proaktywną pomoc agentów AR; istotne jest porównanie zachowania przy stałej liczbie interwencji. \cite{xrprior1}.
+\item Badano poleganie na wskazówkach agentów AR; deklarowane zaufanie nie rozstrzyga poprawności instrukcji. \cite{xrprior2}.
 \end{itemize}
 Przyczynowy wpływ formy komunikacji przy równej treści, nie jakość wykrywania emocji. Odrębność od wcześniejszych publikacji i innych tematów programu należy sprawdzić przed rejestracją badania.
 Prace o agentach proaktywnych i instrukcjach konwersacyjnych w AR odnoszą się do udzielania wsparcia i polegania na nim \cite{xrprior1,xrprior2}. Badanie stylu wypowiedzi wymaga pozostawienia treści i poprawności informacji bez zmian, aby nie porównywać w istocie dwóch odmiennych sposobów rozwiązania zadania.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
-\section{Materiał i metody}
-AB/BA, skryptowane komunikaty adaptowane prostą regułą vs stałe, identyczna semantyka, liczba i długość komunikatów. Stan pobudzenia wymaga niezależnej kwalifikacji. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
-
-\subsection{Wynik główny i kryteria jakości}
-Różnica odsetka poprawnie wykonanych rozpoczętych instrukcji, adaptacja minus styl stały. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
-
-\section{Plan analizy}
-Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-
 \section{Wyniki}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+Przeprowadzono dokładne obliczenia ilustracyjne na siatce 243 kombinacji: $p\in\{0{,}2;0{,}5;0{,}8\}$, $s,f\in\{0{,}2;0{,}5;0{,}8\}$ i $d_0,d_1\in\{-0{,}08;0;0{,}12\}$. Wyniki obliczono niezależnie przez sumowanie czterech komórek rozkładu stan--styl oraz wyprowadzone wzory przy neutralnej bazie $q_{z0}=0{,}6$. Sprawdzono zgodność obu metod arytmetyką wymierną. Dla $p=0{,}5$, $s=0{,}8$, $f=0{,}2$, $d_1=0{,}12$, $d_0=-0{,}08$ całkowity zysk wyniósł 4 p.p., zysk mieszaniny 1 p.p., a zysk dopasowania 3 p.p. Przy $s=f=0{,}5$ i obu efektach równych $0{,}12$ polityka daje 6 p.p., lecz efekt dopasowania wynosi zero. Przy tej samej dodatniej zdolności różnicowania stanów i $d_1=-0{,}08$, $d_0=0{,}12$ efekt dopasowania wynosi $-3$ p.p. To kontrprzykłady algebraiczne, nie pomiar efektu awatara. Żadna wartość nie jest estymatą zachowania ludzi; nie wyznaczano z nich liczebności.
 
 \section{Dyskusja}
 
-Poprawa wykonania nie ustanawia trafności dowolnego wnioskowania o pobudzeniu ani stałej preferencji co do tonu. Odwrotnie, lepsza ocena komunikatu nie jest dowodem poprawy wykonania. Użyteczność zależy od powtarzalnego odtworzenia tego samego znaczenia i długości wypowiedzi.
+Ocena empatii po interwencji jest potencjalnym mediatorem; włączenie jej jako zwykłej współzmiennej do modelu efektu całkowitego może zmienić estymand. H2 pozostaje analizą eksploracyjną, a H3 wymaga odrębnego porównania z regułą bez abstencji. Poprawa wykonania nie ustanawia trafności dowolnego wnioskowania o pobudzeniu ani stałej preferencji co do tonu. Odwrotnie, lepsza ocena komunikatu nie jest dowodem poprawy wykonania. Użyteczność zależy od powtarzalnego odtworzenia tego samego znaczenia i długości wypowiedzi.
 
 \section{Ograniczenia badania}
 
@@ -98,6 +109,8 @@ Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięci
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Sensible Agent: A Framework for Unobtrusive Interaction with Proactive AR Agents (2025), UIST 2025. \url{https://discovery.ucl.ac.uk/id/eprint/10224695/}.
 \bibitem{xrprior2} An Investigation of Trust and Overreliance on Conversational Instructions in Augmented Reality (2026), CUI 2026. \url{https://doi.org/10.1145/3816046.3816296}.
+\bibitem{ranjbartabar2020} Ranjbartabar, H., Richards, D., Bilgin, A. A., Kutay, C., Mascarenhas, S. (2020). Adapting a Virtual Advisor's Verbal Conversation Based on Predicted User Preferences: A Study of Neutral, Empathic and Tailored Dialogue. \textit{Multimodal Technologies and Interaction}, 4(3), 55. \url{https://doi.org/10.3390/mti4030055}.
+\bibitem{stallmann2022} Stallmann, L., Dukes, D., Tran, M., Durand de Gevigney, V., Rudrauf, D., Samson, A. C. (2022). Socially Supported by an Embodied Agent: The Development of a Virtual-Reality Paradigm to Study Social Emotion Regulation. \textit{Frontiers in Virtual Reality}, 3, 826241. \url{https://doi.org/10.3389/frvir.2022.826241}.
 \end{thebibliography}
 \end{document}
 

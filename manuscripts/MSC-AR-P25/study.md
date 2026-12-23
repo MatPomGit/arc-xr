@@ -37,3 +37,7 @@
 Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-19`.
 
 Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+## Dopracowanie propozycji T02 (2026-12-23)
+
+Model p, r1, r0, b, h i dokładna analiza 108 hipotetycznych kombinacji są w main.tex oraz analysis/. Weryfikacja rachunkowa nie jest badaniem uczestników. Propozycja po 24 okazje w każdym bloku AB/BA, nowe zrównoważone zestawy, identyczne wejście i generator wskazówek. Próg na niezależnej walidacji. Etykieta błędu niezależna od podanej wskazówki; bootstrap całych par osób i granice braków e/K do (e+m)/K. H1 jedyny kontrast potwierdzający; H2/H3 eksploracyjne. Pilotaż 20 po zgodach, główna liczebność pozostaje nieustalona. Tor statyczny opisowy.

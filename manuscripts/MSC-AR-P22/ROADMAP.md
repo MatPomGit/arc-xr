@@ -53,3 +53,7 @@ Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektyw
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## T02 — doprecyzowanie projektowe (2026-12-23)
+
+Model ostrych granic błędu wspólnego przy poprawie dwóch marginesów oraz 225 dokładnych konfiguracji w [kodzie](analysis/coupling.py) i [wyniku](results/coupling.json): 50 dopuszcza pogorszenie, 120 gwarantuje poprawę, 55 dopuszcza remis bez pogorszenia. Odtworzenie bajtowo identyczne; wyłącznie analiza algebraiczna. Szczegółowa propozycja zadania, braków, estymandu i logów w main.tex; przed zamrożeniem wymagane zatwierdzenie definicji zdarzenia i planu mocy. T02 NOT_RUN i pozostałe bramki bez zmian; brak pomiarów ludzi.

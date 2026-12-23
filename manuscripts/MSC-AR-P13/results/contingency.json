@@ -1,0 +1,65 @@
+{
+  "evidence": "exact synthetic event enumeration, no participants",
+  "results": [
+    {
+      "events": 4,
+      "match_counts": {
+        "0": 1,
+        "2": 4,
+        "4": 1
+      },
+      "mean_agreement": "1/2",
+      "pr_agreement_at_least_075": "1/6",
+      "pr_exact_match": "1/6",
+      "replays": 6
+    },
+    {
+      "events": 8,
+      "match_counts": {
+        "0": 1,
+        "2": 16,
+        "4": 36,
+        "6": 16,
+        "8": 1
+      },
+      "mean_agreement": "1/2",
+      "pr_agreement_at_least_075": "17/70",
+      "pr_exact_match": "1/70",
+      "replays": 70
+    },
+    {
+      "events": 12,
+      "match_counts": {
+        "0": 1,
+        "2": 36,
+        "4": 225,
+        "6": 400,
+        "8": 225,
+        "10": 36,
+        "12": 1
+      },
+      "mean_agreement": "1/2",
+      "pr_agreement_at_least_075": "37/924",
+      "pr_exact_match": "1/924",
+      "replays": 924
+    },
+    {
+      "events": 16,
+      "match_counts": {
+        "0": 1,
+        "2": 64,
+        "4": 784,
+        "6": 3136,
+        "8": 4900,
+        "10": 3136,
+        "12": 784,
+        "14": 64,
+        "16": 1
+      },
+      "mean_agreement": "1/2",
+      "pr_agreement_at_least_075": "283/4290",
+      "pr_exact_match": "1/12870",
+      "replays": 12870
+    }
+  ]
+}

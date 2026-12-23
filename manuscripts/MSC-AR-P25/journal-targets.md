@@ -15,3 +15,6 @@ Koszt behawioralny wstrzymania adaptacji względem statycznej i reaktywnej polit
 ## Warunki zgłoszenia
 
 Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+Weryfikacja 2026-12-23: oficjalna instrukcja IJHCS: https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors . Dopasowanie tematyczne wymaga oceny interakcji i zachowania, nie samej analizy algebraicznej. Wybór nadal warunkowy.
+ Abstrakt do 250 słów; obecny mieści się w limicie.

@@ -49,3 +49,7 @@ Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektyw
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## Uzupełnienie projektu T02 (2026-12-23)
+
+Opracowano model kosztu abstencji oraz dokładną analizę ilustracyjną 108 konfiguracji; kod i wynik w analysis/. T02 pozostaje NOT_RUN: próg, protokół i liczebność wymagają decyzji właściciela, kwalifikacja i zgody niepotwierdzone. T03–T07/PUB1–3 nadal BLOCKED. Bez pomiarów, publikowania i zmiany statusu.

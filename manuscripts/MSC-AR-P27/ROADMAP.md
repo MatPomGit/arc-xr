@@ -22,6 +22,17 @@ Najpierw deterministyczny replay HUD ze znanym stanem referencyjnym: prosta ochr
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
 
 
+## Dowody rozwojowe T01–T03 (23.12.2026)
+
+| Źródło pełnotekstowe | Zakres potwierdzony | Różnica względem P27 |
+| --- | --- | --- |
+| [Chiossi i in. 2022](https://doi.org/10.3390/bdcc6020055), sekcje 3–5 | Adaptacja złożoności bodźców VR przez EDA, filtracja, oddzielne miary użytkowe | Brak porównania zdefiniowanych w P27 polityk starzenia wiadomości |
+| [Sun i Liao 2025](https://doi.org/10.1017/dsj.2025.10040), sekcje 3–4.2, 6 | Adaptacyjne przerwy w AR i wyniki zastępczej miary, bez rozstrzygnięcia przewagi zadaniowej | P27 mierzy błędne wyjścia programu |
+| [Gajos i in. 2008](https://www.eecs.harvard.edu/~kgajos/papers/2008/kgajos-chi08-predictability.pdf), s. 1271–1274 | Kontrolowana manipulacja trafnością i przewidywalnością menu adaptacyjnego | Odmienny interfejs i manipulacja, bez błędów transportu |
+| [Nasri 2025](https://arxiv.org/html/2504.06461v1), sekcje 3–4 (wersja autorska) | Plan adaptacji VR na podstawie okulometrii i HRV, wcześniejsze dane klasyfikacji | Nie stanowi zakończonego porównania odporności polityk |
+
+Wstępny wkład: dekompozycja błędu stanu i porównanie timeout z prostym regulatorem na sparowanych scenariuszach. T01 nadal NOT_VERIFIED: przegląd selektywny, nie przeszukanie pełnego stanu techniki. Zrealizowano odtwarzalny [benchmark rozwojowy](analysis/replay.py) z [raportem](results/replay.json), opisano go w [manuskrypcie 0.5.0](main.tex). Nie zmienia to T02–T07 na PASS. Kolejny krok: doprecyzowanie i zamrożenie formalnego T02, następnie nowa pula niewidzianych scenariuszy. Nie ma wyników pomiaru człowieka ani walidacji urządzenia.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Bramka wejściowa:** T07; benchmark niezależnych scenariuszy i błędne stany HUD, bez twierdzeń o błędach ludzi, eksperyment z ludźmi poza zakresem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.

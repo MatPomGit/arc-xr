@@ -13,7 +13,7 @@
   "manuscript": {
     "path": "manuscripts/MSC-AR-P14/main.tex",
     "format": "latex",
-    "blob_sha": "c877eb65e3977af449b1e048665d64f43cab2b2d"
+    "blob_sha": "d25284dce5ac4aa17a66c17655d2e22a0b20dd1c"
   },
   "study_plan": "manuscripts/MSC-AR-P14/study.md",
   "public_listing": false,

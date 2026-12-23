@@ -38,7 +38,8 @@
   "analysis": {
     "methods": [
       "Średnia sparowanych różnic per osoba i bootstrap osób; SESOI 5 p.p. Nie interpretować reguły jako detekcji emocji bez walidacji. Raport braków i opóźnień.",
-      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
+      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.",
+      "Propozycja T02: zachować mianownik rozpoczętych instrukcji i kod timeoutu, jawne skrajne granice braków, kontrolować semantykę i odtworzony styl. Efekt całkowity polityki pozostaje H1; komparator yoked to niezależna opcja późniejsza. Dokładne obliczenia 243 konfiguracji syntetycznych nie są wynikami empirycznymi."
     ],
     "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
   },

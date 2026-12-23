@@ -1,0 +1,68 @@
+{
+  "model": "independent Bernoulli, 20 history + 20 evaluation, tie=0",
+  "rows": [
+    {
+      "delta": 0.002395868591048813,
+      "expected_fixed": 4.0,
+      "expected_memory": 4.002395868591049,
+      "p": "1/5",
+      "q": "1/5"
+    },
+    {
+      "delta": 0.0,
+      "expected_fixed": 10.0,
+      "expected_memory": 10.0,
+      "p": "1/2",
+      "q": "1/5"
+    },
+    {
+      "delta": -1.4420207501699593,
+      "expected_fixed": 16.0,
+      "expected_memory": 14.55797924983004,
+      "p": "4/5",
+      "q": "1/5"
+    },
+    {
+      "delta": 1.9103316028875044,
+      "expected_fixed": 4.0,
+      "expected_memory": 5.910331602887505,
+      "p": "1/5",
+      "q": "1/2"
+    },
+    {
+      "delta": 0.0,
+      "expected_fixed": 10.0,
+      "expected_memory": 10.0,
+      "p": "1/2",
+      "q": "1/2"
+    },
+    {
+      "delta": -9.522124433450623,
+      "expected_fixed": 16.0,
+      "expected_memory": 6.477875566549377,
+      "p": "4/5",
+      "q": "1/2"
+    },
+    {
+      "delta": 10.147048562477794,
+      "expected_fixed": 4.0,
+      "expected_memory": 14.147048562477794,
+      "p": "1/5",
+      "q": "4/5"
+    },
+    {
+      "delta": 0.0,
+      "expected_fixed": 10.0,
+      "expected_memory": 10.0,
+      "p": "1/2",
+      "q": "4/5"
+    },
+    {
+      "delta": -11.994472609474085,
+      "expected_fixed": 16.0,
+      "expected_memory": 4.005527390525914,
+      "p": "4/5",
+      "q": "4/5"
+    }
+  ]
+}

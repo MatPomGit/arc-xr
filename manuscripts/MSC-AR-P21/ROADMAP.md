@@ -31,3 +31,7 @@ Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektyw
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+### Analiza koncepcyjna T01, 2026-12-23
+
+Przygotowano wstępną analizę odrębności i [exact-model](analysis/preference.py) ([raport](results/preference.json), 9 warunków) dla stabilnych i zmiennych preferencji. Model nie jest eksperymentem XR ani zamrożonym protokołem; T01 NOT_VERIFIED, T02 BLOCKED do decyzji GO. Wcześniejsze kryteria pozostają aktualne.

@@ -25,7 +25,16 @@
     "type": "AB/BA, identyczne rekomendacje, zadanie i czas; wierne wyjaśnienie vs brak wyjaśnienia; zrównoważona poprawność rekomendacji i jawna omylność systemu.",
     "unit_of_analysis": "osoba; rekomendacje zagnieżdżone",
     "population": null,
-    "sample_size": null
+    "sample_size": null,
+    "planning_trial_structure": {
+      "sequence": "AB/BA",
+      "forms": "I/II crossed with sequence",
+      "trials_per_condition": 24,
+      "correct_per_condition": 12,
+      "incorrect_per_condition": 12,
+      "initial_decision_recorded": true,
+      "physiological_recording": false
+    }
   },
   "outcomes": {
     "primary": {
@@ -40,7 +49,15 @@
       "Sparowany kontrast per osoba, bootstrap osób, SESOI 0,10. Samoopis zaufania oraz immersja pomocniczo; bez wniosku o równoważności immersji.",
       "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
     ],
-    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
+    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.",
+    "planning_sensitivity": {
+      "status": "ASSUMPTION_CONDITIONAL_PLANNING_ONLY",
+      "report": "results/planning.json",
+      "script": "analysis/planning.py",
+      "candidate_recruited": 80,
+      "pilot_separate": 20,
+      "final_n": "not_frozen"
+    }
   },
   "evidence": {
     "empirical_results": "not_available",

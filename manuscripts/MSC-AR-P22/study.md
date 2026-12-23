@@ -34,3 +34,7 @@
 Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-16`.
 
 Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+## Rozwinięcie projektowe 0.5.0
+
+Proponowana definicja jednego błędu na cel: nieosiągnięcie poprawnego wspólnego stanu w ustalonym limicie, z zachowaniem każdego przydzielonego celu. Korekty i wyniki ról osobno. Proponowane 20 celów na blok, równoważne zestawy, identyczny budżet informacji. Dokładna analiza 225 hipotetycznych zestawów marginesów wykazuje możliwość pogorszenia błędu zespołu mimo poprawy obu ról; [wynik](results/coupling.json). Zatwierdzenie operacjonalizacji, kwalifikacja stanowiska i plan mocy pozostają otwarte. H1–H3, N i statusy bez zmian.

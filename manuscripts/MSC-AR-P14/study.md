@@ -34,3 +34,6 @@
 Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-08`.
 
 Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+## Doprecyzowanie T02 (propozycja 2026-12-23)
+Wynik główny pozostaje efektem całej polityki. [Model](main.tex) rozdziela efekt zmiany udziału stylu i dopasowania go do stanu; komparator yoked wyłącznie jako możliwe późniejsze rozszerzenie. Równoważność semantyczna, rejestr rzeczywiście odtworzonego przekazu, niezależna ocena wykonania, jawny timeout i skrajne granice braków. Konfirmacyjny H1, SESOI 5 p.p., AB/BA, pilotaż 20 i główne N niezablokowane. [Dokładny test algebraiczny](analysis/policy.py) nie stanowi pomiaru uczestników. T02 nadal NOT_VERIFIED.

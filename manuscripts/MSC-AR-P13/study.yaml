@@ -1,4 +1,4 @@
-# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.
+# Prospektywny projekt metodologiczny, 2026-12-23; bez zamrożenia protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P13",
@@ -38,9 +38,10 @@
   "analysis": {
     "methods": [
       "Sparowana średnia różnic, bootstrap osób, SESOI 10 punktów. Ocena pojedynczego zadania nie jest zwalidowaną skalą cechy ani miarą skuteczności terapii. Komfort i zaangażowanie dodatkowo.",
-      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone."
+      "Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.",
+      "Projekt: średnia różnic równoważona po kolejności, bootstrap osób z zachowaniem par i warstw kolejności; granice wyniku 0–100 przy brakach. 12 okien działania jest kandydatem, nie zamrożonym protokołem."
     ],
-    "validation": "Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych."
+    "validation": "Projekt T02 do odbioru; dokładna enumeracja 13870 syntetycznych sekwencji w results/contingency.json. Nie jest to walidacja empiryczna."
   },
   "evidence": {
     "empirical_results": "not_available",

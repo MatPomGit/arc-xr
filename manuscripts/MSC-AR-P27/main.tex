@@ -1,103 +1,161 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
-\usepackage[polish]{babel}
-
+\usepackage[polish,provide=*]{babel}
 \usepackage{lmodern}
-
 \usepackage{geometry}
-
 \geometry{a4paper,margin=27mm}
-
 \usepackage{microtype}
-
+\usepackage{amsmath}
+\usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
-
-% Portfolio: MSC-AR-P27; source: prospective ARC-XR research scope.
-
-\title{Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego}
-
+\setlength{\emergencystretch}{2em}
+\title{Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego: symulacyjna analiza opóźnień i zaników sygnału}
 \author{Mateusz Pomianek}
-
-\date{Wersja 0.4.0, 14 grudnia 2026}
-
+\date{Wersja 0.5.0, 23 grudnia 2026}
 \begin{document}
-
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że prosty watchdog zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony. W deterministycznym odtwarzaniu logu o znanym referencyjnym stanie HUD zostaną porównane dwa warianty: brak ochrony oraz mechanizm utrzymujący ostatni bezpieczny stan i przywracający statyczny HUD po przekroczeniu limitu czasu. Profile opóźnień i zaników sygnału wymagają zamrożenia przed testem. Głównym wynikiem będzie różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+Interfejs adaptacyjny może zmieniać zakres prezentowanych informacji na podstawie estymacji obciążenia poznawczego. Niepoprawne lub nieaktualne wejście może jednak powodować zbędne przełączenia i ograniczać dostępność użytecznych wskazówek. Przeprowadzono eksploracyjny benchmark symulacyjny dwóch polityk sterowania dodatkową wskazówką w informacyjnym interfejsie XR: regulatora reaktywnego i prostego mechanizmu nadzorczego (watchdog) odrzucającego przeterminowane komunikaty oraz przywracającego statyczną prezentację po utracie aktualnego sygnału. W 40 odrębnie generowanych scenariuszach przeanalizowano pięć profili wejścia, po 1200 kroków dla każdej kombinacji. Średnia sparowana różnica odsetka błędnych stanów w trzech profilach opóźnienia i zaniku wyniosła $-4{,}00$ punktu procentowego na korzyść watchdog; przedział bootstrapowy dla generatora wyniósł od $-4{,}46$ do $-3{,}58$ p.p. Przy samym zaniku sygnału odnotowano wzrost błędu o $1{,}54$ p.p., a zakłócenie zawartości świeżych komunikatów nie zostało wykryte przez mechanizm nadzorczy. Wyniki ujawniają zależność między aktualnością danych a dostępnością dodatkowej pomocy, bez przypisywania symulowanym stanom znaczenia fizjologicznego. Opracowany model umożliwia kontrolowany test oprogramowania przed integracją z rzeczywistymi czujnikami.
 \end{abstract}
 
+\noindent\textbf{Słowa kluczowe:} rzeczywistość rozszerzona, interfejs adaptacyjny, odporność, opóźnienia, replay, obciążenie poznawcze
+
 \section{Wprowadzenie}
+W scenach rozszerzonej i wirtualnej rzeczywistości użytkownik jednocześnie obserwuje przestrzeń, elementy zadania i treści interfejsu. W cywilnych zadaniach edukacyjnych, takich jak identyfikacja elementów modelu przestrzennego, dodatkowa wskazówka może ograniczać poszukiwanie potrzebnej informacji, lecz jej nieoczekiwane pojawianie się i zanikanie może również utrudniać przewidywanie zachowania interfejsu. Celem adaptacji nie jest samo zmienianie zawartości wyświetlacza, tylko dostarczanie właściwej informacji w odpowiedniej chwili. Do realizacji tego celu nie wystarcza trafność modelu predykcyjnego oceniana na zapisanym wcześniej zbiorze obserwacji. Istotna jest także aktualność jego wyjścia w momencie decyzji, sposób reagowania na brak danych i zachowanie interfejsu po odzyskaniu łączności.
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Niniejsza praca dotyczy warstwy decyzyjnej prezentacji wskazówek, niezależnej od warstwy pomiarowej. Analizę ograniczono do dwustanowej, opcjonalnej pomocy w informacyjnym HUD (\textit{head-up display}). Instrukcje podstawowe są stale dostępne. W stanie aktywnym pojawia się dodatkowe objaśnienie; w stanie statycznym objaśnienie nie jest automatycznie wyróżniane. Przykładowym zadaniem jest rozpoznawanie fragmentów modelu anatomicznego w aplikacji edukacyjnej. Stan referencyjny jest zdefiniowany przez generator scenariusza, a nie odczyt rzeczywistego stanu psychicznego użytkownika.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Podstawy teoretyczne i stan badań}
+\subsection{Estymacja, adaptacja i skuteczność interakcji}
+Obciążenie poznawcze jest konstruktem, którego nie można bezpośrednio utożsamiać z pojedynczą wielkością fizjologiczną. Estymator wykorzystywany przez adaptacyjny interfejs przekształca pomiary w stan lub decyzję, ale sam wynik zależy między innymi od przyjętej definicji, okna analizy i kontekstu zadania. Na przykład w pracy \citet{sun2025} wskaźnik wyprowadzony z reakcji elektrodermalnej służył do wyzwalania krótkich przerw podczas zadań AR; zaobserwowano zmianę skumulowanej miary reakcji elektrodermalnej, ale nie rozstrzygnięto poprawy wykonania zadania. Wniosek metodologiczny dotyczy rozdzielenia odpowiedzi systemu, sygnału zastępczego i zachowania człowieka.
 
-Czy adaptacyjny HUD zachowuje stabilność przy opóźnieniach i utracie sygnału obciążenia? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+\citet{nasri2025} przedstawiła projekt wykorzystania pomiaru okulometrycznego i zmienności rytmu serca do estymacji obciążenia oraz adaptacji trudności treningu VR. Opublikowany opis zawiera założenia kolejnych faz badawczych, a nie komplet wyników porównania zamkniętej pętli z alternatywną polityką. \citet{chiossi2022} wykorzystali aktywność elektrodermalną do zmiany złożoności bodźców w zadaniu VR, oceniając subiektywne obciążenie i wykonanie. W ich realizacji filtracja sygnału i porównanie z poziomem wyjściowym stanowiły osobne etapy obliczeń (sekcja 3). We wszystkich tych podejściach tor przetwarzania danych ma własną dynamikę. Wynik obliczony na podstawie poprzedniego fragmentu zadania może być przydatny jako retrospektywna obserwacja, podczas gdy bieżący stan interfejsu wymaga już innej decyzji. Świeżość wyniku i jego zgodność z referencją są odrębnymi własnościami.
 
-\section{Zakres i odrębny wkład naukowy}
-Robustność dynamicznego HUD względem kontrolowanych błędów estymatora obciążenia i opóźnienia sygnału. Wpływ standardowej adaptacji wobec HUD statycznego to P01. Odporność przy konkretnych awariach wejścia, nie przyczynowy efekt wprowadzenia adaptacji w P01.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Prosty watchdog zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony.
-\paragraph{H2.} Watchdog redukuje liczbę zbędnych zmian HUD na minutę bez niewspółmiernego obniżenia dostępności wymaganej pomocy.
-\paragraph{H3.} Korzyść jest obserwowana na całych niezależnych scenariuszach, a nie jedynie na wielokrotnie zakłóconej tej samej trajektorii.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Robustność dynamicznego HUD względem kontrolowanych błędów estymatora obciążenia i opóźnienia sygnału. Wpływ standardowej adaptacji wobec HUD statycznego to P01. Jednostka wnioskowania: scena/procedura z kontrolowaną trajektorią sygnału oraz odrębny sesyjny test u ludzi, jeśli zyska aprobatę. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-W deterministycznym odtwarzaniu logu o znanym referencyjnym stanie HUD zostaną porównane dwa warianty: brak ochrony oraz mechanizm utrzymujący ostatni bezpieczny stan i przywracający statyczny HUD po przekroczeniu limitu czasu. Profile opóźnień i zaników sygnału wymagają zamrożenia przed testem. Główny estymand: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
-Dla tego samego kroku replay oba warianty powinny widzieć te same zakłócone zdarzenia. Stan referencyjny musi być określony niezależnie od odczytu regulatora, zarówno podczas zakłócenia, jak i po odzyskaniu sygnału. Rozdzielenie kroków błędnych od momentu powrotu pomaga zrozumieć awarię zamiast jedynie policzyć alarmy.
+\subsection{Koszt błędnej adaptacji}
+\citet{gajos2008} badali trafność i przewidywalność adaptacyjnych pasków narzędziowych. W kontrolowanym zadaniu komputerowym wyższa trafność poprawiała wykonanie oraz wykorzystanie dodatkowej części interfejsu, a zarówno trafność, jak i przewidywalność miały związek z satysfakcją. Nie oznacza to, że minimalizacja zmian jest zawsze korzystna. Interfejs pozostający w niewłaściwym stanie może być stabilny, ale nieprzydatny, gdy użytkownik potrzebuje wsparcia. Z tego względu nie należy oceniać stabilizacji wyłącznie liczbą przełączeń. Potrzebne jest jednoczesne oszacowanie zgodności z wymaganym stanem oraz kierunku błędu, czyli nadmiarowej prezentacji wskazówki i braku przewidzianej pomocy.
 
-\subsection{C. Kontrole i analiza odporności}
-Ustalić referencję bez błędów, policyjny licznik zmian i rzeczywistą opóźnioną reakcję; nie przedstawiać syntetycznych zakłóceń jako pomiaru fizycznego. Z osobna raportować błędy i efekt stabilizacji, przy nieakceptowalnych warunkach system ma wracać do bezpiecznego statycznego HUD. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach. Pilotaż z ludźmi nie dotyczy replay. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony. Jednostka niezależna: niezależny scenariusz replay; kroki i warianty zakłóceń zagnieżdżone. Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach. Pilotaż z ludźmi nie dotyczy replay. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{Zakres wkładu}
+Wymienione prace uzasadniają znaczenie odpowiedniego czasu i trafności adaptacji; nie dostarczają jednak danych o zachowaniu dwóch konkretnych polityk odbioru opóźnionych komunikatów w zdefiniowanym tutaj replay. Wkładem jest formalna operacjonalizacja błędu stanu interfejsu, sparowany test tych samych strumieni oraz wskazanie warunków, w których kontrola wieku komunikatu pomaga lub przeszkadza. Nie jest to nowy algorytm estymacji stanu poznawczego ani dowód przewagi watchdog w każdym systemie. W przeciwieństwie do badania MSC-AR-P01 przedmiotem porównania nie jest wpływ adaptacji na wykonanie zadania u ludzi. Oceniana jest zgodność wyjścia dwóch polityk programowych z referencją na poziomie technicznym.
 
-\section{Stan badań i granica nowości}
-\begin{itemize}
-\item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
-\item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior2}.
-\end{itemize}
-Odporność przy konkretnych awariach wejścia, nie przyczynowy efekt wprowadzenia adaptacji w P01. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-Adaptacyjne wyświetlanie informacji i fizjologiczne dostrajanie w VR stanowią punkt odniesienia dla torów sprzężenia zwrotnego \cite{xrprior1,xrprior2}. Nie wyznaczają zachowania interfejsu przy utracie lub opóźnieniu danych; ocena watchdog dotyczy właśnie przejścia między stanami w warunkach uszkodzenia wejścia.
+\section{Model pomiarowy i hipotezy}
+Niech dyskretny czas $t=0,\ldots,T-1$ oznacza kolejne chwile oceny z krokiem $\Delta t$. W scenariuszu $i$ binarny stan $r_{it}$ określa potrzebę dodatkowej wskazówki, przy czym $0$ oznacza prezentację podstawową, a $1$ oznacza prezentację z wyróżnionym objaśnieniem. W rzeczywistej aplikacji $r$ wymagałby niezależnej operacjonalizacji; w symulacji jest częścią generatora, dzięki czemu nie zależy od decyzji porównywanego regulatora. Estymator przekazuje parę $(s,z_{is})$, gdzie $s$ jest chwilą pozyskania sygnału, a $z_{is}\in\{0,1\}$ przyjętą decyzją estymatora. Komunikat może dotrzeć do warstwy prezentacji w chwili $t\ge s$, nie dotrzeć lub zawierać przekłamanie. Wiek komunikatu wynosi
+\[
+a(t,s)=(t-s)\Delta t.
+\]
+To znacznik czasu u źródła, a nie chwila odebrania, pozwala rozpoznać przeterminowaną obserwację. Sam znacznik nie określa poprawności jej zawartości.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
+Wyjście polityki $p$ oznaczono jako $u_{it}^{(p)}$. Błąd w chwili $t$ przyjmuje wartość $e_{it}^{(p)}=\mathbf{1}\{u_{it}^{(p)}\neq r_{it}\}$, gdzie funkcja wskaźnikowa wynosi jeden przy niezgodności. Błędy są mierzone również podczas zaniku komunikacji. Brak wiadomości nie oznacza braku ocenianego stanu interfejsu.
+
+\paragraph{H1.} Mechanizm nadzorczy zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony.
+
+\paragraph{H2.} Mechanizm nadzorczy ogranicza liczbę zbędnych zmian prezentacji bez nadmiernego wzrostu odsetka okresów pozbawionych przewidzianej pomocy.
+
+\paragraph{H3.} Korzyść występuje na poziomie odrębnych scenariuszy, nie tylko powtórzeń pojedynczej trajektorii.
+
+H1 wyznacza główny kontrast. H2 i H3 mają charakter eksploracyjny; wymagają pomiaru składowych błędu, a nie dodatkowych testów istotności dla każdego kroku. Przebieg opisany poniżej jest etapem rozwojowym i nie stanowi badania potwierdzającego.
+
 \section{Materiał i metody}
-Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem, jeżeli dotyczą.
+\subsection{Polityki prezentacji}
+Regulator reaktywny przyjmuje zawartość ostatniego dostarczonego komunikatu. W razie braku dalszych wiadomości zachowuje ostatnią wartość, niezależnie od jej wieku. Przetwarza komunikaty w kolejności dostarczenia, nawet jeśli daty pochodzenia nie są rosnące. Jest to jawnie zdefiniowany prosty punkt odniesienia; wynik nie uogólnia się na wszystkie istniejące regulatory.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+Watchdog zachowuje ostatnią nieprzeterminowaną wiadomość o rosnącym znaczniku źródłowym $s^*$. Akceptuje nową wiadomość tylko wtedy, gdy $s>s^*$ oraz $t-s\leq \tau$. Jeżeli nie odebrano jeszcze żadnej poprawnej wiadomości w tym sensie lub wiek ostatniej zaakceptowanej przekracza $\tau$, wyjście przyjmuje wartość 0. Po otrzymaniu kolejnej ważnej czasowo wiadomości wraca do jej stanu. Wartość $\tau=10$ kroków odpowiada jednej sekundzie w przyjętym zegarze symulacyjnym. Nie wyznaczono jej na podstawie pomiarów sprzętowych. Obie polityki zaczynają od stanu 0. Podstawowe instrukcje nie podlegają adaptacji; wyłączenie wyróżnienia nie jest decyzją dotyczącą rzeczywistego bezpieczeństwa użytkownika.
 
-\section{Plan analizy}
-Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach. Pilotaż z ludźmi nie dotyczy replay. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+Konstrukcja odróżnia dwa mechanizmy: odrzucenie wiadomości, która spóźniła się względem nowszej obserwacji lub progu wieku, oraz ograniczenie czasu, przez który interfejs zachowuje ostatnią decyzję. Przebieg porównuje je łącznie. W osobnym badaniu ablacją można rozdzielić ich wkłady, nie przypisując obecnego efektu wyłącznie jednemu z nich.
 
-\section{Wyniki}
+\subsection{Generator scenariuszy i profil zakłóceń}
+W Pythonie opracowano deterministyczny generator stanów naprzemiennych. Utworzono 40 scenariuszy, po dziesięć dla czterech rodzin o różnych proporcjach stanów i czasach ich utrzymywania. Każdy scenariusz obejmował 1200 kroków o długości $0{,}1$ s, czyli 120 s. Pierwszy stan losowano ze zbioru $\{0,1\}$ z jednakowym prawdopodobieństwem, po czym zmieniano go naprzemiennie. Długości kolejnych epok losowano jednostajnie z całkowitych przedziałów określonych w tabeli~\ref{tab:families}. Są to parametry generatora, nie oszacowane rozkłady procesów poznawczych. Użyto osobnego ziarna pseudolosowego dla każdego scenariusza, wyprowadzonego z bazowego ziarna 271227.
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+\begin{table}[htbp]
+\centering
+\caption{Zakres długości epok w czterech rodzinach generatora (w krokach po 0,1 s).}
+\label{tab:families}
+\begin{tabular}{lrr}
+\hline
+Rodzina & Stan 0 & Stan 1 \\
+\hline
+Krótkie, przewaga 0 & 8--24 & 4--12 \\
+Krótkie, przewaga 1 & 4--12 & 8--24 \\
+Długie, zrównoważone & 25--60 & 25--60 \\
+Długie, przewaga 1 & 10--25 & 30--70 \\
+\hline
+\end{tabular}
+\end{table}
+
+Dla każdej trajektorii utworzono oddzielnie pięć profili komunikacji: brak zakłóceń, opóźnienie, zanik, połączenie opóźnienia i zaniku oraz przekłamanie świeżej wiadomości (kontrola negatywna dla watchdog). Opóźnienie każdej dostępnej wiadomości losowano jednostajnie od 0 do 20 kroków włącznie; wiadomości docierające poza horyzontem nie były dostarczane w analizowanym czasie. Zanik obejmował 25 kolejnych kroków na każde 100, z odrębnie losowaną fazą dla scenariusza i profilu. W kontroli przekłamania stan wiadomości odwracano z prawdopodobieństwem 0,10, bez opóźnienia. Pozostałe wartości i znaczniki zachowywano. W przypadku równoczesnego dotarcia wielu wiadomości przetwarzano je w porządku rosnącym znaczników źródłowych. Oba regulatory otrzymały identyczne strumienie, więc różnica nie wynikała z różnych realizacji szumu.
+
+\subsection{Metryki i analiza}
+Dla każdej kombinacji scenariusza $i$, profilu $k$ oraz polityki $p$ obliczono odsetek niezgodności:
+\[
+ E_{ik}^{(p)}=\frac{1}{T}\sum_{t=0}^{T-1}
+ \mathbf{1}\{u_{ikt}^{(p)}\ne r_{it}\}.
+\]
+Rozdzielono brak potrzebnej pomocy $M$ oraz jej zbędną prezentację $A$:
+\[
+M_{ik}^{(p)}=\frac{\sum_t r_{it}(1-u_{ikt}^{(p)})}{\sum_t r_{it}},
+\qquad
+A_{ik}^{(p)}=\frac{\sum_t (1-r_{it})u_{ikt}^{(p)}}{\sum_t (1-r_{it})}.
+\]
+Obie miary mają odmienne mianowniki. Jeśli $q_i$ jest udziałem kroków wymagających pomocy, zachodzi $E=q_i M+(1-q_i)A$. Wartość tej tożsamości polega na tym, że ujawnia wpływ częstości stanu referencyjnego na ogólną ocenę. Nie ma gwarancji, że zmniejszenie zagregowanego błędu oznacza zmniejszenie braków pomocy. Obie kategorie stanów występowały w każdym analizowanym scenariuszu.
+
+Dodatkowo wyznaczono liczbę zmian stanu wyjścia na minutę w chwilach, w których nie zmieniała się referencja. Jest to wskaźnik rozbieżności czasowej; do jego wartości mogą przyczyniać się również zasadna, lecz spóźniona reakcja na uprzednią zmianę referencji. Z tego względu jest traktowany jako miara opisowa, a nie bezpośredni pomiar rozpraszania człowieka.
+
+W głównym kontraście dla każdego scenariusza obliczono średnią różnicę $E^{(W)}-E^{(R)}$ po trzech profilach transportowych (opóźnienie, zanik i oba łącznie). Każdy profil miał jednakową wagę. Następnie uśredniono wyniki 40 scenariuszy, uzyskując
+\[
+ \widehat D=\frac{1}{40}\sum_{i=1}^{40}\frac{1}{3}
+ \sum_{k=1}^{3}(E_{ik}^{(W)}-E_{ik}^{(R)}).
+\]
+Ujemna wartość wskazuje mniej błędów watchdog. Nie sumowano kroków, profili i powtórzeń jako niezależnych jednostek statystycznych. Wykonano 2000 replik bootstrapowych z losowaniem scenariuszy ze zwracaniem wewnątrz każdej z czterech rodzin, zachowując po dziesięć scenariuszy z rodziny. Podano percentylowy przedział 95\% i kierunek różnicy w każdym scenariuszu. Przedział odzwierciedla zmienność generatora w przyjętej macierzy, a nie zmienność ludzi lub urządzeń.
+
+\subsection{Kontrole jakości i dalsze badanie}
+W kontroli bez zakłóceń oczekiwano dokładnego odtworzenia referencji przez obie polityki, zaś w kontroli przekłamanych świeżych wiadomości oczekiwano identycznych wyjść. Weryfikacji poddano ponadto granicę wieku, odrzucenie starszego komunikatu, ponowne przyjęcie aktualnej wartości i zgodność wyniku z generowanym raportem. Kod nie usuwa kroków z brakującymi wiadomościami i zlicza oba rodzaje błędu również podczas przerwy w dopływie danych.
+
+Po etapie rozwojowym proponuje się z góry zamrozić profile zakłóceń, wagi, reguły kwalifikacji oraz próg wieku, a następnie użyć odrębnych ziaren i scenariuszy, które nie weszły do bieżącego benchmarku. Planistyczne kryterium precyzji dla średniego kontrastu można ustalić na półszerokość przedziału 1 p.p., z liczebnością określoną z wariancji sparowanych różnic na etapie rozwojowym. Kryterium dotyczy wyłącznie generatora. Należy dodatkowo przeprowadzić analizę czułości na zmianę proporcji stanów, przedziału dopuszczalnego wieku i względnej wagi obu kategorii błędu. Wiarygodność pomiarowa toru rzeczywistego wymaga osobnego testu zegarów oraz rozkładu czasu dostarczenia na docelowej aparaturze. Nie jest potrzebna rekrutacja uczestników do weryfikacji samego mechanizmu obsługi znaczników czasu.
+
+\section{Wyniki benchmarku eksploracyjnego}
+Wykonano 200 porównań scenariusz--profil, po 1200 kroków w obu politykach. Tabela~\ref{tab:results} przedstawia średnie scenariuszowe błędy dla pięciu profili. Mechanizm nadzorczy zmniejszył średni błąd w profilach opóźnienia i zakłócenia łącznego. W przypadku samego zaniku sygnału błąd wzrósł. W warunku przekłamania świeżej wiadomości wartości były identyczne dla obu polityk.
+
+\begin{table}[htbp]
+\centering
+\caption{Średni odsetek błędnych stanów HUD dla 40 scenariuszy. Różnica w punktach procentowych (W minus R).}
+\label{tab:results}
+\begin{tabular}{lrrr}
+\hline
+Profil & R (\%) & W (\%) & Różnica (p.p.) \\
+\hline
+Bez zakłóceń & 0,00 & 0,00 & 0,00 \\
+Opóźnienie & 32,10 & 23,08 & $-9{,}03$ \\
+Zanik & 9,37 & 10,91 & $+1{,}54$ \\
+Opóźnienie i zanik & 35,24 & 30,72 & $-4{,}52$ \\
+Przekłamanie świeżych danych & 10,26 & 10,26 & 0,00 \\
+\hline
+\end{tabular}
+\end{table}
+
+Główny zagregowany kontrast wyniósł $-4{,}00$ p.p. (przedział bootstrapowy od $-4{,}46$ do $-3{,}58$ p.p.). W 38 z 40 scenariuszy różnica była ujemna, a w pozostałych dwóch dodatnia. Korzyść średnia różniła się między rodzinami: od $-6{,}04$ p.p. w krótkich epokach z przewagą stanu 0 do $-1{,}46$ p.p. w krótkich epokach z przewagą stanu 1. Wyniki te dotyczą zdefiniowanego rozkładu generatora, w tym arbitralnych równych wag profili transportowych; nie stanowią dowodu dla rzeczywistych rozkładów zakłóceń.
+
+Kluczowy koszt stabilizacji ujawnił się w składowych błędu. Podczas samego zaniku komunikacji odsetek braków oczekiwanej pomocy wzrósł z 9,23\% do 17,33\%, a odsetek zbędnego wyróżnienia zmalał z 13,14\% do 3,72\%. Przy zakłóceniu łącznym odpowiednie wartości zmieniły się z 35,37\% do 40,57\% oraz z 45,24\% do 23,18\%. Raportowane odsetki są średnimi warunkowymi po scenariuszach. W samym opóźnieniu liczba zmian niezsynchronizowanych z referencją zmalała ze 106,76 do 33,43 na minutę; podczas zaniku wzrosła z 2,49 do 6,43. Wyłączenie wskazówki po przekroczeniu progu i ponowne jej włączenie po odzyskaniu sygnału może zatem zwiększać liczbę zmian mimo prawidłowej realizacji zaprojektowanej polityki. W kontroli przekłamania bieżącej zawartości nadzór czasowy nie wykrywał błędu, zgodnie z oczekiwaniem.
 
 \section{Dyskusja}
+Rozbieżności pomiędzy profilami wskazują, że ocena mechanizmu ochronnego zależy od rodzaju awarii. Opóźnione wiadomości mogą nadpisywać świeższe informacje, co prowadzi do powrotów interfejsu do poprzedniego stanu. Sprawdzanie wieku ogranicza tę klasę błędów. W czasie dłuższej ciszy regulator reaktywny pozostaje przy ostatniej decyzji, natomiast watchdog usuwa dodatkową pomoc. Jeśli stan referencyjny wymaga jej dalszej prezentacji, powrót do stanu podstawowego tworzy nową rozbieżność. Wynik nie powinien być interpretowany jako dowód, że ostatnią wiadomość należy zawsze zastąpić stanem statycznym.
 
-Mniejszy odsetek błędnych stanów w odtwarzaniu świadczyłby o poprawności obsługi określonych profili. Nie wykaże, że rzeczywisty użytkownik zorientuje się szybciej ani że tor spełnia wymogi bezpieczeństwa poza przebadanymi zakłóceniami.
+Ogólny błąd zależy także od kosztów braków i nadmiaru pomocy. Jeśli dla zadania edukacyjnego koszt zaniku objaśnienia jest większy niż koszt jego zbędnej prezentacji, właściwa funkcja celu może przypisywać tym błędom różne wagi. W takim przypadku wniosek oparty na jednakowej karze może się zmienić. Przydatna jest analiza dwóch składowych przed wyborem reguły adaptacji, a nie dopasowanie wag do już uzyskanego wyniku. Na obecnym etapie nie określono kosztów behawioralnych i nie ma podstaw do wartościowania ich w jednostkach rzeczywistego czasu pracy.
 
-\section{Ograniczenia badania}
+Omawianej kontroli aktualności można używać równolegle z estymatorem o różnej jakości. Negatywna kontrola z przekłamaniem świeżych obserwacji pokazuje, że nie zastępuje walidacji modelu ani kontroli jakości sygnału. Wiarygodność znacznika czasu również jest wymaganiem wstępnym. Gdy obserwacje pochodzą z odrębnych zegarów, sam upływ czasu od odebrania pakietu nie rozwiązuje problemu błędów synchronizacji, dryfu czy nieznanego czasu przetwarzania.
 
-Kontrolowany błąd syntetyczny pozwala testować odporność, ale nie potwierdza trafności czujników w badaniu na ludziach. Robustness adaptacji na błędnych sygnałach, zamiast zwykłej skuteczności statycznego vs adaptacyjnego HUD w MSC-AR-P01. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+\section{Ograniczenia}
+W generatorze zastosowano dwa stany, naprzemienne epoki i uproszczone profile komunikacyjne. Nie modelowano naturalnej dynamiki obciążenia, błędów czujników zależnych od ruchu, dostrzegania informacji ani reakcji użytkownika na wcześniejszą adaptację. Symulacja jest więc replay otwartopętlowym, a nie modelem zamkniętego sprzężenia człowiek--system. W szczególności nie wykazano skrócenia czasu realizacji zadań, ograniczenia zmęczenia ani poprawy bezpieczeństwa. Wyniki oparto wyłącznie na danych generowanych algorytmicznie; nie przeprowadzono akwizycji biometrycznej ani eksperymentu z uczestnikami.
+
+Porównanie dotyczy jednego progu i jednego prostego regulatora referencyjnego; uzyskane różnice nie rozdzielają wpływu odrzucania spóźnionych wiadomości od wpływu czasowego przejścia do stanu statycznego. Nie określono rzeczywistej częstości awarii ani optymalnego progu dla danej aplikacji. Kontrolowany test programowy jest jednak użyteczny jako niezależna kwalifikacja warstwy prezentacji przed badaniami sprzętowymi oraz ewentualną oceną użytkową.
 
 \section{Wnioski}
-
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+W zdefiniowanym modelu porównanie watchdog z regulatorem reaktywnym wykazało redukcję średniego odsetka błędnych stanów przy opóźnieniu, ale pogorszenie w profilu samego zaniku i brak poprawy dla przekłamanych świeżych wiadomości. Wykrywanie nieaktualnych danych i utrzymywanie dostępności pomocy są odrębnymi celami projektowymi. Odtwarzalna analiza po scenariuszach oraz jawna dekompozycja błędu pozwalają ocenić ten kompromis bez utożsamiania poprawności programu z trafnością pomiaru poznawczego.
 
 \begin{thebibliography}{9}
-\bibitem{xrprior1} Designing adaptive feedback systems for managing cognitive load in augmented reality (2025), Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
-\bibitem{xrprior2} Towards Intelligent VR Training: A Physiological Adaptation Framework for Cognitive Load and Stress Detection (2025), UMAP 2025. \url{https://doi.org/10.1145/3699682.3727575}.
+\bibitem[Chiossi i in.(2022)]{chiossi2022} Chiossi, F., Welsch, R., Villa, S., Chuang, L., \& Mayer, S. (2022). Virtual reality adaptation using electrodermal activity to support the user experience. \textit{Big Data and Cognitive Computing, 6}(2), 55. \url{https://doi.org/10.3390/bdcc6020055}
+\bibitem[Gajos i in.(2008)]{gajos2008} Gajos, K. Z., Everitt, K., Tan, D. S., Czerwinski, M., \& Weld, D. S. (2008). Predictability and accuracy in adaptive user interfaces. W \textit{Proceedings of CHI 2008} (s. 1271--1274). ACM. \url{https://doi.org/10.1145/1357054.1357252}
+\bibitem[Nasri(2025)]{nasri2025} Nasri, M. (2025). Towards intelligent VR training: A physiological adaptation framework for cognitive load and stress detection. W \textit{Proceedings of the 33rd ACM Conference on User Modeling, Adaptation and Personalization} (s. 419--423). ACM. \url{https://doi.org/10.1145/3699682.3727575}
+\bibitem[Sun i Liao(2025)]{sun2025} Sun, J., \& Liao, T. (2025). Designing adaptive feedback systems for managing cognitive load in augmented reality. \textit{Design Science, 11}, e49. \url{https://doi.org/10.1017/dsj.2025.10040}
 \end{thebibliography}
 \end{document}
-

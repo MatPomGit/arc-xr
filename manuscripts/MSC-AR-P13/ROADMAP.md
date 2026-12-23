@@ -48,3 +48,7 @@ Kontrast AB/BA: kontyngentny generator wizualny vs odtwarzanie dopasowanej wcze�
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## Dopracowanie projektu T02 (2026-12-23)
+
+Wersja 0.5.0: proponowane 12 okien działania/blok, w każdym warunku identyczny renderer i zbilansowana sekwencja znaków; niezależne odtwarzanie z innego losowania. Weryfikacja wpływu przez kontrfaktyczne próby tego samego scenariusza i odrębny wskaźnik zgodności. Modelowe wyniki w `results/contingency.json` (dokładna enumeracja, 13870 przypadków, 4 testy PASS; bez danych ludzi). David 2016, Tapal 2017, Cen 2026: pełne teksty odpowiednio Methods/Discussion, opis konstruktu i walidacji SoAS oraz Methods/Discussion z jednoramiennym pilotażem. Kontrast, SESOI, status i bramki niezmienione. Projekt analizy braków i kolejności w main.tex; przed zamrożeniem nadal potrzebne techniczne testy renderera, zgoda, założenia wariancji i pilotaż.
