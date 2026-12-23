@@ -39,3 +39,14 @@ ST-03: NOT_VERIFIED (study.md); app-xr opcjonalna i PLANNED_NOT_CREATED. Protok�
 ## Decyzja projektowa T02 (2026-12-13)
 
 Warunkowe GO dla nieklinicznego projektu: neutralny HUD vs jawnie niepewna informacja zwrotna, bez pozorowanej pewności i ukrytej manipulacji. Trafność operacjonalizować jako zgodność z własną niezależną oceną afektu zarejestrowaną przed feedbackiem na dopasowanych próbach, nie obiektywną prawdę emocji; bez stabilnej referencji ograniczyć do zmiany deklaracji. Wynik główny: różnica odsetka zgodnych kategorii na późniejszym zadaniu, bootstrap po osobach. Pilotaż 20 po zgodach, SESOI 5 p.p. Zgłosić sugestię i dyskomfort; bez diagnozy lub terapii. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; sparowana zgodność samoopisów, sugestia i reakcje opisowo, bez twierdzeń o trafności. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

@@ -38,3 +38,14 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Baza main: `0fafb5785c4743f0
 Główny kontrast: abstencja zależna od niepewności vs stała reguła reaktywna, oba warunki z identyczną liczbą okazji i dostępnością pomocy; kontrola statyczna jedynie opisowa. Nie warunkować efektu na faktycznie dostarczonej pomocy (zmienna po randomizacji). Błędy na przydzielony krok, sparowana różnica per osoba, planistyczny SESOI 5 p.p., pilotaż 20 po zgodach. Próg wyznaczyć na niezależnej walidacji.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; różnica odsetka błędów na przydzielony krok, bez warunkowania na dostarczonej pomocy. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

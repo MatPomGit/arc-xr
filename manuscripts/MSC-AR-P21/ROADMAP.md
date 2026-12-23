@@ -20,3 +20,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Dwa warunki AB/BA: stała reguła vs pamięć najczęściej wybieranej preferencji z poprzednich prób, bez RL. Stała liczba 20 przydzielonych wyborów na sesję; odmowy i korekty rejestrować, nie usuwać. Główny wynik liczba korekt na 20 okazji, sparowana różnica po osobie; projektowy SESOI 2 korekty. Pilotaż 20 osób, przed badaniem głównym oszacowanie wariancji różnic.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; użyteczność w przyszłych sesjach, stabilność aktualizacji i brak przecieku. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

@@ -20,3 +20,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0–100 zgłaszana po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge, MAE główny; najlepsza pojedyncza modalność wybierana w wewnętrznej walidacji, zewnętrzny podział po osobach, bootstrap uczestników. Deklarowana pewność nie jest obiektywną poprawnością. Pilotaż 20, SESOI projektowy 5 punktów MAE.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; przyrost wartości modalności nad telemetrią z walidacją grupowaną. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

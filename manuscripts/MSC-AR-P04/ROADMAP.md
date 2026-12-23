@@ -51,3 +51,14 @@ Walidacja T01: PASS dla odczytu sześciu źródeł i kryterium dokumentacyjnego;
 ## Decyzja projektowa T02 (2026-12-13)
 
 Benchmark offline: ten sam VLM, obraz, lista obiektów i prompt; jedyna różnica to jawna geometria 3D. Wszystkie zapytania w mianowniku, odmowa i błędny format jako niepoprawne; awarie infrastruktury raportować osobno. Średnia sparowanych różnic trafności per niezależna scena i bootstrap po rodzinach scen. SESOI 5 p.p.; projekt precyzji na development, zablokowany test po rodzinie/geometrii. Użyć istniejącego benchmarku; nie utożsamiać jego geometrii referencyjnej ani testów syntetycznych z wynikiem VLM. Brak rekrutacji w tym etapie. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; offline, sparowana trafność wskazania per niezależna scena i równoważne wejście; geometria syntetyczna nie jest wynikiem VLM ani walidacją fizyczną. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

@@ -37,3 +37,14 @@ Ocena ukierunkowana (nie przegląd systematyczny), zgodnie z polityką wkładu p
 ## Decyzja projektowa T02 (2026-12-13)
 
 Kontrast AB/BA: kontyngentny generator wizualny vs odtwarzanie dopasowanej wcześniej sekwencji niezależnie od uczestnika, ta sama estetyka i ekspozycja. Główny wynik: bezpośrednia zadaniowa ocena sprawczości 0–100 po bloku, nie nowa skala psychometryczna i nie ogólna cecha sprawczości (SoAS mierzy konstrukt przekrojowy: https://doi.org/10.3389/fpsyg.2017.01552). Sparowana różnica i bootstrap po osobach; pilotaż 20, SESOI 10 punktów jako założenie projektowe. Bez efektów terapeutycznych; warunkowy projekt po ocenie etycznej. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; wynik sprawczości w zadaniu, bez wnioskowania o skuteczności terapii. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

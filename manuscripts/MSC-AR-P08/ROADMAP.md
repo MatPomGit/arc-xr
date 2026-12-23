@@ -35,3 +35,14 @@ Odrębność: P01 dotyczy bieżącej adaptacji interfejsu do obciążenia, P23 s
 ## Decyzja projektowa T02 (2026-12-13)
 
 Randomizowany układ równoległy 1:1, adaptacja trudności na podstawie ostatnich prób vs stały poziom, wyrównany czas i zasób ćwiczeń. Główny wynik: poprawność w nowym zadaniu motorycznym po 24 h bez adaptacji; różnica ryzyka per osoba, bootstrap po uczestnikach; wynik bazowy jako ustalona współzmienna. SESOI projektowy 5 p.p., pilotaż 20; liczebność z symulacji rozkładu poprawności i braków odroczonych. Bez wnioskowania o retencji treści (P10) i flow (P23). Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; transfer oddzielnie od wyniku treningowego. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

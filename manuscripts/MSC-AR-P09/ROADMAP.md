@@ -18,3 +18,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 ## Decyzja projektowa T02 (2026-12-13)
 
 Stanowisko ekranowe EEG + Tobii, nie HMD. Losowo rozmieszczone sondy uwagi (projektowo 30–60 s), odpowiedź o stanie tuż przed sondą; cechy wyłącznie z 5 s poprzedzających sondę. Regresja logistyczna z tą samą procedurą cech; silniejsza pojedyncza modalność wybrana w wewnętrznej walidacji. AUPRC jako average precision, różnica i bootstrap po osobach, zewnętrzny split po osobach. Pilotaż 20, SESOI ΔAP=0,05, precyzja z częstości etykiet. Osobno braki modalności; bez etykiety z EEG ani twierdzeń o odczycie myśli. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; przyrost trafności EEG z walidacją grupowaną i analizą braków. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

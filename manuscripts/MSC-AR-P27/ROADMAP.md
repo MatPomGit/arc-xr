@@ -20,3 +20,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Najpierw deterministyczny replay HUD ze znanym stanem referencyjnym: prosta ochrona (utrzymaj ostatni bezpieczny stan, po przekroczeniu timeout wróć do statycznego HUD) vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem; mierzyć błędne stany HUD i liczbę zbędnych przełączeń. Test jest techniczny, nie generuje ludzkich błędów poznawczych. Empiryczny estymand dodatkowych błędów zadania pozostaje odrębny, wymaga zgód i walidacji. N uczestników nie dotyczy replay; wielokrotności 20 dla ewentualnego badania z ludźmi.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; benchmark niezależnych scenariuszy i błędne stany HUD, bez twierdzeń o błędach ludzi, eksperyment z ludźmi poza zakresem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

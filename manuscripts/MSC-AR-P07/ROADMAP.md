@@ -39,3 +39,14 @@ Ukierunkowany przegląd dokumentacyjny, bez roszczenia do kompletności systemat
 ## Decyzja projektowa T02 (2026-12-13)
 
 Predykcja pasywna: regresja logistyczna z historią telemetrii vs reguła reaktywna; cechy dostępne przed rzeczywistą chwilą alarmu, bez danych po błędzie. Horyzont projektowy 2 s, budżet 2 fałszywe alarmy/h na walidacji, jeden alarm na błąd. Średni użyteczny lead time po wszystkich błędach (0 dla niewykrytych); uwzględnić opóźnienie end-to-end. Bootstrap po osobach/sesjach, podział po osobach; raport także czułość i alarmy/h. Próg 0,25 s jako projektowy SESOI; pilotaż 20, liczebność na podstawie częstości błędów. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; czas wyprzedzenia wszystkich błędów, w tym braków alarmów, z czułością i fałszywymi alarmami. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

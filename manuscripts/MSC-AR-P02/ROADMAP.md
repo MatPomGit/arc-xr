@@ -46,3 +46,14 @@ Wkład: kontekstowa replikacja i rozszerzenie metod personalizacji, ocena przyro
 ## Decyzja projektowa T02 (2026-12-13)
 
 Dwie sesje ekranowe z niezależnym samoopisem frustracji (0–100; ≥60 jako kandydacki próg etykiety, zamrozić przed testem); dekoncentracja oddzielna. Regresja logistyczna globalna vs ten sam model z indywidualnym przesunięciem interceptu wyznaczonym wyłącznie na wcześniejszej sesji; zewnętrzny split po osobach. Macro-F1 na drugiej sesji, różnica i bootstrap po osobach; raportować też częstość klas i kalibrację. Pilotaż 20, SESOI planistyczny ΔF1=0,05; symulacja po osobach po oszacowaniu częstości klas. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; indywidualna kalibracja a globalny komparator na przyszłych sesjach, osobny samoopis uwagi i frustracji. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

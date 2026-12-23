@@ -42,3 +42,14 @@ Wykonalność: ST-03 NOT_VERIFIED, lokalny VLM NOT_VERIFIED; dane, prawa, zgodno
 ## Decyzja projektowa T02 (2026-12-13)
 
 Benchmark offline z tym samym strumieniem detekcji: bez pamięci vs automat skończony kroków. Pominięcie oznaczone niezależnie; alarm sparowany z pominięciem jeden do jednego, nie wielokrotnie. Budżet projektowy 0,1 fałszywego alarmu/procedurę, próg wyłącznie na walidacji; raport rzeczywistego budżetu na teście i brak przewagi, gdy przekroczony. Δ czułości, bootstrap po niezależnych procedurach/źródłowych osobach. SESOI 5 p.p.; liczebność techniczna z precyzji. Bez badania interwencyjnego. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; offline, czułość pominięć przy ustalonym budżecie fałszywych alarmów i niezależnej referencji. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

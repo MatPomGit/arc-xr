@@ -64,3 +64,14 @@ Baza: `0fafb5785c4743f080087efb878946dcad1b5887`. Weryfikacja dokumentacyjna: od
 ## Decyzja projektowa T02 (2026-12-14)
 
 AB/BA, równoważne sekwencje AR i 2D; główny kontrast to średnia sparowanych różnic odsetka poprawnych przydzielonych kroków (pierwsza próba) per osoba, bootstrap osób, SESOI 5 p.p. Oddzielny pilotaż 20 po zgodach. Nie zmienia HOLD ani kwalifikacji T01/ST-03.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kontrast błędów i czasu dla bezpiecznych czynności, kontrola trudności i odrębne granice wykonalności. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

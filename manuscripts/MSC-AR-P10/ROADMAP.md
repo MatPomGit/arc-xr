@@ -36,3 +36,14 @@ Odrębność P08: odroczony transfer wykonania nowej procedury vs pamięć dekla
 ## Decyzja projektowa T02 (2026-12-13)
 
 Randomizacja równoległa 1:1, wyrównane treść i czas, adaptacja kolejności/trudności vs stała wersja. Pierwszorzędowy wynik: odsetek poprawnych odpowiedzi w odroczonym teście po 7 dniach, z równoważnymi nowymi pytaniami. Różnica ryzyka per osoba, regresja z wynikiem bazowym i bootstrap po osobach; wynik natychmiastowy drugorzędowy (nie współzmienna dla efektu całkowitego). Pilotaż 20, SESOI 5 p.p.; N z wariancji i braków odroczonych. P08 bada transfer wykonania, nie pamięć treści. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kontrast odroczonej retencji z wynikiem wyjściowym i brakami. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
