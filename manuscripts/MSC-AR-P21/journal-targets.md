@@ -15,3 +15,5 @@ Korekty interfejsu w późniejszych sesjach po uczeniu preferencji. Źródło za
 ## Warunki zgłoszenia
 
 Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+Weryfikacja IJHCS 2026-12-23: [oficjalne informacje dla autorów](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors) obejmują adaptacyjne interfejsy i XR, wymagają konkretnego wkładu projektowego oraz solidnej oceny, abstraktu do 250 słów i plików edytowalnych. Obecny manuskrypt nie spełnia jeszcze bramki naukowej (brak danych); nie zatwierdzono kosztów ani zgłoszenia.

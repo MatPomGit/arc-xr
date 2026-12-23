@@ -56,3 +56,14 @@ Walidacja T01: odczyt źródeł w zakresie wskazanym w macierzy, porównanie z r
 ## Decyzja projektowa T02 (2026-12-14)
 
 AB/BA, ten sam czas i wymagana treść. Główny estymand: średnia sparowanych różnic per osoba odsetka rozpoczętych prób błędnych lub nieukończonych do limitu; bootstrap osób. SESOI 5 p.p., odrębny pilotaż 20 po zgodach. Efekt dotyczy całej reguły, nie izolowanego timingu ani fuzji. Status T02 i bramki bez zmian.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; błędy wszystkich rozpoczętych prób dla całej reguły HUD; nie przypisywać efektu wyłącznie timingowi ani fuzji. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

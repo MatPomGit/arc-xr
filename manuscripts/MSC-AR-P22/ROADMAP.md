@@ -42,3 +42,18 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Baza main: `0fafb5785c4743f0
 Jednostka niezależna: dyada, nie członek dyady. AB/BA z równoważnymi zestawami celów, identyczny czas i liczba przydzielonych celów. Błędy koordynacji na przydzielony cel (również nieukończony), analiza różnic po dyadzie. Pilotaż 20 osób = 10 dyad, rekrutacja główna w wielokrotnościach 20 osób i wyważenie sekwencji na poziomie dyad; SESOI 0,10 błędu/cel projektowo. Bez traktowania dwóch osób jako niezależnych replikacji.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; odrębna personalizacja uczestników i uwzględnienie zależności diadycznych. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## T02 — doprecyzowanie projektowe (2026-12-23)
+
+Model ostrych granic błędu wspólnego przy poprawie dwóch marginesów oraz 225 dokładnych konfiguracji w [kodzie](analysis/coupling.py) i [wyniku](results/coupling.json): 50 dopuszcza pogorszenie, 120 gwarantuje poprawę, 55 dopuszcza remis bez pogorszenia. Odtworzenie bajtowo identyczne; wyłącznie analiza algebraiczna. Szczegółowa propozycja zadania, braków, estymandu i logów w main.tex; przed zamrożeniem wymagane zatwierdzenie definicji zdarzenia i planu mocy. T02 NOT_RUN i pozostałe bramki bez zmian; brak pomiarów ludzi.

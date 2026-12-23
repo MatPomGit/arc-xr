@@ -20,3 +20,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Pasywna predykcja chwytu: kinematyka dłoni vs te same dane + VLM. Alert musi rzeczywiście dotrzeć przed kontaktem po uwzględnieniu opóźnień end-to-end. Jeden alert na chwyt, budżet fałszywych alertów/min ustalony na walidacji, podział po osobach, resampling osób/sesji; nie traktować chwytów jako niezależnych uczestników. Dane P04/P05 wyłącznie z rozłącznym testem. Brak wnioskowania o redukcji błędów przez pasywną predykcję. Pilotaż 20 po zgodach.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; czułość alertów rzeczywiście poprzedzających kontakt przy zamrożonym progu; grupowana niepewność. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

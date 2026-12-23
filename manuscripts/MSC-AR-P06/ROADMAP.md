@@ -25,3 +25,14 @@ Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowy
 ## Decyzja projektowa T02 (2026-12-13)
 
 Dwa warunki AB/BA: kursor i prosty awatar o tej samej informacji, chwili prezentacji, skali celu i limicie czasu. Zegar od faktycznej prezentacji do pierwszego poprawnego wyboru; niepowodzenie do limitu traktowane jako cenzurowane. Mediana czasu i 95% CI po uczestnikach; gdy mediana nieidentyfikowalna, jawnie raportować brak estymacji, ograniczony średni czas do zdarzenia jako analiza pomocnicza. Pilotaż 20, próg praktyczny 10% czasu referencyjnego (założenie projektowe). Przed T02 zakończyć T01; bez okulometrii HMD. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; czas poprawnego wskazania z jawną obsługą niepowodzeń. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

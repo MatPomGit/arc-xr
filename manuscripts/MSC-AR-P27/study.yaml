@@ -25,7 +25,23 @@
     "type": "Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem.",
     "unit_of_analysis": "niezależny scenariusz replay; kroki i warianty zakłóceń zagnieżdżone",
     "population": null,
-    "sample_size": null
+    "sample_size": null,
+    "exploratory_replay": {
+      "status": "completed_synthetic_development_only",
+      "source": "analysis/replay.py",
+      "report": "results/replay.json",
+      "scenarios": 40,
+      "steps_per_scenario": 1200,
+      "step_seconds": 0.1,
+      "profiles": [
+        "clean",
+        "delay",
+        "dropout",
+        "combined",
+        "flip_only"
+      ],
+      "seed": 271227
+    }
   },
   "outcomes": {
     "primary": {
@@ -33,7 +49,20 @@
       "unit": null,
       "definition": "Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Brak potrzebnej pomocy",
+        "definition": "Odsetek kroków z wyjściem 0 warunkowo względem referencji 1"
+      },
+      {
+        "name": "Zbędne wyróżnienie",
+        "definition": "Odsetek kroków z wyjściem 1 warunkowo względem referencji 0"
+      },
+      {
+        "name": "Zmiany niezsynchronizowane z referencją",
+        "definition": "Liczba zmian stanu wyjścia przy niezmiennej referencji na minutę"
+      }
+    ]
   },
   "analysis": {
     "methods": [
@@ -44,6 +73,7 @@
   },
   "evidence": {
     "empirical_results": "not_available",
-    "protocol_frozen": false
+    "protocol_frozen": false,
+    "synthetic_development_report": "results/replay.json"
   }
 }

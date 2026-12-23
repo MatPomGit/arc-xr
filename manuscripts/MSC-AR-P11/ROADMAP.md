@@ -37,3 +37,14 @@ ST-03 NOT_VERIFIED, protokół README UNAVAILABLE (404), aplikacja opcjonalna i 
 ## Decyzja projektowa T02 (2026-12-13)
 
 Dwa warunki AB/BA: prawdziwa informacja o obciążeniu vs neutralny HUD; informacja nieinformatywna tylko rozszerzenie. Pewność 0–100 przed informacją o wyniku poprawności; główna miara ECE w 5 z góry ustalonych równych przedziałach, wspólny sposób ważenia, bootstrap po osobach; Brier jako dodatkowa miara trafności probabilistycznej, nie czystej kalibracji (https://doi.org/10.1093/jamia/ocz228). Pilotaż 20, SESOI ΔECE=0,05; symulacja uwzględniająca liczby prób w przedziałach. Estymator obciążenia zamrozić przed badaniem, bez sugerowania prawdy neuronalnej. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kalibracja osądu i zachowanie zadaniowe oddzielnie. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

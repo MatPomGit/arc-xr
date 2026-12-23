@@ -20,3 +20,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 AB/BA, te same instrukcje i zadania, zmienia się wyłącznie przydzielony czas wyświetlenia (przed ruchem vs podczas). Potwierdzić detekcję początku ruchu i rzeczywisty timestamp prezentacji, spójny zegar. Główna analiza według przydziału, także błędnie zsynchronizowane próby, odsetek poprawnych kroków; odsetek uchybień czasowych dodatkowo. SESOI 5 p.p., pilotaż 20.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kontrast według przydziału, błędy synchronizacji oddzielnie, nie warunkować głównego efektu na rzeczywistym momencie instrukcji. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

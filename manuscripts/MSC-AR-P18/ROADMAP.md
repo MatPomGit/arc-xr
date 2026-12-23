@@ -20,3 +20,25 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Projekt dwóch warunków AB/BA: wierne wyjaśnienie vs brak wyjaśnienia, identyczna rekomendacja, czas i zadanie; jawna omylność systemu. Adekwatne zaufanie operacjonalizować jako różnicę prawdopodobieństwa przyjęcia poprawnej i niepoprawnej rekomendacji przy zbalansowanej poprawności; główny efekt to różnica tej miary między warunkami, bootstrap uczestników. Samoopis zaufania i immersja pomocniczo; nie wnioskować o równoważności immersji bez mocy. Pilotaż 20 osób po zgodach, planistyczny SESOI 0,10 dla efektu różnicy różnic.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Dowody rozwojowe T01/T02 (23.12.2026)
+
+| Źródło i zakres zweryfikowany | Granica wniosku |
+| --- | --- |
+| [Batool i in. 2025, pełny tekst](https://www.gadgad.me/assets/publications/EXAD_Framework_for_Designing_Explanations_in_Adaptive_User_Interfaces.pdf), sekcje III–IV | Ramy EXAD, zależność wyjaśnienia od rodzaju adaptacji; nie jest testem P18 |
+| [Buçinca i in. 2021, pełny tekst](https://scholar.harvard.edu/files/zbucinca/files/bucinca2021trust.pdf), wprowadzenie i dyskusja, art. 188 | Wymuszanie namysłu a nadmierne poleganie i oceny subiektywne; nie sama wierność wyjaśnienia |
+| [Schemmer i in. 2023, pełny tekst](https://www.cs.ubc.ca/~conati/522/532b-2024/papers/NewSping2024/IUI2023BestPaperExplanationsAndRelianceOnAI.pdf), sekcja 3, s. 413–414 | RAIR/RSR uwzględniają początkową decyzję; główne D P18 pozostaje inną miarą |
+| [Rejc i in. 2026, opis instytucjonalny](https://tugraz.elsevierpure.com/en/publications/an-investigation-of-trust-and-overreliance-on-conversational-inst/) | Manipulacja błędami w AR i rozróżnienie zaufania oraz polegania; pełny tekst niedostępny, brak szczegółowego wnioskowania |
+
+[Manuskrypt 0.5.0](main.tex), [kod planistyczny](analysis/planning.py) i [raport](results/planning.json) rozwijają projekt bez wykonania pomiaru osób. T01 nadal NOT_VERIFIED (przegląd selektywny), T02–T07 BLOCKED. Kandydat 80 osób po pilotażu 20, warunkowo przy SESOI 0,10; bez zamrożenia. Dalsze kryterium: uzgodnić materiał prób, zatwierdzić i zamrozić protokół, przeprowadzić dopuszczony pilotaż.
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; oddzielić deklarowane zaufanie, kalibrację polegania i immersję. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

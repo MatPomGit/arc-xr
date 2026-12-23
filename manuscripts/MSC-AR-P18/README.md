@@ -1,7 +1,7 @@
 # Wyjaśnialna neuroadaptacja XR a zaufanie i immersja
 
-Ta pozycja ma identyfikator `MSC-AR-P18` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+MSC-AR-P18, ARC-XR. Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja 0.5.0.
 
-Głównym pytaniem jest: Czy wyjaśnienie przyczyny adaptacji wpływa na zaufanie i immersję?
+Plan porównuje obecność wiernego wyjaśnienia z kontrolą o identycznej funkcji rekomendatora w bezpiecznym zadaniu XR. Rozdzielono przyjmowanie poprawnych i błędnych rekomendacji od deklarowanego zaufania. Opracowano warunkową symulację liczebności i diagnostykę kalibracji przedziałów; pomiary uczestników nie zostały przeprowadzone.
 
-[Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+[Manuskrypt](main.tex) · [Plan](study.md) · [Kod](analysis/planning.py) · [Raport](results/planning.json) · [Roadmapa](ROADMAP.md)

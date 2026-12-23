@@ -15,3 +15,5 @@ Sprawczość wobec reaktywnej i statycznej sztuki XR; bez deklaracji skutecznoś
 ## Warunki zgłoszenia
 
 Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+Weryfikacja 2026-12-23: [IJHCS oficjalny zakres](https://www.sciencedirect.com/science/journal/10715819) obejmuje projektowanie i użycie technologii interaktywnych, istnieje ścieżka subskrypcyjna bez opłaty publikacyjnej. [Oficjalne instrukcje](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors) przewidują źródło LaTeX i osobne wymagania redakcyjne. Przed zgłoszeniem ponownie sprawdzić format, koszty, status i treść empiryczną; na dziś HOLD.

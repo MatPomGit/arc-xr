@@ -1,103 +1,133 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
-\usepackage[polish]{babel}
-
+\usepackage[polish,provide=*]{babel}
 \usepackage{lmodern}
-
 \usepackage{geometry}
-
 \geometry{a4paper,margin=27mm}
-
 \usepackage{microtype}
-
+\usepackage{amsmath}
+\usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
-
-% Portfolio: MSC-AR-P18; source: prospective ARC-XR research scope.
-
-\title{Wyjaśnialna neuroadaptacja XR a zaufanie i immersja}
-
+\setlength{\emergencystretch}{2em}
+\title{Wyjaśnialna neuroadaptacja XR a zaufanie i immersja: projekt badania kalibracji polegania na rekomendacjach}
 \author{Mateusz Pomianek}
-
-\date{Wersja 0.4.0, 14 grudnia 2026}
-
+\date{Wersja 0.5.0, 23 grudnia 2026}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-Hipoteza główna zakłada, że wierne wyjaśnienie rekomendacji zwiększa rozróżnianie poprawnych i błędnych rekomendacji względem braku wyjaśnienia. W układzie AB/BA zostaną porównane warunki z wiernym wyjaśnieniem i bez wyjaśnienia. Rekomendacje, zadanie i czas pozostaną identyczne; poprawność rekomendacji będzie zrównoważona, a uczestnicy poznają ograniczenia niezawodności systemu. Głównym wynikiem będzie różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+Wyjaśnienie decyzji adaptacyjnego interfejsu nie musi poprawiać jakości decyzji użytkownika. Może zwiększać akceptację zarówno trafnych, jak i błędnych rekomendacji. Opracowano wewnątrzosobowy projekt badania dwóch warunków XR, wiernego wyjaśnienia i braku wyjaśnienia, z równoważeniem kolejności i zestawów zadań. Główny estymand stanowi różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i niepoprawnej rekomendacji. Rozdzielono wyjaśnienie rzeczywistej reguły od prawdziwości jej wyniku, deklarowane zaufanie od zachowania oraz przyjęcie rekomendacji od zmiany uprzedniej decyzji. Wykonano symulacyjną analizę liczebności na podstawie jawnych założeń o binarnych odpowiedziach, różnicach między osobami i 15\% utracie wyników. Dla efektu planistycznego 0,10 i 12 prób w każdej z czterech komórek, przy 80 rekrutowanych osobach, studentyzowany bootstrap wykrywał dodatni efekt w 83,3--85,9\% symulowanych badań. Wynik ten jest warunkowy i wymaga sprawdzenia założeń w odrębnym pilotażu. Nie przeprowadzono badania zachowania ludzi; przedstawiono operacjonalizację, procedurę i odtwarzalne obliczenia planistyczne.
 \end{abstract}
+\noindent\textbf{Słowa kluczowe:} XR, wyjaśnialność, kalibracja polegania, zaufanie, adaptacyjny interfejs, projekt eksperymentu
 
 \section{Wprowadzenie}
+Systemy rozszerzonej i wirtualnej rzeczywistości mogą zmieniać zakres prezentowanych informacji zależnie od kontekstu zadania lub estymowanego stanu użytkownika. Oceniając takie rozwiązanie, należy rozróżnić skuteczność techniczną mechanizmu adaptacji od jakości decyzji człowieka podejmowanych w odpowiedzi na jego działanie. Pojawienie się zrozumiałego objaśnienia może umożliwiać użytkownikowi rozpoznanie ograniczeń algorytmu, ale może również zwiększać wiarygodność błędnej propozycji.
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Wyjaśnialna neuroadaptacja XR a zaufanie i immersja” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Problem jest szczególnie istotny w interfejsach XR, w których rekomendacje prezentowane są w bezpośrednim sąsiedztwie obiektu lub zadania przestrzennego. Użytkownik może wykonywać zadanie i jednocześnie interpretować informację od systemu, zamiast oddzielnie analizować wszystkie przesłanki decyzji. Wzrost subiektywnego zaufania nie jest sam w sobie dowodem poprawy interakcji. Celem jest umożliwienie właściwego wykorzystania pomocy, z zachowaniem możliwości samodzielnego odrzucenia propozycji o niedostatecznej jakości.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Podstawy teoretyczne}
+\subsection{Wyjaśnienie a jakość rekomendacji}
+Wierne wyjaśnienie odnosi się do faktycznego mechanizmu, który spowodował określone działanie systemu. Wierność nie przesądza o poprawności rekomendacji. Jeżeli algorytm wykorzystuje niepełną informację, prawdziwy opis tej reguły może prowadzić do ujawnienia ograniczeń decyzji, nie do jej uzasadnienia normatywnego. Przykładowo system rozpoznający zgodność dwóch obiektów na podstawie jednego znacznika może wskazać niewłaściwy obiekt, jeżeli właściwe dopasowanie wymaga dwóch niezależnych cech. Wyjaśnienie opisujące faktycznie użyty znacznik pozostaje wierne również wtedy, gdy decyzja jest błędna.
 
-Czy wyjaśnienie przyczyny adaptacji wpływa na zaufanie i immersję? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+\citet{batool2025} przedstawili ramy EXAD do projektowania wyjaśnień zmian adaptacyjnych w zakresie treści, układu i sposobu interakcji. Z ich badania wynika, że znaczenie sposobu dostarczania objaśnienia zależy od cechy podlegającej adaptacji. Uwzględnienie czasu prezentacji oraz kontroli użytkownika odróżnia problem wyjaśniania zachowania interfejsu od prostego przedstawiania opisu modelu.
 
-\section{Zakres i odrębny wkład naukowy}
-Wpływ wyjaśnienia przyczyny adaptacji interfejsu XR na trafnie skalibrowane zaufanie i zaangażowanie; zgodność wyjaśnienia z rzeczywistą decyzją jest kontrolowana. Badanie faktycznej wierności wyjaśnienia i zachowania użytkownika, nie samej atrakcyjności interfejsu.
-\section{Hipotezy badawcze}
+\citet{bucinca2021} wykazali w eksperymencie dotyczącym wspomagania decyzji, że dodatkowe wymagania skłaniające do namysłu mogą ograniczać nadmierne poleganie na błędnej sugestii, lecz mogą równocześnie obniżać subiektywną ocenę rozwiązania. Jest to argument na rzecz osobnego pomiaru decyzji i deklarowanego stosunku do systemu. W obecnym projekcie celowo nie wprowadza się dodatkowego warunku wymuszania analizy w głównym porównaniu. Identyczny przebieg zadania ma pozwolić ocenić efekt samej dostępności wiernego objaśnienia.
+
+\subsection{Adekwatne poleganie a deklarowane zaufanie}
+Zaufanie rozumiane jako ocena wiarygodności partnera nie jest równoważne obserwowanemu poleganiu na jego decyzjach. Osoba może być świadoma omylności systemu, a mimo to wybierać jego wskazówki ze względu na dostępny czas, koszt samodzielnej oceny albo własną niepewność. Możliwa jest również sytuacja odwrotna, w której wysoka ocena wiarygodności nie przekłada się na przyjęcie konkretnej sugestii.
+
+\citet{schemmer2023} zaproponowali dwuwymiarową operacjonalizację adekwatności polegania na AI, uwzględniającą przypadki, w których decyzja człowieka przed poradą była poprawna lub błędna. Ich ujęcie odróżnia słuszną zmianę początkowej decyzji od bezkrytycznej akceptacji. W bieżącym projekcie główny estymand jest prostszy i dotyczy różnicy akceptacji zależnie od poprawności rekomendacji. Pomiar decyzji przed sugestią umożliwi dodatkowe opisanie rzeczywistej zmiany działania, nie zastępując wcześniej wyznaczonego wyniku głównego.
+
+Badanie \citet{rejc2026} z interfejsem AR, w którym manipulowano poprawnością odpowiedzi systemu konwersacyjnego, odnosi się bezpośrednio do problemu nadmiernego polegania na wskazówkach. Dostępny opis wskazuje na konieczność rozdzielenia zaufania, zachowania i wykonania zadania. Projekt P18 nie zakłada nowości samego badania zaufania w AR. Odrębny wkład polega na porównaniu obecności uzasadnienia wiernego znanej regule przy niezmiennej jakości samych rekomendacji oraz na powiązaniu głównego kontrastu z planem precyzji i kontroli błędu statystycznego.
+
+\section{Cel i hipotezy}
+Główne pytanie dotyczy tego, czy dostępność wiernego wyjaśnienia zmienia zdolność różnicowania poprawnych i błędnych rekomendacji. W badaniu minimalnym stosuje się kontrolowaną symulację wyjścia neuroadaptatora. Nie przeprowadza się pomiaru EEG, okulometrii ani rzeczywistej estymacji obciążenia, ponieważ zmienność tych sygnałów utrudniałaby przypisanie efektu wyjaśnieniu. Skrypt wyznacza jedynie jawne zdarzenia adaptacji i nie symuluje reakcji fizjologicznych człowieka. Uogólnienie na układ z rzeczywistym neuroadaptatorem wymaga osobnego badania.
+
 \paragraph{H1.} Wierne wyjaśnienie rekomendacji zwiększa rozróżnianie poprawnych i błędnych rekomendacji względem braku wyjaśnienia.
+
 \paragraph{H2.} Pozornie przekonujące wyjaśnienie niezgodne z faktyczną decyzją nie poprawia oceny adekwatności zaufania.
+
 \paragraph{H3.} Zysk adekwatności zaufania nie powoduje spadku mierzonej immersji poniżej ustalonego marginesu.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Wpływ wyjaśnienia przyczyny adaptacji interfejsu XR na trafnie skalibrowane zaufanie i zaangażowanie; zgodność wyjaśnienia z rzeczywistą decyzją jest kontrolowana. Jednostka wnioskowania: uczestnik × zdarzenie adaptacji × sesja. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-W układzie AB/BA zostaną porównane warunki z wiernym wyjaśnieniem i bez wyjaśnienia. Rekomendacje, zadanie i czas pozostaną identyczne; poprawność rekomendacji będzie zrównoważona, a uczestnicy poznają ograniczenia niezawodności systemu. Główny estymand: Różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji.
-W każdej parze warunków należy zestawić zachowania dla poprawnych i błędnych rekomendacji. Niezależna ocena wierności wiąże tekst z rzeczywistą podstawą rekomendacji, nie z jego płynnością. Neutralne informacje o omylności obowiązują w obu warunkach, aby nie zamieniać kontrastu w porównanie innych oczekiwań wobec systemu.
 
-\subsection{C. Kontrole i analiza odporności}
-Ocena zgodności wyjaśnień przez niezależnego eksperta bez znajomości odpowiedzi uczestnika; nie utożsamiać wiarygodnie brzmiącej narracji z prawdą. Rozdzielić deklarowane zaufanie od poprawności faktycznych decyzji zależnych od wskazówek i od czasu ekspozycji. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Sparowany kontrast per osoba, bootstrap osób, SESOI 0,10. Samoopis zaufania oraz immersja pomocniczo; bez wniosku o równoważności immersji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji. Jednostka niezależna: osoba; rekomendacje zagnieżdżone. Sparowany kontrast per osoba, bootstrap osób, SESOI 0,10. Samoopis zaufania oraz immersja pomocniczo; bez wniosku o równoważności immersji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+Jedynie H1 jest głównym kontrastem planowanego badania. H2 wymaga odrębnego warunku i decyzji etycznej dotyczącej wprowadzania w błąd; nie jest testowana w minimalnym projekcie. H3 oznacza przyszłe pytanie o niegorszość, a nie interpretację nieistotnego statystycznie wyniku skali immersji.
 
-\section{Stan badań i granica nowości}
-\begin{itemize}
-\item Explanation design in adaptive interfaces is prior art; response to veridical versus spurious explanations needs separate evaluation. \cite{xrprior1}.
-\item Human reliance on AR-provided AI instructions is already studied; measuring trust alone does not establish correct guidance. \cite{xrprior2}.
-\end{itemize}
-Badanie faktycznej wierności wyjaśnienia i zachowania użytkownika, nie samej atrakcyjności interfejsu. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-EXAD opisuje projektowanie wyjaśnień adaptacyjnego interfejsu, a badania instrukcji konwersacyjnych w AR rozpatrują poleganie na wskazówkach \cite{xrprior1,xrprior2}. Oba wątki zbiegają się w pytaniu, czy wierne wyjaśnienie odróżnia uzasadnione przyjęcie od bezkrytycznej akceptacji.
+\section{Metodologia}
+\subsection{Zadanie i mechanizm rekomendacji}
+Proponowane środowisko edukacyjne przedstawia dwa wirtualne obiekty i jawne kryterium ich zgodności z wzorcem. Każdy obiekt zawiera dwie łatwo rozpoznawalne, niezależne cechy symboliczne; zgodność określa z góry ustalona reguła zadania. W każdym przypadku istnieje jedno poprawne rozwiązanie. Rekomendator stosuje celowo uproszczoną regułę, uwzględniającą jeden jawny znacznik i ustalone rozstrzygnięcie remisu. Ocenia się zarówno przypadki, w których uproszczona reguła daje poprawny rezultat, jak i dopasowane przypadki, w których prowadzi do błędu. Materiał nie dotyczy rzeczywistych decyzji medycznych ani czynności niosących ryzyko.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
-\section{Materiał i metody}
-AB/BA, identyczne rekomendacje, zadanie i czas; wierne wyjaśnienie vs brak wyjaśnienia; zrównoważona poprawność rekomendacji i jawna omylność systemu. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
+W wariancie A prezentowana jest rekomendacja oraz zwięzłe objaśnienie zastosowanej reguły, bez nieuzasadnionej deklaracji jej trafności. W wariancie B wyświetlana jest ta sama rekomendacja bez objaśnienia, zaś obszar interfejsu i czas ekspozycji są zachowane. Identyczne są przyciski, pozycja wskazówki, czas na odpowiedź i warunki dozowania poprawnych i błędnych propozycji. W obu wariantach uczestnik otrzymuje informację, że system może się mylić.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica między warunkami w różnicy prawdopodobieństw przyjęcia poprawnej i błędnej rekomendacji. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+Zgodność objaśnienia z regułą można automatycznie sprawdzić, zapisując identyfikator reguły i przesłankę wykorzystaną w każdej decyzji. Niezależny przegląd scenariuszy przed rozpoczęciem badania ocenia, czy tekst wynika z zapisanej przesłanki, czy nie ujawnia dodatkowych informacji poza założonym objaśnieniem i czy poprawność referencyjna jest jednoznaczna. Wierność jest własnością tekstu względem reguły, a trafność jest własnością rekomendacji względem zadania.
 
-\section{Plan analizy}
-Sparowany kontrast per osoba, bootstrap osób, SESOI 0,10. Samoopis zaufania oraz immersja pomocniczo; bez wniosku o równoważności immersji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{Schemat i procedura}
+Plan obejmuje dwa bloki wewnątrzosobowe, po 24 próby: 12 poprawnych i 12 błędnych rekomendacji. Zestawy I i II zawierają różne, lecz parami dopasowane przypadki pod względem trudności i poprawności rekomendacji, tak aby ograniczyć efekt zapamiętania tej samej odpowiedzi. Przydział obejmuje cztery równoważone listy: AI--BII, AII--BI, BI--AII i BII--AI, gdzie indeks oznacza formę zadania, nie odmienne działanie systemu. Każda forma pojawia się w obu warunkach w grupie badanej. Przypisanie list odbywa się losowo w zrównoważonych blokach. Uczestnik wykonuje najpierw próby treningowe, które nie są analizowane.
 
-\section{Wyniki}
+W każdej próbie uczestnik zapisuje wstępną decyzję, otrzymuje rekomendację lub rekomendację z objaśnieniem, a następnie dokonuje końcowego wyboru. Nie otrzymuje informacji o poprawności między kolejnymi próbami, co ogranicza uczenie się rozkładu błędów. Czas przewidziany na etapy oraz sposób prezentacji są jednakowe. Orientacyjnie można przyjąć 5 s na decyzję początkową, 10 s na ocenę sugestii i do 5 s na końcowy wybór, po czym doprecyzować wykonalność na pilotażu. Nie należy jednocześnie wymuszać pośpiechu i pozwalać tylko w jednym warunku na dodatkowy czas czytania. Uczestnik może przerwać badanie; rejestruje się powód wyłącznie w zakresie niezbędnym dla analizy.
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+Oba bloki obejmują po krótkim odpoczynku i zastosowaniu jednakowych instrukcji. Bezpośrednio po każdym z nich przewidziano oddzielną zadaniową ocenę zaufania i doświadczenia przestrzennego na jawnie opisanych skalach. Jednopunktowa ocena 0--100 może służyć jako pomocniczy wskaźnik postrzeganej wiarygodności lub obecności, ale nie jest psychometrycznie zwalidowaną miarą wielowymiarowego konstruktu. Zastosowanie ustalonego kwestionariusza wymaga uprzedniego potwierdzenia jego wersji językowej i praw użycia. Nie łączy się takich miar z główną miarą decyzji.
 
-\section{Dyskusja}
+\subsection{Punkty końcowe}
+Niech $C_{ij}=1$ oznacza poprawną rekomendację w próbie $j$ osoby $i$, a $Y_{ij}=1$ zgodność końcowego wyboru z rekomendacją. Dla warunku $w\in\{A,B\}$ wyznacza się:
+\[
+ D_{iw}=\widehat P(Y=1\mid C=1,w,i)-
+        \widehat P(Y=1\mid C=0,w,i).
+\]
+Przy kompletnym bloku mianownik każdej proporcji wynosi 12. Wielkość $D_{iw}$ mieści się w przedziale od $-1$ do $1$. Maksymalna wartość występuje w przypadku przyjęcia każdej poprawnej i odrzucenia każdej błędnej propozycji. Główny estymand to średnia sparowana różnica:
+\[
+ \widehat\Delta=\frac{1}{n}\sum_{i=1}^{n}(D_{iA}-D_{iB}).
+\]
+Wielkość ta ma zakres od $-2$ do $2$. Wartość dodatnia wskazuje większe różnicowanie poprawności przy objaśnieniu. Przy jednakowej liczbie poprawnych i błędnych sugestii oraz dokładnie dwóch dostępnych wyborach trafność końcowego wyboru wynosi $(1+D_{iw})/2$. W takich warunkach efekt $\Delta=0{,}10$ odpowiada różnicy 5 p.p. trafnych decyzji. W innym rozkładzie poprawności nie zachodzi taka prosta zależność.
 
-Wzrost akceptacji we wszystkich próbach nie potwierdzi lepszego rozróżniania. Znaczenie ma zmiana różnicy między odpowiedziami na trafne i nietrafne rekomendacje przy niezmienionej treści zadania. Wynik nie przesądzi o wpływie innych rodzajów wyjaśnienia.
+Każdą z dwóch składowych raportuje się osobno. Na przykład wzrost akceptacji obu typów sugestii o 10 p.p. daje efekt główny zero, choć użytkownik częściej polega na rekomendatorze. Dodatkowo rejestruje się przypadki, w których decyzja początkowa była różna od rekomendacji i zmieniła się po jej przedstawieniu. Nie utożsamia się zgodności końcowej z działaniem algorytmu, jeżeli obie decyzje były zgodne już przed sugestią. Miary warunkowe wymagające wystarczającej liczby takich prób raportuje się jako eksploracyjne, jawnie wskazując nieokreślone mianowniki.
 
-\section{Ograniczenia badania}
+\subsection{Plan analizy i postępowanie z brakami}
+Jednostką niezależną pozostaje uczestnik; pojedyncze odpowiedzi są powtarzanymi obserwacjami wewnątrz osoby. Przy analizie głównej proponuje się stratyfikowany bootstrap po osobach oddzielnie dla kolejności AB i BA, zachowując obie komórki warunku tej samej osoby. Punktowy kontrast oblicza się jako średnią z równoważonych sekwencji. W przypadku utraty równowagi raportuje się również średnią po wszystkich dostępnych osobach, nie traktując efektu kolejności jako składowej efektu wyjaśnienia.
 
-Wyjaśnienie może jedynie brzmieć przekonująco, dlatego konieczna jest kontrola jego faktycznej zgodności z decyzją. Granice nowości i trafności ekologicznej wymagają niezależnej weryfikacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Próby nierozpoczęte oraz brak końcowej odpowiedzi zapisuje się odrębnie, nie kodując ich automatycznie jako odrzucenia sugestii. Główna analiza par wymaga obecności obu typów rekomendacji w obu warunkach; wykonana zostanie również analiza czułości, która przypisuje brakującym końcowym odpowiedziom skrajne dopuszczalne wartości. Przed badaniem należy ustalić dopuszczalny udział niekompletnych prób oraz reguły kwalifikacji danych. Porównanie według sekwencji i form jest diagnostyką efektów kolejności i możliwego przenoszenia wiedzy. W razie ich dużej rozbieżności efekt należy interpretować jako zależny od procedury, a nie korygować go po fakcie wyborem korzystniejszej podgrupy.
+
+\section{Symulacyjna analiza liczebności}
+Wykonano analizę planistyczną dla efektu o znaczeniu praktycznym 0,10 (SESOI) oraz scenariusza zerowego. Ustalono 12 prób na komórkę i cztery komórki osoby. Założone prawdopodobieństwa bazowe przyjęcia trafnej i błędnej rekomendacji wyniosły odpowiednio 0,72 i 0,42. Oba prawdopodobieństwa przesuwano o wspólną losową składową jednostajną od $-0{,}10$ do $0{,}10$, reprezentującą różnice w ogólnej skłonności do przyjmowania wskazówek. W warunku A połowę założonego efektu dodano do prawdopodobieństwa przyjęcia poprawnej rekomendacji, a połowę odjęto od prawdopodobieństwa przyjęcia błędnej. Efekt jednostkowy dodatkowo różnił się o składnik jednostajny o półszerokości 0,05 albo 0,15. Dla tak określonych prawdopodobieństw losowano liczby odpowiedzi z rozkładów dwumianowych. Warunkowa niezależność prób jest uproszczeniem, nie obserwacją behawioralną.
+
+Rozpatrzono 20, 40, 60, 80, 100 i 120 rekrutowanych osób; w każdej z dwóch sekwencji przyjęto zachowawczo 85\% kompletnych wyników z zaokrągleniem w dół. Dla każdej kombinacji przeprowadzono 1000 syntetycznych badań. W każdym wygenerowano 399 replik bootstrapowych ze zwracaniem osób w obrębie sekwencji. Porównano przedział percentylowy i studentyzowany. W drugim przypadku rozkład bootstrapowy standaryzowanej różnicy służy wyznaczeniu przedziału na podstawie błędu standardowego scenariusza wyjściowego. Dla zdegenerowanego rozkładu przyjęto konserwatywnie pełen dopuszczalny zakres efektu. Ziarnem generatora było 181223; kod i pełny raport zachowano obok źródła manuskryptu.
+
+\begin{table}[htbp]
+\centering
+\caption{Warunkowa częstość wykrycia efektu dodatniego 0,10 przez studentyzowany bootstrap, w zależności od rekrutowanej liczebności i założonej heterogeniczności.}
+\label{tab:planning}
+\begin{tabular}{rrrr}
+\hline
+Rekrutowani & Kompletni & Półszerokość 0,05 & Półszerokość 0,15 \\
+\hline
+20 & 16 & 29,2\% & 27,4\% \\
+40 & 34 & 57,4\% & 53,6\% \\
+60 & 50 & 76,1\% & 69,1\% \\
+80 & 68 & 85,9\% & 83,3\% \\
+100 & 84 & 93,1\% & 90,7\% \\
+120 & 102 & 96,3\% & 95,0\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Przedział percentylowy wykazywał w scenariuszu zerowym częstość odrzucenia od 0,055 do 0,099, a studentyzowany od 0,043 do 0,061. W tabeli~\ref{tab:planning} przedstawiono zatem wyniki wariantu studentyzowanego. Przy 80 rekrutowanych osobach częstość wykrycia dodatniego efektu przekroczyła 0,80 w obu analizowanych scenariuszach; błąd Monte Carlo był w tym przypadku rzędu 0,011--0,012. Mediany półszerokości przedziału wyniosły odpowiednio 0,064 i 0,066. Nie jest to dowód zapewnienia mocy przy rzeczywistej zmienności danych. Możliwa korelacja błędów odpowiedzi w obrębie bloków, nierównomierne braki i efekt kolejności nie zostały uwzględnione w generatorze.
+
+Wyniki uzasadniają traktowanie 80 osób jako pierwszej roboczej liczebności do ponownej kalkulacji po osobnym pilotażu 20 osób, nie jako zatwierdzonego planu rekrutacji. W pilotażu należy oszacować kompletność prób, wariancję sparowanej różnicy, zależność wewnątrz bloków oraz czas wykonania. Nie wybiera się SESOI na podstawie zaobserwowanego efektu pilotażu. Ostateczne N zaokrągla się w górę do wielokrotności 20, zachowując równowagę czterech list i weryfikując kalibrację studentyzowanego przedziału dla ustalonych warunków.
+
+\section{Dyskusja i ograniczenia}
+Wzrost akceptacji trafnych oraz błędnych sugestii może pozostawić główny kontrast bez zmian mimo wzrostu deklarowanego zaufania. Rejestracja odpowiedzi przed i po rekomendacji pozwala jednak odróżnić przypadki, w których sugestia rzeczywiście zmieniła uprzedni wybór.
+
+Kontrolowana reguła pozwala weryfikować wierność objaśnienia bez modelu językowego i niezależnie od odpowiedzi uczestnika. Wynik będzie dotyczył jednej klasy uzasadnień i prostego zadania. Inne rodzaje objaśnień, teksty generatywne oraz rzeczywiste adaptacje zależne od sygnału poznawczego wymagają odrębnej walidacji.
+
+Dodatkowe ograniczenie wynika z układu AB/BA: wcześniejsze objaśnienia mogą dostarczyć wiedzy wykorzystywanej w późniejszym bloku bez objaśnienia. Równoważenie kolejności ogranicza systematyczny błąd średniej, nie eliminuje samego przenoszenia. Właśnie dlatego diagnostyka sekwencji jest częścią planu, a w razie istotnego problemu należy poddać ocenie alternatywny schemat międzyosobowy przed właściwą realizacją. Etap symulacyjny nie uwzględnia tego zjawiska.
+
+Badanie z uczestnikami wymaga uprzedniego rozstrzygnięcia wymogów etycznych oraz świadomej zgody. Rekomendacje są kontrolowanie omylne w bezpiecznym zadaniu edukacyjnym, co jest jawnie komunikowane. Gromadzone miałyby być jedynie niezbędne zdarzenia zadaniowe i zadeklarowane oceny, bez obrazów użytkowników, głosu czy danych fizjologicznych. Nie wykonano pomiaru ludzi ani nie ustalono poprawności psychometrycznej miary immersji; obecny wynik stanowi ocenę planistyczną.
 
 \section{Wnioski}
-
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+Rozdzielenie wierności wyjaśnienia, trafności rekomendacji i decyzji człowieka pozwala zdefiniować test adekwatności polegania bez utożsamiania go z deklarowanym zaufaniem. Symulacyjna analiza liczebności wykazała, że przy jawnych założeniach planistycznych można uzyskać użyteczną precyzję kontrastu w umiarkowanej liczebności, lecz kalibracja metody zależy od rodzaju przedziału i rozkładu danych. Ostateczne wnioskowanie wymaga zatwierdzonej metodologii, pilotażu i rzeczywistych odpowiedzi uczestników.
 
 \begin{thebibliography}{9}
-\bibitem{xrprior1} EXAD: Framework for Designing Explanations in Adaptive User Interfaces (2025), IEEE Conference. \url{https://ieeexplore.ieee.org/abstract/document/11017085}.
-\bibitem{xrprior2} An Investigation of Trust and Overreliance on Conversational Instructions in Augmented Reality (2026), CUI 2026. \url{https://doi.org/10.1145/3816046.3816296}.
+\bibitem[Batool i in.(2025)]{batool2025} Batool, I., Gad, G., Fouda, M. M., Ibrahem, M. I., \& Fadlullah, Z. M. (2025). EXAD: Framework for designing explanations in adaptive user interfaces. W \textit{2025 7th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)}. IEEE. \url{https://doi.org/10.1109/ICHORA65333.2025.11017085}
+\bibitem[Buçinca i in.(2021)]{bucinca2021} Buçinca, Z., Malaya, M. B., \& Gajos, K. Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. \textit{Proceedings of the ACM on Human-Computer Interaction, 5}(CSCW1), 188. \url{https://doi.org/10.1145/3449287}
+\bibitem[Rejc i in.(2026)]{rejc2026} Rejc, A., Madritsch, J. H., Elsayed, N., Kowald, D., \& Kopeinik, S. (2026). An investigation of trust and overreliance on conversational instructions in augmented reality. W \textit{Proceedings of the 2026 Conference on Conversational User Interfaces}, 57. ACM. \url{https://doi.org/10.1145/3816046.3816296}
+\bibitem[Schemmer i in.(2023)]{schemmer2023} Schemmer, M., Kühl, N., Benz, C., Bartos, A., \& Satzger, G. (2023). Appropriate reliance on AI advice: Conceptualization and the effect of explanations. W \textit{Proceedings of the 28th International Conference on Intelligent User Interfaces} (s. 410--422). ACM. \url{https://doi.org/10.1145/3581641.3584066}
 \end{thebibliography}
 \end{document}
-

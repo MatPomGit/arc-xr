@@ -45,3 +45,14 @@ Walidacja T01: odczyt źródeł i porównanie dokumentów PASS (przegląd własn
 ## Decyzja projektowa T02 (2026-12-13)
 
 Dwa warunki AB/BA, okluzja stała; poziom opóźnienia ustalony wyłącznie po pomiarze technicznym i ocenie bezpieczeństwa. Wynik główny: zmiana podskali okulomotorycznej SSQ (Kennedy i in., 1993, https://doi.org/10.1207/s15327108ijap0303_3) od przed do po ekspozycji; pomiar również przy wcześniejszym przerwaniu, jeśli uczestnik wyrazi zgodę. Sparowany kontrast zmian i 95% CI; analiza braków zależnych od dyskomfortu. Pilotaż n=20 wyłącznie po zgodach; progi ekspozycji do kwalifikacji, bez automatycznego zwiększania opóźnienia. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; faktyczna latencja, kontrast dyskomfortu i przerwania; nie utożsamiać nastaw z pomiarem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

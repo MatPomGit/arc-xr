@@ -20,3 +20,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są począt
 Warunkowo: najpierw kwalifikacja bezpieczeństwa technicznego i etycznego, bez samodzielnego nasilania stresora. Dwa ramiona równoległe ograniczające habituację; łagodne bodźce, identyczny docelowy czas, nie wymuszać ukończenia. Raportować wszystkie przerwania i zdarzenia niepożądane, główny wynik ukończenia bez naruszenia kryteriów bezpieczeństwa z przedziałem ufności; brak zdarzeń w małej próbie nie dowodzi bezpieczeństwa. Pilotaż 20 dopiero po odrębnych zgodach. Bez zmiany HOLD ani statusu kwalifikacji.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kontrast w zatwierdzonych granicach bezpieczeństwa, przerwania i zdarzenia niepożądane. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

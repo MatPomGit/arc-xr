@@ -34,3 +34,7 @@
 Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-07`.
 
 Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+## Dopracowanie T02 (projekt do odbioru)
+
+Kandydat na blok: 12 równych okien działania (dwa znaki, po 6 każdego), identyczny renderer w obu warunkach. B używa niezależnego losowania znaków, nie sekwencji dopasowanej do aktualnego ruchu. Techniczny wskaźnik zgodności nie zastępuje odpowiedzi 0–100. Dokładna enumeracja `analysis/contingency.py` pokazuje przypadkową zgodność ≥75% w 37/924 zbilansowanych sekwencji B dla 12 zdarzeń. Estymator: równoważona po kolejności średnia różnic, bootstrap osób stratyfikowany według kolejności; analiza przedziałów możliwości przy brakach bez MAR. Bez ustalenia N i bez zmiany SESOI; pilotaż nadal warunkowy. Odróżnić brak wejścia od niezgodności, zachować mianownik wszystkich zaplanowanych okien. Zob. main.tex i `results/contingency.json`.

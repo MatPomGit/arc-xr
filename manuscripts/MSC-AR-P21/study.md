@@ -34,3 +34,9 @@
 Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-15`.
 
 Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+## Doprecyzowanie modelowe 2026-12-23 (propozycja do T02)
+
+Dwie równoważne formy prezentacji; 20 okazji historii i 20 odroczonych okazji oceny na warunek, oddzielne historie, aktualizacja po jawnej decyzji; remis i brak historii oznaczają wariant bazowy 0. Warianty, odstęp sesji i komparator wymagają zatwierdzenia. W analizie wrażliwości liczba nieznanych okazji ogranicza różnicę korekt przez ostre granice opisane w manuskrypcie. SESOI i pilotaż bez zmian.
+
+[Dokładny model](analysis/preference.py), [raport](results/preference.json): dziewięć warunków syntetycznych, bez danych uczestników; porównanie prekursora Findlater i McGrenere (2004), abstrakt i metody oraz Gajos i Weld (2004), sekcje 1 i 2.3. Oficjalne abstrakty Li i wsp. (v2, 2026) i Lee i wsp. (2025) potwierdzają zakres pozostałych źródeł, nie pełne wyniki. T01/T02 pozostają niezaliczone.

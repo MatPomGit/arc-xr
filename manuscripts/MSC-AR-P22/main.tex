@@ -7,12 +7,14 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath}
 
 \usepackage{geometry}
 
 \geometry{a4paper,margin=27mm}
 
 \usepackage{microtype}
+\setlength{\emergencystretch}{3em}
 
 \usepackage[hidelinks]{hyperref}
 
@@ -22,14 +24,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 14 grudnia 2026}
+\date{Wersja 0.5.0, 23 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że indywidualne profile adaptacyjne zmniejszają błędy koordynacji względem jednolitej polityki dyady. W układzie AB/BA na poziomie par porównane zostaną indywidualne profile adaptacyjne i jedna polityka dla pary. Skład par, role i czas pozostaną stałe, a zestawy przydzielonych celów będą równoważne. Głównym wynikiem będzie różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+Hipoteza główna zakłada, że indywidualne profile adaptacyjne zmniejszają błędy koordynacji względem jednolitej polityki dyady. W układzie AB/BA na poziomie par porównane zostaną indywidualne profile adaptacyjne i jedna polityka dla pary. Skład par, role i czas pozostaną stałe, a zestawy przydzielonych celów będą równoważne. Głównym wynikiem będzie różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony. Analiza modelowa wykazała, że zmniejszenie odsetka błędów obu osób nie musi zmniejszać odsetka nieudanych wspólnych celów, jeśli zmienia się zależność między błędami. W 50 z 225 hipotetycznych zestawów marginesów możliwe było pogorszenie wyniku zespołu mimo poprawy wyników jednostkowych. Projekt ma charakter prospektywny; analizę rachunkową odróżniono od przyszłego eksperymentu i nie przedstawiono wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -42,6 +44,21 @@ Czy indywidualna adaptacja w Social XR poprawia koordynację względem wspólnej
 
 \section{Zakres i odrębny wkład naukowy}
 Indywidualizacja adaptacji w Social XR wobec wspólnej polityki grupowej. Wynik jednostkowy nie może ukrywać kosztu obciążenia członka zespołu. Odrębność dotyczy zespołowego błędu koordynacyjnego i kosztu nierówności indywidualnych korzyści, nie ogólnej jakości Social VR.
+\section{Współzależność zadań i model koordynacji}
+Współpraca nie sprowadza się do sumy dwóch działań wykonywanych niezależnie. Grandi i współautorzy \cite{grandi2019} porównali trzy konfiguracje współmanipulacji obiektami (18 par, różne urządzenia AR/VR). Asymetria osiągnęła lepszy wynik niż symetryczna konfiguracja mobilnego AR, ale porównanie obejmowało odmienne interfejsy i możliwości percepcyjne. Zhang i współautorzy \cite{zhang2025} w badaniu 36 osób porównali konfiguracje PC--PC, PC--VR i VR--VR, manipulując również złożonością zadania; wykazali m.in. różnice czasu manipulacji i wyniku punktowego (sekcja 4.3). Nie są to bezpośrednie testy personalizacji obu osób przy jednakowych urządzeniach i zasobach informacyjnych. Rubo \cite{xrprior1} opisał natomiast architekturę wielu klientów oraz rejestrowanie zarówno lokalnego, jak i zdalnego stanu środowiska (sekcja Software); jest to użyteczny wzorzec testowania spójności zdarzeń, a nie dowód skuteczności adaptacji.
+
+Wydzielmy przypadek wspólnych celów, dla których każda z dwóch ról musi poprawnie wykonać własny krok. Niech $E_i$ będzie binarnym zdarzeniem błędu roli $i$, a $p_i=P(E_i)$ i $q=P(E_1\cap E_2)$. Gdy dowolny błąd skutkuje niepowodzeniem celu, ryzyko zespołowe wynosi
+\[
+ R=P(E_1\cup E_2)=p_1+p_2-q.
+\]
+Prawdopodobieństwo wspólnego błędu jest ograniczone przez $\max(0,p_1+p_2-1)\leq q\leq\min(p_1,p_2)$. Stąd ostre granice $\max(p_1,p_2)\leq R\leq\min(1,p_1+p_2)$. Każdy punkt tego przedziału odpowiada dopuszczalnemu rozkładowi czterech stanów: oba błędy, tylko pierwszy, tylko drugi, brak błędów. Nie wymaga to założenia niezależności.
+
+Dla polityk indywidualnej (A) i grupowej (B) różnica ryzyka to
+\[
+ \Delta R=(p_{1A}-p_{1B})+(p_{2A}-p_{2B})-(q_A-q_B).
+\]
+Poprawa obu marginesów nie gwarantuje poprawy wspólnego celu. Przykładowo $p_{1B}=p_{2B}=q_B=0{,}25$, natomiast $p_{1A}=p_{2A}=0{,}20$ oraz $q_A=0$ dają wzrost ryzyka z $0{,}25$ do $0{,}40$. Model nie utożsamia zależności błędów ze sprawczością lub efektem neurofizjologicznym. Uzasadnia oddzielne raportowanie wyniku pary i rozkładu błędów ról, zamiast wnioskowania o koordynacji z trafności profili jednostkowych.
+
 \section{Hipotezy badawcze}
 \paragraph{H1.} Indywidualne profile adaptacyjne zmniejszają błędy koordynacji względem jednolitej polityki dyady.
 \paragraph{H2.} Korzyść pozostaje po kontroli czasu wykonania i jednakowej dostępności informacji dla każdego uczestnika.
@@ -57,8 +74,17 @@ Porównanie zachowuje parę jako jednostkę wnioskowania. Dla przydzielonego cel
 Rejestrować przydział informacji, konflikt między uczestnikami i odsetek opóźnionych komunikatów; nie ujawniać prywatnych profili członkom zespołu. Ustalić kryteria sprawiedliwości dostępu dla mniej sprawnego użytkownika; osobno mierzyć obciążenie i niezadowolenie. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
 \subsection{D. Walidacja na niezależnym materiale}
 Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{Propozycja konkretnych zadań i kontroli}
+W cywilnym zadaniu wspólnego układania figur partnerzy otrzymaliby rozłączne, ale równoważne informacje o dwóch właściwościach wzorca, które trzeba uzgodnić przed zatwierdzeniem rozwiązania. W każdym bloku proponuje się 20 z góry przydzielonych celów, ten sam limit czasu na cel oraz stałe role; kolejność równoważnych zestawów i warunków AB/BA losuje się na poziomie dyady. Profil A wyznacza wskazówkę z danych własnej roli, profil B stosuje tę samą funkcję po agregacji danych obu osób. Budżet wyświetlanych wskazówek, ich zawartość informacyjna, momenty dopuszczalnych zmian, urządzenia, komunikacja i informacja o partnerze pozostają jednakowe; prywatny profil nie jest częścią komunikatu wyświetlanego partnerowi. Jeżeli w praktyce nie da się zachować tych warunków, nie interpretuje się różnicy jako czystego efektu personalizacji. Własny błąd roli jest oznaczany na podstawie niezależnego wzorca, a nie oceny algorytmu adaptacyjnego.
+
+Proponowana przed zamrożeniem definicja: jeden błąd koordynacyjny na przypisany cel, gdy nie osiągnięto poprawnego wspólnego stanu przed ustalonym limitem (również przy braku ukończenia); osobny licznik prób korekt pozostaje miarą pomocniczą. Rozliczenie czasu dotyczy całego przydziału, nie wyłącznie celów ukończonych. Dziennik serwera i dwa lokalne dzienniki powinny zawierać identyfikatory celu, roli i sekwencji, wersję polityki, czas zdarzenia, tryb, wskazówkę, stan rozwiązania, ważność sygnału i przyczynę braku. Przed pilotażem odtworzony zapis testowy musi rekonstruować jednoznacznie każdy przydzielony cel po identyfikatorze; niezgodność zapisów skutkuje oznaczeniem braku, nie arbitralnym wyborem korzystniejszej obserwacji.
+
 \section{Estymand, analiza statystyczna i decyzje}
 Różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony. Jednostka niezależna: dyada; cele i osoby zagnieżdżone. Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+
+Dla dyady $k$ z $m$ celami w każdym warunku, $D_k=m^{-1}\sum_j(Y_{kAj}-Y_{kBj})$, gdzie $Y$ przyjmuje 1 dla błędu i 0 dla sukcesu według powyższej propozycji. Estymator to średnia $D_k$ po dyadach; ujemna wartość wskazuje korzyść A. Przedział bootstrapowy losuje kompletne dyady osobno w każdej sekwencji, zachowując obie sesje w jednej jednostce. Punkt odniesienia SESOI $-0{,}10$ błędu na cel pozostaje bez zmian. W pilotażu wyznacza się wariancję $D_k$ oraz ryzyko przeniesienia uczenia między sesjami, a planowana liczebność pozostaje otwarta. H2 nie będzie interpretowane przyczynowo po prostym skorygowaniu o czas będący skutkiem interwencji; analiza czasu to wynik pomocniczy. H3 opisuje pogorszenie wyniku osoby o największej stracie w parze, z marginesem do ustalenia przed pomiarem. Hipotezy H2--H3 pozostają eksploracyjne.
+
+Jeżeli dla danego ramienia odnotowano $e$ błędów wśród $m-u$ obserwowanych celów i $u$ przydzielonych celów o nieznanym wyniku, przedział ryzyka wynosi $[e/m,(e+u)/m]$. Różnica po dyadach ma analogiczne granice przez odjęcie górnej lub dolnej granicy warunku B od granicy A. Przedziały te pokazują wrażliwość bez założenia MAR; przerwany, lecz jednoznacznie nieukończony cel pozostaje błędem, a brak techniczny nie jest utożsamiany z błędem.
 
 \section{Stan badań i granica nowości}
 \begin{itemize}
@@ -81,7 +107,10 @@ Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilot
 
 \section{Wyniki}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+\subsection{Dokładna analiza modelowa}
+Skrypt \texttt{analysis/coupling.py} enumerował 225 konfiguracji dwóch marginesów grupowych i dwóch poprawionych marginesów indywidualnych na siatce 20 hipotetycznych celów: liczba błędów każdej roli B w zbiorze $\{2,3,4,5,6\}$, liczba błędów A od 1 do odpowiedniej liczby B minus jeden. Dla każdej konfiguracji enumerowano wszystkie dopuszczalne całkowite przecięcia zbiorów błędów i sprawdzono zgodność skrajnych różnic z ostrymi granicami wyprowadzonymi powyżej. We wszystkich 225 konfiguracjach uzyskano zgodność rachunkową; w 50 możliwe było pogorszenie, w 120 poprawa była gwarantowana niezależnie od sprzężenia, a w 55 pozostałych gwarantowano brak pogorszenia, lecz dopuszczalny był remis. W ilustracji dwóch ról po pięć błędów B ze wspólnymi pięcioma niepowodzeniami i po cztery błędy A bez wspólnego błędu, różnica wyniosła $+0{,}15$ błędu na cel. Te liczby opisują wyłącznie przyjętą siatkę algebraiczną, nie empiryczną częstość ani moc. Nie uzasadniają liczebności badania i nie stanowią dowodu skuteczności interfejsu.
+
+Nie raportuje się pomiarów uczestników. Przyszłe badanie wymaga zatwierdzenia definicji, aparatury, zgód i zamrożenia protokołu.
 
 \section{Dyskusja}
 
@@ -93,11 +122,13 @@ Poprawa globalnego czasu nie może ukrywać pogorszenia dostępności lub obcią
 
 \section{Wnioski}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie pytania wymaga zatwierdzenia protokołu oraz udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
 
 \begin{thebibliography}{9}
-\bibitem{xrprior1} Creating a social virtual reality application for psychological research: A tutorial (2025), Behavior Research Methods. \url{https://doi.org/10.3758/s13428-025-02693-4}.
-\bibitem{xrprior2} Adapting to the User: A Systematic Review of Personalized Interaction in VR (2025), arXiv:2510.13123. \url{https://arxiv.org/abs/2510.13123}.
+\bibitem{xrprior1} Rubo, M. (2025). Creating a social virtual reality application for psychological research: A tutorial. Behavior Research Methods, 57, 192. \url{https://doi.org/10.3758/s13428-025-02693-4}.
+\bibitem{xrprior2} Li, T., Zhu, Y., Liang, H.-N. i Wang, Y. (2026). From Adaptation to Intelligence: A Systematic Review of Data, Strategies, and Impact in Personalized VR. arXiv:2510.13123v2 (preprint; zweryfikowano abstrakt). \url{https://arxiv.org/abs/2510.13123v2}.
+\bibitem{grandi2019} Grandi, J. G., Debarba, H. G. i Maciel, A. (2019). Characterizing Asymmetric Collaborative Interactions in Virtual and Augmented Realities. IEEE VR. \url{https://doi.org/10.1109/VR.2019.8798080}.
+\bibitem{zhang2025} Zhang, S., Li, Y., Man, K. L., Smith, J. S. i Yue, Y. (2025). Understanding user experience, task performance, and task interdependence in symmetric and asymmetric VR collaborations. Virtual Reality, 29, 6. \url{https://doi.org/10.1007/s10055-024-01072-2}.
 \end{thebibliography}
 \end{document}
 

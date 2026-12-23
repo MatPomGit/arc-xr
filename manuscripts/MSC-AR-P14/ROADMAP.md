@@ -41,3 +41,17 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Baza main: `0fafb5785c4743f0
 Porównanie wewnątrzosobnicze AB/BA: krótkie skryptowane komunikaty adaptowane prostą regułą vs stałe, przy identycznej semantyce, liczbie i długości komunikatów. Główny wynik: odsetek poprawnie wykonanych instrukcji (wszystkie rozpoczęte instrukcje w mianowniku), różnica 5 p.p. jako planistyczny SESOI; analiza sparowana po uczestniku. Stan pobudzenia musi zostać niezależnie zweryfikowany; bez takiej walidacji nie interpretować reguły jako detekcji emocji. Oddzielny pilotaż 20 osób po zgodach.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; akceptacja i koszt błędnej adaptacji, bez roszczeń klinicznych. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+### Uzupełnienie projektu T02 (2026-12-23)
+Model kontrastu polityki i dopasowania, równoważność skryptów, logowanie i granice braków opisano w [manuskrypcie](main.tex). [Skrypt](analysis/policy.py) sprawdza algebraiczne przypadki syntetyczne. Pełne teksty Ranjbartabar et al. (2020), Stallmann et al. (2022), odpowiednio wyniki/dyskusja oraz metody, dostępne u wydawców. T02 pozostaje NOT_VERIFIED, T03–T07 BLOCKED; N i bramki bez zmian.

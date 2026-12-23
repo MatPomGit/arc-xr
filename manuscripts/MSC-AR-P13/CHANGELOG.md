@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-14: wersja 0.4.0
 
 Zawężono tytuł do nieklinicznego badania zadaniowej sprawczości. Porównanie AB/BA kontyngentnego generatora i niezależnego odtwarzania; jeden wynik główny 0–100. Nie deklaruje się skuteczności terapeutycznej ani zamrożonego protokołu.
+
+## 2026-12-23: wersja 0.5.0
+
+Uzupełniono źródła, model kontyngencji, projekt rejestracji i identyfikowalności, procedurę analizy braków oraz dokładną enumerację zgodności w modelu zbilansowanym (bez uczestników). Status i zamrożenie protokołu bez zmian.

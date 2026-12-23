@@ -7,12 +7,14 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath}
 
 \usepackage{geometry}
 
 \geometry{a4paper,margin=27mm}
 
 \usepackage{microtype}
+\setlength{\emergencystretch}{1em}
 
 \usepackage[hidelinks]{hyperref}
 
@@ -22,14 +24,14 @@
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 14 grudnia 2026}
+\date{Wersja 0.5.0, 23 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że selektywne wstrzymanie interwencji zmniejsza odsetek błędów zadania względem reaktywnego adaptatora przy identycznej dostępności pomocy. W układzie AB/BA porównane zostaną wstrzymywanie interwencji zależne od niepewności i stała reguła reaktywna, przy identycznej liczbie okazji do pomocy. Warunek statyczny posłuży jedynie do porównań opisowych. Głównym wynikiem będzie różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+Hipoteza główna zakłada, że selektywne wstrzymanie interwencji zmniejsza odsetek błędów zadania względem reaktywnego adaptatora przy identycznej dostępności pomocy. W układzie AB/BA porównane zostaną wstrzymywanie interwencji zależne od niepewności i stała reguła reaktywna, przy identycznej liczbie okazji do pomocy. Warunek statyczny posłuży jedynie do porównań opisowych. Głównym wynikiem będzie różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. Wyprowadzono warunek opłacalności wstrzymania, uwzględniający częstość potrzebnej pomocy oraz koszt pomyłek i zbędnych przerwań. Dokładna analiza 108 hipotetycznych konfiguracji wykazała, że równa dostępność ani równe pokrycie nie gwarantują poprawy. Projekt badania użytkowników pozostaje prospektywny.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -61,12 +63,30 @@ Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efe
 Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. Jednostka niezależna: osoba; kroki zagnieżdżone. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
 
 \section{Stan badań i granica nowości}
-\begin{itemize}
-\item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
-\item Explanation design in adaptive interfaces is prior art; response to veridical versus spurious explanations needs separate evaluation. \cite{xrprior2}.
-\end{itemize}
-Test skutku abstencji na zachowanie człowieka, nie kolejna krzywa jakości selektywnego predyktora. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-Prace nad adaptacyjnym feedbackiem i wyjaśnieniami jego działania opisują sposób udzielania wsparcia \cite{xrprior1,xrprior2}. W tym projekcie przedmiotem badania jest koszt niewysłania pomocy, kiedy adaptator jest niepewny. Ocena samych poprawnych, wyświetlonych porad pomijałaby właśnie te kroki, w których polityki się różnią.
+
+Sun i Liao \cite{xrprior1} rozdzielili w badaniu AR dobór modalności interakcji od adaptacyjnych przerw wyzwalanych sygnałem przewodnictwa skóry. W części drugiej (sekcja 4.2) przerwy ograniczyły kumulacyjne obciążenie mierzone tym sygnałem, ale hipoteza poprawy wydajności nie uzyskała potwierdzenia. Jest to ważny precedens: zmniejszenie obciążenia i poprawa ciągłości działania nie muszą następować równocześnie. Bailey i Konstan \cite{bailey2006}, manipulując momentem przerwania w eksperymencie komputerowym, wykazali wzrost błędów i czasu wykonania przy przerwaniach w trakcie czynności względem jej granicy. Badanie nie dotyczyło jednak przestrzennego interfejsu AR ani decyzji o zaniechaniu pomocy.
+
+Geifman i El-Yaniv \cite{geifman2019} zdefiniowali selektywną predykcję jako kompromis pomiędzy ryzykiem klasyfikacji w podzbiorze przyjętych decyzji a pokryciem. Selektywne ryzyko nie jest jednak ryzykiem błędu użytkownika, gdy predyktor stanowi część interwencji. Predykcja poprawna może wywołać zbędne przerwanie, a predykcja odrzucona może nie dostarczyć potrzebnej pomocy. W P17 jednostką analizy jest trafność selektywnego predyktora; w P25 przedmiotem jest skutek polityki pomocy w całym zadaniu. Wcześniejsze prace stanowią podstawę modelu, lecz nie gwarantują jego behawioralnej przewagi. Nie dokonano ustalenia pierwszeństwa naukowego.
+
+\section{Model kosztu abstencji}
+Rozważono jedną okazję do interwencji w zadaniu o binarnym wyniku błędu. Niech $Z=1$ oznacza krok, w którym wskazówka jest użyteczna w sensie modelu, a $Z=0$ krok niewymagający wskazówki. $p=P(Z=1)$, $r_z=P(A=0\mid Z=z)$, gdzie $A=0$ to wstrzymanie, a $A=1$ to dostarczenie wskazówki. Rozważana polityka reaktywna dostarcza wskazówkę na każdej okazji; są to idealizowane okazje zdefiniowane przez wspólną regułę reaktywną, nie wszystkie chwile pracy. W warunku $Z=1$ redukcja prawdopodobieństwa błędu po dostarczeniu pomocy wynosi $b\geq0$. W warunku $Z=0$ przyrost prawdopodobieństwa błędu po zbędnym przerwaniu wynosi $h\geq0$. Wielkości te są parametrami hipotetycznymi. Przy założeniu stałych efektów warunkowych i braku oddziaływań między krokami:
+\[
+\Delta= R_A-R_B=p r_1 b -(1-p)r_0 h.
+\]
+Abstencja poprawia wynik wtedy i tylko wtedy, gdy $p r_1 b<(1-p)r_0 h$. Przy dodatnich iloczynach graniczna częstość potrzebnej pomocy wynosi
+\[
+p^*=\frac{r_0h}{r_1b+r_0h}.
+\]
+Jeżeli oba iloczyny są zerowe, polityki nie różnią się w modelu. Pokrycie $c=1-pr_1-(1-p)r_0$ określa podawaną część wskazówek, lecz nie znak różnicy. Dla $p=0{,}5$, $b=h=0{,}3$ i $(r_1,r_0)=(0{,}1,0{,}5)$ oba człony dają różnicę $-0{,}06$. Odwrócenie selektywności do $(0{,}5,0{,}1)$ daje $+0{,}06$ przy niezmienionym $c=0{,}7$. Obie rozbieżności przekraczają planistyczne 5 p.p., ale wartości te nie pochodzą z pomiaru.
+
+Jeśli koszt wstrzymania zależy od cech kroku lub użytkownika, iloczyny zastępują odpowiednie średnie iloczynów, a nie iloczyny marginesów. Jeśli występuje przenoszenie skutków na kolejne kroki, pojedynczy model nie pozwala obliczyć efektu całej sekwencji. Dlatego nie należy estymować $b,h$ przez proste porównanie kroków z pomocą i bez pomocy, ponieważ wybór polityki jest zależny od przewidywanej trudności. Model służy wyjaśnieniu, dlaczego H1 może zawieść; nie identyfikuje mechanizmu u uczestników.
+
+\subsection{Plan realizacji głównego kontrastu}
+Proponuje się równoliczne bloki A i B, np. po 24 okazje do wskazówki w zestawieniu prostych wirtualnych obiektów według wzoru. Bloki zawierają po równo łatwe i trudniejsze kroki, lecz pary obiektów są nowe w drugim bloku. Przypisanie zestawu i kolejności AB/BA powinno być zrównoważone. W obu warunkach uczestnik może samodzielnie odtworzyć wzór i ma zwykły dostęp do jego opisu; nie ma sytuacji, w której pomoc systemowa jest konieczna dla bezpieczeństwa. Polityki otrzymują to samo zarejestrowane wejście, z tym samym oknem czasowym i regułą generowania kandydackiej wskazówki. W A dodatkowy próg pewności blokuje wskazówkę, w B nie. Próg należy zatwierdzić na niezależnych scenariuszach walidacyjnych przed rozpoczęciem testu. Etykieta trafności końcowej czynności wynika z porównania stanu obiektów z wzorem, niezależnie od decyzji adaptatora. Nie zmienia się trudności po przydziale warunku.
+
+Dla każdej okazji rejestruje się identyfikator zestawu, okres i numer kroku, przypisaną politykę, wartość pewności, wystąpienie utraty sygnału, kandydacką decyzję, wystąpienie bądź brak wskazówki, czas i wynik czynności. Równa liczba zaplanowanych okazji pozwala zachować porównywalny mianownik; liczba faktycznie wyświetlonych porad jest zmienną po przydziale, a nie kryterium włączenia. W pilotażu należy zweryfikować zgodność generatorów okazji, prawidłowość etykiet błędów i prawdopodobieństwo przeniesienia uczenia między blokami. Pominięcie wskazówki w wyniku awarii nie jest celową abstencją.
+
+Dla osoby $i$ różnicę definiuje się jako $D_i=E_{i,A}/K_{i,A}-E_{i,B}/K_{i,B}$, gdzie $K$ oznacza liczbę przydzielonych okazji, a $E$ liczbę błędów. W głównej analizie średnią różnicę szacuje się wraz z 95-procentowym przedziałem ufności metodą bootstrapu po osobach, z zachowaniem całych par. Należy z góry ustalić skutki przerwania zadania, braków pomiaru i wyłączeń. Jeżeli w warunku obserwowano $e$ błędów, a $m$ z $K$ przydzielonych kroków nie posiada etykiety, ostre granice odsetka wynoszą $[e/K,(e+m)/K]$. Granice różnicy otrzymuje się odejmując górną granicę B od dolnej A i odwrotnie. Analiza ta informuje, czy znak wyniku zależy od nieweryfikowalnych założeń o brakach. Wielkość i wariancję prób należy określić dopiero po pilotażu; wyniki modelowe nie są estymatami wariancji uczestników. Warunek statyczny pozostaje opisowy.
 
 \section{Warunki bezpieczeństwa, sprzętu i zgodności}
 To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
@@ -81,7 +101,7 @@ Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efe
 
 \section{Wyniki}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+W dokładnej analizie wymiernej zestawiono $p\in\{0{,}2;0{,}5;0{,}8\}$, $r_1,r_0\in\{0{,}1;0{,}3;0{,}5\}$ oraz $b,h\in\{0{,}1;0{,}3\}$. Spośród 108 kombinacji 50 dawało poprawę, 50 pogorszenie i 8 remis. Niezależne sumowanie czterech stanów $(Z,A)$ potwierdziło różnicę dla każdej kombinacji; wszystkie wartości odtworzono dokładnie, bez błędu zmiennoprzecinkowego. Zliczenie dotyczy wyłącznie arbitralnej siatki parametrów, nie częstości scenariuszy w populacji i nie prawdopodobieństwa potwierdzenia H1. Badania z uczestnikami nie wykonano.
 
 \section{Dyskusja}
 
@@ -93,11 +113,12 @@ Wstrzymanie może prowadzić do braku potrzebnej pomocy; należy oceniać zarów
 
 \section{Wnioski}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+Wykazano algebraicznie, że równe pokrycie decyzji nie przesądza o kierunku zmiany błędów użytkownika. Planowane porównanie polityk obejmuje wszystkie przydzielone okazje i oddziela konsekwencje pominiętej wskazówki od przerwania. Rozstrzygnięcie H1 wymaga zatwierdzenia protokołu oraz pomiarów z uczestnikami.
 
 \begin{thebibliography}{9}
-\bibitem{xrprior1} Designing adaptive feedback systems for managing cognitive load in augmented reality (2025), Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
-\bibitem{xrprior2} EXAD: Framework for Designing Explanations in Adaptive User Interfaces (2025), IEEE Conference. \url{https://ieeexplore.ieee.org/abstract/document/11017085}.
+\bibitem{xrprior1} Sun, J. i Liao, T. (2025). Designing adaptive feedback systems for managing cognitive load in augmented reality. Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
+\bibitem{bailey2006} Bailey, B. P. i Konstan, J. A. (2006). On the need for attention-aware systems: Measuring effects of interruption on task performance, error rate, and affective state. Computers in Human Behavior 22(4), 685--708. \url{https://doi.org/10.1016/j.chb.2005.12.009}.
+\bibitem{geifman2019} Geifman, Y. i El-Yaniv, R. (2019). SelectiveNet: A deep neural network with an integrated reject option. PMLR 97, 2151--2159. \url{https://proceedings.mlr.press/v97/geifman19a.html}.
 \end{thebibliography}
 \end{document}
 

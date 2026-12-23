@@ -1,7 +1,7 @@
 # Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego
 
-Ta pozycja ma identyfikator `MSC-AR-P27` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+MSC-AR-P27, ARC-XR. Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja 0.5.0.
 
-Głównym pytaniem jest: Czy adaptacyjny HUD zachowuje stabilność przy opóźnieniach i utracie sygnału obciążenia?
+Badanie dotyczy odporności warstwy prezentacji dodatkowych objaśnień w edukacyjnym XR na opóźnienia i zaniki sygnału estymatora. Eksploracyjny replay 40 syntetycznych scenariuszy i pięciu profili wykazał korzyść watchdog przy opóźnieniach, pogorszenie przy samym zaniku oraz brak poprawy dla przekłamanej świeżej wiadomości. Wykonany benchmark nie obejmował danych osób ani pomiarów sprzętowych.
 
-[Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+[Manuskrypt](main.tex) · [Plan badania](study.md) · [Kod](analysis/replay.py) · [Wynik](results/replay.json) · [Roadmapa](ROADMAP.md)

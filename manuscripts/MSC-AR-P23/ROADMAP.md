@@ -41,3 +41,14 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Zakres: celowany przegląd �
 Dwa warunki AB/BA: adaptacja trudności vs stała trudność; ten sam czas i zadanie. Główny wynik stan flow po bloku, Flow Short Scale (Rheinberg i in., 2003), po sprawdzeniu wersji językowej i praw użycia; średnia zgodna z kluczem, sparowana różnica, SESOI planistyczny d_z=0,4. Dynamika przebiegu, poprawność i czas pomocniczo. Nie utożsamiać z transferem P08 ani retencją P10. Pilotaż 20.
 
 Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; dynamika flow z powtarzanych pomiarów oraz niepewność. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

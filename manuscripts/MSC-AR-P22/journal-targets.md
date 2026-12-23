@@ -15,3 +15,5 @@ Błędy koordynacji zespołu przy indywidualnej i wspólnej adaptacji. Źródło
 ## Warunki zgłoszenia
 
 Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+2026-12-23: [IJHCS oficjalna instrukcja](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors) potwierdza zakres CSCW i XR oraz potrzebę konkretnego rozwiązania i rygorystycznej ewaluacji. Opracowanie modelowe nie wystarcza do zgłoszenia; konieczna jest walidacja interfejsu i sprawdzenie wymogów edytorskich ponownie przed zgłoszeniem.

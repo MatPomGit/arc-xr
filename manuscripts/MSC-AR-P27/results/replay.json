@@ -1,0 +1,3708 @@
+{
+  "primary_bootstrap_95pct": [
+    -0.04455555555555556,
+    -0.03576388888888889
+  ],
+  "primary_by_family": {
+    "long_balanced": -0.050805555555555555,
+    "long_high": -0.034333333333333334,
+    "short_high": -0.014555555555555556,
+    "short_low": -0.06044444444444444
+  },
+  "primary_fault_profiles": [
+    "delay",
+    "dropout",
+    "combined"
+  ],
+  "primary_mean_difference": -0.04003472222222222,
+  "primary_scenario_direction_counts": {
+    "equal": 0,
+    "higher": 2,
+    "lower": 38
+  },
+  "profiles": {
+    "clean": {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "mean_difference": 0.0,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    "combined": {
+      "baseline": {
+        "error": 0.35239583333333335,
+        "extra_given_not_needed": 0.45236815380611767,
+        "miss_given_needed": 0.3537197939000541,
+        "unnecessary_switches_per_min": 79.725
+      },
+      "mean_difference": -0.04520833333333333,
+      "watchdog": {
+        "error": 0.3071875,
+        "extra_given_not_needed": 0.23182521616330976,
+        "miss_given_needed": 0.40568102343441054,
+        "unnecessary_switches_per_min": 31.1625
+      }
+    },
+    "delay": {
+      "baseline": {
+        "error": 0.32104166666666667,
+        "extra_given_not_needed": 0.40357467461431956,
+        "miss_given_needed": 0.3297556392606633,
+        "unnecessary_switches_per_min": 106.7625
+      },
+      "mean_difference": -0.09029166666666666,
+      "watchdog": {
+        "error": 0.23075,
+        "extra_given_not_needed": 0.2700869050539457,
+        "miss_given_needed": 0.2493111668913932,
+        "unnecessary_switches_per_min": 33.425
+      }
+    },
+    "dropout": {
+      "baseline": {
+        "error": 0.09372916666666667,
+        "extra_given_not_needed": 0.13136533521308022,
+        "miss_given_needed": 0.09227747013254597,
+        "unnecessary_switches_per_min": 2.4875
+      },
+      "mean_difference": 0.015395833333333334,
+      "watchdog": {
+        "error": 0.109125,
+        "extra_given_not_needed": 0.037199368418760856,
+        "miss_given_needed": 0.1732860895389681,
+        "unnecessary_switches_per_min": 6.425
+      }
+    },
+    "flip_only": {
+      "baseline": {
+        "error": 0.10260416666666666,
+        "extra_given_not_needed": 0.09988750768885633,
+        "miss_given_needed": 0.10376300895188202,
+        "unnecessary_switches_per_min": 103.675
+      },
+      "mean_difference": 0.0,
+      "watchdog": {
+        "error": 0.10260416666666666,
+        "extra_given_not_needed": 0.09988750768885633,
+        "miss_given_needed": 0.10376300895188202,
+        "unnecessary_switches_per_min": 103.675
+      }
+    }
+  },
+  "scenario_profile_rows": [
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 0,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.44333333333333336,
+        "extra_given_not_needed": 0.3341645885286783,
+        "miss_given_needed": 0.6633165829145728,
+        "unnecessary_switches_per_min": 132.0
+      },
+      "difference": -0.07583333333333336,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 0,
+      "watchdog": {
+        "error": 0.3675,
+        "extra_given_not_needed": 0.24937655860349128,
+        "miss_given_needed": 0.6055276381909548,
+        "unnecessary_switches_per_min": 41.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09416666666666666,
+        "extra_given_not_needed": 0.04239401496259352,
+        "miss_given_needed": 0.1984924623115578,
+        "unnecessary_switches_per_min": 1.0
+      },
+      "difference": -0.011666666666666659,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 0,
+      "watchdog": {
+        "error": 0.0825,
+        "extra_given_not_needed": 0.014962593516209476,
+        "miss_given_needed": 0.2185929648241206,
+        "unnecessary_switches_per_min": 3.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4091666666666667,
+        "extra_given_not_needed": 0.30798004987531175,
+        "miss_given_needed": 0.6130653266331658,
+        "unnecessary_switches_per_min": 107.0
+      },
+      "difference": -0.04833333333333334,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 0,
+      "watchdog": {
+        "error": 0.36083333333333334,
+        "extra_given_not_needed": 0.23067331670822944,
+        "miss_given_needed": 0.6231155778894473,
+        "unnecessary_switches_per_min": 33.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.08977556109725686,
+        "miss_given_needed": 0.10050251256281408,
+        "unnecessary_switches_per_min": 92.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 0,
+      "watchdog": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.08977556109725686,
+        "miss_given_needed": 0.10050251256281408,
+        "unnecessary_switches_per_min": 92.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 1,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4125,
+        "extra_given_not_needed": 0.2810945273631841,
+        "miss_given_needed": 0.6792929292929293,
+        "unnecessary_switches_per_min": 150.5
+      },
+      "difference": -0.08666666666666667,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 1,
+      "watchdog": {
+        "error": 0.3258333333333333,
+        "extra_given_not_needed": 0.22139303482587064,
+        "miss_given_needed": 0.5378787878787878,
+        "unnecessary_switches_per_min": 45.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1075,
+        "extra_given_not_needed": 0.06467661691542288,
+        "miss_given_needed": 0.19444444444444445,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": -0.004166666666666666,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 1,
+      "watchdog": {
+        "error": 0.10333333333333333,
+        "extra_given_not_needed": 0.033582089552238806,
+        "miss_given_needed": 0.24494949494949494,
+        "unnecessary_switches_per_min": 3.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.41,
+        "extra_given_not_needed": 0.26990049751243783,
+        "miss_given_needed": 0.6944444444444444,
+        "unnecessary_switches_per_min": 111.5
+      },
+      "difference": -0.033333333333333326,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 1,
+      "watchdog": {
+        "error": 0.37666666666666665,
+        "extra_given_not_needed": 0.23134328358208955,
+        "miss_given_needed": 0.6717171717171717,
+        "unnecessary_switches_per_min": 41.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10833333333333334,
+        "extra_given_not_needed": 0.12064676616915423,
+        "miss_given_needed": 0.08333333333333333,
+        "unnecessary_switches_per_min": 103.5
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 1,
+      "watchdog": {
+        "error": 0.10833333333333334,
+        "extra_given_not_needed": 0.12064676616915423,
+        "miss_given_needed": 0.08333333333333333,
+        "unnecessary_switches_per_min": 103.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 2,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.43416666666666665,
+        "extra_given_not_needed": 0.3333333333333333,
+        "miss_given_needed": 0.6388888888888888,
+        "unnecessary_switches_per_min": 139.5
+      },
+      "difference": -0.10416666666666663,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 2,
+      "watchdog": {
+        "error": 0.33,
+        "extra_given_not_needed": 0.23507462686567165,
+        "miss_given_needed": 0.5227272727272727,
+        "unnecessary_switches_per_min": 41.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.105,
+        "extra_given_not_needed": 0.04477611940298507,
+        "miss_given_needed": 0.22727272727272727,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": -0.008333333333333331,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 2,
+      "watchdog": {
+        "error": 0.09666666666666666,
+        "extra_given_not_needed": 0.01990049751243781,
+        "miss_given_needed": 0.25252525252525254,
+        "unnecessary_switches_per_min": 2.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.43,
+        "extra_given_not_needed": 0.2972636815920398,
+        "miss_given_needed": 0.6994949494949495,
+        "unnecessary_switches_per_min": 110.0
+      },
+      "difference": -0.11249999999999999,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 2,
+      "watchdog": {
+        "error": 0.3175,
+        "extra_given_not_needed": 0.18034825870646767,
+        "miss_given_needed": 0.5959595959595959,
+        "unnecessary_switches_per_min": 35.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10166666666666667,
+        "extra_given_not_needed": 0.09701492537313433,
+        "miss_given_needed": 0.1111111111111111,
+        "unnecessary_switches_per_min": 97.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 2,
+      "watchdog": {
+        "error": 0.10166666666666667,
+        "extra_given_not_needed": 0.09701492537313433,
+        "miss_given_needed": 0.1111111111111111,
+        "unnecessary_switches_per_min": 97.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 3,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.44083333333333335,
+        "extra_given_not_needed": 0.3299620733249052,
+        "miss_given_needed": 0.6552567237163814,
+        "unnecessary_switches_per_min": 161.0
+      },
+      "difference": -0.09333333333333338,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 3,
+      "watchdog": {
+        "error": 0.3475,
+        "extra_given_not_needed": 0.2604298356510746,
+        "miss_given_needed": 0.5158924205378973,
+        "unnecessary_switches_per_min": 45.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11583333333333333,
+        "extra_given_not_needed": 0.05815423514538559,
+        "miss_given_needed": 0.2273838630806846,
+        "unnecessary_switches_per_min": 0.5
+      },
+      "difference": -0.012499999999999997,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 3,
+      "watchdog": {
+        "error": 0.10333333333333333,
+        "extra_given_not_needed": 0.020227560050568902,
+        "miss_given_needed": 0.26405867970660146,
+        "unnecessary_switches_per_min": 3.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.46416666666666667,
+        "extra_given_not_needed": 0.37168141592920356,
+        "miss_given_needed": 0.6430317848410758,
+        "unnecessary_switches_per_min": 111.5
+      },
+      "difference": -0.12833333333333335,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 3,
+      "watchdog": {
+        "error": 0.3358333333333333,
+        "extra_given_not_needed": 0.18710493046776233,
+        "miss_given_needed": 0.6234718826405868,
+        "unnecessary_switches_per_min": 32.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.10619469026548672,
+        "miss_given_needed": 0.09046454767726161,
+        "unnecessary_switches_per_min": 99.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 3,
+      "watchdog": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.10619469026548672,
+        "miss_given_needed": 0.09046454767726161,
+        "unnecessary_switches_per_min": 99.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 4,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4175,
+        "extra_given_not_needed": 0.2930817610062893,
+        "miss_given_needed": 0.6617283950617284,
+        "unnecessary_switches_per_min": 138.0
+      },
+      "difference": -0.08999999999999997,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 4,
+      "watchdog": {
+        "error": 0.3275,
+        "extra_given_not_needed": 0.2528301886792453,
+        "miss_given_needed": 0.4740740740740741,
+        "unnecessary_switches_per_min": 44.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10166666666666667,
+        "extra_given_not_needed": 0.07044025157232704,
+        "miss_given_needed": 0.16296296296296298,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": -0.022500000000000006,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 4,
+      "watchdog": {
+        "error": 0.07916666666666666,
+        "extra_given_not_needed": 0.025157232704402517,
+        "miss_given_needed": 0.18518518518518517,
+        "unnecessary_switches_per_min": 2.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4141666666666667,
+        "extra_given_not_needed": 0.30943396226415093,
+        "miss_given_needed": 0.6197530864197531,
+        "unnecessary_switches_per_min": 98.0
+      },
+      "difference": -0.07333333333333336,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 4,
+      "watchdog": {
+        "error": 0.3408333333333333,
+        "extra_given_not_needed": 0.23522012578616353,
+        "miss_given_needed": 0.5481481481481482,
+        "unnecessary_switches_per_min": 35.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.1018867924528302,
+        "miss_given_needed": 0.1037037037037037,
+        "unnecessary_switches_per_min": 102.5
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 4,
+      "watchdog": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.1018867924528302,
+        "miss_given_needed": 0.1037037037037037,
+        "unnecessary_switches_per_min": 102.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 5,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.42583333333333334,
+        "extra_given_not_needed": 0.32558139534883723,
+        "miss_given_needed": 0.639686684073107,
+        "unnecessary_switches_per_min": 155.0
+      },
+      "difference": -0.08250000000000002,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 5,
+      "watchdog": {
+        "error": 0.3433333333333333,
+        "extra_given_not_needed": 0.2582619339045288,
+        "miss_given_needed": 0.5248041775456919,
+        "unnecessary_switches_per_min": 45.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.051407588739290085,
+        "miss_given_needed": 0.21148825065274152,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": 0.0008333333333333387,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 5,
+      "watchdog": {
+        "error": 0.10333333333333333,
+        "extra_given_not_needed": 0.02447980416156671,
+        "miss_given_needed": 0.27154046997389036,
+        "unnecessary_switches_per_min": 2.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4125,
+        "extra_given_not_needed": 0.3390452876376989,
+        "miss_given_needed": 0.5691906005221932,
+        "unnecessary_switches_per_min": 107.0
+      },
+      "difference": -0.08416666666666667,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 5,
+      "watchdog": {
+        "error": 0.3283333333333333,
+        "extra_given_not_needed": 0.204406364749082,
+        "miss_given_needed": 0.5926892950391645,
+        "unnecessary_switches_per_min": 33.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.10281517747858017,
+        "miss_given_needed": 0.10182767624020887,
+        "unnecessary_switches_per_min": 96.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 5,
+      "watchdog": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.10281517747858017,
+        "miss_given_needed": 0.10182767624020887,
+        "unnecessary_switches_per_min": 96.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 6,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4033333333333333,
+        "extra_given_not_needed": 0.29782082324455206,
+        "miss_given_needed": 0.6363636363636364,
+        "unnecessary_switches_per_min": 140.5
+      },
+      "difference": -0.08499999999999996,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 6,
+      "watchdog": {
+        "error": 0.31833333333333336,
+        "extra_given_not_needed": 0.2469733656174334,
+        "miss_given_needed": 0.47593582887700536,
+        "unnecessary_switches_per_min": 42.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0825,
+        "extra_given_not_needed": 0.0423728813559322,
+        "miss_given_needed": 0.1711229946524064,
+        "unnecessary_switches_per_min": 2.0
+      },
+      "difference": -0.020000000000000004,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 6,
+      "watchdog": {
+        "error": 0.0625,
+        "extra_given_not_needed": 0.009685230024213076,
+        "miss_given_needed": 0.17914438502673796,
+        "unnecessary_switches_per_min": 3.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.39666666666666667,
+        "extra_given_not_needed": 0.2736077481840194,
+        "miss_given_needed": 0.6684491978609626,
+        "unnecessary_switches_per_min": 102.5
+      },
+      "difference": -0.09499999999999997,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 6,
+      "watchdog": {
+        "error": 0.3016666666666667,
+        "extra_given_not_needed": 0.16464891041162227,
+        "miss_given_needed": 0.6042780748663101,
+        "unnecessary_switches_per_min": 30.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.09322033898305085,
+        "miss_given_needed": 0.11764705882352941,
+        "unnecessary_switches_per_min": 103.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 6,
+      "watchdog": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.09322033898305085,
+        "miss_given_needed": 0.11764705882352941,
+        "unnecessary_switches_per_min": 103.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 7,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.42333333333333334,
+        "extra_given_not_needed": 0.323037323037323,
+        "miss_given_needed": 0.607565011820331,
+        "unnecessary_switches_per_min": 146.0
+      },
+      "difference": -0.10249999999999998,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 7,
+      "watchdog": {
+        "error": 0.32083333333333336,
+        "extra_given_not_needed": 0.24324324324324326,
+        "miss_given_needed": 0.46335697399527187,
+        "unnecessary_switches_per_min": 43.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11416666666666667,
+        "extra_given_not_needed": 0.08236808236808237,
+        "miss_given_needed": 0.17257683215130024,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": -0.011666666666666672,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 7,
+      "watchdog": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.03474903474903475,
+        "miss_given_needed": 0.22695035460992907,
+        "unnecessary_switches_per_min": 3.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4725,
+        "extra_given_not_needed": 0.3642213642213642,
+        "miss_given_needed": 0.6713947990543735,
+        "unnecessary_switches_per_min": 114.0
+      },
+      "difference": -0.08499999999999996,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 7,
+      "watchdog": {
+        "error": 0.3875,
+        "extra_given_not_needed": 0.22908622908622908,
+        "miss_given_needed": 0.6784869976359338,
+        "unnecessary_switches_per_min": 37.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08666666666666667,
+        "extra_given_not_needed": 0.0888030888030888,
+        "miss_given_needed": 0.08274231678486997,
+        "unnecessary_switches_per_min": 86.5
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 7,
+      "watchdog": {
+        "error": 0.08666666666666667,
+        "extra_given_not_needed": 0.0888030888030888,
+        "miss_given_needed": 0.08274231678486997,
+        "unnecessary_switches_per_min": 86.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 8,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.405,
+        "extra_given_not_needed": 0.2996300863131936,
+        "miss_given_needed": 0.6246786632390745,
+        "unnecessary_switches_per_min": 141.0
+      },
+      "difference": -0.08916666666666667,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 8,
+      "watchdog": {
+        "error": 0.31583333333333335,
+        "extra_given_not_needed": 0.2441430332922318,
+        "miss_given_needed": 0.4652956298200514,
+        "unnecessary_switches_per_min": 41.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.13583333333333333,
+        "extra_given_not_needed": 0.13686806411837238,
+        "miss_given_needed": 0.13367609254498714,
+        "unnecessary_switches_per_min": 1.0
+      },
+      "difference": -0.0475,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 8,
+      "watchdog": {
+        "error": 0.08833333333333333,
+        "extra_given_not_needed": 0.04932182490752158,
+        "miss_given_needed": 0.16966580976863754,
+        "unnecessary_switches_per_min": 4.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.41,
+        "extra_given_not_needed": 0.32305795314426633,
+        "miss_given_needed": 0.5912596401028277,
+        "unnecessary_switches_per_min": 107.5
+      },
+      "difference": -0.04166666666666663,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 8,
+      "watchdog": {
+        "error": 0.36833333333333335,
+        "extra_given_not_needed": 0.23551171393341552,
+        "miss_given_needed": 0.6452442159383034,
+        "unnecessary_switches_per_min": 37.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1225,
+        "extra_given_not_needed": 0.12700369913686807,
+        "miss_given_needed": 0.11311053984575835,
+        "unnecessary_switches_per_min": 117.5
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 8,
+      "watchdog": {
+        "error": 0.1225,
+        "extra_given_not_needed": 0.12700369913686807,
+        "miss_given_needed": 0.11311053984575835,
+        "unnecessary_switches_per_min": 117.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "clean",
+      "scenario": 9,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4116666666666667,
+        "extra_given_not_needed": 0.31539424280350437,
+        "miss_given_needed": 0.6034912718204489,
+        "unnecessary_switches_per_min": 141.0
+      },
+      "difference": -0.07916666666666666,
+      "family": "short_low",
+      "profile": "delay",
+      "scenario": 9,
+      "watchdog": {
+        "error": 0.3325,
+        "extra_given_not_needed": 0.2503128911138924,
+        "miss_given_needed": 0.49625935162094764,
+        "unnecessary_switches_per_min": 41.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.08135168961201501,
+        "miss_given_needed": 0.14463840399002495,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": -0.0016666666666666635,
+      "family": "short_low",
+      "profile": "dropout",
+      "scenario": 9,
+      "watchdog": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.0425531914893617,
+        "miss_given_needed": 0.2169576059850374,
+        "unnecessary_switches_per_min": 3.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.43583333333333335,
+        "extra_given_not_needed": 0.3642052565707134,
+        "miss_given_needed": 0.5785536159600998,
+        "unnecessary_switches_per_min": 108.0
+      },
+      "difference": -0.08416666666666667,
+      "family": "short_low",
+      "profile": "combined",
+      "scenario": 9,
+      "watchdog": {
+        "error": 0.3516666666666667,
+        "extra_given_not_needed": 0.22778473091364204,
+        "miss_given_needed": 0.5985037406483791,
+        "unnecessary_switches_per_min": 41.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09166666666666666,
+        "extra_given_not_needed": 0.08886107634543179,
+        "miss_given_needed": 0.09725685785536159,
+        "unnecessary_switches_per_min": 85.5
+      },
+      "difference": 0.0,
+      "family": "short_low",
+      "profile": "flip_only",
+      "scenario": 9,
+      "watchdog": {
+        "error": 0.09166666666666666,
+        "extra_given_not_needed": 0.08886107634543179,
+        "miss_given_needed": 0.09725685785536159,
+        "unnecessary_switches_per_min": 85.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 10,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4175,
+        "extra_given_not_needed": 0.5921375921375921,
+        "miss_given_needed": 0.32786885245901637,
+        "unnecessary_switches_per_min": 150.5
+      },
+      "difference": -0.07583333333333331,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 10,
+      "watchdog": {
+        "error": 0.3416666666666667,
+        "extra_given_not_needed": 0.41277641277641275,
+        "miss_given_needed": 0.3051702395964691,
+        "unnecessary_switches_per_min": 48.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10916666666666666,
+        "extra_given_not_needed": 0.15724815724815724,
+        "miss_given_needed": 0.08448928121059268,
+        "unnecessary_switches_per_min": 2.5
+      },
+      "difference": 0.01833333333333334,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 10,
+      "watchdog": {
+        "error": 0.1275,
+        "extra_given_not_needed": 0.036855036855036855,
+        "miss_given_needed": 0.17402269861286254,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.435,
+        "extra_given_not_needed": 0.628992628992629,
+        "miss_given_needed": 0.3354350567465322,
+        "unnecessary_switches_per_min": 120.0
+      },
+      "difference": -0.03833333333333333,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 10,
+      "watchdog": {
+        "error": 0.39666666666666667,
+        "extra_given_not_needed": 0.3464373464373464,
+        "miss_given_needed": 0.4224464060529634,
+        "unnecessary_switches_per_min": 40.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09,
+        "extra_given_not_needed": 0.07371007371007371,
+        "miss_given_needed": 0.09836065573770492,
+        "unnecessary_switches_per_min": 92.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 10,
+      "watchdog": {
+        "error": 0.09,
+        "extra_given_not_needed": 0.07371007371007371,
+        "miss_given_needed": 0.09836065573770492,
+        "unnecessary_switches_per_min": 92.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 11,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4608333333333333,
+        "extra_given_not_needed": 0.710594315245478,
+        "miss_given_needed": 0.3419434194341943,
+        "unnecessary_switches_per_min": 147.5
+      },
+      "difference": -0.11166666666666664,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 11,
+      "watchdog": {
+        "error": 0.3491666666666667,
+        "extra_given_not_needed": 0.5478036175710594,
+        "miss_given_needed": 0.25461254612546125,
+        "unnecessary_switches_per_min": 48.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.095,
+        "extra_given_not_needed": 0.2454780361757106,
+        "miss_given_needed": 0.023370233702337023,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": 0.04250000000000001,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 11,
+      "watchdog": {
+        "error": 0.1375,
+        "extra_given_not_needed": 0.09819121447028424,
+        "miss_given_needed": 0.15621156211562115,
+        "unnecessary_switches_per_min": 8.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4025,
+        "extra_given_not_needed": 0.6020671834625323,
+        "miss_given_needed": 0.3075030750307503,
+        "unnecessary_switches_per_min": 100.0
+      },
+      "difference": -0.00666666666666671,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 11,
+      "watchdog": {
+        "error": 0.3958333333333333,
+        "extra_given_not_needed": 0.3643410852713178,
+        "miss_given_needed": 0.4108241082410824,
+        "unnecessary_switches_per_min": 45.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.10852713178294573,
+        "miss_given_needed": 0.0971709717097171,
+        "unnecessary_switches_per_min": 99.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 11,
+      "watchdog": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.10852713178294573,
+        "miss_given_needed": 0.0971709717097171,
+        "unnecessary_switches_per_min": 99.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 12,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.37833333333333335,
+        "extra_given_not_needed": 0.57356608478803,
+        "miss_given_needed": 0.28035043804755944,
+        "unnecessary_switches_per_min": 140.0
+      },
+      "difference": -0.03750000000000003,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 12,
+      "watchdog": {
+        "error": 0.3408333333333333,
+        "extra_given_not_needed": 0.516209476309227,
+        "miss_given_needed": 0.2528160200250313,
+        "unnecessary_switches_per_min": 50.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.18453865336658354,
+        "miss_given_needed": 0.058823529411764705,
+        "unnecessary_switches_per_min": 1.0
+      },
+      "difference": 0.030833333333333324,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 12,
+      "watchdog": {
+        "error": 0.13166666666666665,
+        "extra_given_not_needed": 0.06234413965087282,
+        "miss_given_needed": 0.16645807259073842,
+        "unnecessary_switches_per_min": 8.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.42,
+        "extra_given_not_needed": 0.6408977556109726,
+        "miss_given_needed": 0.3091364205256571,
+        "unnecessary_switches_per_min": 101.5
+      },
+      "difference": 0.009166666666666656,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 12,
+      "watchdog": {
+        "error": 0.42916666666666664,
+        "extra_given_not_needed": 0.4613466334164589,
+        "miss_given_needed": 0.4130162703379224,
+        "unnecessary_switches_per_min": 41.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10416666666666667,
+        "extra_given_not_needed": 0.10723192019950124,
+        "miss_given_needed": 0.10262828535669587,
+        "unnecessary_switches_per_min": 105.5
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 12,
+      "watchdog": {
+        "error": 0.10416666666666667,
+        "extra_given_not_needed": 0.10723192019950124,
+        "miss_given_needed": 0.10262828535669587,
+        "unnecessary_switches_per_min": 105.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 13,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.42083333333333334,
+        "extra_given_not_needed": 0.5890736342042755,
+        "miss_given_needed": 0.3299101412066752,
+        "unnecessary_switches_per_min": 151.0
+      },
+      "difference": -0.08250000000000002,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 13,
+      "watchdog": {
+        "error": 0.3383333333333333,
+        "extra_given_not_needed": 0.5154394299287411,
+        "miss_given_needed": 0.24261874197689345,
+        "unnecessary_switches_per_min": 47.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11,
+        "extra_given_not_needed": 0.1828978622327791,
+        "miss_given_needed": 0.07060333761232349,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": 0.02916666666666666,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 13,
+      "watchdog": {
+        "error": 0.13916666666666666,
+        "extra_given_not_needed": 0.06413301662707839,
+        "miss_given_needed": 0.1797175866495507,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.455,
+        "extra_given_not_needed": 0.6247030878859857,
+        "miss_given_needed": 0.3632862644415918,
+        "unnecessary_switches_per_min": 110.5
+      },
+      "difference": -0.020000000000000018,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 13,
+      "watchdog": {
+        "error": 0.435,
+        "extra_given_not_needed": 0.39667458432304037,
+        "miss_given_needed": 0.4557124518613607,
+        "unnecessary_switches_per_min": 42.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.12583333333333332,
+        "extra_given_not_needed": 0.1163895486935867,
+        "miss_given_needed": 0.13093709884467267,
+        "unnecessary_switches_per_min": 123.5
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 13,
+      "watchdog": {
+        "error": 0.12583333333333332,
+        "extra_given_not_needed": 0.1163895486935867,
+        "miss_given_needed": 0.13093709884467267,
+        "unnecessary_switches_per_min": 123.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 14,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4058333333333333,
+        "extra_given_not_needed": 0.667590027700831,
+        "miss_given_needed": 0.2932061978545888,
+        "unnecessary_switches_per_min": 134.5
+      },
+      "difference": -0.033333333333333326,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 14,
+      "watchdog": {
+        "error": 0.3725,
+        "extra_given_not_needed": 0.6066481994459834,
+        "miss_given_needed": 0.27175208581644816,
+        "unnecessary_switches_per_min": 47.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11416666666666667,
+        "extra_given_not_needed": 0.19390581717451524,
+        "miss_given_needed": 0.07985697258641239,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.04000000000000001,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 14,
+      "watchdog": {
+        "error": 0.15416666666666667,
+        "extra_given_not_needed": 0.09418282548476455,
+        "miss_given_needed": 0.1799761620977354,
+        "unnecessary_switches_per_min": 8.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.44333333333333336,
+        "extra_given_not_needed": 0.6620498614958449,
+        "miss_given_needed": 0.3492252681764005,
+        "unnecessary_switches_per_min": 104.0
+      },
+      "difference": 0.03249999999999997,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 14,
+      "watchdog": {
+        "error": 0.47583333333333333,
+        "extra_given_not_needed": 0.5263157894736842,
+        "miss_given_needed": 0.4541120381406436,
+        "unnecessary_switches_per_min": 50.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10666666666666667,
+        "extra_given_not_needed": 0.09695290858725762,
+        "miss_given_needed": 0.11084624553039332,
+        "unnecessary_switches_per_min": 106.5
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 14,
+      "watchdog": {
+        "error": 0.10666666666666667,
+        "extra_given_not_needed": 0.09695290858725762,
+        "miss_given_needed": 0.11084624553039332,
+        "unnecessary_switches_per_min": 106.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 15,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4066666666666667,
+        "extra_given_not_needed": 0.6349614395886889,
+        "miss_given_needed": 0.2971639950678175,
+        "unnecessary_switches_per_min": 138.5
+      },
+      "difference": -0.06666666666666665,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 15,
+      "watchdog": {
+        "error": 0.34,
+        "extra_given_not_needed": 0.5244215938303342,
+        "miss_given_needed": 0.25154130702836003,
+        "unnecessary_switches_per_min": 50.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11416666666666667,
+        "extra_given_not_needed": 0.15424164524421594,
+        "miss_given_needed": 0.09494451294697903,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.03666666666666668,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 15,
+      "watchdog": {
+        "error": 0.15083333333333335,
+        "extra_given_not_needed": 0.07969151670951156,
+        "miss_given_needed": 0.18495684340320592,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.42,
+        "extra_given_not_needed": 0.6323907455012854,
+        "miss_given_needed": 0.31812577065351416,
+        "unnecessary_switches_per_min": 102.0
+      },
+      "difference": 0.026666666666666672,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 15,
+      "watchdog": {
+        "error": 0.44666666666666666,
+        "extra_given_not_needed": 0.442159383033419,
+        "miss_given_needed": 0.44882860665844637,
+        "unnecessary_switches_per_min": 39.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11666666666666667,
+        "extra_given_not_needed": 0.10282776349614396,
+        "miss_given_needed": 0.12330456226880394,
+        "unnecessary_switches_per_min": 114.5
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 15,
+      "watchdog": {
+        "error": 0.11666666666666667,
+        "extra_given_not_needed": 0.10282776349614396,
+        "miss_given_needed": 0.12330456226880394,
+        "unnecessary_switches_per_min": 114.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 16,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.41833333333333333,
+        "extra_given_not_needed": 0.6086956521739131,
+        "miss_given_needed": 0.31806615776081426,
+        "unnecessary_switches_per_min": 140.5
+      },
+      "difference": -0.04666666666666669,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 16,
+      "watchdog": {
+        "error": 0.37166666666666665,
+        "extra_given_not_needed": 0.48792270531400966,
+        "miss_given_needed": 0.3104325699745547,
+        "unnecessary_switches_per_min": 50.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1225,
+        "extra_given_not_needed": 0.15217391304347827,
+        "miss_given_needed": 0.10687022900763359,
+        "unnecessary_switches_per_min": 2.5
+      },
+      "difference": 0.009166666666666656,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 16,
+      "watchdog": {
+        "error": 0.13166666666666665,
+        "extra_given_not_needed": 0.03864734299516908,
+        "miss_given_needed": 0.1806615776081425,
+        "unnecessary_switches_per_min": 8.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.44416666666666665,
+        "extra_given_not_needed": 0.6980676328502415,
+        "miss_given_needed": 0.3104325699745547,
+        "unnecessary_switches_per_min": 107.5
+      },
+      "difference": 0.010000000000000009,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 16,
+      "watchdog": {
+        "error": 0.45416666666666666,
+        "extra_given_not_needed": 0.463768115942029,
+        "miss_given_needed": 0.4491094147582697,
+        "unnecessary_switches_per_min": 42.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0925,
+        "extra_given_not_needed": 0.10144927536231885,
+        "miss_given_needed": 0.08778625954198473,
+        "unnecessary_switches_per_min": 87.5
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 16,
+      "watchdog": {
+        "error": 0.0925,
+        "extra_given_not_needed": 0.10144927536231885,
+        "miss_given_needed": 0.08778625954198473,
+        "unnecessary_switches_per_min": 87.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 17,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.42,
+        "extra_given_not_needed": 0.6408268733850129,
+        "miss_given_needed": 0.3148831488314883,
+        "unnecessary_switches_per_min": 143.0
+      },
+      "difference": -0.10166666666666663,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 17,
+      "watchdog": {
+        "error": 0.31833333333333336,
+        "extra_given_not_needed": 0.5012919896640827,
+        "miss_given_needed": 0.23124231242312424,
+        "unnecessary_switches_per_min": 45.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08833333333333333,
+        "extra_given_not_needed": 0.12661498708010335,
+        "miss_given_needed": 0.07011070110701106,
+        "unnecessary_switches_per_min": 1.0
+      },
+      "difference": 0.04916666666666668,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 17,
+      "watchdog": {
+        "error": 0.1375,
+        "extra_given_not_needed": 0.04392764857881137,
+        "miss_given_needed": 0.1820418204182042,
+        "unnecessary_switches_per_min": 8.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4058333333333333,
+        "extra_given_not_needed": 0.6847545219638242,
+        "miss_given_needed": 0.2730627306273063,
+        "unnecessary_switches_per_min": 112.5
+      },
+      "difference": 0.0025000000000000022,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 17,
+      "watchdog": {
+        "error": 0.4083333333333333,
+        "extra_given_not_needed": 0.4082687338501292,
+        "miss_given_needed": 0.40836408364083643,
+        "unnecessary_switches_per_min": 44.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.12919896640826872,
+        "miss_given_needed": 0.08733087330873308,
+        "unnecessary_switches_per_min": 93.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 17,
+      "watchdog": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.12919896640826872,
+        "miss_given_needed": 0.08733087330873308,
+        "unnecessary_switches_per_min": 93.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 18,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.43333333333333335,
+        "extra_given_not_needed": 0.6,
+        "miss_given_needed": 0.3435897435897436,
+        "unnecessary_switches_per_min": 151.5
+      },
+      "difference": -0.11166666666666669,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 18,
+      "watchdog": {
+        "error": 0.32166666666666666,
+        "extra_given_not_needed": 0.40714285714285714,
+        "miss_given_needed": 0.27564102564102566,
+        "unnecessary_switches_per_min": 48.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11,
+        "extra_given_not_needed": 0.25,
+        "miss_given_needed": 0.03461538461538462,
+        "unnecessary_switches_per_min": 2.5
+      },
+      "difference": 0.03333333333333334,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 18,
+      "watchdog": {
+        "error": 0.14333333333333334,
+        "extra_given_not_needed": 0.11904761904761904,
+        "miss_given_needed": 0.1564102564102564,
+        "unnecessary_switches_per_min": 8.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.49416666666666664,
+        "extra_given_not_needed": 0.6595238095238095,
+        "miss_given_needed": 0.40512820512820513,
+        "unnecessary_switches_per_min": 118.0
+      },
+      "difference": -0.04749999999999999,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 18,
+      "watchdog": {
+        "error": 0.44666666666666666,
+        "extra_given_not_needed": 0.41904761904761906,
+        "miss_given_needed": 0.46153846153846156,
+        "unnecessary_switches_per_min": 41.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1075,
+        "extra_given_not_needed": 0.09523809523809523,
+        "miss_given_needed": 0.1141025641025641,
+        "unnecessary_switches_per_min": 104.5
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 18,
+      "watchdog": {
+        "error": 0.1075,
+        "extra_given_not_needed": 0.09523809523809523,
+        "miss_given_needed": 0.1141025641025641,
+        "unnecessary_switches_per_min": 104.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "clean",
+      "scenario": 19,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.4191666666666667,
+        "extra_given_not_needed": 0.6532663316582915,
+        "miss_given_needed": 0.3029925187032419,
+        "unnecessary_switches_per_min": 143.5
+      },
+      "difference": -0.03666666666666668,
+      "family": "short_high",
+      "profile": "delay",
+      "scenario": 19,
+      "watchdog": {
+        "error": 0.3825,
+        "extra_given_not_needed": 0.5226130653266332,
+        "miss_given_needed": 0.31296758104738154,
+        "unnecessary_switches_per_min": 44.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11166666666666666,
+        "extra_given_not_needed": 0.20603015075376885,
+        "miss_given_needed": 0.06483790523690773,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": 0.022499999999999992,
+      "family": "short_high",
+      "profile": "dropout",
+      "scenario": 19,
+      "watchdog": {
+        "error": 0.13416666666666666,
+        "extra_given_not_needed": 0.07035175879396985,
+        "miss_given_needed": 0.1658354114713217,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.415,
+        "extra_given_not_needed": 0.6155778894472361,
+        "miss_given_needed": 0.31546134663341646,
+        "unnecessary_switches_per_min": 114.0
+      },
+      "difference": -0.012499999999999956,
+      "family": "short_high",
+      "profile": "combined",
+      "scenario": 19,
+      "watchdog": {
+        "error": 0.4025,
+        "extra_given_not_needed": 0.40954773869346733,
+        "miss_given_needed": 0.39900249376558605,
+        "unnecessary_switches_per_min": 46.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08416666666666667,
+        "extra_given_not_needed": 0.08542713567839195,
+        "miss_given_needed": 0.08354114713216958,
+        "unnecessary_switches_per_min": 78.0
+      },
+      "difference": 0.0,
+      "family": "short_high",
+      "profile": "flip_only",
+      "scenario": 19,
+      "watchdog": {
+        "error": 0.08416666666666667,
+        "extra_given_not_needed": 0.08542713567839195,
+        "miss_given_needed": 0.08354114713216958,
+        "unnecessary_switches_per_min": 78.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 20,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.19583333333333333,
+        "extra_given_not_needed": 0.18932874354561102,
+        "miss_given_needed": 0.20193861066235863,
+        "unnecessary_switches_per_min": 60.5
+      },
+      "difference": -0.1025,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 20,
+      "watchdog": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.0981067125645439,
+        "miss_given_needed": 0.0888529886914378,
+        "unnecessary_switches_per_min": 19.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.04666666666666667,
+        "extra_given_not_needed": 0.08950086058519793,
+        "miss_given_needed": 0.006462035541195477,
+        "unnecessary_switches_per_min": 2.0
+      },
+      "difference": -0.025,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 20,
+      "watchdog": {
+        "error": 0.021666666666666667,
+        "extra_given_not_needed": 0.012048192771084338,
+        "miss_given_needed": 0.030694668820678513,
+        "unnecessary_switches_per_min": 2.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.27666666666666667,
+        "extra_given_not_needed": 0.24612736660929432,
+        "miss_given_needed": 0.3053311793214863,
+        "unnecessary_switches_per_min": 43.0
+      },
+      "difference": -0.047500000000000014,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 20,
+      "watchdog": {
+        "error": 0.22916666666666666,
+        "extra_given_not_needed": 0.09122203098106713,
+        "miss_given_needed": 0.35864297253634897,
+        "unnecessary_switches_per_min": 20.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10333333333333333,
+        "extra_given_not_needed": 0.10671256454388985,
+        "miss_given_needed": 0.10016155088852989,
+        "unnecessary_switches_per_min": 112.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 20,
+      "watchdog": {
+        "error": 0.10333333333333333,
+        "extra_given_not_needed": 0.10671256454388985,
+        "miss_given_needed": 0.10016155088852989,
+        "unnecessary_switches_per_min": 112.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 21,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.18583333333333332,
+        "extra_given_not_needed": 0.20817843866171004,
+        "miss_given_needed": 0.16767371601208458,
+        "unnecessary_switches_per_min": 54.0
+      },
+      "difference": -0.07083333333333332,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 21,
+      "watchdog": {
+        "error": 0.115,
+        "extra_given_not_needed": 0.10037174721189591,
+        "miss_given_needed": 0.1268882175226586,
+        "unnecessary_switches_per_min": 16.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0525,
+        "extra_given_not_needed": 0.11338289962825279,
+        "miss_given_needed": 0.0030211480362537764,
+        "unnecessary_switches_per_min": 2.5
+      },
+      "difference": 0.01666666666666667,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 21,
+      "watchdog": {
+        "error": 0.06916666666666667,
+        "extra_given_not_needed": 0.020446096654275093,
+        "miss_given_needed": 0.10876132930513595,
+        "unnecessary_switches_per_min": 6.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.26166666666666666,
+        "extra_given_not_needed": 0.3345724907063197,
+        "miss_given_needed": 0.20241691842900303,
+        "unnecessary_switches_per_min": 45.5
+      },
+      "difference": -0.07249999999999998,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 21,
+      "watchdog": {
+        "error": 0.18916666666666668,
+        "extra_given_not_needed": 0.07992565055762081,
+        "miss_given_needed": 0.27794561933534745,
+        "unnecessary_switches_per_min": 21.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.105,
+        "extra_given_not_needed": 0.10966542750929369,
+        "miss_given_needed": 0.10120845921450151,
+        "unnecessary_switches_per_min": 110.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 21,
+      "watchdog": {
+        "error": 0.105,
+        "extra_given_not_needed": 0.10966542750929369,
+        "miss_given_needed": 0.10120845921450151,
+        "unnecessary_switches_per_min": 110.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 22,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.17083333333333334,
+        "extra_given_not_needed": 0.16440677966101694,
+        "miss_given_needed": 0.17704918032786884,
+        "unnecessary_switches_per_min": 65.0
+      },
+      "difference": -0.0775,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 22,
+      "watchdog": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.07627118644067797,
+        "miss_given_needed": 0.10983606557377049,
+        "unnecessary_switches_per_min": 18.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.0711864406779661,
+        "miss_given_needed": 0.11475409836065574,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.024999999999999994,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 22,
+      "watchdog": {
+        "error": 0.11833333333333333,
+        "extra_given_not_needed": 0.01694915254237288,
+        "miss_given_needed": 0.21639344262295082,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.27416666666666667,
+        "extra_given_not_needed": 0.25254237288135595,
+        "miss_given_needed": 0.29508196721311475,
+        "unnecessary_switches_per_min": 54.0
+      },
+      "difference": -0.05916666666666667,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 22,
+      "watchdog": {
+        "error": 0.215,
+        "extra_given_not_needed": 0.1016949152542373,
+        "miss_given_needed": 0.32459016393442625,
+        "unnecessary_switches_per_min": 24.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11083333333333334,
+        "extra_given_not_needed": 0.11186440677966102,
+        "miss_given_needed": 0.10983606557377049,
+        "unnecessary_switches_per_min": 117.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 22,
+      "watchdog": {
+        "error": 0.11083333333333334,
+        "extra_given_not_needed": 0.11186440677966102,
+        "miss_given_needed": 0.10983606557377049,
+        "unnecessary_switches_per_min": 117.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 23,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.19916666666666666,
+        "extra_given_not_needed": 0.2035541195476575,
+        "miss_given_needed": 0.1944922547332186,
+        "unnecessary_switches_per_min": 54.0
+      },
+      "difference": -0.075,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 23,
+      "watchdog": {
+        "error": 0.12416666666666666,
+        "extra_given_not_needed": 0.1147011308562197,
+        "miss_given_needed": 0.1342512908777969,
+        "unnecessary_switches_per_min": 19.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.05,
+        "extra_given_not_needed": 0.07108239095315025,
+        "miss_given_needed": 0.027538726333907058,
+        "unnecessary_switches_per_min": 3.5
+      },
+      "difference": 0.021666666666666667,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 23,
+      "watchdog": {
+        "error": 0.07166666666666667,
+        "extra_given_not_needed": 0.01938610662358643,
+        "miss_given_needed": 0.12736660929432014,
+        "unnecessary_switches_per_min": 6.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2475,
+        "extra_given_not_needed": 0.2649434571890145,
+        "miss_given_needed": 0.2289156626506024,
+        "unnecessary_switches_per_min": 45.0
+      },
+      "difference": -0.06666666666666665,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 23,
+      "watchdog": {
+        "error": 0.18083333333333335,
+        "extra_given_not_needed": 0.0888529886914378,
+        "miss_given_needed": 0.27882960413080893,
+        "unnecessary_switches_per_min": 19.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0875,
+        "extra_given_not_needed": 0.0791599353796446,
+        "miss_given_needed": 0.0963855421686747,
+        "unnecessary_switches_per_min": 92.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 23,
+      "watchdog": {
+        "error": 0.0875,
+        "extra_given_not_needed": 0.0791599353796446,
+        "miss_given_needed": 0.0963855421686747,
+        "unnecessary_switches_per_min": 92.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 24,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2125,
+        "extra_given_not_needed": 0.2247787610619469,
+        "miss_given_needed": 0.2015748031496063,
+        "unnecessary_switches_per_min": 71.0
+      },
+      "difference": -0.11333333333333333,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 24,
+      "watchdog": {
+        "error": 0.09916666666666667,
+        "extra_given_not_needed": 0.08495575221238938,
+        "miss_given_needed": 0.11181102362204724,
+        "unnecessary_switches_per_min": 20.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10916666666666666,
+        "extra_given_not_needed": 0.15398230088495576,
+        "miss_given_needed": 0.06929133858267716,
+        "unnecessary_switches_per_min": 4.5
+      },
+      "difference": -0.025833333333333333,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 24,
+      "watchdog": {
+        "error": 0.08333333333333333,
+        "extra_given_not_needed": 0.033628318584070796,
+        "miss_given_needed": 0.12755905511811025,
+        "unnecessary_switches_per_min": 5.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.27,
+        "extra_given_not_needed": 0.2814159292035398,
+        "miss_given_needed": 0.25984251968503935,
+        "unnecessary_switches_per_min": 43.0
+      },
+      "difference": -0.07250000000000001,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 24,
+      "watchdog": {
+        "error": 0.1975,
+        "extra_given_not_needed": 0.10088495575221239,
+        "miss_given_needed": 0.28346456692913385,
+        "unnecessary_switches_per_min": 20.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11,
+        "extra_given_not_needed": 0.10088495575221239,
+        "miss_given_needed": 0.11811023622047244,
+        "unnecessary_switches_per_min": 115.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 24,
+      "watchdog": {
+        "error": 0.11,
+        "extra_given_not_needed": 0.10088495575221239,
+        "miss_given_needed": 0.11811023622047244,
+        "unnecessary_switches_per_min": 115.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 25,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.20916666666666667,
+        "extra_given_not_needed": 0.21505376344086022,
+        "miss_given_needed": 0.20404984423676012,
+        "unnecessary_switches_per_min": 63.5
+      },
+      "difference": -0.09166666666666667,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 25,
+      "watchdog": {
+        "error": 0.1175,
+        "extra_given_not_needed": 0.10215053763440861,
+        "miss_given_needed": 0.1308411214953271,
+        "unnecessary_switches_per_min": 23.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08416666666666667,
+        "extra_given_not_needed": 0.08243727598566308,
+        "miss_given_needed": 0.08566978193146417,
+        "unnecessary_switches_per_min": 4.5
+      },
+      "difference": 0.008333333333333331,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 25,
+      "watchdog": {
+        "error": 0.0925,
+        "extra_given_not_needed": 0.017921146953405017,
+        "miss_given_needed": 0.1573208722741433,
+        "unnecessary_switches_per_min": 6.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.24666666666666667,
+        "extra_given_not_needed": 0.2831541218637993,
+        "miss_given_needed": 0.21495327102803738,
+        "unnecessary_switches_per_min": 46.5
+      },
+      "difference": -0.06666666666666668,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 25,
+      "watchdog": {
+        "error": 0.18,
+        "extra_given_not_needed": 0.08422939068100359,
+        "miss_given_needed": 0.2632398753894081,
+        "unnecessary_switches_per_min": 21.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11416666666666667,
+        "extra_given_not_needed": 0.11469534050179211,
+        "miss_given_needed": 0.11370716510903427,
+        "unnecessary_switches_per_min": 115.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 25,
+      "watchdog": {
+        "error": 0.11416666666666667,
+        "extra_given_not_needed": 0.11469534050179211,
+        "miss_given_needed": 0.11370716510903427,
+        "unnecessary_switches_per_min": 115.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 26,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.21333333333333335,
+        "extra_given_not_needed": 0.19504132231404958,
+        "miss_given_needed": 0.2319327731092437,
+        "unnecessary_switches_per_min": 68.0
+      },
+      "difference": -0.10666666666666667,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 26,
+      "watchdog": {
+        "error": 0.10666666666666667,
+        "extra_given_not_needed": 0.07768595041322314,
+        "miss_given_needed": 0.1361344537815126,
+        "unnecessary_switches_per_min": 17.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08666666666666667,
+        "extra_given_not_needed": 0.1140495867768595,
+        "miss_given_needed": 0.058823529411764705,
+        "unnecessary_switches_per_min": 3.5
+      },
+      "difference": 0.009999999999999995,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 26,
+      "watchdog": {
+        "error": 0.09666666666666666,
+        "extra_given_not_needed": 0.024793388429752067,
+        "miss_given_needed": 0.16974789915966387,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.29583333333333334,
+        "extra_given_not_needed": 0.27603305785123966,
+        "miss_given_needed": 0.31596638655462184,
+        "unnecessary_switches_per_min": 47.0
+      },
+      "difference": -0.09,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 26,
+      "watchdog": {
+        "error": 0.20583333333333334,
+        "extra_given_not_needed": 0.1140495867768595,
+        "miss_given_needed": 0.2991596638655462,
+        "unnecessary_switches_per_min": 18.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11333333333333333,
+        "extra_given_not_needed": 0.11735537190082644,
+        "miss_given_needed": 0.1092436974789916,
+        "unnecessary_switches_per_min": 117.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 26,
+      "watchdog": {
+        "error": 0.11333333333333333,
+        "extra_given_not_needed": 0.11735537190082644,
+        "miss_given_needed": 0.1092436974789916,
+        "unnecessary_switches_per_min": 117.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 27,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.19416666666666665,
+        "extra_given_not_needed": 0.21477663230240548,
+        "miss_given_needed": 0.17475728155339806,
+        "unnecessary_switches_per_min": 60.5
+      },
+      "difference": -0.09249999999999999,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 27,
+      "watchdog": {
+        "error": 0.10166666666666667,
+        "extra_given_not_needed": 0.11512027491408934,
+        "miss_given_needed": 0.0889967637540453,
+        "unnecessary_switches_per_min": 18.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.03833333333333333,
+        "extra_given_not_needed": 0.005154639175257732,
+        "miss_given_needed": 0.06957928802588997,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.0325,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 27,
+      "watchdog": {
+        "error": 0.07083333333333333,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.13754045307443366,
+        "unnecessary_switches_per_min": 3.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.25916666666666666,
+        "extra_given_not_needed": 0.23367697594501718,
+        "miss_given_needed": 0.28317152103559873,
+        "unnecessary_switches_per_min": 44.0
+      },
+      "difference": -0.06583333333333333,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 27,
+      "watchdog": {
+        "error": 0.19333333333333333,
+        "extra_given_not_needed": 0.07903780068728522,
+        "miss_given_needed": 0.30097087378640774,
+        "unnecessary_switches_per_min": 19.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10166666666666667,
+        "extra_given_not_needed": 0.09621993127147767,
+        "miss_given_needed": 0.10679611650485436,
+        "unnecessary_switches_per_min": 110.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 27,
+      "watchdog": {
+        "error": 0.10166666666666667,
+        "extra_given_not_needed": 0.09621993127147767,
+        "miss_given_needed": 0.10679611650485436,
+        "unnecessary_switches_per_min": 110.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 28,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.22833333333333333,
+        "extra_given_not_needed": 0.26534296028880866,
+        "miss_given_needed": 0.19659442724458204,
+        "unnecessary_switches_per_min": 57.5
+      },
+      "difference": -0.08583333333333334,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 28,
+      "watchdog": {
+        "error": 0.1425,
+        "extra_given_not_needed": 0.14620938628158844,
+        "miss_given_needed": 0.1393188854489164,
+        "unnecessary_switches_per_min": 19.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11916666666666667,
+        "extra_given_not_needed": 0.03790613718411552,
+        "miss_given_needed": 0.18885448916408668,
+        "unnecessary_switches_per_min": 4.5
+      },
+      "difference": 0.027499999999999997,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 28,
+      "watchdog": {
+        "error": 0.14666666666666667,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.2724458204334365,
+        "unnecessary_switches_per_min": 7.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.285,
+        "extra_given_not_needed": 0.30505415162454874,
+        "miss_given_needed": 0.2678018575851393,
+        "unnecessary_switches_per_min": 54.0
+      },
+      "difference": -0.044999999999999984,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 28,
+      "watchdog": {
+        "error": 0.24,
+        "extra_given_not_needed": 0.09747292418772563,
+        "miss_given_needed": 0.3622291021671827,
+        "unnecessary_switches_per_min": 24.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09916666666666667,
+        "extra_given_not_needed": 0.09927797833935018,
+        "miss_given_needed": 0.09907120743034056,
+        "unnecessary_switches_per_min": 109.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 28,
+      "watchdog": {
+        "error": 0.09916666666666667,
+        "extra_given_not_needed": 0.09927797833935018,
+        "miss_given_needed": 0.09907120743034056,
+        "unnecessary_switches_per_min": 109.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "clean",
+      "scenario": 29,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.20833333333333334,
+        "extra_given_not_needed": 0.20336134453781513,
+        "miss_given_needed": 0.21322314049586777,
+        "unnecessary_switches_per_min": 66.5
+      },
+      "difference": -0.1,
+      "family": "long_balanced",
+      "profile": "delay",
+      "scenario": 29,
+      "watchdog": {
+        "error": 0.10833333333333334,
+        "extra_given_not_needed": 0.09411764705882353,
+        "miss_given_needed": 0.12231404958677686,
+        "unnecessary_switches_per_min": 19.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.07833333333333334,
+        "extra_given_not_needed": 0.12941176470588237,
+        "miss_given_needed": 0.02809917355371901,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": -0.022500000000000006,
+      "family": "long_balanced",
+      "profile": "dropout",
+      "scenario": 29,
+      "watchdog": {
+        "error": 0.05583333333333333,
+        "extra_given_not_needed": 0.018487394957983194,
+        "miss_given_needed": 0.09256198347107437,
+        "unnecessary_switches_per_min": 4.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2475,
+        "extra_given_not_needed": 0.20672268907563024,
+        "miss_given_needed": 0.28760330578512394,
+        "unnecessary_switches_per_min": 42.5
+      },
+      "difference": -0.09083333333333332,
+      "family": "long_balanced",
+      "profile": "combined",
+      "scenario": 29,
+      "watchdog": {
+        "error": 0.15666666666666668,
+        "extra_given_not_needed": 0.06722689075630252,
+        "miss_given_needed": 0.24462809917355371,
+        "unnecessary_switches_per_min": 14.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09416666666666666,
+        "extra_given_not_needed": 0.08235294117647059,
+        "miss_given_needed": 0.10578512396694215,
+        "unnecessary_switches_per_min": 94.5
+      },
+      "difference": 0.0,
+      "family": "long_balanced",
+      "profile": "flip_only",
+      "scenario": 29,
+      "watchdog": {
+        "error": 0.09416666666666666,
+        "extra_given_not_needed": 0.08235294117647059,
+        "miss_given_needed": 0.10578512396694215,
+        "unnecessary_switches_per_min": 94.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 30,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.19833333333333333,
+        "extra_given_not_needed": 0.4790874524714829,
+        "miss_given_needed": 0.11953041622198506,
+        "unnecessary_switches_per_min": 61.5
+      },
+      "difference": -0.0825,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 30,
+      "watchdog": {
+        "error": 0.11583333333333333,
+        "extra_given_not_needed": 0.2509505703422053,
+        "miss_given_needed": 0.07790821771611527,
+        "unnecessary_switches_per_min": 23.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.06416666666666666,
+        "extra_given_not_needed": 0.18250950570342206,
+        "miss_given_needed": 0.030949839914621132,
+        "unnecessary_switches_per_min": 1.5
+      },
+      "difference": 0.075,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 30,
+      "watchdog": {
+        "error": 0.13916666666666666,
+        "extra_given_not_needed": 0.06844106463878327,
+        "miss_given_needed": 0.15901814300960512,
+        "unnecessary_switches_per_min": 10.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2675,
+        "extra_given_not_needed": 0.6653992395437263,
+        "miss_given_needed": 0.15581643543223053,
+        "unnecessary_switches_per_min": 49.5
+      },
+      "difference": -0.025833333333333347,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 30,
+      "watchdog": {
+        "error": 0.24166666666666667,
+        "extra_given_not_needed": 0.23954372623574144,
+        "miss_given_needed": 0.24226254002134473,
+        "unnecessary_switches_per_min": 25.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09416666666666666,
+        "extra_given_not_needed": 0.09505703422053231,
+        "miss_given_needed": 0.09391675560298826,
+        "unnecessary_switches_per_min": 95.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 30,
+      "watchdog": {
+        "error": 0.09416666666666666,
+        "extra_given_not_needed": 0.09505703422053231,
+        "miss_given_needed": 0.09391675560298826,
+        "unnecessary_switches_per_min": 95.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 31,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.23916666666666667,
+        "extra_given_not_needed": 0.408955223880597,
+        "miss_given_needed": 0.17341040462427745,
+        "unnecessary_switches_per_min": 73.5
+      },
+      "difference": -0.11416666666666667,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 31,
+      "watchdog": {
+        "error": 0.125,
+        "extra_given_not_needed": 0.22686567164179106,
+        "miss_given_needed": 0.08554913294797688,
+        "unnecessary_switches_per_min": 22.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11333333333333333,
+        "extra_given_not_needed": 0.3044776119402985,
+        "miss_given_needed": 0.03930635838150289,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": -0.008333333333333331,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 31,
+      "watchdog": {
+        "error": 0.105,
+        "extra_given_not_needed": 0.06567164179104477,
+        "miss_given_needed": 0.12023121387283237,
+        "unnecessary_switches_per_min": 8.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.275,
+        "extra_given_not_needed": 0.608955223880597,
+        "miss_given_needed": 0.14566473988439307,
+        "unnecessary_switches_per_min": 46.5
+      },
+      "difference": -0.04083333333333336,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 31,
+      "watchdog": {
+        "error": 0.23416666666666666,
+        "extra_given_not_needed": 0.191044776119403,
+        "miss_given_needed": 0.2508670520231214,
+        "unnecessary_switches_per_min": 26.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.0955223880597015,
+        "miss_given_needed": 0.09248554913294797,
+        "unnecessary_switches_per_min": 100.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 31,
+      "watchdog": {
+        "error": 0.09333333333333334,
+        "extra_given_not_needed": 0.0955223880597015,
+        "miss_given_needed": 0.09248554913294797,
+        "unnecessary_switches_per_min": 100.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 32,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2683333333333333,
+        "extra_given_not_needed": 0.468944099378882,
+        "miss_given_needed": 0.1947608200455581,
+        "unnecessary_switches_per_min": 84.5
+      },
+      "difference": -0.11833333333333332,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 32,
+      "watchdog": {
+        "error": 0.15,
+        "extra_given_not_needed": 0.20186335403726707,
+        "miss_given_needed": 0.13097949886104784,
+        "unnecessary_switches_per_min": 24.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11583333333333333,
+        "extra_given_not_needed": 0.2080745341614907,
+        "miss_given_needed": 0.08200455580865604,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.015,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 32,
+      "watchdog": {
+        "error": 0.13083333333333333,
+        "extra_given_not_needed": 0.043478260869565216,
+        "miss_given_needed": 0.16287015945330297,
+        "unnecessary_switches_per_min": 9.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.30333333333333334,
+        "extra_given_not_needed": 0.5559006211180124,
+        "miss_given_needed": 0.21070615034168566,
+        "unnecessary_switches_per_min": 57.5
+      },
+      "difference": -0.03750000000000003,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 32,
+      "watchdog": {
+        "error": 0.2658333333333333,
+        "extra_given_not_needed": 0.20186335403726707,
+        "miss_given_needed": 0.28929384965831434,
+        "unnecessary_switches_per_min": 23.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.115,
+        "extra_given_not_needed": 0.11490683229813664,
+        "miss_given_needed": 0.11503416856492027,
+        "unnecessary_switches_per_min": 122.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 32,
+      "watchdog": {
+        "error": 0.115,
+        "extra_given_not_needed": 0.11490683229813664,
+        "miss_given_needed": 0.11503416856492027,
+        "unnecessary_switches_per_min": 122.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 33,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.23916666666666667,
+        "extra_given_not_needed": 0.415929203539823,
+        "miss_given_needed": 0.16957026713124274,
+        "unnecessary_switches_per_min": 77.0
+      },
+      "difference": -0.10833333333333334,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 33,
+      "watchdog": {
+        "error": 0.13083333333333333,
+        "extra_given_not_needed": 0.20058997050147492,
+        "miss_given_needed": 0.10336817653890824,
+        "unnecessary_switches_per_min": 21.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0525,
+        "extra_given_not_needed": 0.11209439528023599,
+        "miss_given_needed": 0.029036004645760744,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.06166666666666667,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 33,
+      "watchdog": {
+        "error": 0.11416666666666667,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.15911730545876887,
+        "unnecessary_switches_per_min": 9.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.31583333333333335,
+        "extra_given_not_needed": 0.5486725663716814,
+        "miss_given_needed": 0.22415795586527293,
+        "unnecessary_switches_per_min": 51.0
+      },
+      "difference": -0.0625,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 33,
+      "watchdog": {
+        "error": 0.25333333333333335,
+        "extra_given_not_needed": 0.1887905604719764,
+        "miss_given_needed": 0.2787456445993031,
+        "unnecessary_switches_per_min": 23.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1,
+        "extra_given_not_needed": 0.09734513274336283,
+        "miss_given_needed": 0.10104529616724739,
+        "unnecessary_switches_per_min": 104.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 33,
+      "watchdog": {
+        "error": 0.1,
+        "extra_given_not_needed": 0.09734513274336283,
+        "miss_given_needed": 0.10104529616724739,
+        "unnecessary_switches_per_min": 104.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 34,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.245,
+        "extra_given_not_needed": 0.474025974025974,
+        "miss_given_needed": 0.16591928251121077,
+        "unnecessary_switches_per_min": 80.5
+      },
+      "difference": -0.10416666666666666,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 34,
+      "watchdog": {
+        "error": 0.14083333333333334,
+        "extra_given_not_needed": 0.22402597402597402,
+        "miss_given_needed": 0.11210762331838565,
+        "unnecessary_switches_per_min": 25.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.060833333333333336,
+        "extra_given_not_needed": 0.19805194805194806,
+        "miss_given_needed": 0.013452914798206279,
+        "unnecessary_switches_per_min": 2.0
+      },
+      "difference": 0.05083333333333333,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 34,
+      "watchdog": {
+        "error": 0.11166666666666666,
+        "extra_given_not_needed": 0.032467532467532464,
+        "miss_given_needed": 0.13901345291479822,
+        "unnecessary_switches_per_min": 9.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2841666666666667,
+        "extra_given_not_needed": 0.474025974025974,
+        "miss_given_needed": 0.218609865470852,
+        "unnecessary_switches_per_min": 61.5
+      },
+      "difference": 0.007500000000000007,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 34,
+      "watchdog": {
+        "error": 0.2916666666666667,
+        "extra_given_not_needed": 0.22077922077922077,
+        "miss_given_needed": 0.31614349775784756,
+        "unnecessary_switches_per_min": 27.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09916666666666667,
+        "extra_given_not_needed": 0.05519480519480519,
+        "miss_given_needed": 0.11434977578475336,
+        "unnecessary_switches_per_min": 104.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 34,
+      "watchdog": {
+        "error": 0.09916666666666667,
+        "extra_given_not_needed": 0.05519480519480519,
+        "miss_given_needed": 0.11434977578475336,
+        "unnecessary_switches_per_min": 104.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 35,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.25083333333333335,
+        "extra_given_not_needed": 0.4249201277955272,
+        "miss_given_needed": 0.18940248027057496,
+        "unnecessary_switches_per_min": 72.5
+      },
+      "difference": -0.10416666666666669,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 35,
+      "watchdog": {
+        "error": 0.14666666666666667,
+        "extra_given_not_needed": 0.2523961661341853,
+        "miss_given_needed": 0.10935738444193913,
+        "unnecessary_switches_per_min": 29.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11583333333333333,
+        "extra_given_not_needed": 0.16613418530351437,
+        "miss_given_needed": 0.09808342728297632,
+        "unnecessary_switches_per_min": 3.5
+      },
+      "difference": 0.03500000000000002,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 35,
+      "watchdog": {
+        "error": 0.15083333333333335,
+        "extra_given_not_needed": 0.04153354632587859,
+        "miss_given_needed": 0.18940248027057496,
+        "unnecessary_switches_per_min": 8.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.26916666666666667,
+        "extra_given_not_needed": 0.48562300319488816,
+        "miss_given_needed": 0.1927846674182638,
+        "unnecessary_switches_per_min": 62.0
+      },
+      "difference": 0.019166666666666665,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 35,
+      "watchdog": {
+        "error": 0.28833333333333333,
+        "extra_given_not_needed": 0.19808306709265175,
+        "miss_given_needed": 0.3201803833145434,
+        "unnecessary_switches_per_min": 29.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.11083333333333334,
+        "extra_given_not_needed": 0.13099041533546327,
+        "miss_given_needed": 0.10372040586245772,
+        "unnecessary_switches_per_min": 112.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 35,
+      "watchdog": {
+        "error": 0.11083333333333334,
+        "extra_given_not_needed": 0.13099041533546327,
+        "miss_given_needed": 0.10372040586245772,
+        "unnecessary_switches_per_min": 112.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 36,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.25083333333333335,
+        "extra_given_not_needed": 0.5555555555555556,
+        "miss_given_needed": 0.15852334419109662,
+        "unnecessary_switches_per_min": 87.0
+      },
+      "difference": -0.135,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 36,
+      "watchdog": {
+        "error": 0.11583333333333333,
+        "extra_given_not_needed": 0.27956989247311825,
+        "miss_given_needed": 0.06623235613463627,
+        "unnecessary_switches_per_min": 23.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10083333333333333,
+        "extra_given_not_needed": 0.16129032258064516,
+        "miss_given_needed": 0.08251900108577633,
+        "unnecessary_switches_per_min": 3.5
+      },
+      "difference": 0.03,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 36,
+      "watchdog": {
+        "error": 0.13083333333333333,
+        "extra_given_not_needed": 0.010752688172043012,
+        "miss_given_needed": 0.16720955483170466,
+        "unnecessary_switches_per_min": 8.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2941666666666667,
+        "extra_given_not_needed": 0.6272401433691757,
+        "miss_given_needed": 0.19326818675352878,
+        "unnecessary_switches_per_min": 64.0
+      },
+      "difference": -0.07000000000000003,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 36,
+      "watchdog": {
+        "error": 0.22416666666666665,
+        "extra_given_not_needed": 0.1863799283154122,
+        "miss_given_needed": 0.23561346362649294,
+        "unnecessary_switches_per_min": 22.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.0931899641577061,
+        "miss_given_needed": 0.10532030401737243,
+        "unnecessary_switches_per_min": 109.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 36,
+      "watchdog": {
+        "error": 0.1025,
+        "extra_given_not_needed": 0.0931899641577061,
+        "miss_given_needed": 0.10532030401737243,
+        "unnecessary_switches_per_min": 109.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 37,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.24833333333333332,
+        "extra_given_not_needed": 0.48348348348348347,
+        "miss_given_needed": 0.1580161476355248,
+        "unnecessary_switches_per_min": 77.0
+      },
+      "difference": -0.11333333333333331,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 37,
+      "watchdog": {
+        "error": 0.135,
+        "extra_given_not_needed": 0.26126126126126126,
+        "miss_given_needed": 0.08650519031141868,
+        "unnecessary_switches_per_min": 21.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.06583333333333333,
+        "extra_given_not_needed": 0.12012012012012012,
+        "miss_given_needed": 0.04498269896193772,
+        "unnecessary_switches_per_min": 3.0
+      },
+      "difference": 0.05416666666666667,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 37,
+      "watchdog": {
+        "error": 0.12,
+        "extra_given_not_needed": 0.015015015015015015,
+        "miss_given_needed": 0.16032295271049596,
+        "unnecessary_switches_per_min": 9.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.29,
+        "extra_given_not_needed": 0.5555555555555556,
+        "miss_given_needed": 0.18800461361014995,
+        "unnecessary_switches_per_min": 55.5
+      },
+      "difference": -0.014999999999999958,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 37,
+      "watchdog": {
+        "error": 0.275,
+        "extra_given_not_needed": 0.23723723723723725,
+        "miss_given_needed": 0.2895040369088812,
+        "unnecessary_switches_per_min": 28.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.09666666666666666,
+        "extra_given_not_needed": 0.07807807807807808,
+        "miss_given_needed": 0.10380622837370242,
+        "unnecessary_switches_per_min": 98.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 37,
+      "watchdog": {
+        "error": 0.09666666666666666,
+        "extra_given_not_needed": 0.07807807807807808,
+        "miss_given_needed": 0.10380622837370242,
+        "unnecessary_switches_per_min": 98.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 38,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.25833333333333336,
+        "extra_given_not_needed": 0.5376712328767124,
+        "miss_given_needed": 0.1685022026431718,
+        "unnecessary_switches_per_min": 81.5
+      },
+      "difference": -0.12833333333333335,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 38,
+      "watchdog": {
+        "error": 0.13,
+        "extra_given_not_needed": 0.2089041095890411,
+        "miss_given_needed": 0.10462555066079295,
+        "unnecessary_switches_per_min": 27.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08083333333333333,
+        "extra_given_not_needed": 0.23972602739726026,
+        "miss_given_needed": 0.02973568281938326,
+        "unnecessary_switches_per_min": 2.5
+      },
+      "difference": 0.035,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 38,
+      "watchdog": {
+        "error": 0.11583333333333333,
+        "extra_given_not_needed": 0.0547945205479452,
+        "miss_given_needed": 0.1354625550660793,
+        "unnecessary_switches_per_min": 9.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.26,
+        "extra_given_not_needed": 0.6027397260273972,
+        "miss_given_needed": 0.14977973568281938,
+        "unnecessary_switches_per_min": 55.0
+      },
+      "difference": -0.0325,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 38,
+      "watchdog": {
+        "error": 0.2275,
+        "extra_given_not_needed": 0.1643835616438356,
+        "miss_given_needed": 0.24779735682819384,
+        "unnecessary_switches_per_min": 25.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.105,
+        "extra_given_not_needed": 0.07876712328767123,
+        "miss_given_needed": 0.11343612334801761,
+        "unnecessary_switches_per_min": 112.5
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 38,
+      "watchdog": {
+        "error": 0.105,
+        "extra_given_not_needed": 0.07876712328767123,
+        "miss_given_needed": 0.11343612334801761,
+        "unnecessary_switches_per_min": 112.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "clean",
+      "scenario": 39,
+      "watchdog": {
+        "error": 0.0,
+        "extra_given_not_needed": 0.0,
+        "miss_given_needed": 0.0,
+        "unnecessary_switches_per_min": 0.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2275,
+        "extra_given_not_needed": 0.4067796610169492,
+        "miss_given_needed": 0.16906077348066298,
+        "unnecessary_switches_per_min": 70.0
+      },
+      "difference": -0.095,
+      "family": "long_high",
+      "profile": "delay",
+      "scenario": 39,
+      "watchdog": {
+        "error": 0.1325,
+        "extra_given_not_needed": 0.18305084745762712,
+        "miss_given_needed": 0.11602209944751381,
+        "unnecessary_switches_per_min": 19.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.08333333333333333,
+        "extra_given_not_needed": 0.16610169491525423,
+        "miss_given_needed": 0.056353591160221,
+        "unnecessary_switches_per_min": 2.5
+      },
+      "difference": 0.026666666666666672,
+      "family": "long_high",
+      "profile": "dropout",
+      "scenario": 39,
+      "watchdog": {
+        "error": 0.11,
+        "extra_given_not_needed": 0.010169491525423728,
+        "miss_given_needed": 0.1425414364640884,
+        "unnecessary_switches_per_min": 8.5
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.2825,
+        "extra_given_not_needed": 0.6169491525423729,
+        "miss_given_needed": 0.1734806629834254,
+        "unnecessary_switches_per_min": 55.0
+      },
+      "difference": -0.04416666666666663,
+      "family": "long_high",
+      "profile": "combined",
+      "scenario": 39,
+      "watchdog": {
+        "error": 0.23833333333333334,
+        "extra_given_not_needed": 0.17627118644067796,
+        "miss_given_needed": 0.2585635359116022,
+        "unnecessary_switches_per_min": 25.0
+      }
+    },
+    {
+      "baseline": {
+        "error": 0.10833333333333334,
+        "extra_given_not_needed": 0.10508474576271186,
+        "miss_given_needed": 0.10939226519337017,
+        "unnecessary_switches_per_min": 106.0
+      },
+      "difference": 0.0,
+      "family": "long_high",
+      "profile": "flip_only",
+      "scenario": 39,
+      "watchdog": {
+        "error": 0.10833333333333334,
+        "extra_given_not_needed": 0.10508474576271186,
+        "miss_given_needed": 0.10939226519337017,
+        "unnecessary_switches_per_min": 106.0
+      }
+    }
+  ],
+  "scenarios": 40,
+  "seed": 271227,
+  "status": "EXPLORATORY_SYNTHETIC_REPLAY",
+  "step_seconds": 0.1,
+  "steps_per_scenario": 1200,
+  "timeout_ticks": 10
+}
