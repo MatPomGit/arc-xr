@@ -5,14 +5,14 @@ Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](stu
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-AR-P01 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | PASS |
-| T02 | Porównać statyczny HUD z prostą jawną regułą zagęszczania; fuzja multimodalna jest odłożonym rozszerzeniem. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | NOT_RUN |
+| T02 | Porównać statyczny HUD z prostą jawną regułą zagęszczania; fuzja multimodalna jest odłożonym rozszerzeniem. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | PASS |
 | T03 | Zweryfikować dostępność narzędzi, danych, licencji i wymaganych zgód z protokołu; przygotować minimalny reprodukowalny pipeline | Manifest wersji, test syntetyczny lub uzasadnienie braku potrzeby | T02 | BLOCKED |
 | T04 | Pilotaż lub symulacja kontrastu T02, ocena wykonalności i precyzji | Raport z kryteriami GO/NO-GO, bez traktowania symulacji jako danych empirycznych | T03 | BLOCKED |
 | T05 | Wykonać zatwierdzony protokół z kontrolą jakości | Manifest danych i log wykonania albo jawna blokada | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Analiza główna, niepewność i wrażliwość dla kontrastu T02 | Odtwarzalny skrypt Python, wyniki i ograniczenia | T05 | BLOCKED |
 | T07 | Redakcja i audyt manuskryptu | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T06 | BLOCKED |
 
-Następne zadanie: T02 (projekt metodologiczny; T01 GO). Publikacja i pomiary wymagają odrębnych zgód.
+Następne zadanie: T03 (weryfikacja zasobów i pipeline; po odbiorze T02). Publikacja i pomiary wymagają odrębnych zgód.
 
 ## Kryteria zachowane w konsolidacji
 
@@ -55,8 +55,12 @@ Walidacja T01: odczyt źródeł w zakresie wskazanym w macierzy, porównanie z r
 
 ## Decyzja projektowa T02 (2026-12-14)
 
-AB/BA, ten sam czas i wymagana treść. Główny estymand: średnia sparowanych różnic per osoba odsetka rozpoczętych prób błędnych lub nieukończonych do limitu; bootstrap osób. SESOI 5 p.p., odrębny pilotaż 20 po zgodach. Efekt dotyczy całej reguły, nie izolowanego timingu ani fuzji. Status T02 i bramki bez zmian.
+AB/BA, ten sam czas i wymagana treść. Główny estymand: średnia sparowanych różnic per osoba odsetka rozpoczętych prób błędnych lub nieukończonych do limitu; bootstrap osób. SESOI 5 p.p., odrębny pilotaż 20 po zgodach. Efekt dotyczy całej reguły, nie izolowanego timingu ani fuzji. Status T02 w dniu decyzji i bramki bez zmian.
 
+
+## Odbiór dokumentacyjny T02 (2026-12-25)
+
+Na bazie `0a06c4b3b6de30b212608d6146b45de9c6fc6230` porównano [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [manuskrypt](main.tex). Kryteria T02: estymand — średnia sparowanych różnic (adaptacja minus statyczny HUD); komparator — statyczny HUD, AB/BA; jednostka analizy — uczestnik; miara główna — odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; niepewność — 95% CI bootstrap po uczestnikach. Awaria przed ekspozycją odrębna, braki po ekspozycji oceniane scenariuszami skrajnymi. Pięć kryteriów dokumentacyjnych spełnionych. PASS dotyczy projektu metodologicznego, nie zamrożenia protokołu, zgód, pomiarów ani wyników. T03–T07 zachowują dotychczasowe statusy do odrębnej kwalifikacji. Testy repozytorium pozostają do wykonania.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
