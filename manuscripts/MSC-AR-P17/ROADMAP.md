@@ -65,6 +65,20 @@ Założenie generatora: U jednostajne na [0,1], b niezależny efekt uczestnika +
 
 Moc oznacza wykrycie ujemnej różnicy przez dwustronny 95% przedział wykluczający zero. Pokrycie przedziałów we wszystkich scenariuszach 0,942–0,960; mediana połowy szerokości 0,0143–0,0264. Przy N=80 i -3 p.p. mediana połowy szerokości 0,0184 (referencja), 0,0263 (niekorzystny). Raport zawiera także obciążenie i błąd Monte Carlo. 500 replik i 199 bootstrapów stanowią wstępną kwalifikację, nie końcową kalibrację; obserwowane 1,000 nie oznacza pewności. Testy P17: 12/12 PASS (Python 3.12.16, `python -m unittest discover -s tests -p 'test_ar_p17*.py' -v`); pełne testy i CI nowego HEAD jeszcze nieweryfikowane. Brak danych rozwojowych i uzasadnionego SESOI uniemożliwia ostateczny wybór N. Następny krok: rozszerzona kalibracja scenariusza niekorzystnego i dokładności Monte Carlo, następnie decyzja właściciela. T02 nadal BLOCKED; bez zamrożenia protokołu, zmiany statusu naukowego ani wyników empirycznych.
 
+### Checkpoint T02: rozszerzona analiza wrażliwości (2026-12-26)
+
+[Implementacja](analysis/sensitivity.py) 1.0.0 i [raport](results/sensitivity.json) zachowują checkpoint E1.3 bez zmian. Niezależny seed 171227; dziewięć scenariuszy, po dwa niezależne przebiegi po 500 replik Monte Carlo, 399 replik bootstrapu osób. Python 3.12.16, NumPy 2.3.5. Odtworzenie: `python manuscripts/MSC-AR-P17/analysis/sensitivity.py`. SHA-256 raportu: `3278758fe4a5c55f25c578552a835af41378d3a5fc17e547e4ec95546ca04ae9`. Raport zachowuje szczegóły obu przebiegów i 95% przedziały Wilsona dla proporcji Monte Carlo; nie są to przedziały dla efektu empirycznego.
+
+Scenariusz łączny niekorzystny: p=0,45, spread=0,15, 4 lub 6 decyzji na osobę, slope=0 lub 0,3. Zachowano utratę 15%, N rekrutowane jako wielokrotność 20 i docelową moc >=0,80.
+
+| N rekrutowane (dostępne) | Błąd I rodzaju | Moc dla -3 p.p. (95% MC) | Pokrycie CI dla -3 p.p. |
+| --- | --- | --- | --- |
+| 80 (68) | 0,035 | 0,606 (0,575–0,636) | 0,953 |
+| 120 (102) | 0,040 | 0,771 (0,744–0,796) | 0,961 |
+| 160 (136) | 0,043 | 0,864 (0,841–0,884) | 0,940 |
+
+Dla N=160 moc w niezależnych przebiegach wynosiła 0,840 i 0,888, mediana połowy szerokości CI odpowiednio 0,0186 i 0,0187. Pokrycie 0,940 (95% MC 0,924–0,953) wymaga uwzględnienia niepewności w dalszej kalibracji. Dla N=80 i -3 p.p. pojedyncze zmiany względem referencji E1.3: mniej decyzji 0,607; większa heterogeniczność 0,896; wyższa bazowa częstość błędów 0,890. Sugeruje to dominujący wpływ liczby decyzji w zbadanym generatorze, nie uogólnioną zależność empiryczną. N=160 jest kandydatem warunkowym dla -3 p.p. w scenariuszu niekorzystnym, przy konserwatywnej pomocniczej regule dolnej granicy 95% MC >0,80; nie jest ostatecznym N ani minimalnym N (siatka nie obejmowała N=140). Brak zatwierdzonego SESOI, danych rozwojowych i oceny braków zależnych od stanu. Nie zamrażać protokołu. Testy P17: 16/16 PASS, `python -m unittest discover -s tests -p 'test_ar_p17*.py' -v`; pełne testy lokalne repozytorium NOT_RUN. Następny krok: przegląd metodologiczny, kwalifikacja warunkowych założeń i decyzja o SESOI oraz dostępności danych. T02 BLOCKED do spełnienia kryteriów.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Bramka wejściowa:** T07; główna różnica ryzyka, faktyczne pokrycie i niepewność; koszt poza głównym estymandem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
