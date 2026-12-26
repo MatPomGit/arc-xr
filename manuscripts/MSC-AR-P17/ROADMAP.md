@@ -50,6 +50,21 @@ Na niezależnym zbiorze testowym z co najmniej dwiema kwalifikującymi się decy
 
 Kod [selective_risk.py](analysis/selective_risk.py), wersja 1.0.0, implementuje kontrast decyzjowy, dokładne zaokrąglenie pokrycia, deterministyczne remisy i bootstrap osób. Wagi kopii uczestników pozwalają ponownie wyznaczać n i k bez materializacji duplikatów decyzji. Przedział percentylowy 95% jest kandydatem do walidacji symulacyjnej; degeneracja przedziału na danych syntetycznych nie dowodzi jego poprawnego pokrycia. Wejście wymaga uprzednio zakwalifikowanych decyzji z niezależnymi etykietami. Testy: `python -m unittest discover -s tests -p test_ar_p17_selective_risk.py -v`, 7/7 PASS w Pythonie 3.12.16 na lokalnie przygotowanych źródłach; CI exact HEAD jeszcze NOT_RUN. Nie ustalono SESOI, ostatecznego N ani parametrów empirycznych. Następny krok: warunkowa symulacja Monte Carlo z kontrolą błędu I rodzaju, mocy, pokrycia i precyzji oraz jawnie syntetycznymi założeniami. T02 pozostaje BLOCKED do spełnienia kryteriów; protokół i status naukowy bez zmian.
 
+### Checkpoint T02: warunkowe planowanie Monte Carlo (2026-12-26)
+
+[Implementacja](analysis/planning.py) 1.0.0 i [raport](results/planning.json) obejmują 12 syntetycznych scenariuszy, po 500 replik Monte Carlo i 199 replik bootstrapu osób, seed 171226, Python 3.12.16, NumPy 2.3.5. Odtworzenie z katalogu repozytorium: `python manuscripts/MSC-AR-P17/analysis/planning.py`. SHA-256 raportu: `f94e0f111fa614d7dcfb213f9821e50866cf2cb5bf63709f0fd7ed2e0d190b70`.
+
+Założenie generatora: U jednostajne na [0,1], b niezależny efekt uczestnika +/- spread z równą szansą, P(błąd|U,b) = p + slope*(U-0,5) + b. Liczba decyzji jest niezależnie losowana z dwóch podanych wartości. Prawdziwy kontrast populacyjny wynosi -0,1*slope. Referencja: p=0,35, spread=0,08, 8 lub 12 decyzji na osobę, N=40/80/120, slope=0/0,3/0,5. Scenariusz łączny niekorzystny: p=0,45, spread=0,15, 4 lub 6 decyzji, N=80. Po 15% utraty przyjęto zachowawczo floor(0,85*N) osób. Generator zakłada ustalony predyktor i niezależny test; nie symuluje jego treningu ani braków zależnych od stanu. W każdej replice ponownie obliczono selekcję, faktyczne pokrycie i kontrast. Wektorowa implementacja bootstrapu została porównana z referencyjnym estymatorem na nierównych klastrach i remisach.
+
+| N rekrutowane | Błąd I rodzaju | Moc dla -3 p.p. | Moc dla -5 p.p. |
+| --- | --- | --- | --- |
+| 40 | 0,048 | 0,612 | 0,954 |
+| 80 | 0,048 | 0,882 | 1,000 |
+| 120 | 0,058 | 0,970 | 1,000 |
+| 80, scenariusz niekorzystny | 0,052 | 0,582 | 0,964 |
+
+Moc oznacza wykrycie ujemnej różnicy przez dwustronny 95% przedział wykluczający zero. Pokrycie przedziałów we wszystkich scenariuszach 0,942–0,960; mediana połowy szerokości 0,0143–0,0264. Przy N=80 i -3 p.p. mediana połowy szerokości 0,0184 (referencja), 0,0263 (niekorzystny). Raport zawiera także obciążenie i błąd Monte Carlo. 500 replik i 199 bootstrapów stanowią wstępną kwalifikację, nie końcową kalibrację; obserwowane 1,000 nie oznacza pewności. Testy P17: 12/12 PASS (Python 3.12.16, `python -m unittest discover -s tests -p 'test_ar_p17*.py' -v`); pełne testy i CI nowego HEAD jeszcze nieweryfikowane. Brak danych rozwojowych i uzasadnionego SESOI uniemożliwia ostateczny wybór N. Następny krok: rozszerzona kalibracja scenariusza niekorzystnego i dokładności Monte Carlo, następnie decyzja właściciela. T02 nadal BLOCKED; bez zamrożenia protokołu, zmiany statusu naukowego ani wyników empirycznych.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Bramka wejściowa:** T07; główna różnica ryzyka, faktyczne pokrycie i niepewność; koszt poza głównym estymandem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
