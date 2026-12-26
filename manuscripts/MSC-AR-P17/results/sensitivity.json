@@ -1,0 +1,1056 @@
+{
+  "batches": 2,
+  "bootstrap_resamples": 399,
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "repeats_per_batch": 500,
+  "rows": [
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": 0.00025757038186247674,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.0073778045514909145,
+            "rate": 0.972
+          },
+          "mean_actual_coverage": 0.7988368834635781,
+          "mean_estimate": 0.00025757038186247674,
+          "median_interval_halfwidth": 0.026450689982128024,
+          "negative_detection": {
+            "mcse": 0.00525433154644813,
+            "rate": 0.014
+          },
+          "p90_interval_halfwidth": 0.029665155454686946,
+          "participant_spread": 0.15,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.007377804551490911,
+            "rate": 0.028
+          },
+          "retained": 68,
+          "slope": 0.0,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.0
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": 0.0007378712273514505,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.00897061870775924,
+            "rate": 0.958
+          },
+          "mean_actual_coverage": 0.7988564809653476,
+          "mean_estimate": 0.0007378712273514505,
+          "median_interval_halfwidth": 0.026860723491234487,
+          "negative_detection": {
+            "mcse": 0.005945754788081997,
+            "rate": 0.018
+          },
+          "p90_interval_halfwidth": 0.029837777517942334,
+          "participant_spread": 0.15,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.008970618707759236,
+            "rate": 0.042
+          },
+          "retained": 68,
+          "slope": 0.0,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.0
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 80,
+      "retained": 68,
+      "scenario": "joint_adverse",
+      "slope": 0.0,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.972,
+            0.958
+          ],
+          "count": 965,
+          "mc95_wilson": [
+            0.9517133776255466,
+            0.9747277369828871
+          ],
+          "mcse": 0.005811626278418119,
+          "rate": 0.965
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.014,
+            0.018
+          ],
+          "count": 16,
+          "mc95_wilson": [
+            0.009872242002277388,
+            0.02583206021173997
+          ],
+          "mcse": 0.003967870965643918,
+          "rate": 0.016
+        },
+        "rejection": {
+          "batch_rates": [
+            0.028,
+            0.042
+          ],
+          "count": 35,
+          "mc95_wilson": [
+            0.02527226301711295,
+            0.04828662237445333
+          ],
+          "mcse": 0.005811626278418116,
+          "rate": 0.035
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": -0.0006305598267557014,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.00974679434480897,
+            "rate": 0.95
+          },
+          "mean_actual_coverage": 0.79884276507005,
+          "mean_estimate": -0.0306305598267557,
+          "median_interval_halfwidth": 0.026420539798140862,
+          "negative_detection": {
+            "mcse": 0.021707141681944216,
+            "rate": 0.62
+          },
+          "p90_interval_halfwidth": 0.0295907618003917,
+          "participant_spread": 0.15,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.021707141681944216,
+            "rate": 0.62
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": 0.0003158754463730845,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.009172131704244116,
+            "rate": 0.956
+          },
+          "mean_actual_coverage": 0.7987979660853735,
+          "mean_estimate": -0.029684124553626914,
+          "median_interval_halfwidth": 0.026419988249838794,
+          "negative_detection": {
+            "mcse": 0.021978898971513564,
+            "rate": 0.592
+          },
+          "p90_interval_halfwidth": 0.02949680107030977,
+          "participant_spread": 0.15,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.021978898971513564,
+            "rate": 0.592
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 80,
+      "retained": 68,
+      "scenario": "joint_adverse",
+      "slope": 0.3,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.95,
+            0.956
+          ],
+          "count": 953,
+          "mc95_wilson": [
+            0.9380600619184716,
+            0.9644728948936154
+          ],
+          "mcse": 0.00669260786241059,
+          "rate": 0.953
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.62,
+            0.592
+          ],
+          "count": 606,
+          "mc95_wilson": [
+            0.5753643006840624,
+            0.6358244265169998
+          ],
+          "mcse": 0.015451990163082553,
+          "rate": 0.606
+        },
+        "rejection": {
+          "batch_rates": [
+            0.62,
+            0.592
+          ],
+          "count": 606,
+          "mc95_wilson": [
+            0.5753643006840624,
+            0.6358244265169998
+          ],
+          "mcse": 0.015451990163082553,
+          "rate": 0.606
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": -0.0006553229326398701,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.008550555537507495,
+            "rate": 0.962
+          },
+          "mean_actual_coverage": 0.7992249507883202,
+          "mean_estimate": -0.0006553229326398701,
+          "median_interval_halfwidth": 0.02170864660383157,
+          "negative_detection": {
+            "mcse": 0.00684455988358638,
+            "rate": 0.024
+          },
+          "p90_interval_halfwidth": 0.02407866485182827,
+          "participant_spread": 0.15,
+          "recruited": 120,
+          "rejection": {
+            "mcse": 0.00855055553750749,
+            "rate": 0.038
+          },
+          "retained": 102,
+          "slope": 0.0,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.0
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": 5.7641804795499075e-05,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.00897061870775924,
+            "rate": 0.958
+          },
+          "mean_actual_coverage": 0.7992118155891371,
+          "mean_estimate": 5.7641804795499075e-05,
+          "median_interval_halfwidth": 0.021744641620655026,
+          "negative_detection": {
+            "mcse": 0.005945754788081997,
+            "rate": 0.018
+          },
+          "p90_interval_halfwidth": 0.023915175187570574,
+          "participant_spread": 0.15,
+          "recruited": 120,
+          "rejection": {
+            "mcse": 0.008970618707759236,
+            "rate": 0.042
+          },
+          "retained": 102,
+          "slope": 0.0,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.0
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 120,
+      "retained": 102,
+      "scenario": "joint_adverse",
+      "slope": 0.0,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.962,
+            0.958
+          ],
+          "count": 960,
+          "mc95_wilson": [
+            0.945990355878742,
+            0.9704890263145473
+          ],
+          "mcse": 0.00619677335393187,
+          "rate": 0.96
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.024,
+            0.018
+          ],
+          "count": 21,
+          "mc95_wilson": [
+            0.013775739567924286,
+            0.03189029506123752
+          ],
+          "mcse": 0.004534203347888138,
+          "rate": 0.021
+        },
+        "rejection": {
+          "batch_rates": [
+            0.038,
+            0.042
+          ],
+          "count": 40,
+          "mc95_wilson": [
+            0.02951097368545276,
+            0.05400964412125796
+          ],
+          "mcse": 0.0061967733539318665,
+          "rate": 0.04
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": -6.323578214684905e-05,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.008550555537507495,
+            "rate": 0.962
+          },
+          "mean_actual_coverage": 0.7991934129129997,
+          "mean_estimate": -0.030063235782146848,
+          "median_interval_halfwidth": 0.02155294367747384,
+          "negative_detection": {
+            "mcse": 0.018820201911775546,
+            "rate": 0.77
+          },
+          "p90_interval_halfwidth": 0.02397449327452111,
+          "participant_spread": 0.15,
+          "recruited": 120,
+          "rejection": {
+            "mcse": 0.018820201911775546,
+            "rate": 0.77
+          },
+          "retained": 102,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": -0.0006066293237517902,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.008763560920082661,
+            "rate": 0.96
+          },
+          "mean_actual_coverage": 0.7992256297325914,
+          "mean_estimate": -0.03060662932375179,
+          "median_interval_halfwidth": 0.021527148291891014,
+          "negative_detection": {
+            "mcse": 0.018762515822778138,
+            "rate": 0.772
+          },
+          "p90_interval_halfwidth": 0.023936308335702774,
+          "participant_spread": 0.15,
+          "recruited": 120,
+          "rejection": {
+            "mcse": 0.018762515822778138,
+            "rate": 0.772
+          },
+          "retained": 102,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 120,
+      "retained": 102,
+      "scenario": "joint_adverse",
+      "slope": 0.3,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.962,
+            0.96
+          ],
+          "count": 961,
+          "mc95_wilson": [
+            0.9471306895804986,
+            0.9713410390958196
+          ],
+          "mcse": 0.006122009474020767,
+          "rate": 0.961
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.77,
+            0.772
+          ],
+          "count": 771,
+          "mc95_wilson": [
+            0.7439490266513543,
+            0.7959768702494748
+          ],
+          "mcse": 0.013287550564344055,
+          "rate": 0.771
+        },
+        "rejection": {
+          "batch_rates": [
+            0.77,
+            0.772
+          ],
+          "count": 771,
+          "mc95_wilson": [
+            0.7439490266513543,
+            0.7959768702494748
+          ],
+          "mcse": 0.013287550564344055,
+          "rate": 0.771
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": 2.821532813814831e-05,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.007628892449104264,
+            "rate": 0.97
+          },
+          "mean_actual_coverage": 0.7994237620048732,
+          "mean_estimate": 2.821532813814831e-05,
+          "median_interval_halfwidth": 0.01880312242153388,
+          "negative_detection": {
+            "mcse": 0.005945754788081997,
+            "rate": 0.018
+          },
+          "p90_interval_halfwidth": 0.020730846490543693,
+          "participant_spread": 0.15,
+          "recruited": 160,
+          "rejection": {
+            "mcse": 0.00762889244910426,
+            "rate": 0.03
+          },
+          "retained": 136,
+          "slope": 0.0,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.0
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": 0.00023585469654169267,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.010282412168358165,
+            "rate": 0.944
+          },
+          "mean_actual_coverage": 0.7994421048555276,
+          "mean_estimate": 0.00023585469654169267,
+          "median_interval_halfwidth": 0.01869462512304597,
+          "negative_detection": {
+            "mcse": 0.005945754788081997,
+            "rate": 0.018
+          },
+          "p90_interval_halfwidth": 0.020737936282766628,
+          "participant_spread": 0.15,
+          "recruited": 160,
+          "rejection": {
+            "mcse": 0.010282412168358162,
+            "rate": 0.056
+          },
+          "retained": 136,
+          "slope": 0.0,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.0
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 160,
+      "retained": 136,
+      "scenario": "joint_adverse",
+      "slope": 0.0,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.97,
+            0.944
+          ],
+          "count": 957,
+          "mc95_wilson": [
+            0.942580996155916,
+            0.9679213465882865
+          ],
+          "mcse": 0.006414904519944161,
+          "rate": 0.957
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.018,
+            0.018
+          ],
+          "count": 18,
+          "mc95_wilson": [
+            0.011415740009567788,
+            0.028273255170507345
+          ],
+          "mcse": 0.004204283529925164,
+          "rate": 0.018
+        },
+        "rejection": {
+          "batch_rates": [
+            0.03,
+            0.056
+          ],
+          "count": 43,
+          "mc95_wilson": [
+            0.03207865341171336,
+            0.057419003844084014
+          ],
+          "mcse": 0.006414904519944158,
+          "rate": 0.043
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": 0.0011268296625492752,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.01110351295761841,
+            "rate": 0.934
+          },
+          "mean_actual_coverage": 0.7994418387888431,
+          "mean_estimate": -0.028873170337450724,
+          "median_interval_halfwidth": 0.018598009935842427,
+          "negative_detection": {
+            "mcse": 0.01639512122553536,
+            "rate": 0.84
+          },
+          "p90_interval_halfwidth": 0.02057347344752579,
+          "participant_spread": 0.15,
+          "recruited": 160,
+          "rejection": {
+            "mcse": 0.01639512122553536,
+            "rate": 0.84
+          },
+          "retained": 136,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": -0.0005737848706908154,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.010107818755794947,
+            "rate": 0.946
+          },
+          "mean_actual_coverage": 0.7994081863737181,
+          "mean_estimate": -0.030573784870690814,
+          "median_interval_halfwidth": 0.018719321219378013,
+          "negative_detection": {
+            "mcse": 0.014103616557464968,
+            "rate": 0.888
+          },
+          "p90_interval_halfwidth": 0.020348113162978992,
+          "participant_spread": 0.15,
+          "recruited": 160,
+          "rejection": {
+            "mcse": 0.014103616557464968,
+            "rate": 0.888
+          },
+          "retained": 136,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 160,
+      "retained": 136,
+      "scenario": "joint_adverse",
+      "slope": 0.3,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.934,
+            0.946
+          ],
+          "count": 940,
+          "mc95_wilson": [
+            0.9235289252086434,
+            0.953103527324068
+          ],
+          "mcse": 0.007509993342207438,
+          "rate": 0.94
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.84,
+            0.888
+          ],
+          "count": 864,
+          "mc95_wilson": [
+            0.8413561843721774,
+            0.8838579354503385
+          ],
+          "mcse": 0.010839926199010766,
+          "rate": 0.864
+        },
+        "rejection": {
+          "batch_rates": [
+            0.84,
+            0.888
+          ],
+          "count": 864,
+          "mc95_wilson": [
+            0.8413561843721774,
+            0.8838579354503385
+          ],
+          "mcse": 0.010839926199010766,
+          "rate": 0.864
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.35,
+      "batch_details": [
+        {
+          "baseline_error": 0.35,
+          "bias": -0.0006321976872334101,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.010784804124322337,
+            "rate": 0.938
+          },
+          "mean_actual_coverage": 0.7988407188044785,
+          "mean_estimate": -0.03063219768723341,
+          "median_interval_halfwidth": 0.026227872785982168,
+          "negative_detection": {
+            "mcse": 0.021662132858977667,
+            "rate": 0.624
+          },
+          "p90_interval_halfwidth": 0.029822430506216746,
+          "participant_spread": 0.08,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.021662132858977667,
+            "rate": 0.624
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        },
+        {
+          "baseline_error": 0.35,
+          "bias": 0.0008908975716102434,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.009559916317625384,
+            "rate": 0.952
+          },
+          "mean_actual_coverage": 0.798757544386777,
+          "mean_estimate": -0.029109102428389756,
+          "median_interval_halfwidth": 0.026403159793161053,
+          "negative_detection": {
+            "mcse": 0.02199545407578575,
+            "rate": 0.59
+          },
+          "p90_interval_halfwidth": 0.029456464842426342,
+          "participant_spread": 0.08,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.02199545407578575,
+            "rate": 0.59
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            4,
+            6
+          ],
+          "true_population_contrast": -0.03
+        }
+      ],
+      "participant_spread": 0.08,
+      "recruited": 80,
+      "retained": 68,
+      "scenario": "fewer_decisions",
+      "slope": 0.3,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.938,
+            0.952
+          ],
+          "count": 945,
+          "mc95_wilson": [
+            0.9290916123226243,
+            0.9575025726252315
+          ],
+          "mcse": 0.007209368904418752,
+          "rate": 0.945
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.624,
+            0.59
+          ],
+          "count": 607,
+          "mc95_wilson": [
+            0.5763739069246411,
+            0.63680716675945
+          ],
+          "mcse": 0.015445096309184997,
+          "rate": 0.607
+        },
+        "rejection": {
+          "batch_rates": [
+            0.624,
+            0.59
+          ],
+          "count": 607,
+          "mc95_wilson": [
+            0.5763739069246411,
+            0.63680716675945
+          ],
+          "mcse": 0.015445096309184997,
+          "rate": 0.607
+        }
+      },
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.35,
+      "batch_details": [
+        {
+          "baseline_error": 0.35,
+          "bias": -0.00017598117552205736,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.008331146379700699,
+            "rate": 0.964
+          },
+          "mean_actual_coverage": 0.7994001601421253,
+          "mean_estimate": -0.030175981175522056,
+          "median_interval_halfwidth": 0.018473890641570373,
+          "negative_detection": {
+            "mcse": 0.013296315279053816,
+            "rate": 0.902
+          },
+          "p90_interval_halfwidth": 0.02051996863733473,
+          "participant_spread": 0.15,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.013296315279053816,
+            "rate": 0.902
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            8,
+            12
+          ],
+          "true_population_contrast": -0.03
+        },
+        {
+          "baseline_error": 0.35,
+          "bias": 0.0003450693510922108,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.00897061870775924,
+            "rate": 0.958
+          },
+          "mean_actual_coverage": 0.7994198221149067,
+          "mean_estimate": -0.029654930648907788,
+          "median_interval_halfwidth": 0.018413381359111622,
+          "negative_detection": {
+            "mcse": 0.013992855319769442,
+            "rate": 0.89
+          },
+          "p90_interval_halfwidth": 0.020987852255304414,
+          "participant_spread": 0.15,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.013992855319769442,
+            "rate": 0.89
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            8,
+            12
+          ],
+          "true_population_contrast": -0.03
+        }
+      ],
+      "participant_spread": 0.15,
+      "recruited": 80,
+      "retained": 68,
+      "scenario": "heterogeneity",
+      "slope": 0.3,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.964,
+            0.958
+          ],
+          "count": 961,
+          "mc95_wilson": [
+            0.9471306895804986,
+            0.9713410390958196
+          ],
+          "mcse": 0.006122009474020767,
+          "rate": 0.961
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.902,
+            0.89
+          ],
+          "count": 896,
+          "mc95_wilson": [
+            0.8755402353777084,
+            0.9134289719017319
+          ],
+          "mcse": 0.009653186002558947,
+          "rate": 0.896
+        },
+        "rejection": {
+          "batch_rates": [
+            0.902,
+            0.89
+          ],
+          "count": 896,
+          "mc95_wilson": [
+            0.8755402353777084,
+            0.9134289719017319
+          ],
+          "mcse": 0.009653186002558947,
+          "rate": 0.896
+        }
+      },
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.45,
+      "batch_details": [
+        {
+          "baseline_error": 0.45,
+          "bias": -0.0008242928227307836,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.00897061870775924,
+            "rate": 0.958
+          },
+          "mean_actual_coverage": 0.799435733322451,
+          "mean_estimate": -0.030824292822730782,
+          "median_interval_halfwidth": 0.01863144121965104,
+          "negative_detection": {
+            "mcse": 0.013416407864998736,
+            "rate": 0.9
+          },
+          "p90_interval_halfwidth": 0.020695971900816897,
+          "participant_spread": 0.08,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.013416407864998736,
+            "rate": 0.9
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            8,
+            12
+          ],
+          "true_population_contrast": -0.03
+        },
+        {
+          "baseline_error": 0.45,
+          "bias": -0.00012078187781740246,
+          "degenerate_interval_rate": 0.0,
+          "interval_coverage": {
+            "mcse": 0.010282412168358165,
+            "rate": 0.944
+          },
+          "mean_actual_coverage": 0.7994171514878832,
+          "mean_estimate": -0.0301207818778174,
+          "median_interval_halfwidth": 0.018481475590738393,
+          "negative_detection": {
+            "mcse": 0.014532721699667961,
+            "rate": 0.88
+          },
+          "p90_interval_halfwidth": 0.02086929947834925,
+          "participant_spread": 0.08,
+          "recruited": 80,
+          "rejection": {
+            "mcse": 0.014532721699667961,
+            "rate": 0.88
+          },
+          "retained": 68,
+          "slope": 0.3,
+          "trials_per_person": [
+            8,
+            12
+          ],
+          "true_population_contrast": -0.03
+        }
+      ],
+      "participant_spread": 0.08,
+      "recruited": 80,
+      "retained": 68,
+      "scenario": "baseline_error",
+      "slope": 0.3,
+      "summary": {
+        "interval_coverage": {
+          "batch_rates": [
+            0.958,
+            0.944
+          ],
+          "count": 951,
+          "mc95_wilson": [
+            0.9358092984933898,
+            0.9627389653526394
+          ],
+          "mcse": 0.006826346021115546,
+          "rate": 0.951
+        },
+        "negative_detection": {
+          "batch_rates": [
+            0.9,
+            0.88
+          ],
+          "count": 890,
+          "mc95_wilson": [
+            0.8690945010531241,
+            0.9079206273281428
+          ],
+          "mcse": 0.009894442884771228,
+          "rate": 0.89
+        },
+        "rejection": {
+          "batch_rates": [
+            0.9,
+            0.88
+          ],
+          "count": 890,
+          "mc95_wilson": [
+            0.8690945010531241,
+            0.9079206273281428
+          ],
+          "mcse": 0.009894442884771228,
+          "rate": 0.89
+        }
+      },
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.03
+    }
+  ],
+  "seed": 171227,
+  "status": "ASSUMPTION_CONDITIONAL_SENSITIVITY_ONLY",
+  "version": "1.0.0"
+}
