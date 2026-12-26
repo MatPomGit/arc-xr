@@ -1,0 +1,375 @@
+{
+  "alpha": 0.05,
+  "attrition_assumption": 0.15,
+  "bootstrap_resamples": 199,
+  "numpy": "2.3.5",
+  "pilot_separate": 20,
+  "python": "3.12.16",
+  "repeats": 500,
+  "rows": [
+    {
+      "baseline_error": 0.35,
+      "bias": -0.0005266534612179967,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009559916317625384,
+        "rate": 0.952
+      },
+      "mean_actual_coverage": 0.7988156337491324,
+      "mean_estimate": -0.0005266534612179967,
+      "median_interval_halfwidth": 0.024890223630817138,
+      "negative_detection": {
+        "mcse": 0.007377804551490911,
+        "rate": 0.028
+      },
+      "p90_interval_halfwidth": 0.029452494246164952,
+      "participant_spread": 0.08,
+      "recruited": 40,
+      "rejection": {
+        "mcse": 0.009559916317625379,
+        "rate": 0.048
+      },
+      "retained": 34,
+      "slope": 0.0,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": -0.0006415885944279602,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009559916317625384,
+        "rate": 0.952
+      },
+      "mean_actual_coverage": 0.7987750324246911,
+      "mean_estimate": -0.03064158859442796,
+      "median_interval_halfwidth": 0.025617799895568116,
+      "negative_detection": {
+        "mcse": 0.021792475765731623,
+        "rate": 0.612
+      },
+      "p90_interval_halfwidth": 0.030457883586112226,
+      "participant_spread": 0.08,
+      "recruited": 40,
+      "rejection": {
+        "mcse": 0.021792475765731623,
+        "rate": 0.612
+      },
+      "retained": 34,
+      "slope": 0.3,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": 0.00030570038355701157,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009172131704244116,
+        "rate": 0.956
+      },
+      "mean_actual_coverage": 0.7988624918868014,
+      "mean_estimate": -0.04969429961644299,
+      "median_interval_halfwidth": 0.025418892826518994,
+      "negative_detection": {
+        "mcse": 0.009368457717255283,
+        "rate": 0.954
+      },
+      "p90_interval_halfwidth": 0.029926715209028412,
+      "participant_spread": 0.08,
+      "recruited": 40,
+      "rejection": {
+        "mcse": 0.009368457717255283,
+        "rate": 0.954
+      },
+      "retained": 34,
+      "slope": 0.5,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.05
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": -0.00019373292271838427,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009559916317625384,
+        "rate": 0.952
+      },
+      "mean_actual_coverage": 0.7994097289606428,
+      "mean_estimate": -0.00019373292271838427,
+      "median_interval_halfwidth": 0.01753634227118041,
+      "negative_detection": {
+        "mcse": 0.006559878047646922,
+        "rate": 0.022
+      },
+      "p90_interval_halfwidth": 0.02025281049702156,
+      "participant_spread": 0.08,
+      "recruited": 80,
+      "rejection": {
+        "mcse": 0.009559916317625379,
+        "rate": 0.048
+      },
+      "retained": 68,
+      "slope": 0.0,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": 0.00012408945712861705,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.010107818755794947,
+        "rate": 0.946
+      },
+      "mean_actual_coverage": 0.7994034267986667,
+      "mean_estimate": -0.029875910542871382,
+      "median_interval_halfwidth": 0.018355567183009912,
+      "negative_detection": {
+        "mcse": 0.014427473791346842,
+        "rate": 0.882
+      },
+      "p90_interval_halfwidth": 0.020933623580310697,
+      "participant_spread": 0.08,
+      "recruited": 80,
+      "rejection": {
+        "mcse": 0.014427473791346842,
+        "rate": 0.882
+      },
+      "retained": 68,
+      "slope": 0.3,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": 0.0004030255562752702,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.008763560920082661,
+        "rate": 0.96
+      },
+      "mean_actual_coverage": 0.7993672694310369,
+      "mean_estimate": -0.04959697444372473,
+      "median_interval_halfwidth": 0.018321137865019817,
+      "negative_detection": {
+        "mcse": 0.0,
+        "rate": 1.0
+      },
+      "p90_interval_halfwidth": 0.02085049603533271,
+      "participant_spread": 0.08,
+      "recruited": 80,
+      "rejection": {
+        "mcse": 0.0,
+        "rate": 1.0
+      },
+      "retained": 68,
+      "slope": 0.5,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.05
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": 0.00011212031260334199,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.010453324829928518,
+        "rate": 0.942
+      },
+      "mean_actual_coverage": 0.7996064915280517,
+      "mean_estimate": 0.00011212031260334199,
+      "median_interval_halfwidth": 0.014321421697478128,
+      "negative_detection": {
+        "mcse": 0.008104813384649889,
+        "rate": 0.034
+      },
+      "p90_interval_halfwidth": 0.016076260186087588,
+      "participant_spread": 0.08,
+      "recruited": 120,
+      "rejection": {
+        "mcse": 0.010453324829928513,
+        "rate": 0.058
+      },
+      "retained": 102,
+      "slope": 0.0,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": 0.00013558946009704226,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009368457717255283,
+        "rate": 0.954
+      },
+      "mean_actual_coverage": 0.7996226325281803,
+      "mean_estimate": -0.029864410539902957,
+      "median_interval_halfwidth": 0.01501815523384548,
+      "negative_detection": {
+        "mcse": 0.007628892449104264,
+        "rate": 0.97
+      },
+      "p90_interval_halfwidth": 0.017075260639078844,
+      "participant_spread": 0.08,
+      "recruited": 120,
+      "rejection": {
+        "mcse": 0.007628892449104264,
+        "rate": 0.97
+      },
+      "retained": 102,
+      "slope": 0.3,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.35,
+      "bias": 0.00012730407600378135,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.010453324829928518,
+        "rate": 0.942
+      },
+      "mean_actual_coverage": 0.7995974521056436,
+      "mean_estimate": -0.04987269592399622,
+      "median_interval_halfwidth": 0.014711460995830214,
+      "negative_detection": {
+        "mcse": 0.0,
+        "rate": 1.0
+      },
+      "p90_interval_halfwidth": 0.016557040121969496,
+      "participant_spread": 0.08,
+      "recruited": 120,
+      "rejection": {
+        "mcse": 0.0,
+        "rate": 1.0
+      },
+      "retained": 102,
+      "slope": 0.5,
+      "trials_per_person": [
+        8,
+        12
+      ],
+      "true_population_contrast": -0.05
+    },
+    {
+      "baseline_error": 0.45,
+      "bias": -0.00020747948073977362,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009929350431926557,
+        "rate": 0.948
+      },
+      "mean_actual_coverage": 0.7988024112708428,
+      "mean_estimate": -0.00020747948073977362,
+      "median_interval_halfwidth": 0.026400382166965036,
+      "negative_detection": {
+        "mcse": 0.007870959280799261,
+        "rate": 0.032
+      },
+      "p90_interval_halfwidth": 0.02999778047788206,
+      "participant_spread": 0.15,
+      "recruited": 80,
+      "rejection": {
+        "mcse": 0.00992935043192655,
+        "rate": 0.052
+      },
+      "retained": 68,
+      "slope": 0.0,
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.0
+    },
+    {
+      "baseline_error": 0.45,
+      "bias": 0.00017991324123350222,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009559916317625384,
+        "rate": 0.952
+      },
+      "mean_actual_coverage": 0.7988934471365516,
+      "mean_estimate": -0.029820086758766497,
+      "median_interval_halfwidth": 0.026277505020585235,
+      "negative_detection": {
+        "mcse": 0.02205792374635473,
+        "rate": 0.582
+      },
+      "p90_interval_halfwidth": 0.0298069585745088,
+      "participant_spread": 0.15,
+      "recruited": 80,
+      "rejection": {
+        "mcse": 0.02205792374635473,
+        "rate": 0.582
+      },
+      "retained": 68,
+      "slope": 0.3,
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.03
+    },
+    {
+      "baseline_error": 0.45,
+      "bias": -0.0006510492282040953,
+      "degenerate_interval_rate": 0.0,
+      "interval_coverage": {
+        "mcse": 0.009559916317625384,
+        "rate": 0.952
+      },
+      "mean_actual_coverage": 0.7988226901908538,
+      "mean_estimate": -0.0506510492282041,
+      "median_interval_halfwidth": 0.025848353795913062,
+      "negative_detection": {
+        "mcse": 0.008331146379700699,
+        "rate": 0.964
+      },
+      "p90_interval_halfwidth": 0.029319219813437217,
+      "participant_spread": 0.15,
+      "recruited": 80,
+      "rejection": {
+        "mcse": 0.008331146379700699,
+        "rate": 0.964
+      },
+      "retained": 68,
+      "slope": 0.5,
+      "trials_per_person": [
+        4,
+        6
+      ],
+      "true_population_contrast": -0.05
+    }
+  ],
+  "seed": 171226,
+  "status": "ASSUMPTION_CONDITIONAL_PLANNING_ONLY",
+  "target_power": 0.8,
+  "version": "1.0.0"
+}
