@@ -1,6 +1,6 @@
 # Architektura programu badawczego ARC-XR
 
-**Status:** projekt architektury, nieudokumentowana jeszcze implementacja. Kanoniczny stan naukowy określa [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Repozytorium jest właścicielem programu P01–P06, protokołów i szkiców manuskryptów, a nie domyślnie sześciu samodzielnych aplikacji.
+**Status:** struktura repozytorium (`manuscripts/` z katalogami `MSC-*`, `site/`, `scripts/`, `tests/`) jest wdrożona, natomiast stan naukowy pozostaje koncepcyjny/protokołowy (`concept_and_protocol_drafting`, bez zweryfikowanych wyników empirycznych). Kanoniczny stan naukowy określa [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Repozytorium jest właścicielem programu P01–P06 (oraz powiązanych szkiców w `manuscripts/`), protokołów i szkiców manuskryptów, a nie domyślnie sześciu samodzielnych aplikacji.
 
 ## Granice i odpowiedzialności
 
