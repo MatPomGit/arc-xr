@@ -95,6 +95,23 @@ Przegląd własny dokumentów [study.md](study.md), [study.yaml](study.yaml), [m
 
 **Decyzja E1.5:** GO dla dalszego przygotowania dokumentacyjnego; NO-GO dla zamrożenia protokołu lub rozpoczęcia badania. T02 nadal BLOCKED; nie zmieniono statusu naukowego, H1 ani zgód. Wymagana decyzja właściciela o kandydacie SESOI i kwalifikowanym źródle danych; przed integracją także techniczna weryfikacja PR na aktualnym HEAD i uprawniony merge. Dalsza realizacja T03 nie zastępuje kryteriów T02.
 
+### Checkpoint T02: kwalifikacja źródeł danych i akceptacja R2 (2026-12-26)
+
+Właściciel zaakceptował R2 dla prac technicznych E1.6. Akceptacja nie jest zatwierdzeniem SESOI, ostatecznego N, protokołu, rekrutacji, wykorzystania danych osób ani publikacji. Nie interpretowano jej jako polecenia natychmiastowego merge. Zakres kwalifikacji: repozytorium i dokumentacja na HEAD `0829a50847fbf974556fc3adb06f75a6d298e374`, bez odczytu danych osobowych i bez ponawiania symulacji.
+
+| Potencjalne źródło | Dowód | Kwalifikacja |
+| --- | --- | --- |
+| P17 | Dwa syntetyczne raporty E1.3/E1.4 i kod; pełny wykaz drzewa nie zawiera manifestu danych P17 ani protokołu. | NOT_VERIFIED dla danych empirycznych; wyłącznie warunkowe planowanie. |
+| P01 | [Rejestr wyników](../MSC-AR-P01/results/README.md) (blob `7935c7f5b055f8de5a39a5678df6fad7a7563deb`): brak danych empirycznych; [protokół](../MSC-AR-P01/protocol/README.md) niezatwierdzony. | NOT_AVAILABLE w repozytorium; przyszły kandydat tylko z niezależną etykietą poprawności decyzji XR i wynikiem niepewności tego samego predyktora. Sam wynik zadaniowy P01 nie jest taką etykietą. |
+| P25 | [Opis analizy](../MSC-AR-P25/analysis/README.md) (blob `8931a61992415d41070ec25ca27335606896bfe9`): 108 hipotetycznych kombinacji, bez uczestników. | NOT_APPLICABLE jako dane rozwojowe P17; nie przenosić SESOI ani wyniku behawioralnego P25. |
+| Odrębny pilotaż P17 (20 osób) | Propozycja z planu minimalnego, ST-03 NOT_VERIFIED. | PROPOSED; realizacja dopiero po osobnej kwalifikacji, odpowiednich zgodach i zatwierdzeniu protokołu pilotażu. Jeżeli właściciel posiada już odpowiedni zbiór, najpierw kwalifikować jego manifest. |
+
+**Minimalna bramka przyjęcia danych (zgodnie z [REPRODUCIBILITY.md](../../REPRODUCIBILITY.md)):** wskazać źródło i wersję zbioru, właściciela, podstawę dostępu/zgody/licencję, cel pierwotnego pozyskania i zgodność z P17. Wymagać unikalnego identyfikatora decyzji niezależnego od etykiety, pseudonimowego identyfikatora osoby i sesji, wyniku niepewności ustalonego predyktora, niezależnej binarnej etykiety błędu wraz z regułą jej wytworzenia i kwalifikacji oraz jawnych braków i odrzuceń. Zapisać wersję modelu i podział po osobach; sprawdzić rozłączność train/calibration/test. Na danych rozwojowych wyznaczyć rozkład liczby decyzji, częstość błędów, remisy, korelację i braki. Do publicznego Git nie trafiają identyfikatory osób ani surowe pomiary; jedynie uprawnione, zagregowane dane lub metadane po ocenie ryzyka. Brak manifestu poza repozytorium pozostaje niezweryfikowany, nie oznacza braku wszystkich danych użytkownika.
+
+**Decyzja do właściciela:** SESOI 3 p.p. pozostaje propozycją, z interpretacją 30 mniej błędnych decyzji na 1000 zaakceptowanych. Potrzebne jest niezależne uzasadnienie praktyczne (akceptowalna skala błędów adaptacji w docelowym zadaniu) i potwierdzenie źródła danych. N=160/136 pozostaje warunkowe dla syntetycznego generatora. Nie wybierać SESOI na podstawie uzyskanej mocy. Bez kwalifikacji danych i decyzji naukowej nie ma podstawy do dalszego ustalania ostatecznego N ani zamrażania protokołu.
+
+**Weryfikacja E1.6:** na HEAD E1.5 offline research contract success ([run 51945707977](https://github.com/MatPomGit/arc-xr/actions/runs/51945707977)), manuscript validation in_progress ([run 51945707974](https://github.com/MatPomGit/arc-xr/actions/runs/51945707974)) w chwili odczytu; CI nowego HEAD wymaga osobnego sprawdzenia. Przegląd dokumentacyjny PASS, dane NOT_VERIFIED, T02 BLOCKED. Techniczny checkpoint można zachować w PR #68 bez zmiany statusu naukowego; nie rozpoczynać T03–T07. Następny krok: rozstrzygnięcie wskazanego źródła i praktycznej wartości SESOI lub rozliczenie blokady; weryfikacja CI przed ewentualną integracją.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Bramka wejściowa:** T07; główna różnica ryzyka, faktyczne pokrycie i niepewność; koszt poza głównym estymandem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
