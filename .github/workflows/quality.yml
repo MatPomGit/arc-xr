@@ -28,6 +28,8 @@ jobs:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Check generated manuscripts index
+        run: python3 scripts/build_manuscripts_index.py --check
       - name: Check Python syntax
         run: python3 -m compileall -q scripts tests
       - name: Validate research structure, documentation, Pages, Issues and migration contract
