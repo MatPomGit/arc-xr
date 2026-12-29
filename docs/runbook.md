@@ -17,20 +17,21 @@ Ten zestaw kontroluje strukturę i dokumentację, **nie** jakość pomiaru, popr
 
 ## Lokalna kompilacja PDF
 
-Wymagania: Python 3.10+ z PyYAML (wersja określona w `requirements-research.txt`), kompletna dystrybucja TeX Live lub MiKTeX, `latexmk`, `pdflatex`, BibTeX, Biber i Poppler (`pdfinfo`) dostępne w PATH. Dla MiKTeX może być potrzebny Perl i wcześniej zainstalowane pakiety LaTeX. Na Windows:
+Wymagania: Python 3.11+ z PyYAML (wersja określona w `requirements-research.txt`), kompletna dystrybucja TeX Live lub MiKTeX, `latexmk`, `pdflatex`, BibTeX, Biber i Poppler (`pdfinfo`) dostępne w PATH. Dla MiKTeX może być potrzebny Perl i wcześniej zainstalowane pakiety LaTeX. Na Windows:
 
 ```powershell
 py -3 -m pip install PyYAML==6.0.4
 latexmk -v
 pdflatex --version
+bibtex --version
 biber --version
 pdfinfo -v
 .\build-pdfs.bat
 ```
 
-Jeżeli nie ma launchera `py`, użyj `python -m pip` tego samego interpretera, który uruchomi skrypt. Kompilator buduje źródła w odizolowanym katalogu tymczasowym; dopiero po poprawnym sprawdzeniu wszystkich źródeł zapisuje PDF lokalnych manuskryptów do nowego `build/pdf-<czas>-<identyfikator>`. Zwraca kod 1 przy błędzie; poprzednie eksporty pozostają bez zmian. Katalog `build/` jest ignorowany przez Git. To kandydaci do przeglądu, nie publikacja, nie akceptacja autora i nie zgoda na udostępnienie.
+Jeżeli nie ma launchera `py`, użyj `python -m pip` tego samego interpretera, który uruchomi skrypt. Kompilator najpierw sprawdza wymagane programy w PATH i wskazuje brakujące narzędzia. Kompiluje wszystkie źródła w osobnym katalogu tymczasowym w `build/`. Dopiero gdy wszystkie PDF przejdą kontrolę `pdfinfo`, przenosi każdy lokalny PDF atomowo do `manuscripts/<MSC-ID>/<MSC-ID>.pdf`, zastępując poprzedni plik. Błąd kompilacji zachowuje dotychczasowe PDF; przy błędzie przenoszenia (np. PDF otwarty w programie) zamknij plik i powtórz. Pozostałe źródła, pliki wersjonowanych wydań, PDF własności zewnętrznej i Pages pozostają bez zmian. Katalog `build/` i generowane PDF w katalogach manuskryptów są ignorowane przez Git. Zwrócony kod 1 oznacza błąd. To lokalne kandydaty do przeglądu, nie publikacja ani akceptacja autora.
 
-Na Linux/macOS równoważne polecenie to `python3 scripts/compile_manuscripts.py --export`. Bez `--export` lub `--pdf-dir` kompilator wyłącznie waliduje, bez zachowania plików.
+Na Linux/macOS równoważne polecenie to `python3 scripts/compile_manuscripts.py --export`. Bez `--export` lub `--pdf-dir` kompilator wyłącznie waliduje; samo `--pdf-dir build/pdf-<nazwa>` zachowuje kandydatów w nowym katalogu, bez aktualizacji manuskryptów.
 
 ## Badania i reprodukcja
 

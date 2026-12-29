@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -13,12 +14,24 @@ from pathlib import Path
 from article_metadata import read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
+TOOLS = {"latexmk": "TeX Live/MiKTeX", "pdflatex": "TeX Live/MiKTeX",
+         "bibtex": "TeX Live/MiKTeX", "biber": "TeX Live/MiKTeX",
+         "pdfinfo": "Poppler"}
 
 
-def compile_all(root: Path = ROOT, pdf_dir: Path | None = None) -> None:
+def require_tools() -> None:
+    missing = [f"{name} ({provider})" for name, provider in TOOLS.items() if not shutil.which(name)]
+    if missing:
+        raise ValueError("Missing executables in PATH: " + ", ".join(missing) +
+                         ". Install the indicated tools, reopen the terminal and retry.")
+
+
+def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool = False) -> None:
     root = root.resolve()
+    build = root / "build"
+    if install and pdf_dir is None:
+        raise ValueError("Local installation requires a fresh build directory")
     if pdf_dir is not None:
-        build = root / "build"
         pdf_dir = pdf_dir.absolute()
         if (build.is_symlink() or pdf_dir.resolve() != pdf_dir or pdf_dir.parent != build
                 or pdf_dir.name == "site" or pdf_dir.exists() or pdf_dir.is_symlink()):
@@ -27,18 +40,31 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None) -> None:
     sources = sorted(root.glob("manuscripts/MSC-*/main.tex"))
     if not sources or (root / "manuscripts").is_symlink():
         raise ValueError("Missing or unsafe manuscript inventory")
-    with tempfile.TemporaryDirectory(prefix="arc-xr-tex-") as tmp:
+    require_tools()
+    if install:
+        build.mkdir(exist_ok=True)
+    destinations: dict[str, Path] = {}
+    with tempfile.TemporaryDirectory(prefix="arc-xr-tex-", dir=build if install else None) as tmp:
         staging = Path(tmp) / "export"
         staging.mkdir()
         for source in sources:
             ident = source.parent.name
             meta = source.parent / "paper.json"
             if (not re.fullmatch(r"MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*", ident)
-                    or source.is_symlink() or source.parent.is_symlink() or meta.is_symlink()):
+                    or source.is_symlink() or source.parent.is_symlink() or meta.is_symlink()
+                    or source.parent.resolve() != source.parent):
                 raise ValueError("Unsafe manuscript path")
             record = read_paper(source.parent)
             if record["id"] != ident:
                 raise ValueError("Metadata identity mismatch")
+            owner = record["owner"]
+            local = owner.get("mode") == "local" and owner.get("repository") == program["repository_full_name"]
+            if install and local:
+                destination = source.parent / (ident + ".pdf")
+                if (destination.is_symlink() or destination.resolve() != destination or
+                        (destination.exists() and not destination.is_file())):
+                    raise ValueError("Unsafe local PDF destination: " + ident)
+                destinations[ident] = destination
             target = Path(tmp) / ident
             target.mkdir()
             result = subprocess.run(
@@ -55,12 +81,19 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None) -> None:
             match = re.search(r"(?m)^Pages:\s+(\d+)", info.stdout)
             if not pdf.is_file() or not match or int(match.group(1)) < 1:
                 raise ValueError("No valid PDF: " + ident)
-            owner = record["owner"]
-            if pdf_dir is not None and owner.get("mode") == "local" and owner.get("repository") == program["repository_full_name"]:
+            if pdf_dir is not None and local:
                 shutil.copyfile(pdf, staging / (ident + ".pdf"))
             print(f"PASS {ident}: {match.group(1)} page(s)")
         if pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
+        if install:
+            # All compilations and PDF checks must succeed before replacing any old file.
+            # The source and destination are on the repository filesystem; a failed
+            # replacement leaves that previous PDF intact.
+            for ident, destination in destinations.items():
+                os.replace(pdf_dir / (ident + ".pdf"), destination)
+                print("Installed:", destination)
+            pdf_dir.rmdir()
     print(f"PASS: {len(sources)} valid PDFs; publication NOT_RUN")
 
 
@@ -74,12 +107,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--pdf-dir", type=Path)
-    output.add_argument("--export", action="store_true", help="Export candidates to a fresh build/pdf-* directory")
+    output.add_argument("--export", action="store_true", help="Build in an isolated build/ directory and refresh local manuscript PDFs")
     args = parser.parse_args()
     try:
         target = fresh_export_dir() if args.export else args.pdf_dir
-        compile_all(pdf_dir=target)
-        if target is not None:
+        compile_all(pdf_dir=target, install=args.export)
+        if target is not None and not args.export:
             print("PDF candidates:", target)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print("FAIL:", exc)

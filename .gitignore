@@ -17,6 +17,8 @@ __pycache__/
 
 # Generowany wynik publicznego MkDocs, nie publikować z repo
 /build/
+# Generated canonical local manuscript PDFs (not release assets)
+/manuscripts/MSC-*/MSC-*.pdf
 
 *.aux
 *.log
