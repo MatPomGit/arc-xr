@@ -2,13 +2,15 @@
 from pathlib import Path
 import json
 import unittest
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from article_metadata import read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
 
 class TeXManuscriptTests(unittest.TestCase):
     def test_registered_manuscript_coverage(self):
-        records = [json.loads(p.read_text(encoding="utf-8"))
-                   for p in (ROOT / "manuscripts").glob("MSC-*/paper.json")]
+        records = [read_paper(p.parent) for p in (ROOT / "manuscripts").glob("MSC-*/article.yaml")]
         expected = {p["manuscript"]["path"] for p in records if p["owner"]["mode"] == "local"}
         # Existing external companion drafts are not canonical local manuscripts.
         history = json.loads((ROOT / "migration/arc-v2-pilot-map.json").read_text())
@@ -21,7 +23,7 @@ class TeXManuscriptTests(unittest.TestCase):
             with self.subTest(paper=tex.parent.name):
                 self.assertTrue(tex.is_file())
                 self.assertFalse(tex.is_symlink())
-                self.assertTrue((tex.parent / "README.md").is_file())
+                self.assertTrue((tex.parent / "article.yaml").is_file())
                 # The LaTeX workflow validates syntax, nested inputs and PDF output.
 
 

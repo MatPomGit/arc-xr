@@ -105,8 +105,8 @@ def audit(root: Path = ROOT, *, verify_snapshot: bool = False) -> list[str]:
              (root/"manuscripts").glob("*/main.tex")}
     # Historical migration records stay fixed; new sources use active v3 metadata.
     try:
-        registry=[json.loads(path.read_text()) for path in
-                  (root/"manuscripts").glob("MSC-*/paper.json")]
+        from article_metadata import read_paper
+        registry=[read_paper(folder) for folder in sorted({path.parent for pattern in ("MSC-*/paper.json", "MSC-*/article.yaml") for path in (root/"manuscripts").glob(pattern)})]
     except (OSError,ValueError,KeyError,TypeError):
         registry=[]
         issues.append("PILOT: unreadable local manuscript registry")

@@ -1,0 +1,186 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P21
+  title: Agent XR uczący się preferencji użytkownika w czasie
+  area: collaboration
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P21/main.tex
+    format: latex
+    blob_sha: 7b3768561ee7d0c2cb5d5dc4f92f083ac00ac1be
+  study_plan: manuscripts/MSC-AR-P21/article.yaml
+  schema_version: 3
+overview: "# Agent XR uczący się preferencji użytkownika w czasie\n\nTa pozycja ma identyfikator `MSC-AR-P21` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.\n\nGłównym pytaniem jest: Czy uczenie się preferencji w kolejnych sesjach zwiększa trafność pomocy w XR?\n\n[Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.\n\nWersja 0.5.0 zawiera dokładną analizę modelu preferencji stabilnych i zmiennych ([wynik](results/preference.json)); źródła i protokół są przed odbiorem. \n"
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P21
+    study_type: empirical
+    research_question: Czy uczenie się preferencji w kolejnych sesjach zwiększa trafność pomocy w XR?
+    hypotheses:
+    - id: H1
+      statement: Pamięć preferencji zmniejsza liczbę ręcznych korekt względem stałej reguły.
+      status: proposed
+    - id: H2
+      statement: Poprawa utrzymuje się na nowym rodzaju zadania bez użycia etykiet z docelowej sesji.
+      status: proposed
+    - id: H3
+      statement: Indywidualna pamięć preferencji nie zwiększa liczby błędnych instrukcji przy niezmienionym zasobie informacji.
+      status: proposed
+    design:
+      type: AB/BA, stała reguła vs pamięć najczęściej wybieranej preferencji z wcześniejszych prób, bez RL. Dwadzieścia przydzielonych wyborów w każdej sesji, oddzielna historia warunków.
+      unit_of_analysis: osoba; wybory zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała.
+        unit: null
+        definition: Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała.
+      secondary: []
+    analysis:
+      methods:
+      - Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika.
+      - Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      - 'Analiza wrażliwości braków: ostre granice kontrastu na 20 okazji, por. main.tex; doprecyzowanie do odbioru T02.'
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P21 — Agent XR uczący się preferencji użytkownika w czasie
+
+    **Program:** `arc-xr` · **obszar:** `longitudinal-personalization` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Agent XR uczący się preferencji użytkownika w czasie.
+
+    - **Proponowany wynik główny:** Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała..
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** AB/BA, stała reguła vs pamięć najczęściej wybieranej preferencji z wcześniejszych prób, bez RL. Dwadzieścia przydzielonych wyborów w każdej sesji, oddzielna historia warunków. Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** nie wskazano jawnej relacji.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-15`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+    ## Doprecyzowanie modelowe 2026-12-23 (propozycja do T02)
+
+    Dwie równoważne formy prezentacji; 20 okazji historii i 20 odroczonych okazji oceny na warunek, oddzielne historie, aktualizacja po jawnej decyzji; remis i brak historii oznaczają wariant bazowy 0. Warianty, odstęp sesji i komparator wymagają zatwierdzenia. W analizie wrażliwości liczba nieznanych okazji ogranicza różnicę korekt przez ostre granice opisane w manuskrypcie. SESOI i pilotaż bez zmian.
+
+    [Dokładny model](analysis/preference.py), [raport](results/preference.json): dziewięć warunków syntetycznych, bez danych uczestników; porównanie prekursora Findlater i McGrenere (2004), abstrakt i metody oraz Gajos i Weld (2004), sekcje 1 i 2.3. Oficjalne abstrakty Li i wsp. (v2, 2026) i Lee i wsp. (2025) potwierdzają zakres pozostałych źródeł, nie pełne wyniki. T01/T02 pozostają niezaliczone.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P21 — Agent XR uczący się preferencji użytkownika w czasie
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P21, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Operacjonalizować preferencje i ich zmianę; porównać uczenie online z polityką stałą w kolejnych sesjach, bez przecieku przyszłych danych. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Zbudować replay kolejnych sesji i politykę stałą; zamrozić kolejność aktualizacji. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić zmianę preferencji, cold start i przeciek przyszłych danych. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Ocenić użyteczność na przyszłych sesjach i stabilność aktualizacji. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ### Decyzja projektowa T02 (2026-12-13)
+
+    Dwa warunki AB/BA: stała reguła vs pamięć najczęściej wybieranej preferencji z poprzednich prób, bez RL. Stała liczba 20 przydzielonych wyborów na sesję; odmowy i korekty rejestrować, nie usuwać. Główny wynik liczba korekt na 20 okazji, sparowana różnica po osobie; projektowy SESOI 2 korekty. Pilotaż 20 osób, przed badaniem głównym oszacowanie wariancji różnic.
+
+    Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; użyteczność w przyszłych sesjach, stabilność aktualizacji i brak przecieku. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+    ### Analiza koncepcyjna T01, 2026-12-23
+
+    Przygotowano wstępną analizę odrębności i [exact-model](analysis/preference.py) ([raport](results/preference.json), 9 warunków) dla stabilnych i zmiennych preferencji. Model nie jest eksperymentem XR ani zamrożonym protokołem; T01 NOT_VERIFIED, T02 BLOCKED do decyzji GO. Wcześniejsze kryteria pozostają aktualne.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P21
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Korekty interfejsu w późniejszych sesjach po uczeniu preferencji. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    2. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    3. [Virtual Reality](https://link.springer.com/journal/10055/aims-and-scope). Warunek: oryginalny wkład XR; czasopismo OA, wymagane pokrycie APC lub zwolnienie.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    Weryfikacja IJHCS 2026-12-23: [oficjalne informacje dla autorów](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors) obejmują adaptacyjne interfejsy i XR, wymagają konkretnego wkładu projektowego oraz solidnej oceny, abstraktu do 250 słów i plików edytowalnych. Obecny manuskrypt nie spełnia jeszcze bramki naukowej (brak danych); nie zatwierdzono kosztów ani zgłoszenia.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    synthetic_analysis: 'results/preference.json: nine exact model cells; no participants; T01 not verified'
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P21
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P21). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-23: 0.5.0
+
+  Rozbudowano teorię, kontrast, model dokładny i plan oceny braków; 9 warunków modelowych, bez badania uczestników. Status i bramki naukowe bez zmian.

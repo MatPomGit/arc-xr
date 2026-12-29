@@ -1,0 +1,234 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P05
+  title: Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych
+  area: procedures
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P05/main.tex
+    format: latex
+    blob_sha: 0f686a9a733b3336273a3acd5a3bc1ec9359634e
+  study_plan: manuscripts/MSC-AR-P05/article.yaml
+  schema_version: 3
+overview: |
+  # P05 — Autonomiczny asystent AR do weryfikacji procedur manualnych
+
+  **Proponowany tytuł angielski:** *Temporal Knowledge Graphs and Egocentric Vision–Language Models for AR Procedure Verification*
+
+  **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
+
+  ## Cel i wkład
+
+  Połączenie temporalnego grafu wiedzy o sekwencji czynności z egocentrycznym VLM do wykrywania pominięć i błędnych kroków procedur.
+
+  ## Pytanie badawcze
+
+  Czy rozumowanie oparte na temporalnym grafie procedury zmniejsza liczbę pominiętych błędów i fałszywych alarmów względem analizy samego strumienia wideo?
+
+  ## Wariant minimalny (19.11.2026)
+
+  Benchmark: jedna prosta, bezpieczna procedura montażowa. Porównać analizę bez pamięci i ze stanem kroków. Wynik: czułość wykrywania pominięć przy ustalonym limicie fałszywych alarmów. Grafy i automatyczne interwencje odłożyć.
+
+  Jest to propozycja pilotażu, a nie zatwierdzona zmiana protokołu, prerejestracja czy wynik badania. [Plan minimalny](../mvp_plan.md).
+
+  ## Projekt metodologiczny
+
+  Zbiór referencyjnych przebiegów prawidłowych i nieprawidłowych procedur z anotacją kroków i czasu; offline benchmark detekcji, następnie kontrolowane badanie interwencji.
+
+  Główna grupa badana: Standaryzowane zadania montażowe o odwracalnych błędach; uczestnicy o zarejestrowanym doświadczeniu.
+
+  ## Struktura
+
+  - [Szkic manuskryptu](manuscript.md)
+  - [Hipotezy i zmienne](hypotheses/README.md)
+  - [Protokół badania](protocol/README.md)
+  - [Eksperymenty i pomiary](experiments/README.md)
+  - [Plan analiz](analyses/README.md)
+  - [Rejestr wyników](results/README.md)
+  - [Plan figur](figures/README.md)
+  - [Bibliografia BibTeX](references.bib)
+
+  Zanim rozpocznie się zbieranie danych, należy uzupełnić i zatwierdzić protokół, uzasadnienie liczebności próby oraz dokumentację etyczną.
+
+  ## Manuskrypt w LaTeX
+
+  [Równoległe źródło artykułu (main.tex)](main.tex) jest samodzielnym szkicem naukowym. Dotychczasowe protokoły i rozbudowany tekst Markdown zachowują swoją rolę dokumentacji badania.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P05
+    study_type: methods
+    research_question: Czy prosta pamięć sekwencji zwiększa wykrywalność pominiętych kroków względem analizy pojedynczej klatki?
+    hypotheses:
+    - id: H1
+      statement: Wariant z pamięcią kolejności wykrywa większy odsetek prawdziwych pominięć niż klasyfikator pojedynczej obserwacji przy tym samym limicie fałszywych alarmów.
+      status: proposed
+    - id: H2
+      statement: Pamięć procedury zmniejsza mylenie kroków wykonanych w niewłaściwej kolejności z krokami ukończonymi.
+      status: proposed
+    - id: H3
+      statement: Różnica skuteczności utrzymuje się dla uprzednio niewidzianych sekwencji i obiektów przy stałym budżecie obliczeniowym.
+      status: proposed
+    design:
+      type: Detektor bez pamięci vs automat skończony kroków na identycznym strumieniu dowodów; rozłączne procedury/osoby.
+      unit_of_analysis: cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica czułości wykrycia pominięć przy budżecie 0,1 fałszywego alarmu/procedurę
+        unit: null
+        definition: Różnica czułości wykrycia pominięć przy budżecie 0,1 fałszywego alarmu/procedurę
+      secondary: []
+    analysis:
+      methods:
+      - Bootstrap po niezależnych procedurach/źródłowych osobach; próg na walidacji, dopasowanie zdarzeń 1:1; SESOI 5 p.p.
+      - H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia.
+      validation: Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych.
+  description: |
+    # MSC-AR-P05 — Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych
+
+    **Program:** `arc-xr` · **obszar:** `immersive-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych.
+
+    - **Proponowany wynik główny:** Różnica czułości wykrycia pominięć przy budżecie 0,1 fałszywego alarmu/procedurę, niezależne procedury/osoby źródłowe.
+    - **Odrębność i ograniczenia:** Weryfikacja etapów procedury, nie grounding obiektów P04 ani faza podania wskazówki MSC-AR-P25.
+    - **Plan metodologii:** [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [reguła liczebności](../mvp_plan.md). Projekt prospektywny; warunki zamrożenia i weryfikacji pozostają otwarte.
+    - **Powiązane MSC:** `MSC-AR-P28`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `P05`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: |-
+    # Prospektywna aktualizacja na podstawie main.tex, blob fa79f3a89c9a4d6d1a3884e283371f64cac53956, 2026-12-13.
+    # Null oznacza brak zamrożonej wartości.
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P05 — Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+    Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MVP](../mvp_plan.md); wariant rozszerzony wymaga odrębnej decyzji.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P05, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja GO poniżej (2026-12-10); ocena dokumentacyjna |
+    | T02 | Porównać wykrywanie kroków bez pamięci z prostą sekwencją stanów; główny wynik: czułość pominięć przy ustalonym limicie fałszywych alarmów. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Zbudować offline Python/VLM benchmark jednej bezpiecznej procedury z etykietami kroków i pominięć; rozbudowane grafy odłożyć. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić zgodność etykiet i podział niezależnych procedur; bez autonomicznych interwencji. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzony benchmark techniczny na legalnie dostępnych danych; udział ludzi tylko po odrębnej decyzji i zgodach. | Manifest scen/sekwencji, wersje, logi i odchylenia | T04 GO i wymagane uprawnienia | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować czułość pominięć przy ustalonym limicie fałszywych alarmów i niepewność. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: T02, przygotować projekt estymandu, komparatorów, reguł oceny i planu precyzji do zatwierdzenia przez właściciela. T01 GO dotyczy wartości naukowej i wykonalności projektu offline, nie zatwierdzenia protokołu. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Kryteria zachowane w konsolidacji
+
+    Uzgodnić minimalny kontrast VLM bez pamięci vs VLM z sekwencją kroków; czułość pominięć przy ustalonym limicie fałszywych alarmów. Jedna bezpieczna procedura, offline, bez autonomicznych interwencji. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
+
+    Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+    ## T01 — macierz wkładu i wykonalności (2026-12-10)
+
+    Selektywny przegląd źródeł pierwotnych: zapytania „procedural mistake detection missing steps assembly state machine”, „AR assembly error detection”, „egocentric procedural video task graph”. Podstawą są dostępne abstrakty i strony autorów, nie pełny systematyczny przegląd.
+
+    | Źródło | Pokrywający się wkład | Znaczenie dla P05 |
+    | --- | --- | --- |
+    | [Assembly101 (CVPR 2022)](https://assembly-101.github.io/) | Wielowidokowe nagrania montażu i demontażu zabawek; dostępne anotacje błędów | Kandydat na dane; swobodna kolejność wymaga sprawdzenia obowiązkowych kroków, licencji i podziałów. |
+    | [Real-time action localization of manual assembly operations using deep learning and augmented inference state machines (2024)](https://www.sciencedirect.com/science/article/abs/pii/S027861252300256X) | Maszyny stanów w montażu, wykrywanie pominięć i naruszeń kolejności | Bezpośredni precedens; P05 jako kontrolowane porównanie/replicacja, nie pierwsza maszyna stanów. Odczyt abstraktu z indeksu; pełny tekst UNAVAILABLE. |
+    | [Error Management for Augmented Reality Assembly Instructions (ISMAR 2024)](https://immersive-technology-lab.github.io/projects/errormanagement/index.html) | Detektor stanów montażu i korekty AR | Precedens systemowy; P05 izoluje wpływ pamięci przy wspólnym wejściu wizualnym, bez interwencji. |
+    | [Differentiable Task Graph Learning (NeurIPS 2024)](https://papers.nips.cc/paper_files/paper/2024/hash/6d19163eaec3b0f0accbe462a0139466-Abstract-Conference.html) | Uczenie grafów i wykrywanie błędów online na Assembly101-O i EPIC-Tent-O | Uzasadnia prosty komparator i pytanie o wystarczalność pamięci zamiast złożonego grafu. |
+    | [CaptainCook4D](https://aria-research-lab.github.io/projects/CaptainCook4D/) | Anotowane błędy czynności i lokalizacja kroków w nagraniach egocentrycznych | Kandydat alternatywny; dostęp, prawa, etykiety pominięć i adekwatność domeny wymagają weryfikacji. |
+    | [Online Mistake Detection in Instruction-Conditioned Procedural Video (2026, preprint)](https://arxiv.org/abs/2611.25567) | Porównanie architektury modularnej i wspólnej, wykorzystanie poprzednich predykcji, pominięcia oceniane po końcu nagrania | Aktualny precedens; ustalić jednakowy horyzont decyzji i dostęp do informacji dla obu wariantów. |
+
+    **GO dla T02:** wartość naukowa polega na izolowanym oszacowaniu przyrostu czułości po dodaniu minimalnej pamięci przy ustalonym budżecie fałszywych alarmów. Wynik zerowy także informacyjny. Brak roszczenia pierwszeństwa. Odrębność od P04 (grounding obiektu) i P25 (moment wskazówki); P28 wymaga sprawdzenia współdzielenia materiału przed eksperymentem. Kandydat: jedna bezpieczna, odwracalna procedura montażowa, wyłącznie offline; ten sam zamrożony detektor, identyczne klatki, instrukcja i horyzont oceny. Baseline bez pamięci musi otrzymać równoważne informacje o bieżącym kroku i końcu procedury, ale bez historii predykcji; w T02 określić wykrywalność pominięć przy częściowej obserwowalności, dopasowanie alarmów do kroków i kalibrację progu wyłącznie poza testem. Nie utożsamiać braku widoczności z pominięciem. Jednostka niezależna: procedura/sesja, nie klatka. Nie zmieniono protokołu ani H1.
+
+    Wykonalność: ST-03 NOT_VERIFIED, lokalny VLM NOT_VERIFIED; dane, prawa, zgodność anotacji i inferencja NOT_RUN. Kandydackie dane istnieją, lecz nie pobrano ani nie potwierdzono ich przydatności. T02 przygotowanie dokumentacyjne wykonalne bez sprzętu; formalne zamrożenie wymaga decyzji właściciela (Issue #10). T03–T07 pozostają BLOCKED zgodnie z zależnościami. Bez kosztów, pomiarów, rekrutacji, publikacji i merge. Walidacja T01: PASS dla macierzy, pytania i decyzji; testy repozytorium i CI exact HEAD niepotwierdzone. Baza main: 0fafb5785c4743f080087efb878946dcad1b5887; wcześniejszy HEAD gałęzi: e796bba7bba8418523b4b2505ce995be9b99e552.
+
+    ## Decyzja projektowa T02 (2026-12-13)
+
+    Benchmark offline z tym samym strumieniem detekcji: bez pamięci vs automat skończony kroków. Pominięcie oznaczone niezależnie; alarm sparowany z pominięciem jeden do jednego, nie wielokrotnie. Budżet projektowy 0,1 fałszywego alarmu/procedurę, próg wyłącznie na walidacji; raport rzeczywistego budżetu na teście i brak przewagi, gdy przekroczony. Δ czułości, bootstrap po niezależnych procedurach/źródłowych osobach. SESOI 5 p.p.; liczebność techniczna z precyzji. Bez badania interwencyjnego. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; offline, czułość pominięć przy ustalonym budżecie fałszywych alarmów i niezależnej referencji. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P05
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Wykrywanie pominiętych kroków przy stałej liczbie fałszywych alarmów. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    2. [Applied Ergonomics](https://shop.elsevier.com/journals/applied-ergonomics/0003-6870). Warunek: mierzalne konsekwencje ergonomiczne w realistycznym zadaniu.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P05
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P05). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -18,7 +18,7 @@ Mapowanie 27 pozycji do pięciu obszarów: `adaptation` 11, `affect` 6, `percept
 
 ## Walidacja i integracja
 
-`python3 scripts/audit_arc_v2_pilot.py` sprawdza kompletność, mapowanie, ścieżki i format SHA historycznych źródeł. Nowe lokalne manuskrypty rejestruje się w ich `paper.json`. `python3 scripts/validate_arc_v2_registry.py` kontroluje schematy JSON, niezmienniki kanonicznej własności, stan naukowy i powiązania z historyczną migawką. Wymaga `python -m pip install -r requirements-research.txt`. CI instaluje zależności w odrębnym wirtualnym środowisku.
+`python3 scripts/audit_arc_v2_pilot.py` sprawdza kompletność, mapowanie, ścieżki i format SHA historycznych źródeł. Nowe lokalne manuskrypty rejestruje się w ich `article.yaml`. `python3 scripts/validate_arc_v2_registry.py` kontroluje schematy JSON, niezmienniki kanonicznej własności, stan naukowy i powiązania z historyczną migawką. Wymaga `python -m pip install -r requirements-research.txt`. CI instaluje zależności w odrębnym wirtualnym środowisku.
 
 Dla zintegrowanej migracji wymagane są zielone testy i kompilacja zarejestrowanych plików LaTeX na dokładnym SHA oraz kontrola techniczna; niezależne review jest opcjonalne. Przed ponowną zmianą źródeł należy zweryfikować rejestr i uprawnienia. Migracja nie publikuje Pages, nie tworzy wydań ani nie wykonuje badań.
 

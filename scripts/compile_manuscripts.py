@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from article_metadata import read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,7 +34,7 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None) -> None:
             if (not re.fullmatch(r"MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*", ident)
                     or source.is_symlink() or source.parent.is_symlink() or meta.is_symlink()):
                 raise ValueError("Unsafe manuscript path")
-            record = json.loads(meta.read_text(encoding="utf-8"))
+            record = read_paper(source.parent)
             if record["id"] != ident:
                 raise ValueError("Metadata identity mismatch")
             target = Path(tmp) / ident

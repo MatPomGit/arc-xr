@@ -1,0 +1,180 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P29
+  title: Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG
+  area: perception
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P29/main.tex
+    format: latex
+    blob_sha: 94781b9e4fe3150bb27d297ad298fda7a3a358d3
+  study_plan: manuscripts/MSC-AR-P29/article.yaml
+  schema_version: 3
+overview: |
+  # Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG
+
+  Ta pozycja ma identyfikator `MSC-AR-P29` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+
+  Głównym pytaniem jest: Czy ruch dłoni, okulografia i EEG pozwalają prognozować subiektywną pewność decyzji?
+
+  [Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P29
+    study_type: methods
+    research_question: Czy ruch dłoni, okulografia i EEG pozwalają prognozować subiektywną pewność decyzji?
+    hypotheses:
+    - id: H1
+      statement: Fuzja kinematyki dłoni, spojrzenia i EEG zmniejsza MAE predykcji deklarowanej pewności względem silniejszej pojedynczej modalności.
+      status: proposed
+    - id: H2
+      statement: Zysk utrzymuje się przy kontroli poprawności decyzji i trudności zadania, nie tylko przez odgadywanie tego czy odpowiedź jest poprawna.
+      status: proposed
+    - id: H3
+      statement: Kalibracja wyjściowego rozkładu pewności zachowuje poprawne pokrycie na niewidzianych uczestnikach i sesjach.
+      status: proposed
+    design:
+      type: Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge.
+      unit_of_analysis: osoba; decyzje zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.
+        unit: null
+        definition: Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.
+      secondary: []
+    analysis:
+      methods:
+      - Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością.
+      - Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P29 — Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG
+
+    **Program:** `arc-xr` · **obszar:** `multimodal-decision-uncertainty` · **rodzaj:** `IDEA` · **etap źródłowy:** `PROTOCOL_IDEA`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG.
+
+    - **Proponowany wynik główny:** Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej..
+    - **Odrębność i ograniczenia:** Metodologiczny wynik dotyczący pewności decyzji, nie przeciążenia w MSC-AR-P01 ani proxy wymagań zadania w MSC-AFFECT-P05.
+    - **Plan metodologii:** Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge. Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AFFECT-P05`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `SIGNAL_SOURCE`, bramka `DEVICE_RIGHTS`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-eeg-neurolyze`, `app-eye-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-eye`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-eye-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-sig`**: `RENAMED_PARTIAL_CORE`, powiązanie planowane przez `app-eeg-neurolyze`; wykonanie integracji niezweryfikowane.
+    - **`lib-sim`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-eeg-neurolyze`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-eye-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `PROTO-AR-03`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P29 — Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P29, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Operacjonalizować subiektywną niepewność decyzji i jej moment pomiaru; ocenić przyrost wartości mikroruchów dłoni, spojrzenia i EEG nad telemetrią. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Przygotować zsynchronizowane cechy dłoni, spojrzenia i EEG oraz niezależną etykietę samoopisową. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić dostępność sprzętu, artefakty i przeciek po chwili decyzji. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować przyrost wartości modalności nad telemetrią z walidacją grupowaną. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ### Decyzja projektowa T02 (2026-12-13)
+
+    Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0–100 zgłaszana po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge, MAE główny; najlepsza pojedyncza modalność wybierana w wewnętrznej walidacji, zewnętrzny podział po osobach, bootstrap uczestników. Deklarowana pewność nie jest obiektywną poprawnością. Pilotaż 20, SESOI projektowy 5 punktów MAE.
+
+    Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; przyrost wartości modalności nad telemetrią z walidacją grupowaną. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P29
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Inkrementalna trafność przewidywania subiektywnej niepewności decyzji ponad pojedyncze sygnały. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda pomiaru, walidacja i reprodukowalność.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    3. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P29
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P29). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

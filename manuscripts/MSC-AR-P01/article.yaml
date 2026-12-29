@@ -1,0 +1,249 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P01
+  title: Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
+  area: adaptation
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P01/main.tex
+    format: latex
+    blob_sha: 498782d41cc34dc1b768bb0fdd6bb026081d8a93
+  study_plan: manuscripts/MSC-AR-P01/article.yaml
+  schema_version: 3
+overview: |
+  # P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
+
+  **Proponowany tytuł angielski:** *Adaptive HUD Information Density and Task Errors in Augmented Reality*
+
+  **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
+
+  ## Cel i wkład
+
+  Przyczynowy efekt jawnej reguły zagęszczania HUD na poprawność zadania. Fuzja biometryczna i estymacja obciążenia pozostają odłożonym rozszerzeniem.
+
+  ## Pytanie badawcze
+
+  Czy prosta adaptacja zagęszczenia informacji HUD w AR ogranicza błędy względem stałego interfejsu?
+
+  ## Projekt metodologiczny
+
+  AB/BA: statyczny HUD vs jawna reguła zagęszczania według fazy zadania, przy tej samej wymaganej treści i czasie. Wynik główny: odsetek rozpoczętych prób błędnych lub nieukończonych do limitu per osoba; sparowana różnica i bootstrap osób. Pilotaż 20 osób po zgodach, odrębny od próby głównej.
+
+  Projekt prospektywny, bez zamrożenia protokołu i bez zgody na rekrutację. [Plan minimalny](../mvp_plan.md).
+
+  ## Struktura
+
+  - [Szkic manuskryptu](manuscript.md)
+  - [Przegląd literatury i granice nowości](related_work.md)
+  - [Hipotezy i zmienne](hypotheses/README.md)
+  - [Protokół badania](protocol/README.md)
+  - [Eksperymenty i pomiary](experiments/README.md)
+  - [Plan analiz](analyses/README.md)
+  - [Rejestr wyników](results/README.md)
+  - [Plan figur](figures/README.md)
+  - [Bibliografia BibTeX](references.bib)
+
+  Zanim rozpocznie się zbieranie danych, należy uzupełnić i zatwierdzić protokół, uzasadnienie liczebności próby oraz dokumentację etyczną.
+
+  ## Manuskrypt w LaTeX
+
+  [Równoległe źródło artykułu (main.tex)](main.tex) jest samodzielnym szkicem naukowym. Dotychczasowe protokoły i rozbudowany tekst Markdown zachowują swoją rolę dokumentacji badania.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P01
+    study_type: empirical
+    research_question: Czy prosta adaptacja zagęszczenia informacji HUD w AR ogranicza błędy względem stałego interfejsu?
+    hypotheses:
+    - id: H1
+      statement: Przy identycznej treści i trudności zadania adaptowany HUD prowadzi do niższego odsetka błędnych prób niż statyczny HUD.
+      status: proposed
+    - id: H2
+      statement: Zmiana liczby informacji HUD zmniejsza liczbę niepożądanych przerwań poznawczych bez zwiększenia liczby pominiętych instrukcji.
+      status: proposed
+    - id: H3
+      statement: Korzyść nie zanika po uwzględnieniu kolejności warunków i uprzedniego doświadczenia uczestnika z AR.
+      status: proposed
+    design:
+      type: AB/BA, ta sama treść wymaganych wskazówek i czas; jedna jawna reguła zagęszczania HUD.
+      unit_of_analysis: uczestnik; próby i scenariusze zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; adaptacja minus statyczny HUD
+        unit: null
+        definition: Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; adaptacja minus statyczny HUD
+      secondary: []
+    analysis:
+      methods:
+      - Średnia sparowanych różnic per uczestnik; bootstrap po osobach; SESOI 5 p.p.; pilotaż 20 po zgodach
+      - H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia.
+      validation: Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych.
+  description: |
+    # MSC-AR-P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
+
+    **Program:** `arc-xr` · **obszar:** `immersive-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR.
+
+    - **Proponowany wynik główny:** Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; różnica adaptacja minus statyczny HUD, per uczestnik.
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [reguła liczebności](../mvp_plan.md). Projekt prospektywny; warunki zamrożenia i weryfikacji pozostają otwarte.
+    - **Powiązane MSC:** `MSC-AR-P07`, `MSC-AR-P27`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-desktop`** (`APP-ARC-01D`): rola `COMPARATOR`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `SIGNAL_SOURCE`, bramka `DEVICE_RIGHTS`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `PRIMARY`, bramka `MVP`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`, `app-eye-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-eye`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-2d-desktop`, `app-eye-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-study`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-2d-desktop`, `app-eye-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `P01`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywna aktualizacja na podstawie main.tex, blob f7fff05fd6a54c2c7a905c7b369a54cbc115386d, 2026-12-13.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AR-P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
+
+    Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](article.yaml). ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-AR-P01 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | PASS |
+    | T02 | Porównać statyczny HUD z prostą jawną regułą zagęszczania; fuzja multimodalna jest odłożonym rozszerzeniem. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | PASS |
+    | T03 | Zweryfikować dostępność narzędzi, danych, licencji i wymaganych zgód z protokołu; przygotować minimalny reprodukowalny pipeline | Manifest wersji, test syntetyczny lub uzasadnienie braku potrzeby | T02 | BLOCKED |
+    | T04 | Pilotaż lub symulacja kontrastu T02, ocena wykonalności i precyzji | Raport z kryteriami GO/NO-GO, bez traktowania symulacji jako danych empirycznych | T03 | BLOCKED |
+    | T05 | Wykonać zatwierdzony protokół z kontrolą jakości | Manifest danych i log wykonania albo jawna blokada | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Analiza główna, niepewność i wrażliwość dla kontrastu T02 | Odtwarzalny skrypt Python, wyniki i ograniczenia | T05 | BLOCKED |
+    | T07 | Redakcja i audyt manuskryptu | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T06 | BLOCKED |
+
+    Następne zadanie: T03 (weryfikacja zasobów i pipeline; po odbiorze T02). Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Kryteria zachowane w konsolidacji
+
+    Przed zamknięciem T01 przejrzeć [related_work.md](related_work.md), sześć rekordów [references.bib](references.bib), rozszerzyć kwerendę według jawnych kryteriów i zweryfikować granicę nowości. PR #9 integrował selektywny przegląd, nie cały M1. Uzgodnić sprzeczność starszego protokołu trzech warunków z aktualnym minimalnym wariantem main.tex: statyczny HUD vs jawna reguła adaptacji; kandydat na wynik główny to odsetek błędnych prób. Fuzja multimodalna to osobne rozszerzenie; LOSO, kontrola luminancji, abstencja, latencja, budżet obliczeniowy i jakość sygnałów przy rozszerzeniu. Rozdzielić predykcję i efekt przyczynowy. Zweryfikować spójność cytowań TeX/BibTeX, definicję mianownika i braków, estymand i plan mocy. Bez zamrożenia hipotez lub rekrutacji bez zgody. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
+
+    Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+    ## Uzupełnienia do weryfikacji (2026-12-01)
+
+    Do rozstrzygnięcia w T02: oddzielić efekt zmniejszenia ilości informacji od efektu dopasowania momentu prezentacji. NASA-TLX to kandydat na miarę dodatkową, wymagający sprawdzenia adekwatności, wersji i warunków użycia. Estymand i model pozostają opisane w [main.tex](main.tex).
+
+    Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.
+
+    ## T01: rozstrzygnięcie wkładu i wykonalności (2026-12-10)
+
+    Decyzja: **GO dla dalszego projektowania T02**, warunkowa wykonalność fizyczna. Wkład przyrostowy/porównawczy jest wystarczającym uzasadnieniem badania zgodnie z polityką AGENTS.md z 2026-12-10; decyzja nie stanowi zgody na zmianę protokołu, rekrutację ani pomiary.
+
+    Kwerenda celowa 2026-12-10: wyszukiwarka internetowa i strony wydawców/indeksy, frazy „augmented reality adaptive information density HUD cognitive load”, „adaptive interface visual clutter task performance head mounted”, „adaptive information push product assembly”; preferowano badania empiryczne 2023–2026 z manipulacją HUD, adaptacją lub miarami wykonania, a także wcześniejsze źródła metodologiczne z bibliografii. Wyłączono opisy technologii bez związku z kontrastem lub pomiarem. Selekcja celowa, bez deklaracji kompletności, PRISMA ani oceny ryzyka błędu; dla części publikacji dostępne jedynie abstrakty. Przejrzano wcześniejsze related_work.md i sześć rekordów references.bib. Poniżej rozszerzenie macierzy, a nie nowe wyniki ARC-XR.
+
+    | Źródło i poziom dostępu | Istotne porównanie / pomiar | Znaczenie dla P01 |
+    | --- | --- | --- |
+    | [Sun i Liao 2025](https://doi.org/10.1017/dsj.2025.10040), pełny tekst | Adaptacyjne przerwy oparte na CSCR; efekt na wskaźnik fizjologiczny, niejednoznaczny wynik wykonania | Precedens pętli fizjologicznej; P01 bada zmianę widoczności informacji zamiast przerw. |
+    | [Gonnermann-Müller i in. 2024](https://aisel.aisnet.org/icis2024/humtechinter/humtechinter/18/), abstrakt wydawcy | N=55, AR z wyróżnianiem wskazówek, AR bez wyróżniania, instrukcja papierowa; samoopis i okulometria | Precedens selekcji informacji; odróżnić wyróżnianie od dynamicznej gęstości. |
+    | [Chiossi i in. 2024](https://pubmed.ncbi.nlm.nih.gov/39264778/), rekord/abstrakt | Wyszukiwanie wzrokowe w MR, ERP i okulometria | Mechanizmy uwagi, nie bezpośrednia ocena regulatora HUD. |
+    | [Suzuki i in. 2024](https://doi.org/10.1111/jcal.12882), rekord wydawcy | Przegląd metod fizjologicznych w AR | Uzasadnienie oddzielnej walidacji pomiaru, nie efektu interwencji. |
+    | [Mathôt 2018](https://doi.org/10.5334/joc.18), rekord/abstrakt | Pupilometria, wpływ procesów fizjologicznych i poznawczych | Kontrola luminancji w rozszerzeniu. |
+    | [Hart i Staveland 1988](https://doi.org/10.1016/S0166-4115(08)62386-9), rekord bibliograficzny; opis z istniejącego przeglądu | NASA-TLX, subiektywne obciążenie | Miara dodatkowa; pełny tekst i warunki użycia do sprawdzenia w T02/T03. |
+    | [Context-aware AR adaptive information push for product assembly, 2025](https://doi.org/10.1016/j.aei.2024.103086), abstrakt/metadane | Dopasowanie obciążenia informacyjnego do możliwości operatora i stanu montażu | Najbliższy precedens, wyklucza twierdzenie o pierwszej adaptacji ilości informacji. Wartość P01: prosty jawny regulator, inny scenariusz i kontrolowany kontrast. |
+    | [Clutter costs in head-mounted displays, 2025](https://doi.org/10.1186/s41235-025-00650-5), pełny tekst | Nakładka vs prezentacja obok; dla wyszukiwania w dalszej scenie większy błąd przy nakładce: d=0,50, p=0,002; dla zadania na bliskiej mapie kierunek odwrotny | Istotna zależność od lokalizacji zadania; zachować niezmienną treść i położenie wskazówek koniecznych. Nie przenosić wielkości efektu do P01. |
+    | [Characterizing information access needs in gaze-adaptive AR interfaces, 2023](https://doi.org/10.1080/07370024.2023.2260788), fragment/abstrakt wydawcy | Symulowane interfejsy adaptowane spojrzeniem w zadaniu VR | Precedens dynamicznego udostępniania informacji; ograniczona przenoszalność do docelowego AR. |
+    | [Impact of highlighting strategies in AR-HUD and digital interfaces, 2026](https://doi.org/10.1080/0144929X.2026.2670379), abstrakt wydawcy | N=35, symulowana jazda, dwie strategie wyróżniania i trzy poziomy złożoności | Aktualny precedens kontroli złożoności, inna dziedzina i interwencja. |
+
+    Rozstrzygnięcie zakresu: zaakceptowany kierunek minimalny w mvp_plan.md i main.tex ma pierwszeństwo przy projektowaniu pierwszego eksperymentu: statyczny HUD vs jawna reguła adaptacji, błąd zadaniowy jako wynik główny. T02 ma doprecyzować również porównanie planowanej fuzji multimodalnej z tymi dwoma warunkami jako odłożone rozszerzenie. Proponowany test podstawowy ocenia skuteczność całej reguły, a rozdzielenie efektu ilości i synchronizacji wymaga kontrolowanego, dopasowanego komparatora; nie przypisywać redukcji błędów wyłącznie dopasowaniu czasowemu bez takiego porównania. Tytuł multimodalny będzie wymagał dopasowania do faktycznego zakresu wyników, jeśli rozszerzenie pozostanie odłożone. Bez zmiany hipotez lub zamrożenia protokołu w T01.
+
+    Odrębność w portfolio: MSC-AR-P07 dotyczy predykcji przed błędem (trafność i wyprzedzenie), MSC-AR-P27 odporności na błędy estymatora (opóźnienie/dropout); P01 ocenia efekt przyczynowy polityki HUD na błędy zadaniowe w zwykłych warunkach. Nie traktować wspólnych danych jako niezależnych prób.
+
+    Wykonalność: ST-03 pozostaje NOT_VERIFIED, app-xr według study.md PLANNED_NOT_CREATED; stan rzeczywisty narzędzi sprawdzić w T03. Minimalna reguła nie wymaga okulometrii HMD, fuzji ani płatnych API. Quest 3 i Tobii Eye Tracker 5 nie stanowią zintegrowanego okulometru HMD według mvp_plan.md. Brak zweryfikowanej zgody etycznej, danych i zamrożonego protokołu (PROJECT_STATE.yaml). Fizyczne uruchomienie, licencje i zgody: NOT_RUN/NOT_VERIFIED; T02 może być projektowany bez pomiarów. T03 weryfikuje sprzęt oraz oprogramowanie, T05 wymaga odpowiednich zgód.
+
+    Walidacja T01: odczyt źródeł w zakresie wskazanym w macierzy, porównanie z related_work.md, references.bib, main.tex, protocol/README.md, mvp_plan.md oraz study.md P07/P27. Kryterium dokumentacyjne spełnione; weryfikacja kompletnych tekstów pozycji dostępnych jedynie bibliograficznie, bibliografia docelowa i kompilacja pozostają otwarte. Brak wyników empirycznych. T02: NOT_RUN. Status naukowy draft/planned pozostaje bez zmian.
+
+    ## Decyzja projektowa T02 (2026-12-14)
+
+    AB/BA, ten sam czas i wymagana treść. Główny estymand: średnia sparowanych różnic per osoba odsetka rozpoczętych prób błędnych lub nieukończonych do limitu; bootstrap osób. SESOI 5 p.p., odrębny pilotaż 20 po zgodach. Efekt dotyczy całej reguły, nie izolowanego timingu ani fuzji. Status T02 w dniu decyzji i bramki bez zmian.
+
+
+    ## Odbiór dokumentacyjny T02 (2026-12-25)
+
+    Na bazie `0a06c4b3b6de30b212608d6146b45de9c6fc6230` porównano [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [manuskrypt](main.tex). Kryteria T02: estymand — średnia sparowanych różnic (adaptacja minus statyczny HUD); komparator — statyczny HUD, AB/BA; jednostka analizy — uczestnik; miara główna — odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; niepewność — 95% CI bootstrap po uczestnikach. Awaria przed ekspozycją odrębna, braki po ekspozycji oceniane scenariuszami skrajnymi. Pięć kryteriów dokumentacyjnych spełnionych. PASS dotyczy projektu metodologicznego, nie zamrożenia protokołu, zgód, pomiarów ani wyników. T03–T07 zachowują dotychczasowe statusy do odrębnej kwalifikacji. Testy repozytorium pozostają do wykonania.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; błędy wszystkich rozpoczętych prób dla całej reguły HUD; nie przypisywać efektu wyłącznie timingowi ani fuzji. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Wpływ adaptowanego HUD na błędy zadania przy wyrównanej treści. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    2. [Applied Ergonomics](https://shop.elsevier.com/journals/applied-ergonomics/0003-6870). Warunek: mierzalne konsekwencje ergonomiczne w realistycznym zadaniu.
+    3. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

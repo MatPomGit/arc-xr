@@ -1,0 +1,190 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P08
+  title: Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań
+  area: adaptation
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P08/main.tex
+    format: latex
+    blob_sha: 10104a7811a5c7a7dc0970474f44870f5444ba44
+  study_plan: manuscripts/MSC-AR-P08/article.yaml
+  schema_version: 3
+overview: |
+  # Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań
+
+  Ta pozycja ma identyfikator `MSC-AR-P08` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+
+  Głównym pytaniem jest: Czy adaptacja trudności w XR poprawia transfer wykonania do nowego zadania?
+
+  [Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P08
+    study_type: empirical
+    research_question: Czy adaptacja trudności w XR poprawia transfer wykonania do nowego zadania?
+    hypotheses:
+    - id: H1
+      statement: Adaptacja trudności podczas treningu zwiększa poprawność w nowym zadaniu motorycznym po 24 h względem stałej trudności.
+      status: proposed
+    - id: H2
+      statement: Efekt transferu pozostaje dodatni przy kontrolowaniu liczby prób i czasu treningu, a nie tylko przy wyższej satysfakcji.
+      status: proposed
+    - id: H3
+      statement: Różnica jest wykrywalna po odroczonym teście bez aktywnego adaptatora, z niezależną wersją zadania.
+      status: proposed
+    design:
+      type: Randomizacja równoległa 1:1, adaptacja na podstawie ostatnich prób vs stały poziom, wyrównany czas i zasób ćwiczeń; po 24 h niezależne nowe zadanie bez adaptacji.
+      unit_of_analysis: osoba; próby zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola.
+        unit: null
+        definition: Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola.
+      secondary: []
+    analysis:
+      methods:
+      - Odsetek per osoba, regresja liniowa z przydziałem i ustalonym wynikiem bazowym, bootstrap osób stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Bez wnioskowania o retencji treści lub flow.
+      - Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P08 — Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań
+
+    **Program:** `arc-xr` · **obszar:** `adaptive-learning` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań.
+
+    - **Proponowany wynik główny:** Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola..
+    - **Odrębność i ograniczenia:** Wynik wykonania zadania, nie subiektywne doświadczenie flow.
+    - **Plan metodologii:** Randomizacja równoległa 1:1, adaptacja na podstawie ostatnich prób vs stały poziom, wyrównany czas i zasób ćwiczeń; po 24 h niezależne nowe zadanie bez adaptacji. Odsetek per osoba, regresja liniowa z przydziałem i ustalonym wynikiem bazowym, bootstrap osób stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Bez wnioskowania o retencji treści lub flow. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P23`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-02`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P08 — Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P08, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | Macierz i decyzja GO poniżej (2026-12-10); ocena dokumentacyjna |
+    | T02 | Porównać adaptację wyzwania z polityką stałą i ocenić transfer na odrębnych zadaniach bez adaptacji. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | Projekt T02 dopuszczalny; zamrożenie wymaga decyzji właściciela |
+    | T03 | Przygotować identyczne zadania treningowe i odrębny test bez adaptacji. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić równoważność ekspozycji, poziomy wyzwania i efekt praktyki. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować efekt transferu oddzielnie od wyniku treningowego. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: T02, przygotowanie projektu estymandu i planu mocy; zamrożenie po akceptacji właściciela. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## T01: wartość naukowa i wykonalność (2026-12-10)
+
+    Podstawa: main `0fafb5785c4743f080087efb878946dcad1b5887`, study.md, main.tex, AGENTS.md (aktualizacja wkładu 2026-12-10). Ukierunkowany przegląd, nie systematyczny. Wyszukiwanie: XR/VR adaptive vs fixed difficulty, motor learning, delayed retention, transfer. Zweryfikowano następujące źródła i rozróżnienia:
+
+    | Źródło | Dowód i pokrycie | Znaczenie dla P08 |
+    | --- | --- | --- |
+    | [Guadagnoli i Lee (2004)](https://doi.org/10.3200/JMBR.36.2.212-224) | Challenge Point Framework: zależność trudności funkcjonalnej od umiejętności | Uzasadnienie teoretyczne, bez gwarancji przewagi adaptacji w XR |
+    | [The efficacy of adaptive training in immersive virtual reality for a fine motor skill task (2025)](https://doi.org/10.1007/s10055-024-01083-z) | Prerejestrowana randomizacja, N=130; adaptacja ciągła vs ustalony wcześniej spersonalizowany trening z progresją. Transfer na fizyczny odpowiednik zadania: d=0,05 (kontakt), d=0,00 (czas); brak istotnej przewagi | Bezpośredni precedens i ważny wynik zerowy; P08 bada odroczony transfer do nowej sekwencji przy równym czasie treningu |
+    | [Investigation of algorithmic facilitation vs. self-led learning in complex skill development for operational training (2026)](https://doi.org/10.3389/frvir.2026.1892103) | Trzy randomizowane warunki, 30 prób w jednej sesji VR; autorzy jawnie wskazują brak oceny długoterminowej retencji i transferu do nowych zadań | Bezpośrednia przesłanka do odroczonego, niezależnego pomiaru |
+    | [Increased cognitive load in immersive virtual reality during visuomotor adaptation is associated with decreased long-term retention and context transfer (2022)](https://doi.org/10.1186/s12984-022-01084-6) | Porównanie HMD-VR i ekranu, pomiar po 24 h; słabsza retencja HMD, dowód transferu mniej jednoznaczny | Odroczenie i obciążenie mają znaczenie, lecz badano środowisko a nie politykę wyzwania |
+    | [Variable practice is superior to self-directed training for laparoscopic simulator training (2024)](https://doi.org/10.1007/s00464-024-10688-z) | RCT N=36, zmienny vs samodzielny trening i transfer do procedury salpingektomii (abstrakt wydawcy) | Transfer proceduralny jest mierzalny; zmienność treningu i adaptacja zależna od osiągnięć to odmienne interwencje |
+    | [Bateman i in., Optimising extended reality training (2025)](https://doi.org/10.1007/s10055-025-01217-x) | Model sieci bayesowskiej oparty na 41 badaniach XR, rozróżnienie uczenia i transferu | Synteza wspiera pytanie, lecz nie zastępuje randomizowanego kontrastu P08 |
+
+    **GO dla przygotowania T02.** Wkład: replikacja koncepcyjna i rozszerzenie do odroczonego transferu proceduralnego, mierzonego poprawnością nowego scenariusza przy jednakowej ekspozycji czasowej, bez adaptatora podczas testu. Wynik zerowy ma wartość informacyjną przy adekwatnej precyzji. Nie deklaruje się pierwszeństwa ani efektu dodatniego. Projekt minimalny: dwa równoległe losowane warunki, wspólne zadania i informacja zwrotna; różnicować wyłącznie politykę trudności (stały poziom vs prosta reguła na podstawie poprawności). Rozważyć wspólną kalibrację bazową i jedno odroczenie 24 h jako propozycję do T02, nie zamrożony protokół. Liczbę prób i rzeczywisty czas rejestrować; nie warunkować głównego efektu przyczynowego na zmiennych powstałych po randomizacji. Kontrast ocenia całkowity efekt polityki, nie izoluje zmienności trudności od adaptacji; warunek yoked byłby opcjonalnym rozszerzeniem.
+
+    Odrębność: P01 dotyczy bieżącej adaptacji interfejsu do obciążenia, P23 subiektywnego flow. P08 dotyczy poprawności odroczonego transferu; przy wspólnych danych jawnie ujawnić nakładanie próbek i uzasadnić niezależną hipotezę. Nie wymaga VLM, okulometrii ani dodatkowych czujników. ST-03 NOT_VERIFIED; aplikacja opcjonalna i planowana według study.md, brak dowodu uruchomienia. Protokół README UNAVAILABLE (404). Wykonalność koncepcyjna, kwalifikacja stanowiska i oprogramowania przed pomiarami; etyka, zgody, autoryzacja zmiany protokołu, rekrutacji i merge pozostają wymagane. Status concept/planned bez zmian. T01 PASS wyłącznie dokumentacyjny; pomiary i testy repozytorium NOT_RUN. Walidacja: sprawdzono kontrasty, wyniki i ograniczenia źródeł oraz zgodność z AGENTS.md, study.md i roadmapą. Cofnięcie: revert tego commitu.
+
+    ## Decyzja projektowa T02 (2026-12-13)
+
+    Randomizowany układ równoległy 1:1, adaptacja trudności na podstawie ostatnich prób vs stały poziom, wyrównany czas i zasób ćwiczeń. Główny wynik: poprawność w nowym zadaniu motorycznym po 24 h bez adaptacji; różnica ryzyka per osoba, bootstrap po uczestnikach; wynik bazowy jako ustalona współzmienna. SESOI projektowy 5 p.p., pilotaż 20; liczebność z symulacji rozkładu poprawności i braków odroczonych. Bez wnioskowania o retencji treści (P10) i flow (P23). Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; transfer oddzielnie od wyniku treningowego. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P08
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Odroczony transfer po adaptacji wyzwania, a nie poprawa wyniku ćwiczonego. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Computers & Education](https://shop.elsevier.com/journals/computers-and-education/0360-1315). Warunek: wkład do teorii uczenia i niezależny pomiar transferu.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    3. [Virtual Reality](https://link.springer.com/journal/10055/aims-and-scope). Warunek: oryginalny wkład XR; czasopismo OA, wymagane pokrycie APC lub zwolnienie.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P08
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P08). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

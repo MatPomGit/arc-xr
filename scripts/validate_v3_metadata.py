@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator, FormatChecker
 from validate_registry_v2 import DOI, EVIDENCE, file_inside
+from article_metadata import read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
 def load(path):
@@ -42,14 +43,14 @@ def main():
     Draft202012Validator(load("schemas/program.v3.schema.json")).validate(load("program.json"))
     validator = Draft202012Validator(load("schemas/paper.v3.schema.json"), format_checker=FormatChecker())
     old = {r["id"]: r for r in load("migration/provenance/papers-v2.json")["papers"]}
-    paths = sorted(ROOT.glob("manuscripts/MSC-*/paper.json"))
+    paths = sorted({p.parent for pattern in ("manuscripts/MSC-*/paper.json", "manuscripts/MSC-*/article.yaml") for p in ROOT.glob(pattern)})
     areas = {r["id"] for r in load("config/research-lines.json")["lines"]}
-    assert set(old).issubset({p.parent.name for p in paths})
+    assert set(old).issubset({p.name for p in paths})
     for path in paths:
-        record = load(path.relative_to(ROOT))
+        record = read_paper(path)
         validator.validate(record)
-        assert record["id"] == path.parent.name
-        assert file_inside(ROOT, path.relative_to(ROOT).as_posix())
+        assert record["id"] == path.name
+        assert file_inside(ROOT, (path / ("article.yaml" if (path / "article.yaml").exists() else "paper.json")).relative_to(ROOT).as_posix())
         assert record["area"] in areas and record["title"].strip()
         if record["id"] in old:
             for key in ("owner", "relation", "public_listing", "manuscript"):

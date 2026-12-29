@@ -1,0 +1,175 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P15
+  title: Adaptacyjna ekspozycja na stresory w XR
+  area: affect
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P15/main.tex
+    format: latex
+    blob_sha: 5d2af09264bc057198fc59541c7cfd4e47fd0bf7
+  study_plan: manuscripts/MSC-AR-P15/article.yaml
+  schema_version: 3
+overview: |
+  # Adaptacyjna ekspozycja na stresory w XR
+
+  Ta pozycja ma identyfikator `MSC-AR-P15` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+
+  Głównym pytaniem jest: Czy ograniczona adaptacja intensywności stresora w XR zmienia tolerancję zadania względem warunku stałego?
+
+  [Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P15
+    study_type: empirical
+    research_question: Czy ograniczona adaptacja intensywności stresora w XR zmienia tolerancję zadania względem warunku stałego?
+    hypotheses:
+    - id: H1
+      statement: Ograniczona adaptacja łagodnego bodźca zmienia prawdopodobieństwo ukończenia sesji bez naruszenia kryteriów bezpieczeństwa względem stałego poziomu.
+      status: proposed
+    - id: H2
+      statement: Redukcja dyskomfortu nie jest osiągana wyłącznie przez mniejszą całkowitą ekspozycję na bodziec.
+      status: proposed
+    - id: H3
+      statement: Adaptacja nie zwiększa odsetka natychmiastowych przerwań i niepożądanych reakcji ponad ustalony dopuszczalny margines.
+      status: proposed
+    design:
+      type: Dwa ramiona równoległe, identyczny docelowy czas, wyłącznie po kwalifikacji technicznej, etycznej i medycznej. Bez automatycznego nasilania stresora; przerwanie bez presji.
+      unit_of_analysis: osoba
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica prawdopodobieństwa ukończenia sesji bez naruszenia kryteriów bezpieczeństwa, adaptacja minus kontrola.
+        unit: null
+        definition: Różnica prawdopodobieństwa ukończenia sesji bez naruszenia kryteriów bezpieczeństwa, adaptacja minus kontrola.
+      secondary: []
+    analysis:
+      methods:
+      - Różnica ryzyka per osoba, przedział ufności i osobny raport wszystkich przerwań i zdarzeń niepożądanych. Brak zdarzeń w małej próbie nie dowodzi bezpieczeństwa. Projekt pozostaje warunkowy i HOLD bez zmian.
+      - Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P15 — Adaptacyjna ekspozycja na stresory w XR
+
+    **Program:** `arc-xr` · **obszar:** `stress-exposure` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Adaptacyjna ekspozycja na stresory w XR.
+
+    - **Proponowany wynik główny:** Różnica prawdopodobieństwa ukończenia sesji bez naruszenia kryteriów bezpieczeństwa, adaptacja minus kontrola..
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** Dwa ramiona równoległe, identyczny docelowy czas, wyłącznie po kwalifikacji technicznej, etycznej i medycznej. Bez automatycznego nasilania stresora; przerwanie bez presji. Różnica ryzyka per osoba, przedział ufności i osobny raport wszystkich przerwań i zdarzeń niepożądanych. Brak zdarzeń w małej próbie nie dowodzi bezpieczeństwa. Projekt pozostaje warunkowy i HOLD bez zmian. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** nie wskazano jawnej relacji.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-09`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P15 — Adaptacyjna ekspozycja na stresory w XR
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P15, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Zdefiniować granice ekspozycji i reguły przerwania; porównać adaptacyjną i stałą ekspozycję po zgodzie etycznej. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Przygotować symulację bez udziału ludzi, limity ekspozycji i mechanizm przerwania. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Zweryfikować reguły bezpieczeństwa przed jakimkolwiek pilotażem z ludźmi; wymagane odrębne zgody. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować kontrast tylko w zaakceptowanych granicach; raportować przerwania i zdarzenia niepożądane. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ### Decyzja projektowa T02 (2026-12-13)
+
+    Warunkowo: najpierw kwalifikacja bezpieczeństwa technicznego i etycznego, bez samodzielnego nasilania stresora. Dwa ramiona równoległe ograniczające habituację; łagodne bodźce, identyczny docelowy czas, nie wymuszać ukończenia. Raportować wszystkie przerwania i zdarzenia niepożądane, główny wynik ukończenia bez naruszenia kryteriów bezpieczeństwa z przedziałem ufności; brak zdarzeń w małej próbie nie dowodzi bezpieczeństwa. Pilotaż 20 dopiero po odrębnych zgodach. Bez zmiany HOLD ani statusu kwalifikacji.
+
+    Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; kontrast w zatwierdzonych granicach bezpieczeństwa, przerwania i zdarzenia niepożądane. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P15
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Bezpieczne ukończenie ekspozycji i tolerancja, bez wnioskowania o skuteczności klinicznej. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    2. [Virtual Reality](https://link.springer.com/journal/10055/aims-and-scope). Warunek: oryginalny wkład XR; czasopismo OA, wymagane pokrycie APC lub zwolnienie.
+    3. [Applied Ergonomics](https://shop.elsevier.com/journals/applied-ergonomics/0003-6870). Warunek: mierzalne konsekwencje ergonomiczne w realistycznym zadaniu.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P15
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P15). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
