@@ -1,6 +1,6 @@
 # Portfolio artykułów ARC-XR
 
-**Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
+**Status:** portfolio planowanych publikacji. Istnieją analizy modelowe, symulacje planistyczne oraz benchmarki rozwojowe; nie potwierdzają one wyników empirycznych ani zgód etycznych. Bieżące stany i dowody są w indywidualnych plikach article.yaml.
 
 | ID | Temat artykułu |
 | --- | --- |
@@ -13,31 +13,31 @@
 
 ## Źródła LaTeX i pozostałe tematy publikacyjne
 
-Katalog obejmuje **30 pozycji**, w tym 27 historycznych i trzy dodatkowe koncepcje. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym; aktualne wersje podano w źródłach. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Dodatkowe katalogi zawierają **jedną pracę przekrojową i 20 koncepcji**, bez podnoszenia ich statusu do zrealizowanych badań.
+Katalog obejmuje **30 pozycji**, w tym 27 historycznych i trzy dodatkowe koncepcje. Wszystkie **27 historycznych pozycji** posiadają niezależny plik `main.tex`, będący prospektywnym planem naukowym; aktualne wersje podano w źródłach. Sześć podstawowych manuskryptów znajduje się w jednolicie nazwanych folderach `MSC-AR-P01`–`MSC-AR-P06`; materiały `manuscript.md`, protokoły i pliki bibliograficzne pozostają zachowane. Poza sześcioma badaniami podstawowymi znajdują się 24 pozycje, w tym jedna praca o własności zewnętrznej. Statusy naukowe i publikacyjne pozostają odrębne.
 
-| Identyfikator MSC | Temat | Źródło LaTeX | Etap |
+| Identyfikator MSC | Temat | Źródło LaTeX | Metadane i stan |
 | --- | --- | --- | --- |
-| `MSC-AAL-P07` | Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych | [main.tex](MSC-AAL-P07/main.tex) | Koncepcja badawcza |
-| `MSC-ADHD-P04` | Transfer regulacji do ucieleśnionej interakcji i AR | [main.tex](MSC-ADHD-P04/main.tex) | Planowany manuskrypt przekrojowy |
-| `MSC-AR-P07` | Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii | [main.tex](MSC-AR-P07/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P08` | Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań | [main.tex](MSC-AR-P08/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P09` | Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii | [main.tex](MSC-AR-P09/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P10` | Adaptacyjne uczenie w VR i odroczona retencja pamięciowa | [main.tex](MSC-AR-P10/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P11` | Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu | [main.tex](MSC-AR-P11/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P12` | Niepewna informacja zwrotna XR a zgodność samoopisów afektu | [main.tex](MSC-AR-P12/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P13` | Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości | [main.tex](MSC-AR-P13/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P14` | Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika | [main.tex](MSC-AR-P14/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P15` | Adaptacyjna ekspozycja na stresory w XR | [main.tex](MSC-AR-P15/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P17` | Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR | [main.tex](MSC-AR-P17/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P18` | Wyjaśnialna neuroadaptacja XR a zaufanie i immersja | [main.tex](MSC-AR-P18/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P21` | Agent XR uczący się preferencji użytkownika w czasie | [main.tex](MSC-AR-P21/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P22` | Neuroadaptive Social XR z odrębną personalizacją uczestników współpracy | [main.tex](MSC-AR-P22/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P23` | Adaptacja poziomu wyzwania XR a dynamika subiektywnego doświadczenia flow | [main.tex](MSC-AR-P23/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P25` | Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej | [main.tex](MSC-AR-P25/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P26` | Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR | [main.tex](MSC-AR-P26/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P27` | Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego | [main.tex](MSC-AR-P27/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P28` | Wyprzedzające wykrywanie ryzyka błędu manipulacji z kinematyki dłoni i VLM | [main.tex](MSC-AR-P28/main.tex) | Koncepcja badawcza |
-| `MSC-AR-P29` | Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG | [main.tex](MSC-AR-P29/main.tex) | Koncepcja badawcza |
+| `MSC-AAL-P07` | Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych | [main.tex](MSC-AAL-P07/main.tex) | [article.yaml](MSC-AAL-P07/article.yaml) |
+| `MSC-ADHD-P04` | Transfer regulacji do ucieleśnionej interakcji i AR | [main.tex](MSC-ADHD-P04/main.tex) | [article.yaml](MSC-ADHD-P04/article.yaml) |
+| `MSC-AR-P07` | Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii | [main.tex](MSC-AR-P07/main.tex) | [article.yaml](MSC-AR-P07/article.yaml) |
+| `MSC-AR-P08` | Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań | [main.tex](MSC-AR-P08/main.tex) | [article.yaml](MSC-AR-P08/article.yaml) |
+| `MSC-AR-P09` | Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii | [main.tex](MSC-AR-P09/main.tex) | [article.yaml](MSC-AR-P09/article.yaml) |
+| `MSC-AR-P10` | Adaptacyjne uczenie w VR i odroczona retencja pamięciowa | [main.tex](MSC-AR-P10/main.tex) | [article.yaml](MSC-AR-P10/article.yaml) |
+| `MSC-AR-P11` | Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu | [main.tex](MSC-AR-P11/main.tex) | [article.yaml](MSC-AR-P11/article.yaml) |
+| `MSC-AR-P12` | Niepewna informacja zwrotna XR a zgodność samoopisów afektu | [main.tex](MSC-AR-P12/main.tex) | [article.yaml](MSC-AR-P12/article.yaml) |
+| `MSC-AR-P13` | Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości | [main.tex](MSC-AR-P13/main.tex) | [article.yaml](MSC-AR-P13/article.yaml) |
+| `MSC-AR-P14` | Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika | [main.tex](MSC-AR-P14/main.tex) | [article.yaml](MSC-AR-P14/article.yaml) |
+| `MSC-AR-P15` | Adaptacyjna ekspozycja na stresory w XR | [main.tex](MSC-AR-P15/main.tex) | [article.yaml](MSC-AR-P15/article.yaml) |
+| `MSC-AR-P17` | Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR | [main.tex](MSC-AR-P17/main.tex) | [article.yaml](MSC-AR-P17/article.yaml) |
+| `MSC-AR-P18` | Wyjaśnialna neuroadaptacja XR a zaufanie i immersja | [main.tex](MSC-AR-P18/main.tex) | [article.yaml](MSC-AR-P18/article.yaml) |
+| `MSC-AR-P21` | Agent XR uczący się preferencji użytkownika w czasie | [main.tex](MSC-AR-P21/main.tex) | [article.yaml](MSC-AR-P21/article.yaml) |
+| `MSC-AR-P22` | Neuroadaptive Social XR z odrębną personalizacją uczestników współpracy | [main.tex](MSC-AR-P22/main.tex) | [article.yaml](MSC-AR-P22/article.yaml) |
+| `MSC-AR-P23` | Adaptacja poziomu wyzwania XR a dynamika subiektywnego doświadczenia flow | [main.tex](MSC-AR-P23/main.tex) | [article.yaml](MSC-AR-P23/article.yaml) |
+| `MSC-AR-P25` | Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej | [main.tex](MSC-AR-P25/main.tex) | [article.yaml](MSC-AR-P25/article.yaml) |
+| `MSC-AR-P26` | Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR | [main.tex](MSC-AR-P26/main.tex) | [article.yaml](MSC-AR-P26/article.yaml) |
+| `MSC-AR-P27` | Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego | [main.tex](MSC-AR-P27/main.tex) | [article.yaml](MSC-AR-P27/article.yaml) |
+| `MSC-AR-P28` | Wyprzedzające wykrywanie ryzyka błędu manipulacji z kinematyki dłoni i VLM | [main.tex](MSC-AR-P28/main.tex) | [article.yaml](MSC-AR-P28/article.yaml) |
+| `MSC-AR-P29` | Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG | [main.tex](MSC-AR-P29/main.tex) | [article.yaml](MSC-AR-P29/article.yaml) |
 
 Poszczególne opracowania formułują rozłączne pytania badawcze, a wspólne stanowiska oraz możliwe współdzielenie uczestników należy opisać przed publikacją wyników. Obecność źródła `main.tex` nie oznacza prerejestracji, pozyskania danych ani gotowości zgłoszeniowej.
 
@@ -73,7 +73,7 @@ Jak forma reprezentacji i modalność komunikatów agenta AR wpływają na wspó
 
 ## Konwencja plików
 
-W każdym z sześciu katalogów podstawowych `MSC-AR-PNN` znajdują się: `README.md` (zakres), `manuscript.md` (szkic artykułu), `references.bib` (zweryfikowane pozycje bibliograficzne), `hypotheses/README.md` (hipotezy), `protocol/README.md` (projekt badania), `experiments/README.md` (reprodukcja eksperymentów), `analyses/README.md` (plan analizy), `results/README.md` (rejestr dowodów) oraz `figures/README.md` (plan ilustracji). Surowych danych uczestników nie umieszcza się w Git.
+W każdym z sześciu katalogów podstawowych `MSC-AR-PNN` znajdują się: `article.yaml` (metadane, metodologia, plan i dowody), `main.tex` (bieżący manuskrypt), `manuscript.md` (archiwalny szkic artykułu), `references.bib` (zweryfikowane pozycje bibliograficzne), `hypotheses/README.md` (hipotezy), `protocol/README.md` (projekt badania), `experiments/README.md` (reprodukcja eksperymentów), `analyses/README.md` (plan analizy), `results/README.md` (rejestr dowodów) oraz `figures/README.md` (plan ilustracji). Surowych danych uczestników nie umieszcza się w Git.
 
 Identyfikatory P01–P06 są stałe. Nie zmieniać kolejności identyfikatorów przy aktualizacji tytułów. Porównania między publikacjami oraz współdzielone próby należy opisywać jawnie, aby nie przedstawiać zależnych wyników jako niezależnych badań.
 

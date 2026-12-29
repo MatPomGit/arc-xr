@@ -1,12 +1,7 @@
 # Kanoniczne rejestry programu ARC-XR
 
-`portfolio/papers.json` jest jedynym aktywnym rejestrem 27 artykułów z identyfikatorami MSC. Własność `local` oznacza kanoniczny źródłowy TeX w `manuscripts/<MSC-ID>/main.tex`; własność `external` z `redacted=true` oznacza wyłącznie relację do źródła niedostępnego publicznie. Ten drugi rekord nie deklaruje własności lokalnej ani publicznego odnośnika.
+Każdy z 30 pakietów ma jeden `manuscripts/MSC-*/article.yaml` zgodny ze standardem ARC 2.0. Zawiera metadane, metodologię, plan, zależności, dowody, etap publikacji i historię. Własność `local` oznacza kanoniczne źródło LaTeX w tym repozytorium (29 pozycji). Jeden rekord `external` opisuje zachowany manuskrypt przekrojowy; nie upoważnia do promowania jego stanu publikacji.
 
-`portfolio/projects.json` służy do ewidencjonowania zewnętrznych projektów o jawnej tożsamości, `portfolio/dependencies.json` do wiązania narzędzi, sprzętu i danych z jednym manuskryptem lub projektem, a `areas/index.json` definiuje obszary badań.
+`PROJECT_STATE.yaml` opisuje sześć podstawowych kierunków P01–P06 i wspólne bramki naukowe. Nie jest drugim rejestrem artykułów. Aktualny stan każdej publikacji odczytuje się z jej `article.yaml`. `migration/provenance/` zachowuje historyczne migawki, których nie należy aktualizować ani wykorzystywać jako bieżących danych.
 
-`PROJECT_STATE.yaml` jest istniejącym szczegółowym stanem naukowym sześciu podstawowych prac. Jego zachowane skróty P01–P06 nie stanowią drugiego rejestru manuskryptów. Stary manifest źródeł znajduje się w `migration/provenance/` jako nieredagowana bieżąco migawka historyczna. Nie dodawaj osobnych `manuscript_register.md` ani `publication_register.md`.
-
-Walidacja: `python3 scripts/validate_arc_v2_registry.py`, procedura migracji: [opis techniczny](../docs/migrations/arc-v2-pilot.md). Katalog publiczny `pages/` nie jest automatycznym eksportem pełnych danych rejestru.
-
-
-Nowa kandydatura `MSC-ZAH-P01` jest niezależnym wpisem lokalnym, poza historyczną migracją 27 pozycji. Walidacja migrowanych rekordów i ich SHA pozostaje niezmieniona.
+Walidacja: `python scripts/validate_v3_metadata.py` i `python scripts/validate_arc_standard.py --strict --report`. [Indeks katalogów](../manuscripts/INDEX.md) jest generowany; publiczny katalog w `site/` nie ujawnia automatycznie pełnych danych badawczych.
