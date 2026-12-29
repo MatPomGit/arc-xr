@@ -2,3 +2,6 @@
 jsonschema==4.25.1
 # Reproducible noncentral-t planning sensitivity
 scipy==1.17.0
+
+# Canonical ARC 2.0 metadata reader
+PyYAML==6.0.4
