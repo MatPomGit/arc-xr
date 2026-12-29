@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_article_catalog import render_articles
-from compile_manuscripts import compile_all, fresh_export_dir, main as compiler_main
+from compile_manuscripts import compile_all, main as compiler_main
 from validate_pages import reviewed_pdf, valid_pdf_registry
 
 
@@ -23,23 +23,11 @@ class PdfCatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Export requires"):
             compile_all(ROOT, ROOT / "build/site")
 
-    def test_export_chooses_distinct_new_build_children(self):
-        with tempfile.TemporaryDirectory(prefix="arc xr space ") as tmp:
-            root = Path(tmp).resolve()
-            first = fresh_export_dir(root)
-            second = fresh_export_dir(root)
-            self.assertNotEqual(first, second)
-            self.assertEqual(root / "build", first.parent)
-            self.assertTrue(first.name.startswith("pdf-"))
-            self.assertFalse(first.exists())
-
-    def test_export_cli_uses_candidate_path(self):
-        target = ROOT / "build" / "pdf-test-candidate"
+    def test_export_cli_selects_local_install(self):
         with patch("sys.argv", ["compile_manuscripts.py", "--export"]), \
-             patch("compile_manuscripts.fresh_export_dir", return_value=target), \
              patch("compile_manuscripts.compile_all") as compile_mock:
             self.assertEqual(0, compiler_main())
-            compile_mock.assert_called_once_with(pdf_dir=target, install=True)
+            compile_mock.assert_called_once_with(pdf_dir=None, install=True)
 
     def test_export_cli_failure_propagates(self):
         with patch("sys.argv", ["compile_manuscripts.py", "--export"]), \
@@ -56,7 +44,7 @@ class PdfCatalogTests(unittest.TestCase):
 
     def fixture_local_build(self, root):
         (root / "program.json").write_text(json.dumps({"repository_full_name": "example/arc"}))
-        for ident in ("MSC-TEST-P01", "MSC-TEST-P02", "MSC-TEST-P03"):
+        for ident in ("MSC-TEST-P01", "MSC-TEST-P02", "MSC-TEST-P03", "MSC-TEST-P04"):
             folder = root / "manuscripts" / ident
             folder.mkdir(parents=True)
             (folder / "main.tex").write_text("test")
@@ -66,6 +54,7 @@ class PdfCatalogTests(unittest.TestCase):
             "MSC-TEST-P01": {"mode": "local", "repository": "example/arc"},
             "MSC-TEST-P02": {"mode": "local", "repository": "example/arc"},
             "MSC-TEST-P03": {"mode": "external", "repository": "external/arc"},
+            "MSC-TEST-P04": {"mode": "local", "repository": "example/arc"},
         }
 
     def run_local_build(self, root, owners, failed=None, invalid_pdf=None):
@@ -84,7 +73,7 @@ class PdfCatalogTests(unittest.TestCase):
              patch("compile_manuscripts.read_paper",
                    side_effect=lambda folder: {"id": folder.name, "owner": owners[folder.name]}), \
              patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
-            compile_all(root, fresh_export_dir(root), install=True)
+            compile_all(root, install=True)
 
     def test_local_export_replaces_only_local_canonical_pdfs(self):
         with tempfile.TemporaryDirectory(prefix="arc xr space ") as tmp:
@@ -98,17 +87,18 @@ class PdfCatalogTests(unittest.TestCase):
                 self.assertEqual((folder / f"{ident}-v1.0.pdf").read_bytes(), b"release")
             self.assertEqual([], list((root / "build").iterdir()))
 
-    def test_compile_or_pdf_validation_failure_keeps_all_old_pdfs(self):
+    def test_compile_or_pdf_failure_preserves_failed_pdf_and_continues(self):
         for failure in ("latex", "pdf"):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory(prefix="arc xr space ") as tmp:
                 root = Path(tmp).resolve()
                 owners = self.fixture_local_build(root)
-                with self.assertRaisesRegex(ValueError, "LaTeX failed|No valid PDF"):
+                with self.assertRaisesRegex(ValueError, "1/4 manuscripts failed: MSC-TEST-P02"):
                     self.run_local_build(root, owners,
                                          failed="MSC-TEST-P02" if failure == "latex" else None,
                                          invalid_pdf="MSC-TEST-P02" if failure == "pdf" else None)
                 for ident in owners:
-                    self.assertEqual((root / "manuscripts" / ident / f"{ident}.pdf").read_bytes(), b"old")
+                    expected = b"new" if ident in ("MSC-TEST-P01", "MSC-TEST-P04") else b"old"
+                    self.assertEqual((root / "manuscripts" / ident / f"{ident}.pdf").read_bytes(), expected)
 
     def test_exact_hash_is_required(self):
         with tempfile.TemporaryDirectory() as tmp:

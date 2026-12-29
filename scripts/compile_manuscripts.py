@@ -2,14 +2,12 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import json
 import os
 import re
 import shutil
 import subprocess
 import tempfile
-import uuid
 from pathlib import Path
 from article_metadata import read_paper
 
@@ -29,8 +27,10 @@ def require_tools() -> None:
 def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool = False) -> None:
     root = root.resolve()
     build = root / "build"
-    if install and pdf_dir is None:
-        raise ValueError("Local installation requires a fresh build directory")
+    if install and pdf_dir is not None:
+        raise ValueError("Choose local installation or a candidate export, not both")
+    if install and (build.is_symlink() or build.resolve() != build):
+        raise ValueError("Unsafe local build directory")
     if pdf_dir is not None:
         pdf_dir = pdf_dir.absolute()
         if (build.is_symlink() or pdf_dir.resolve() != pdf_dir or pdf_dir.parent != build
@@ -43,64 +43,68 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool
     require_tools()
     if install:
         build.mkdir(exist_ok=True)
-    destinations: dict[str, Path] = {}
+    failures = []
+    validated = installed = 0
     with tempfile.TemporaryDirectory(prefix="arc-xr-tex-", dir=build if install else None) as tmp:
         staging = Path(tmp) / "export"
         staging.mkdir()
         for source in sources:
             ident = source.parent.name
-            meta = source.parent / "paper.json"
-            if (not re.fullmatch(r"MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*", ident)
-                    or source.is_symlink() or source.parent.is_symlink() or meta.is_symlink()
-                    or source.parent.resolve() != source.parent):
-                raise ValueError("Unsafe manuscript path")
-            record = read_paper(source.parent)
-            if record["id"] != ident:
-                raise ValueError("Metadata identity mismatch")
-            owner = record["owner"]
-            local = owner.get("mode") == "local" and owner.get("repository") == program["repository_full_name"]
-            if install and local:
-                destination = source.parent / (ident + ".pdf")
-                if (destination.is_symlink() or destination.resolve() != destination or
-                        (destination.exists() and not destination.is_file())):
-                    raise ValueError("Unsafe local PDF destination: " + ident)
-                destinations[ident] = destination
-            target = Path(tmp) / ident
-            target.mkdir()
-            result = subprocess.run(
-                ["latexmk", "-norc", "-pdf", "-cd", "-interaction=nonstopmode", "-halt-on-error",
-                 f"-outdir={target}", "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
-                 str(source)],
-                cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                errors="replace", timeout=240, check=False,
-            )
-            if result.returncode:
-                raise ValueError(ident + ": LaTeX failed\n" + "\n".join(result.stdout.splitlines()[-100:]))
-            pdf = target / "main.pdf"
-            info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True)
-            match = re.search(r"(?m)^Pages:\s+(\d+)", info.stdout)
-            if not pdf.is_file() or not match or int(match.group(1)) < 1:
-                raise ValueError("No valid PDF: " + ident)
-            if pdf_dir is not None and local:
-                shutil.copyfile(pdf, staging / (ident + ".pdf"))
-            print(f"PASS {ident}: {match.group(1)} page(s)")
+            try:
+                meta = source.parent / "paper.json"
+                if (not re.fullmatch(r"MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*", ident)
+                        or source.is_symlink() or source.parent.is_symlink() or meta.is_symlink()
+                        or source.parent.resolve() != source.parent):
+                    raise ValueError("Unsafe manuscript path")
+                record = read_paper(source.parent)
+                if record["id"] != ident:
+                    raise ValueError("Metadata identity mismatch")
+                owner = record["owner"]
+                local = owner.get("mode") == "local" and owner.get("repository") == program["repository_full_name"]
+                destination = None
+                if install and local:
+                    if (source.parent / ".git").exists():
+                        raise ValueError("Refusing to replace PDF in a nested Git repository")
+                    destination = source.parent / (ident + ".pdf")
+                    if (destination.is_symlink() or destination.resolve() != destination or
+                            (destination.exists() and not destination.is_file())):
+                        raise ValueError("Unsafe local PDF destination: " + ident)
+                target = Path(tmp) / ident
+                target.mkdir()
+                result = subprocess.run(
+                    ["latexmk", "-norc", "-pdf", "-cd", "-interaction=nonstopmode", "-halt-on-error",
+                     f"-outdir={target}", "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
+                     str(source)],
+                    cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                    errors="replace", timeout=240, check=False,
+                )
+                if result.returncode:
+                    raise ValueError(ident + ": LaTeX failed\n" + "\n".join(result.stdout.splitlines()[-100:]))
+                pdf = target / "main.pdf"
+                info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True)
+                match = re.search(r"(?m)^Pages:\s+(\d+)", info.stdout)
+                if not pdf.is_file() or not match or int(match.group(1)) < 1:
+                    raise ValueError("No valid PDF: " + ident)
+                validated += 1
+                if destination is not None:
+                    # The build directory and manuscript are on the same filesystem.
+                    os.replace(pdf, destination)
+                    installed += 1
+                    print("Installed:", destination)
+                if pdf_dir is not None and local:
+                    shutil.copyfile(pdf, staging / (ident + ".pdf"))
+                print(f"PASS {ident}: {match.group(1)} page(s)")
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                if not install:
+                    raise
+                failures.append(ident)
+                print(f"FAIL {ident}: {exc}")
         if pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
-        if install:
-            # All compilations and PDF checks must succeed before replacing any old file.
-            # The source and destination are on the repository filesystem; a failed
-            # replacement leaves that previous PDF intact.
-            for ident, destination in destinations.items():
-                os.replace(pdf_dir / (ident + ".pdf"), destination)
-                print("Installed:", destination)
-            pdf_dir.rmdir()
-    print(f"PASS: {len(sources)} valid PDFs; publication NOT_RUN")
-
-
-def fresh_export_dir(root: Path = ROOT) -> Path:
-    """Choose a new candidate directory without touching prior exports."""
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%SZ")
-    return root.resolve() / "build" / f"pdf-{timestamp}-{uuid.uuid4().hex[:12]}"
+    if failures:
+        raise ValueError(f"{len(failures)}/{len(sources)} manuscripts failed: " +
+                         ", ".join(failures) + f"; {validated} valid, {installed} locally installed")
+    print(f"PASS: {validated} valid PDFs; publication NOT_RUN")
 
 
 def main() -> int:
@@ -110,10 +114,9 @@ def main() -> int:
     output.add_argument("--export", action="store_true", help="Build in an isolated build/ directory and refresh local manuscript PDFs")
     args = parser.parse_args()
     try:
-        target = fresh_export_dir() if args.export else args.pdf_dir
-        compile_all(pdf_dir=target, install=args.export)
-        if target is not None and not args.export:
-            print("PDF candidates:", target)
+        compile_all(pdf_dir=args.pdf_dir, install=args.export)
+        if args.pdf_dir is not None:
+            print("PDF candidates:", args.pdf_dir)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print("FAIL:", exc)
         return 1
