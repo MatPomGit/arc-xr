@@ -1,0 +1,243 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P04
+  title: Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM
+  area: perception
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P04/main.tex
+    format: latex
+    blob_sha: 2df04008d974139cfcdecd6ccf39bc95b806903c
+  study_plan: manuscripts/MSC-AR-P04/article.yaml
+  schema_version: 3
+overview: |
+  # P04 — Grounding przestrzenny 3D modeli VLM w zadaniach manipulacyjnych AR
+
+  **Proponowany tytuł angielski:** *Depth-Aware 3D Spatial Grounding of Vision–Language Instructions for Precise AR Manipulation*
+
+  **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
+
+  ## Cel i wkład
+
+  Mapowanie instrukcji języka naturalnego na obiekty i współrzędne 3D na podstawie obrazów, głębi i chmur punktów z jawną kontrolą niepewności.
+
+  ## Pytanie badawcze
+
+  Czy integracja VLM z geometrią 3D ogranicza błędy wskazania obiektu referencyjnego i pozycjonowania wskazówek AR względem podejścia wyłącznie obrazowego?
+
+  ## Wariant minimalny (19.11.2026)
+
+  Benchmark: ten sam VLM na obrazie 2D i z jawną geometrią 3D. Wynik: poprawność wskazań obiektów na niewidzianych scenach. Korzystać ze skalibrowanej referencji bez zakładania surowej mapy głębi Quest 3.
+
+  Jest to propozycja pilotażu, a nie zatwierdzona zmiana protokołu, prerejestracja czy wynik badania. [Plan minimalny](../mvp_plan.md).
+
+  ## Projekt metodologiczny
+
+  Benchmark scen z kontrolowaną geometrią i zestawem niejednoznacznych instrukcji; bazowe VLM 2D, VLM + głębia oraz model z mechanizmem abstencji.
+
+  Główna grupa badana: Zestaw obiektów i scen montażowych z niezależną referencją geometryczną; ocena użytkowników możliwa jako odrębny etap.
+
+  ## Struktura
+
+  - [Szkic manuskryptu](manuscript.md)
+  - [Hipotezy i zmienne](hypotheses/README.md)
+  - [Protokół badania](protocol/README.md)
+  - [Eksperymenty i pomiary](experiments/README.md)
+  - [Plan analiz](analyses/README.md)
+  - [Rejestr wyników](results/README.md)
+  - [Plan figur](figures/README.md)
+  - [Bibliografia BibTeX](references.bib)
+
+  Zanim rozpocznie się zbieranie danych, należy uzupełnić i zatwierdzić protokół, uzasadnienie liczebności próby oraz dokumentację etyczną.
+
+  ## Manuskrypt w LaTeX
+
+  [Równoległe źródło artykułu (main.tex)](main.tex) jest samodzielnym szkicem naukowym. Dotychczasowe protokoły i rozbudowany tekst Markdown zachowują swoją rolę dokumentacji badania.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P04
+    study_type: methods
+    research_question: Czy dołączenie kalibrowanej geometrii 3D do wejścia VLM poprawia wskazywanie obiektu względem modelu 2D?
+    hypotheses:
+    - id: H1
+      statement: Dodanie niezależnie kalibrowanych danych 3D zwiększa odsetek poprawnych wskazań względem tego samego VLM wyłącznie obrazowego.
+      status: proposed
+    - id: H2
+      statement: Zysk jest większy dla scen z dwoma podobnymi obiektami i relacjami przestrzennymi niż dla jednoznacznych scen pojedynczego celu.
+      status: proposed
+    - id: H3
+      statement: Korzyść utrzymuje się na niewidzianych układach scen bez wyboru najlepszego promptu po analizie zbioru testowego.
+      status: proposed
+    design:
+      type: Identyczny VLM, obraz, lista obiektów i prompt; tylko kalibrowana geometria 3D zmienna. Odmowy i zły format jako niepoprawne.
+      unit_of_analysis: scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica odsetka poprawnych referencji na identycznych scenach, 3D minus obraz
+        unit: null
+        definition: Różnica odsetka poprawnych referencji na identycznych scenach, 3D minus obraz
+      secondary: []
+    analysis:
+      methods:
+      - Średnia sparowanych różnic per scena, bootstrap po niezależnych rodzinach; SESOI 5 p.p., liczba scen z precyzji; bez rekrutacji
+      - H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia.
+      validation: Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych.
+  description: |
+    # MSC-AR-P04 — Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM
+
+    **Program:** `arc-xr` · **obszar:** `immersive-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM.
+
+    - **Proponowany wynik główny:** Różnica odsetka poprawnych referencji na tych samych scenach, 3D minus obraz, klaster rodzina scen.
+    - **Odrębność i ograniczenia:** Prawidłowe przypisanie przestrzenne, odrębne od weryfikacji kolejności kroków P05.
+    - **Plan metodologii:** [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [reguła liczebności](../mvp_plan.md). Projekt prospektywny; warunki zamrożenia i weryfikacji pozostają otwarte.
+    - **Powiązane MSC:** `MSC-AR-P28`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `P04`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: |-
+    # Prospektywna aktualizacja na podstawie main.tex, blob 2a7f87e22b4296fecd368fb0dd661d811171df6c, 2026-12-13.
+    # Null oznacza brak zamrożonej wartości.
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P04 — Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+    Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MVP](../mvp_plan.md); wariant rozszerzony wymaga odrębnej decyzji.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P04, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | PASS | GO dla projektu T02; macierz sześciu źródeł i decyzja poniżej (2026-12-10); baza `0fafb5785c4743f080087efb878946dcad1b5887` |
+    | T02 | Porównać ten sam VLM 2D z VLM wzbogaconym o jawną geometrię 3D; proponowany główny wynik: odsetek poprawnie wskazanych obiektów. Kotwiczenie i abstencja pozostają rozszerzeniem. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | NOT_RUN | Projekt metodologii dopuszczalny; zatwierdzenie protokołu przez właściciela przed pomiarami |
+    | T03 | Zbudować Python/VLM benchmark znanych pozycji i markerów; nie zakładać surowej głębi Quest 3. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | Częściowy dowód techniczny: [demo offline](experiments/benchmark/README.md), PR #52, `34b326a` (kod i testy). 39 testów; reguła geometrii na dwóch syntetycznych scenach development (4 zapytania). Inferencja VLM i walidacja AR: NOT_RUN. |
+    | T04 | Zweryfikować prawdę referencyjną, podział niewidzianych scen i identyczną pulę instrukcji. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzony benchmark techniczny na legalnie dostępnych danych; udział ludzi tylko po odrębnej decyzji i zgodach. | Manifest scen/sekwencji, wersje, logi i odchylenia | T04 GO i wymagane uprawnienia | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować sparowaną różnicę trafności wskazania obiektów z niepewnością na poziomie scen. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: T02, przygotowanie kompletnego planu estymandu i precyzji do zatwierdzenia przez właściciela. T01 GO dotyczy wartości naukowej i wykonalności projektu technicznego. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Kryteria zachowane w konsolidacji
+
+    Uzgodnić minimalny kontrast tego samego VLM 2D vs VLM z jawną geometrią 3D; jeden główny wynik (odsetek poprawnych referencji lub błąd pozycji, do decyzji). Niewidziane sceny, ta sama pula instrukcji; geometria znanych pozycji lub markerów, bez założenia dostępu do surowej głębi Quest 3. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
+
+    Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+    ## Uzupełnienia do weryfikacji (2026-12-01)
+
+    Do rozstrzygnięcia w T02: ocenić zależność przyrostu trafności identyfikacji od błędu geometrii oraz okluzji. Rozdzielić identyfikację obiektu od dokładności kotwiczenia AR i uzgodnić niespójny opis wyniku głównego w [study.md](article.yaml) z [main.tex](main.tex). Nie zmieniać estymandu przed T02.
+
+    Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.
+
+
+    ## T01: macierz wkładu i wykonalność (2026-12-10)
+
+    Ocena ukierunkowana na źródła pierwotne, nie przegląd systematyczny. Zgodnie z AGENTS.md wkład może stanowić replikacja, walidacja lub analiza ograniczeń. Zweryfikowano następujące źródła i ich zakres:
+
+    | Źródło | Podobieństwo | Zakres P04 i granica wnioskowania |
+    | --- | --- | --- |
+    | Chen, Chang i Nießner (2020), [ScanRefer](https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/3408_ECCV_2020_paper.php), ECCV | Lokalizacja obiektów na podstawie RGB-D i języka | Identyfikacja z ustalonej puli kandydatów przy dwóch wejściach tego samego VLM |
+    | Li i in. (2025), [SeeGround](https://arxiv.org/abs/2412.04383), CVPR | Połączenie obrazów i przestrzennych opisów dla zero-shot 3D grounding | Kontrolowane porównanie wejść, zamiast oceny całego potoku generowania widoków |
+    | Yang i in. (2025), [Thinking in Space](https://vision-x-nyu.github.io/thinking-in-space.github.io/), CVPR | Benchmark rozumowania przestrzennego na nagraniach | Zadania identyfikacji referenta instrukcji, a nie szeroka bateria pytań wideo |
+    | Li i in. (2025), [ViewSpatial-Bench](https://arxiv.org/abs/2505.21500), preprint | Lokalizacja z różnych perspektyw, etykiety przestrzenne | Ustalona perspektywa i sparowany kontrast bez dostrajania modelu |
+    | Guo i Höllerer (2025), [Words into World](https://arxiv.org/abs/2512.00294), preprint | Agent AR z relacjami przestrzennymi i kotwicami 3D | Izolowany kontrast informacyjny bez rozbudowanego agenta i bez deklaracji walidacji kotwic |
+    | Kocour i in. (2026), [Structured 3D Scene Representations Improve VLM Spatial Reasoning](https://arxiv.org/abs/2611.38360), preprint 27.11.2026 | Ten sam VLM z geometrią i bez niej, także kontrolowane błędy reprezentacji; w próbce VSI-Bench 68,6% vs 94,8% dla referencyjnych brył 3D | Bezpośredni precedens: P04 jako replikacja kontekstowa dla instrukcji obiektowych AR, z ograniczoną pulą kandydatów, błędem geometrii i zasłanianiem obrazu; bez twierdzenia o nowości mechanizmu |
+
+    **GO:** pytanie o wielkość sparowanego przyrostu poprawnej identyfikacji obiektu w kontekście instrukcji AR pozostaje zasadne. Wartość stanowi ilościowa replikacja kontekstowa i ocena ograniczeń, także przy wyniku zerowym. P04 odróżnia się od P05 wynikiem identyfikacji obiektu zamiast detekcji kolejności kroków. Nie wymaga wykazania pierwszeństwa ani przewagi SOTA.
+
+    **Wykonalność:** istnieje [prototyp Python/VLM](experiments/benchmark/README.md) z generatorem, oddzielną referencją, adapterem lokalnego Ollama i scenami rozwojowymi/testowymi. Dotychczasowy dowód dotyczy reguły deterministycznej, nie VLM. Znane pozycje syntetyczne lub znaczniki pozwalają przygotować projekt bez surowej głębi Quest 3 i bez udziału ludzi. Geometria syntetyczna to warunek oracle, nie dowód kalibracji fizycznej. Kwalifikacja ST-03, dostępność lokalnego modelu i jego digest pozostają NOT_VERIFIED; inferencja NOT_RUN. W T02 należy zapobiec przeciekowi etykiet odpowiedzi, ujednolicić pulę kandydatów, określić precyzję/liczebność scen, rozdzielić wyniki syntetyczne od fizycznych i uzgodnić niespójny endpoint study.md/protocol/main.tex. Szum geometrii i maskowanie obrazu pozostają analizą eksploracyjną; maskowanie nie jest fizyczną okluzją. Wymagane zatwierdzenie protokołu i uprawnienia przed właściwymi pomiarami. Status planned bez zmian.
+
+    Walidacja T01: PASS dla odczytu sześciu źródeł i kryterium dokumentacyjnego; testy repozytorium i CI exact HEAD odrębne, NOT_RUN w tym przebiegu. Bez zmiany protokołu, pomiarów, wydatków, publikacji i merge.
+
+    ## Decyzja projektowa T02 (2026-12-13)
+
+    Benchmark offline: ten sam VLM, obraz, lista obiektów i prompt; jedyna różnica to jawna geometria 3D. Wszystkie zapytania w mianowniku, odmowa i błędny format jako niepoprawne; awarie infrastruktury raportować osobno. Średnia sparowanych różnic trafności per niezależna scena i bootstrap po rodzinach scen. SESOI 5 p.p.; projekt precyzji na development, zablokowany test po rodzinie/geometrii. Użyć istniejącego benchmarku; nie utożsamiać jego geometrii referencyjnej ani testów syntetycznych z wynikiem VLM. Brak rekrutacji w tym etapie. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; offline, sparowana trafność wskazania per niezależna scena i równoważne wejście; geometria syntetyczna nie jest wynikiem VLM ani walidacją fizyczną. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P04
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Grounding VLM: dodatkowa wartość geometrii 3D na niezależnych scenach. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    3. [Virtual Reality](https://link.springer.com/journal/10055/aims-and-scope). Warunek: oryginalny wkład XR; czasopismo OA, wymagane pokrycie APC lub zwolnienie.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P04
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

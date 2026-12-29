@@ -1,0 +1,225 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P07
+  title: Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych
+  area: procedures
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P07/main.tex
+    format: latex
+    blob_sha: 0980d597714f7f1f55cb86ef3dab969c386e6d6a
+  study_plan: manuscripts/MSC-AAL-P07/article.yaml
+  schema_version: 3
+overview: |
+  # Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych
+
+  Ta pozycja ma identyfikator `MSC-AAL-P07` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+
+  Głównym pytaniem jest: Czy przestrzenna pomoc AR ogranicza błędy czynności domowych względem instrukcji ekranowej 2D?
+
+  [Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P07
+    study_type: empirical
+    research_question: Czy przestrzenna pomoc AR ogranicza błędy czynności domowych względem instrukcji ekranowej 2D?
+    hypotheses:
+    - id: H1
+      statement: W bezpiecznych, wyrównanych zadaniach instrukcje przestrzenne AR zwiększają udział poprawnych kroków względem instrukcji 2D.
+      status: proposed
+    - id: H2
+      statement: AR zmniejsza pominięcia w krokach o relacjach przestrzennych, ale niekoniecznie przy zadaniach czysto sekwencyjnych.
+      status: proposed
+    - id: H3
+      statement: Wzrost poprawności nie jest osiągany kosztem przekroczenia wcześniej wybranego limitu czasu ani większej liczby przerwanych sekwencji.
+      status: proposed
+    design:
+      type: AB/BA, równoważne sekwencje AR i 2D, dorośli ochotnicy; pilotaż 20 po zgodach.
+      unit_of_analysis: osoba; sekwencje i kroki zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: 'Poprawność kroków neutralnej czynności: AR przestrzenne vs 2D'
+        unit: null
+        definition: Średnia sparowanych różnic odsetka poprawnych przydzielonych kroków per osoba, AR minus 2D; poprawność przy pierwszej próbie.
+      secondary: []
+    analysis:
+      methods:
+      - Bootstrap po osobach; SESOI 5 p.p., jawny mianownik przydzielonych kroków; awarie i wycofania odrębnie, skrajne scenariusze braków.
+      - H1 jedyny planowany kontrast potwierdzający; H2/H3 eksploracyjne. Ostateczne N i rubrykę zamrozić przed testem.
+      validation: Pilotaż równoważności i kwalifikacja ST-03, bez deklaracji gotowości lub zgody.
+  description: |
+    # MSC-AAL-P07 — Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych
+
+    **Program:** `arc-xr` · **obszar:** `spatial-adl-guidance` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_DOMAIN_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych.
+
+    - **Proponowany wynik główny:** różnica odsetka poprawnych przydzielonych kroków między pakietem wskazówek AR a 2D; jednostka niezależna to osoba, kroki zagnieżdżone. SESOI projektowy 5 p.p.
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** prospektywny AB/BA z równoważnymi sekwencjami bezpiecznych czynności, identyczną treścią instrukcji, kontrolą kolejności i rejestracją przerwań; efekt dotyczy pakietu AR vs 2D, nie izolowanego medium. Poprawność przy pierwszej próbie, pominięte z przyczyn zadaniowych jako błędne; awarie i wycofania odrębnie. Sparowana różnica per osoba i bootstrap osób. Pilotaż 20 dorosłych po zgodach, bez osób wymagających opieki do czasu odrębnej kwalifikacji. Brak wnioskowania klinicznego i działań niebezpiecznych. N główne według [planu wspólnego](../mvp_plan.md). HOLD pozostaje bez zmian.
+    - **Powiązane MSC:** `MSC-AAL-P02`, `MSC-AR-P05`, `MSC-AR-P06`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-desktop`** (`APP-ARC-01D`): rola `COMPARATOR`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-carehome`; wykonanie integracji niezweryfikowane.
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`, `app-xr`, `app-carehome`; wykonanie integracji niezweryfikowane.
+    - **`lib-eye`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-sim`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-carehome`; wykonanie integracji niezweryfikowane.
+    - **`lib-study`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-2d-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`, `app-carehome`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Dane o niepublicznych repozytoriach i pełnej historii pochodzenia znajdują się poza dokumentacją publiczną.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AAL-P07 — Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AAL-P07, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | Dowody częściowe: sekcja T01 poniżej; pełny odbiór NOT_RUN |
+    | T02 | Porównać przestrzenne instrukcje AR i 2D na równoważnych bezpiecznych czynnościach; mierzyć błędy i czas. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Przygotować sparowane instrukcje AR i 2D, logowanie błędów i czasu dla bezpiecznych czynności. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić równoważność instrukcji i scenariuszy, reguły przerwania i dostępność urządzenia. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować kontrast błędów oraz czasu z kontrolą trudności czynności. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Uzupełnienia do weryfikacji (2026-12-01)
+
+    Do rozstrzygnięcia w T01/T02: czy interakcja formy instrukcji z charakterem kroku (przestrzenny vs sekwencyjny) stanowi odrębny wkład ponad prosty kontrast AR–2D. To kandydackie zawężenie problemu, nie zmiana głównego estymandu opisanego w [main.tex](main.tex). Nowość wymaga weryfikacji źródeł.
+
+    Kandydackie sugestie z rekonstrukcji wcześniejszych odpowiedzi; pełne źródło i macierz dowodów niepotwierdzone. Nie stanowią wyniku T01 ani zmiany protokołu.
+
+    ## Dowody częściowe T01 (2026-12-03)
+
+    Ukierunkowany przegląd, nie przegląd systematyczny. Werdykt: GO warunkowe wyłącznie dla dalszej oceny koncepcji; T01 pozostaje NOT_VERIFIED, T02 pozostaje BLOCKED. Nie zmienia to statusu deferred ani zgód.
+
+    | Źródło | Zakres i znaczenie | Ograniczenie |
+    | --- | --- | --- |
+    | Tang i in. (2003), [DOI](https://doi.org/10.1145/642611.642626) | Eksperyment montażowy porównujący instrukcje zakotwiczone przestrzennie z instrukcjami drukowanymi i ekranowymi; raportowana redukcja błędów | Nie dowodzi skuteczności w czynnościach domowych |
+    | Influences of Augmented Reality Assistance (2019), [DOI](https://doi.org/10.3389/fpsyg.2019.01703) | Bezpośrednie porównanie AR z dokumentacją ekranową; interakcja trybu wsparcia i złożoności dla wybranych miar czasu i błędów | Złożoność manipulowana w montażu, nie niezależny kontrast przestrzenności i sekwencyjności w ADL |
+    | Vanneste i in. (2020), [DOI](https://doi.org/10.1016/j.ijhcs.2020.102480) | Eksperyment wewnątrzosobniczy, 44 operatorów; AR poprawiała jakość względem instrukcji ustnych i papierowych | Brak ekranowego komparatora 2D; kontekst montażu |
+    | Herskovitz i in. (2019), [DOI](https://doi.org/10.1145/3290607.3312933) | Wskazówki AR w zadaniu oznaczania punktów na powierzchni w kontekście prac domowych | Brak bezpośredniego kontrastu AR–2D w opisanym eksperymencie; nie jest testem sekwencji ADL |
+    | Zhang i in. (2024), [DOI](https://doi.org/10.1016/j.displa.2024.102768) | Porównanie wskazówek wizualnych i multisensorycznych AR; rekord istniejącej bibliografii | Nie jest bezpośrednim kontrastem AR–2D |
+    | Zhang i in. (2025), [DOI](https://doi.org/10.1016/j.aei.2024.102954) | Instrukcje AR i tolerancje montażowe; rekord istniejącej bibliografii | Nie rozstrzyga efektu charakteru kroku |
+
+    Odrębność na podstawie dokumentów study.md: MSC-AAL-P02 (arc-neuro) bada adaptację interfejsu i Mental Demand; MSC-AR-P05 bada automatyczne wykrywanie błędów sekwencji; MSC-AR-P06 bada komunikację człowiek–agent i współdzielenie uwagi. MSC-AAL-P07 bada poprawność działania człowieka przy zmianie formy instrukcji. Wspólna aparatura nie oznacza wspólnego wyniku.
+
+    Kandydacka luka: kontrast AR–2D dla kroków przestrzennych i sekwencyjnych przy kontrolowanej trudności. Nie potwierdzono pierwszeństwa. Interakcja pozostaje eksploracyjna; główny kontrast poprawności kroku pozostaje bez zmian. Minimalny wariant nie wymaga EEG, okulometrii ani VLM. Równoważność informacji, ergonomia, kolejność i trudność wymagają kontroli. ST-03 pozostaje NOT_VERIFIED. Przegląd z 2026-12-03 (zapytanie: augmented reality instructions 2D activities daily living task complexity spatial sequential instructions experiment augmented reality assistance assembly) potwierdza precedens moderacji przez złożoność i zastosowania domowe, ale nie rozstrzyga niezależnego efektu przestrzenności. Przed pełnym GO potrzebna jest weryfikacja stanowiska i bezpośrednich badań ADL; brak trafienia w pojedynczym wyszukiwaniu nie dowodzi nowości. Bez rekrutacji, pomiarów i zmiany protokołu.
+
+    Baza audytu arc-xr: `9aafd33d065e755e75a92426c9a3ca64c6e22161`. Walidacja techniczna zmian: NOT_RUN przed zapisem.
+
+    ## Rozstrzygnięcie naukowe i wykonalność T01 (2026-12-10)
+
+    Uzupełnienie wcześniejszej macierzy, przegląd ukierunkowany (nie systematyczny). Zapytania: `augmented reality activities of daily living step by step instructions comparison tablet 2D cognitive impairment household task augmented reality experiment`; `augmented reality guidance activities of daily living comparison screen instructions task errors spatial household experiment`; `augmented reality instructions spatial sequential task performance comparison 2D household activities daily living AR study`.
+
+    | Źródło | Projekt i obserwacja | Granica względem MSC-AAL-P07 |
+    | --- | --- | --- |
+    | Blattgerste, Krumstroh i Pfeiffer (2026), [DOI](https://doi.org/10.1145/3820253.3831407) | N=18, wewnątrzosobniczy układ 3 modalności (monitor, handheld AR, HMD AR) × 3 poziomy złożoności przestrzennej montażu; interakcja modalności i złożoności dla czasu: F(4,68)=13,89, p<0,001, częściowe eta²=0,45 | Najbliższy precedens: moderacja przestrzennością nie jest sama w sobie nowa. Autorzy wskazują współzmienność poziomu trudności, kolejności i rozmiaru zadania. Replikacja w ADL z niezależnym kontrastem charakteru kroku i kontrolą kolejności ma sens. Dostępny indeksowany tekst i metadane; pełna strona DOI niedostępna w odczycie. |
+    | An augmented reality approach for ADL support in Alzheimer's disease: a crossover trial (2019), [DOI](https://doi.org/10.1186/s12984-019-0530-z) | N=10; przygotowanie herbaty z AR i bez wskazówek; p=0,250 dla sukcesu i p=0,887 dla błędów; dłuższe wykonanie w AR (Glass Delta=1,475) | Brak równoważnego komparatora ekranowego. Inna populacja i zadanie; dodatnie obciążenie obsługą AR jest wiarygodnym konkurencyjnym wyjaśnieniem. |
+    | Optimizing Technology-Based Prompts for Supporting People Living With Dementia in Completing Activities of Daily Living at Home (2024), [DOI](https://doi.org/10.2196/56055) | Eksperymentalne porównania modalności wskazówek na iPadzie oraz podziału czynności na 1, 3 i 7 instrukcji; lista wykonanych kroków | Pokazuje znaczenie granularności instrukcji i definicji poprawności. Bez zakotwiczonego AR; inna populacja. |
+    | An Augmented Reality and AI-Based System for Contextual Appliance Guidance (2026), [tekst wydawcy](https://www.mdpi.com/2076-3425/16/8/783) | Eksploracyjne porównanie aplikacji AR z instrukcją papierową i wyszukiwaniem przepisu; średni czas 4,2 vs 10,8 min w opisanym zadaniu | Różnice treści, wyszukiwania i generowania instrukcji współwystępują z AR; nie izoluje efektu prezentacji. Wyniki opisowe i niekliniczne; nie przenosić ich na MSC-AAL-P07. |
+
+    **Werdykt wartości naukowej: GO.** Wkład to kontrolowana replikacja kontekstowa i rozszerzenie metodologiczne, nie roszczenie pierwszeństwa. Główny kontrast pozostaje poprawnością kroku AR względem 2D; charakter przestrzenny/sekwencyjny jest moderatorem eksploracyjnym. Odrębność od MSC-AAL-P02, MSC-AR-P05 i MSC-AR-P06 pozostaje zgodna z macierzą z 2026-12-03. Zgodnie z AGENTS.md (2026-12-10) podobieństwo do precedensu nie blokuje wkładu.
+
+    **Wykonalność dokumentacyjna:** [rejestr platform ST-03](https://github.com/MatPomGit/research-autopilot/blob/c15d51c23ce40f3870171d6507bec74fb75a0b10/docs/portfolio/reorganizacja-systemu-badan/shared_research_platforms.md) przypisuje ST-03 poziom P (planowane stanowisko fizyczne); [inwentarz](https://github.com/MatPomGit/devices/blob/main/inventory.yaml), blob `dd86c3b251ff0dd058637472e1494f409870f4bb`, wymienia Meta Quest 3 i VITURE XR Luma Pro jako reported. To potwierdza zasób planistyczny, nie dostępność operacyjną, poprawność zakotwiczenia ani licencje. study.md nadal wskazuje NOT_VERIFIED.
+
+    **Minimalny wariant do kwalifikacji:** jedna statyczna scena z bezpiecznymi przedmiotami, dwie prezentacje identycznej instrukcji (zakotwiczona AR i 2D), ręcznie oceniane kroki, lokalne znaczniki czasu, bez EEG, gaze, AI, dostępu do strumieni kamer ani integracji CareHome. Przed pełnym GO T01 potrzebny jest aktualny dowód dostępności urządzenia oraz możliwości uruchomienia obu trybów na stanowisku bez zakupów. Szczegółowa kwalifikacja scenariuszy, równoważności i przerwań pozostaje w T04. Nie zmieniono hipotez, estymandu ani protokołu.
+
+    **Decyzja wykonawcza:** HOLD/NO-GO dla uruchomienia badania na obecnych dowodach; T01 pozostaje NOT_VERIFIED w zakresie wykonalności stanowiska, T02 BLOCKED. Następna czynność: jednorazowe potwierdzenie dostępności ST-03 i obu trybów instrukcji, z dowodem technicznym lub udokumentowaną decyzją właściciela o odroczeniu. Bez powtarzania przeglądu literatury przy niezmienionym pytaniu badawczym. Status concept/deferred pozostaje bez zmian. Brak autoryzacji rekrutacji, pomiarów, publikacji i merge.
+
+    Baza: `0fafb5785c4743f080087efb878946dcad1b5887`. Weryfikacja dokumentacyjna: odczyt źródeł i zgodności z roadmapą; test fizyczny NOT_RUN, CI NOT_RUN przed zapisem.
+
+    ## Decyzja projektowa T02 (2026-12-14)
+
+    AB/BA, równoważne sekwencje AR i 2D; główny kontrast to średnia sparowanych różnic odsetka poprawnych przydzielonych kroków (pierwsza próba) per osoba, bootstrap osób, SESOI 5 p.p. Oddzielny pilotaż 20 po zgodach. Nie zmienia HOLD ani kwalifikacji T01/ST-03.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; kontrast błędów i czasu dla bezpiecznych czynności, kontrola trudności i odrębne granice wykonalności. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AAL-P07
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Porównanie instrukcji przestrzennych AR i 2D; trafność kroków przy wyrównanej treści. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    2. [Applied Ergonomics](https://shop.elsevier.com/journals/applied-ergonomics/0003-6870). Warunek: mierzalne konsekwencje ergonomiczne w realistycznym zadaniu.
+    3. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AAL-P07
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AAL-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -54,7 +54,26 @@ def audit(root:Path=ROOT, *, verify_snapshot: bool = False)->list[str]:
         return errors+["ARC_V2_METADATA: missing paper/project arrays"]
     project_repos={x.get("id"):x.get("repository") for x in project_rows if isinstance(x,dict)}
     lines={a.get("id") for a in areas.get("lines",[]) if isinstance(a,dict)}
-    errors.extend(validate_registry_v2(root,meta,records,deps,project_repos,
+    # Historical v2 registry bytes are immutable. Resolve only the old local
+    # study-plan path in the validation view when the verified new record exists.
+    from article_metadata import load_article, paper_record
+    from validate_registry_v2 import safe_path, file_inside
+    projection = []
+    for row in records:
+        current = dict(row) if isinstance(row, dict) else row
+        plan = current.get("study_plan") if isinstance(current, dict) else None
+        if isinstance(plan, str) and safe_path(plan) and not file_inside(root, plan):
+            path = Path(plan)
+            canonical = path.with_name("article.yaml").as_posix()
+            if path.name == "study.yaml" and file_inside(root, canonical):
+                try:
+                    article = load_article((root / canonical).parent)
+                    if paper_record(article)["id"] == current["id"]:
+                        current["study_plan"] = canonical
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+        projection.append(current)
+    errors.extend(validate_registry_v2(root,meta,projection,deps,project_repos,
                                        lines,no_unreviewed_url,check_worktree_blob=verify_snapshot))
     mapping=values["migration/arc-v2-pilot-map.json"].get("records")
     prior=values["migration/provenance/source-manifest-v1.json"].get("papers")

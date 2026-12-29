@@ -14,7 +14,7 @@ Globalna regresja logistyczna, rozłączność osób w ocenie zewnętrznej, boot
 
 Kalibracja, częstość klas, braki i abstencja. Interwencje odłożone. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../article.yaml).
 
 ## Warunki zamrożenia hipotez
 

@@ -14,7 +14,7 @@ AB/BA, średnia sparowanych różnic per osoba, bootstrap po osobach. Planistycz
 
 NASA-TLX, czas i przerwania; predykcja obciążenia i fuzja odłożone. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../article.yaml).
 
 ## Warunki zamrożenia hipotez
 

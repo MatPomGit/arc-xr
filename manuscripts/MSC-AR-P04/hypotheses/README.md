@@ -14,7 +14,7 @@ Dodanie jawnej geometrii 3D do identycznego VLM zwiększa odsetek prawidłowych 
 
 Kotwiczenie i abstencja jako odrębne rozszerzenia; odmowy i błędny format w głównym mianowniku. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../article.yaml).
 
 ## Warunki zamrożenia hipotez
 

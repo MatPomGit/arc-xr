@@ -1,0 +1,178 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P26
+  title: Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR
+  area: procedures
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P26/main.tex
+    format: latex
+    blob_sha: 12d8a6c0c2960d736eac99c96d13875b542d02a7
+  study_plan: manuscripts/MSC-AR-P26/article.yaml
+  schema_version: 3
+overview: |
+  # Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR
+
+  Ta pozycja ma identyfikator `MSC-AR-P26` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+
+  Głównym pytaniem jest: Czy moment wyświetlenia wskazówki przed ruchem powoduje mniej błędów niż podczas ruchu?
+
+  [Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P26
+    study_type: empirical
+    research_question: Czy moment wyświetlenia wskazówki przed ruchem powoduje mniej błędów niż podczas ruchu?
+    hypotheses:
+    - id: H1
+      statement: Podanie tej samej wskazówki przed rozpoczęciem ruchu zwiększa poprawność kroków względem prezentacji w jego trakcie.
+      status: proposed
+    - id: H2
+      statement: Efekt jest największy w krokach wymagających precyzji chwytu i integracji wzrokowo-ruchowej, nie w prostych krokach.
+      status: proposed
+    - id: H3
+      statement: Eksploracyjnie opisać związek rzeczywistego momentu dostarczenia instrukcji i błędu detekcji z poprawnością; analiza warunkowa nie identyfikuje efektu przyczynowego przydziału.
+      status: proposed
+    design:
+      type: AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze.
+      unit_of_analysis: osoba; kroki zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.
+        unit: null
+        definition: Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.
+      secondary: []
+    analysis:
+      methods:
+      - Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo.
+      - Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P26 — Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR
+
+    **Program:** `arc-xr` · **obszar:** `motor-phase-timing-ar-guidance` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR.
+
+    - **Proponowany wynik główny:** Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu..
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** `MSC-AR-P05`, `MSC-AFFECT-P05`, `MSC-AR-P28`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-desktop`** (`APP-ARC-01D`): rola `COMPARATOR`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-eye`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-study`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-2d-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-20`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P26 — Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P26, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Synchronizować fazę ruchu dłoni z instrukcją; porównać momenty wyświetlania na identycznych procedurach. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Zsynchronizować trajektorie dłoni i zdarzenia wyświetlenia instrukcji. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić błąd fazy i opóźnienie w replay; potwierdzić równoważność procedur. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować kontrast według przydziału; błędy synchronizacji opisać osobno, bez warunkowania głównego efektu na rzeczywistym momencie instrukcji. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ### Decyzja projektowa T02 (2026-12-13)
+
+    AB/BA, te same instrukcje i zadania, zmienia się wyłącznie przydzielony czas wyświetlenia (przed ruchem vs podczas). Potwierdzić detekcję początku ruchu i rzeczywisty timestamp prezentacji, spójny zegar. Główna analiza według przydziału, także błędnie zsynchronizowane próby, odsetek poprawnych kroków; odsetek uchybień czasowych dodatkowo. SESOI 5 p.p., pilotaż 20.
+
+    Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; kontrast według przydziału, błędy synchronizacji oddzielnie, nie warunkować głównego efektu na rzeczywistym momencie instrukcji. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P26
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Faza ruchu dłoni i moment instrukcji; błędy wykonania przy wyrównanych warunkach. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    2. [Applied Ergonomics](https://shop.elsevier.com/journals/applied-ergonomics/0003-6870). Warunek: mierzalne konsekwencje ergonomiczne w realistycznym zadaniu.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P26
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P26). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

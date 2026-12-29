@@ -1,0 +1,222 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P27
+  title: Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego
+  area: adaptation
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P27/main.tex
+    format: latex
+    blob_sha: cfc447907fcb7503f056696d4d21d0bf395b317f
+  study_plan: manuscripts/MSC-AR-P27/article.yaml
+  schema_version: 3
+overview: |
+  # Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego
+
+  MSC-AR-P27, ARC-XR. Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja 0.5.0.
+
+  Badanie dotyczy odporności warstwy prezentacji dodatkowych objaśnień w edukacyjnym XR na opóźnienia i zaniki sygnału estymatora. Eksploracyjny replay 40 syntetycznych scenariuszy i pięciu profili wykazał korzyść watchdog przy opóźnieniach, pogorszenie przy samym zaniku oraz brak poprawy dla przekłamanej świeżej wiadomości. Wykonany benchmark nie obejmował danych osób ani pomiarów sprzętowych.
+
+  [Manuskrypt](main.tex) · [Plan badania](article.yaml) · [Kod](analysis/replay.py) · [Wynik](results/replay.json) · [Roadmapa](article.yaml)
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P27
+    study_type: empirical
+    research_question: Czy adaptacyjny HUD zachowuje stabilność przy opóźnieniach i utracie sygnału obciążenia?
+    hypotheses:
+    - id: H1
+      statement: Prosty watchdog zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony.
+      status: proposed
+    - id: H2
+      statement: Watchdog redukuje liczbę zbędnych zmian HUD na minutę bez niewspółmiernego obniżenia dostępności wymaganej pomocy.
+      status: proposed
+    - id: H3
+      statement: Korzyść jest obserwowana na całych niezależnych scenariuszach, a nie jedynie na wielokrotnie zakłóconej tej samej trajektorii.
+      status: proposed
+    design:
+      type: Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem.
+      unit_of_analysis: niezależny scenariusz replay; kroki i warianty zakłóceń zagnieżdżone
+      population: null
+      sample_size: null
+      exploratory_replay:
+        status: completed_synthetic_development_only
+        source: analysis/replay.py
+        report: results/replay.json
+        scenarios: 40
+        steps_per_scenario: 1200
+        step_seconds: 0.1
+        profiles:
+        - clean
+        - delay
+        - dropout
+        - combined
+        - flip_only
+        seed: 271227
+    outcomes:
+      primary:
+        name: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
+        unit: null
+        definition: Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
+      secondary:
+      - name: Brak potrzebnej pomocy
+        definition: Odsetek kroków z wyjściem 0 warunkowo względem referencji 1
+      - name: Zbędne wyróżnienie
+        definition: Odsetek kroków z wyjściem 1 warunkowo względem referencji 0
+      - name: Zmiany niezsynchronizowane z referencją
+        definition: Liczba zmian stanu wyjścia przy niezmiennej referencji na minutę
+    analysis:
+      methods:
+      - Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach.
+      - Pilotaż z ludźmi nie dotyczy replay. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P27 — Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego
+
+    **Program:** `arc-xr` · **obszar:** `adaptive-cognitive-load` · **rodzaj:** `IDEA` · **etap źródłowy:** `PROTOCOL_IDEA`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego.
+
+    - **Proponowany wynik główny:** Różnica odsetka kroków replay z błędnym stanem HUD, watchdog minus brak ochrony.
+    - **Odrębność i ograniczenia:** Robustness adaptacji na błędnych sygnałach, zamiast zwykłej skuteczności statycznego vs adaptacyjnego HUD w MSC-AR-P01.
+    - **Plan metodologii:** Deterministyczny replay ze znanym referencyjnym stanem HUD; zachowanie ostatniego bezpiecznego stanu i powrót do statycznego HUD po timeout vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem. Sparowane różnice po niezależnych scenariuszach; bootstrap scenariuszy, liczba zbędnych przełączeń dodatkowo. N scenariuszy według precyzji. To benchmark techniczny, nie pomiar błędów poznawczych. Empiryczny eksperyment odrębny, po zgodach. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** `MSC-AR-P01`, `MSC-AR-P07`.
+
+    ## Wykonany benchmark rozwojowy (23.12.2026)
+
+    Wersja 0.5.0 opisuje prosty binarny informacyjny HUD (wyłącznie dodatkowe objaśnienie; podstawowa instrukcja pozostaje widoczna). [Kod replay](analysis/replay.py) i [wynik JSON](results/replay.json) obejmują 40 odrębnie generowanych scenariuszy, po 10 dla czterech rodzin, po 1200 kroków przy 10 Hz. Pięć profili testuje brak zakłócenia, opóźnienie 0–20 kroków, okresowy zanik 25/100 kroków, ich połączenie oraz przekłamanie 10% świeżych wartości. Watchdog ma limit wieku 10 kroków i odrzuca spóźnione znaczniki. Regulator referencyjny zachowuje ostatnią dostarczoną wartość. Parametry i wyniki nie są kalibracją urządzeń.
+
+    Średni kontrast po trzech profilach transportowych: −4,00 p.p. (bootstrap warstwowy po scenariuszach 95%: −4,46 do −3,58 p.p.); 38/40 scenariuszy z poprawą. Sam zanik: +1,54 p.p. błędu i więcej braków wymaganej pomocy. Kontrola bez zakłóceń: 0 błędów; kontrola przekłamania świeżej wiadomości: identyczne wyniki. Jest to eksploracyjny benchmark rozwojowy, nie zamrożony test H1 ani dowód empiryczny.
+
+    Odtworzenie (Python 3.12.16, biblioteka standardowa): z katalogu repozytorium `python manuscripts/MSC-AR-P27/analysis/replay.py`; test `python -m unittest discover -s tests -p test_hud_replay.py -v`. Weryfikacja obejmuje pełny raport i osobne testy kontraktu granicy wieku, porządku komunikatów i metryk. Wersja końcowa wymaga odrębnych scenariuszy, zamrożenia wag/progu i weryfikacji niestandardowych kosztów błędów. Bez rekrutacji w benchmarku programu.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-desktop`** (`APP-ARC-01D`): rola `COMPARATOR`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-eye`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-study`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-2d-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-2d-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `PROTO-AR-01`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P27 — Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P27, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Porównać watchdog z regulatorem reaktywnym bez ochrony w deterministycznym replay kontrolowanych zakłóceń; wynik: odsetek błędnych stanów HUD. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Zbudować replay wspólnych trajektorii i zakłóceń, watchdog z bezpiecznym stanem i powrotem do statycznego HUD oraz regulator bez ochrony. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Testować degradację, tryb awaryjny i koszt błędnych adaptacji. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzony benchmark techniczny na niezależnych scenariuszach; eksperyment z ludźmi poza zakresem. | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować sparowaną różnicę błędnych stanów HUD po scenariuszach, z bootstrapem scenariuszy; nie interpretować jako błędów użytkownika. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ### Decyzja projektowa T02 (2026-12-13)
+
+    Najpierw deterministyczny replay HUD ze znanym stanem referencyjnym: prosta ochrona (utrzymaj ostatni bezpieczny stan, po przekroczeniu timeout wróć do statycznego HUD) vs brak ochrony. Zamrozić profile opóźnień i dropout przed testem; mierzyć błędne stany HUD i liczbę zbędnych przełączeń. Test jest techniczny, nie generuje ludzkich błędów poznawczych. Empiryczny estymand dodatkowych błędów zadania pozostaje odrębny, wymaga zgód i walidacji. N uczestników nie dotyczy replay; wielokrotności 20 dla ewentualnego badania z ludźmi.
+
+    Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+    ## Dowody rozwojowe T01–T03 (23.12.2026)
+
+    | Źródło pełnotekstowe | Zakres potwierdzony | Różnica względem P27 |
+    | --- | --- | --- |
+    | [Chiossi i in. 2022](https://doi.org/10.3390/bdcc6020055), sekcje 3–5 | Adaptacja złożoności bodźców VR przez EDA, filtracja, oddzielne miary użytkowe | Brak porównania zdefiniowanych w P27 polityk starzenia wiadomości |
+    | [Sun i Liao 2025](https://doi.org/10.1017/dsj.2025.10040), sekcje 3–4.2, 6 | Adaptacyjne przerwy w AR i wyniki zastępczej miary, bez rozstrzygnięcia przewagi zadaniowej | P27 mierzy błędne wyjścia programu |
+    | [Gajos i in. 2008](https://www.eecs.harvard.edu/~kgajos/papers/2008/kgajos-chi08-predictability.pdf), s. 1271–1274 | Kontrolowana manipulacja trafnością i przewidywalnością menu adaptacyjnego | Odmienny interfejs i manipulacja, bez błędów transportu |
+    | [Nasri 2025](https://arxiv.org/html/2504.06461v1), sekcje 3–4 (wersja autorska) | Plan adaptacji VR na podstawie okulometrii i HRV, wcześniejsze dane klasyfikacji | Nie stanowi zakończonego porównania odporności polityk |
+
+    Wstępny wkład: dekompozycja błędu stanu i porównanie timeout z prostym regulatorem na sparowanych scenariuszach. T01 nadal NOT_VERIFIED: przegląd selektywny, nie przeszukanie pełnego stanu techniki. Zrealizowano odtwarzalny [benchmark rozwojowy](analysis/replay.py) z [raportem](results/replay.json), opisano go w [manuskrypcie 0.5.0](main.tex). Nie zmienia to T02–T07 na PASS. Kolejny krok: doprecyzowanie i zamrożenie formalnego T02, następnie nowa pula niewidzianych scenariuszy. Nie ma wyników pomiaru człowieka ani walidacji urządzenia.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; benchmark niezależnych scenariuszy i błędne stany HUD, bez twierdzeń o błędach ludzi, eksperyment z ludźmi poza zakresem. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P27
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Odporność HUD na błędy estymacji przy dopasowanej trudności i treści. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    2. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    3. [Applied Ergonomics](https://shop.elsevier.com/journals/applied-ergonomics/0003-6870). Warunek: mierzalne konsekwencje ergonomiczne w realistycznym zadaniu.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    synthetic_development_report: results/replay.json
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P27
+
+  ## 2026-12-23: 0.5.0
+
+  Rozbudowano teorię, zweryfikowano cztery źródła, sformalizowano dwustanowy model, wykonano eksploracyjny replay 40 scenariuszy × 5 profili, dodano odtwarzalny kod, raport i testy. Wyniki ujemne zachowano. Protokół potwierdzający nadal niezamrożony, status publication_stage bez zmiany.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P27). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -51,7 +51,7 @@ REQUIRED = (
 )
 
 MANUSCRIPT_FILES = (
-    "README.md", "manuscript.md", "references.bib",
+    "article.yaml", "manuscript.md", "references.bib",
     "hypotheses/README.md", "protocol/README.md",
     "experiments/README.md", "analyses/README.md",
     "results/README.md", "figures/README.md",

@@ -1,0 +1,217 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P06
+  title: Współdzielenie uwagi i komunikacja człowiek-agent w AR
+  area: collaboration
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P06/main.tex
+    format: latex
+    blob_sha: 07d2018e413d4c75cfaa48c93594f97a26276411
+  study_plan: manuscripts/MSC-AR-P06/article.yaml
+  schema_version: 3
+overview: |
+  # P06 — Multimodalna komunikacja człowiek–agent oraz współdzielenie uwagi w AR
+
+  **Proponowany tytuł angielski:** *Embodied Agents Versus Contextual Spatial Cursors for Multimodal Shared Attention in AR*
+
+  **Status:** planowana publikacja; hipotezy i procedury nie są jeszcze prerejestrowane. Nie przeprowadzono tutaj eksperymentów, nie ma wyników empirycznych ani zatwierdzenia komisji etycznej.
+
+  ## Cel i wkład
+
+  Porównanie ucieleśnionego awatara i przestrzennego kursora kontekstowego w komunikacji gestem, mową i wskazówkami AR.
+
+  ## Pytanie badawcze
+
+  Jak forma reprezentacji i modalność komunikatów agenta AR wpływają na współdzielenie uwagi, sprawność zadaniową i zaufanie użytkownika?
+
+  ## Wariant minimalny (19.11.2026)
+
+  Badanie: prosty kursor 3D kontra prosty awatar, wskazujące te same obiekty. Wynik: czas poprawnego ustalenia wspólnego obiektu. Kontrolować treść i opóźnienie komunikatu. Pełnego agenta, mowy i gestów na razie nie budować.
+
+  Jest to propozycja pilotażu, a nie zatwierdzona zmiana protokołu, prerejestracja czy wynik badania. [Plan minimalny](../mvp_plan.md).
+
+  ## Projekt metodologiczny
+
+  Zrównoważone badanie z powtarzanymi pomiarami: awatar lub kursor × wariant gest/mowa/wskaźnik; kontrola identycznej treści komunikatów i opóźnienia.
+
+  Główna grupa badana: Uczestnicy wykonujący zadania wymagające wspólnego wskazywania przedmiotów i przestrzennego podejmowania decyzji.
+
+  ## Struktura
+
+  - [Szkic manuskryptu](manuscript.md)
+  - [Hipotezy i zmienne](hypotheses/README.md)
+  - [Protokół badania](protocol/README.md)
+  - [Eksperymenty i pomiary](experiments/README.md)
+  - [Plan analiz](analyses/README.md)
+  - [Rejestr wyników](results/README.md)
+  - [Plan figur](figures/README.md)
+  - [Bibliografia BibTeX](references.bib)
+
+  Zanim rozpocznie się zbieranie danych, należy uzupełnić i zatwierdzić protokół, uzasadnienie liczebności próby oraz dokumentację etyczną.
+
+  ## Manuskrypt w LaTeX
+
+  [Równoległe źródło artykułu (main.tex)](main.tex) jest samodzielnym szkicem naukowym. Dotychczasowe protokoły i rozbudowany tekst Markdown zachowują swoją rolę dokumentacji badania.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P06
+    study_type: empirical
+    research_question: Czy forma reprezentacji agenta wpływa na czas ustanowienia wspólnego odniesienia przestrzennego?
+    hypotheses:
+    - id: H1
+      statement: Przy identycznej treści wskazówki czas poprawnego ustanowienia wspólnej referencji różni się między awatarem i kursorem przestrzennym.
+      status: proposed
+    - id: H2
+      statement: Wizualna złożoność sceny moderuje efekt formy reprezentacji nawet przy kontrolowanym opóźnieniu sygnału.
+      status: proposed
+    - id: H3
+      statement: Bardziej saliencyjna forma wskazania może zwiększać subiektywne zaangażowanie, ale nie musi zmniejszać odsetka błędnych referencji.
+      status: proposed
+    design:
+      type: AB/BA, kursor vs awatar; identyczny cel, treść, chwila prezentacji, skala i limit czasu.
+      unit_of_analysis: uczestnik i próba ustanowienia referencji obiektu
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica median czasu do pierwszego poprawnego wyboru, awatar minus kursor
+        unit: null
+        definition: Różnica median czasu do pierwszego poprawnego wyboru, awatar minus kursor
+      secondary: []
+    analysis:
+      methods:
+      - Kaplan–Meier i bootstrap po osobach; próby bez sukcesu do limitu cenzurowane; próg planistyczny 10% mediany referencyjnej; pilotaż 20
+      - H1 jedyny kontrast potwierdzający; H2 i H3 eksploracyjne. Ostateczne N i progi wymagają zamrożenia.
+      validation: Zamrożenie przed testem; protokół i plan analiz określają szczegóły. Bez potwierdzenia wyników empirycznych.
+  description: |
+    # MSC-AR-P06 — Współdzielenie uwagi i komunikacja człowiek-agent w AR
+
+    **Program:** `arc-xr` · **obszar:** `immersive-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Współdzielenie uwagi i komunikacja człowiek-agent w AR.
+
+    - **Proponowany wynik główny:** Różnica median czasu do pierwszego poprawnego wyboru (awatar minus kursor), cenzurowanie nieukończonych prób, bootstrap osób.
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** [protokół](protocol/README.md), [plan analiz](analyses/README.md) i [reguła liczebności](../mvp_plan.md). Projekt prospektywny; warunki zamrożenia i weryfikacji pozostają otwarte.
+    - **Powiązane MSC:** nie wskazano jawnej relacji.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `PRIMARY`, bramka `MVP`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `P06`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: |-
+    # Prospektywna aktualizacja na podstawie main.tex, blob 60125e8862214af3bf094782a77c202dcd1752c1, 2026-12-13.
+    # Null oznacza brak zamrożonej wartości.
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P06 — Współdzielenie uwagi i komunikacja człowiek-agent w AR
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+    Powiązany [Issue #10](https://github.com/MatPomGit/arc-xr/issues/10) i [plan MVP](../mvp_plan.md); wariant rozszerzony wymaga odrębnej decyzji.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P06, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Porównać prosty kursor przestrzenny z prostym awatarem przy identycznych komunikatach i opóźnieniu; główny wynik: czas poprawnego ustanowienia wspólnego obiektu. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Zbudować dwie równoważne sceny Unity, logować poprawność, czas i opóźnienie; pełnego agenta i dodatkowe modalności odłożyć. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić równoważność komunikatów i scen, po zgodach pilotaż wykonalności. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować kontrast czasu poprawnego wskazania z jawną obsługą niepowodzeń. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Kryteria zachowane w konsolidacji
+
+    Uzgodnić minimalny kontrast kursor przestrzenny vs prosty awatar; identyczne komunikaty i opóźnienie. Kandydat: czas poprawnego ustanowienia wspólnego obiektu, bez pełnego agenta konwersacyjnego. Wspólne wymagania i kolejność: [minimalny plan badań](../mvp_plan.md).
+
+    Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+    ## Decyzja projektowa T02 (2026-12-13)
+
+    Dwa warunki AB/BA: kursor i prosty awatar o tej samej informacji, chwili prezentacji, skali celu i limicie czasu. Zegar od faktycznej prezentacji do pierwszego poprawnego wyboru; niepowodzenie do limitu traktowane jako cenzurowane. Mediana czasu i 95% CI po uczestnikach; gdy mediana nieidentyfikowalna, jawnie raportować brak estymacji, ograniczony średni czas do zdarzenia jako analiza pomocnicza. Pilotaż 20, próg praktyczny 10% czasu referencyjnego (założenie projektowe). Przed T02 zakończyć T01; bez okulometrii HMD. Plan prospektywny; szczegóły pilotażu i bramki w [planie minimalnym](../mvp_plan.md). Nie zmienia statusu T01/T02 ani zgód.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; czas poprawnego wskazania z jawną obsługą niepowodzeń. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P06
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Współdzielona referencja przestrzenna: awatar wobec kursora. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    2. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    3. [Virtual Reality](https://link.springer.com/journal/10055/aims-and-scope). Warunek: oryginalny wkład XR; czasopismo OA, wymagane pokrycie APC lub zwolnienie.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P06
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P06). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

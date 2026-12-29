@@ -1,0 +1,178 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P09
+  title: Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii
+  area: adaptation
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P09/main.tex
+    format: latex
+    blob_sha: eba9224c78d35b12797e1a5287ddf6b273e7d4c5
+  study_plan: manuscripts/MSC-AR-P09/article.yaml
+  schema_version: 3
+overview: |
+  # Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii
+
+  Ta pozycja ma identyfikator `MSC-AR-P09` i należy do programu ARC-XR. Jest koncepcją badawczą, która wymaga oceny nowości i dopracowania protokołu przed rozpoczęciem badań.
+
+  Głównym pytaniem jest: Czy połączenie EEG i okulografii pozwala wykrywać epizody błądzenia myślami w zadaniu?
+
+  [Manuskrypt LaTeX](main.tex) jest odrębnym roboczym szkicem. Nie zawiera niepotwierdzonych wyników ani danych uczestników. Identyfikator i status pozostają zgodne z centralnym rejestrem publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P09
+    study_type: methods
+    research_question: Czy połączenie EEG i okulografii pozwala wykrywać epizody błądzenia myślami w zadaniu?
+    hypotheses:
+    - id: H1
+      statement: Fuzja EEG i okulometrii poprawia average precision wykrywania deklarowanych epizodów błądzenia myślami względem silniejszej pojedynczej modalności.
+      status: proposed
+    - id: H2
+      statement: Wynik jest dodatni po kontrolowaniu jakości zgłoszeń epizodów i liczby pominiętych próbek.
+      status: proposed
+    - id: H3
+      statement: Różnica utrzymuje się na sesjach oddzielonych od treningu, ale maleje wraz z przesunięciem profilu osoby.
+      status: proposed
+    design:
+      type: Stanowisko ekranowe EEG i Tobii; losowe sondy uwagi co 30--60 s, odpowiedź o stanie tuż przed sondą, cechy z 5 s poprzedzających sondę. Regresja logistyczna z tym samym przetwarzaniem cech.
+      unit_of_analysis: osoba; sondy zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica average precision (AP) fuzji i silniejszej pojedynczej modalności wybranej w walidacji wewnętrznej.
+        unit: null
+        definition: Różnica average precision (AP) fuzji i silniejszej pojedynczej modalności wybranej w walidacji wewnętrznej.
+      secondary: []
+    analysis:
+      methods:
+      - Zewnętrzny podział po osobach, bootstrap po osobach; raport częstości klas i braków modalności. SESOI AP 0,05. Samoopis jako referencja, nie EEG ani obiektywna prawda o myślach.
+      - Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+      validation: Podział i kryteria jakości zgodnie z prospektywnym projektem; zamrożenie przed testem. Brak wyników empirycznych.
+  description: |
+    # MSC-AR-P09 — Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii
+
+    **Program:** `arc-xr` · **obszar:** `attention-adaptation` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii.
+
+    - **Proponowany wynik główny:** Różnica average precision (AP) fuzji i silniejszej pojedynczej modalności wybranej w walidacji wewnętrznej..
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** Stanowisko ekranowe EEG i Tobii; losowe sondy uwagi co 30--60 s, odpowiedź o stanie tuż przed sondą, cechy z 5 s poprzedzających sondę. Regresja logistyczna z tym samym przetwarzaniem cech. Zewnętrzny podział po osobach, bootstrap po osobach; raport częstości klas i braków modalności. SESOI AP 0,05. Samoopis jako referencja, nie EEG ani obiektywna prawda o myślach. [ROADMAP](article.yaml), [plan liczebności](../mvp_plan.md).
+    - **Powiązane MSC:** `MSC-AR-P01`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `SIGNAL_SOURCE`, bramka `DEVICE_RIGHTS`, status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-eeg-neurolyze`, `app-eye-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-eye`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-eye-desktop`; wykonanie integracji niezweryfikowane.
+    - **`lib-sig`**: `RENAMED_PARTIAL_CORE`, powiązanie planowane przez `app-eeg-neurolyze`; wykonanie integracji niezweryfikowane.
+    - **`lib-sim`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-eeg-neurolyze`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-unity`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-eye-desktop`, `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+    - **`OptiCore`**: `PRIVATE_REPOSITORY_EXISTS`, powiązanie planowane przez `app-xr`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `XR-IDEA-03`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: '# Prospektywny projekt metodologiczny, 2026-12-14; bez zamrożenia protokołu.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P09 — Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-AR-P09, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Zdefiniować zdarzenia błądzenia myślami i odzyskania uwagi; ocenić wartość EEG ponad okulografię i telemetrię. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Przygotować zsynchronizowany replay EEG, okulografii i sond samoopisowych; sprawdzić dostęp do okulometrii na danej platformie. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Sprawdzić jakość sygnału, artefakty i niezależność etykiet. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzone badanie po uzyskaniu wymaganych zgód | Manifest danych, log wykonania i odchylenia od protokołu | T04 GO i zgody | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Oszacować przyrost trafności EEG z walidacją grupowaną i analizą braków. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Decyzja projektowa T02 (2026-12-13)
+
+    Stanowisko ekranowe EEG + Tobii, nie HMD. Losowo rozmieszczone sondy uwagi (projektowo 30–60 s), odpowiedź o stanie tuż przed sondą; cechy wyłącznie z 5 s poprzedzających sondę. Regresja logistyczna z tą samą procedurą cech; silniejsza pojedyncza modalność wybrana w wewnętrznej walidacji. AUPRC jako average precision, różnica i bootstrap po osobach, zewnętrzny split po osobach. Pilotaż 20, SESOI ΔAP=0,05, precyzja z częstości etykiet. Osobno braki modalności; bez etykiety z EEG ani twierdzeń o odczycie myśli. Reguła liczebności i hierarchii w [planie minimalnym](../mvp_plan.md). Projekt nie zmienia statusu naukowego, uprawnień, T01 ani formalnego zamrożenia T02.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; przyrost trafności EEG z walidacją grupowaną i analizą braków. Zachować wcześniejsze kryteria, stan i zatwierdzony zakres; kolejne etapy po udokumentowanym odbiorze.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P09
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Walidacja dodatkowej wartości EEG i spojrzenia przy detekcji błądzenia myślami. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda pomiaru, walidacja i reprodukowalność.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    3. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P09
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-AR-P09). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

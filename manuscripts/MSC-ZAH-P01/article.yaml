@@ -1,0 +1,180 @@
+schema_version: 1
+metadata:
+  id: MSC-ZAH-P01
+  title: Wierna rekonstrukcja naturalnych zachowań społecznych na awatarach o różnym stopniu realizmu
+  area: perception
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ZAH-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ZAH-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ZAH-P01 — Wierna rekonstrukcja naturalnych zachowań społecznych na awatarach
+
+  **Working title:** *Behavior-Preserving Retargeting of Naturalistic Social Interactions Across Human-Robot Avatar Realism*.
+
+  **Status:** `IDEA_HOLD` / koncepcja techniczna. Nie przeprowadzono walidacji, nie zebrano wyników.
+
+  **Pytanie:** czy identyczny przebieg mimiki, gestów, ruchów głowy i interakcji może być odtworzony na awatarach od robotycznych po MetaHuman bez powstania artefaktów, które zmieniają odbiór społeczny?
+
+  **Główny wynik:** błąd synchronizacji anotowanych zdarzeń społecznych oraz wierność retargetingu dla poziomów realizmu wyglądu. Nie jest to artykuł o ocenach niesamowitości.
+
+  **Wspólne stanowisko:** [ST-08](https://github.com/MatPomGit/research-autopilot/blob/main/docs/portfolio/reorganizacja-systemu-badan/shared_research_platforms.md). **Powiązania naukowe:** MSC-ZAH-P02–P06.
+
+  Pliki: [main.tex](main.tex), [study.yaml](article.yaml), [references.bib](references.bib). Kwalifikacja licencyjna źródeł archiwalnych i assetów 3D stanowi pierwszy warunek realizacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ZAH-P01
+    study_type: methods
+    research_question: Czy zachowanie można wiernie retargetować na różnie wyglądające awatary?
+    hypotheses:
+    - id: H1
+      statement: Wspólna reprezentacja zachowania ogranicza błędy czasowe względem prostego baseline.
+      status: proposed
+    - id: H2
+      statement: Jakość odtworzenia pozostaje porównywalna między poziomami realizmu.
+      status: proposed
+    - id: H3
+      statement: Niepewność wynikająca z zasłonięć istotnie zmienia błąd wybranych kanałów.
+      status: proposed
+    design:
+      type: Walidacja wierności retargetingu na archiwalnych sekwencjach
+      unit_of_analysis: Osoba źródłowa; klipy, zdarzenia i rig zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Temporal event reconstruction error
+        unit: ms
+        definition: Średnia sparowanych różnic bezwzględnego błędu czasu zdarzeń względem niezależnych anotacji, retargeting minus prosty baseline
+      secondary: []
+    analysis:
+      methods:
+      - Sparowana średnia różnic per osoba źródłowa, bootstrap osób; H2 i H3 eksploracyjne; liczba źródeł z precyzji.
+      validation: Rozłączne osoby źródłowe, niezależna anotacja, kwalifikacja praw i jakości; oceny percepcyjne odrębne. IDEA/HOLD bez zmian.
+  description: |
+    # MSC-ZAH-P01 — Wierne przenoszenie naturalnych zachowań społecznych z nagrań na awatary o zróżnicowanym realizmie
+
+    **Program:** `arc-xr` · **obszar:** `avatar-behavior-retargeting` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_RESEARCH_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Wierne przenoszenie naturalnych zachowań społecznych z nagrań na awatary o zróżnicowanym realizmie.
+
+    - **Proponowany wynik główny:** Różnica średniego bezwzględnego błędu synchronizacji zdarzeń (ms) względem prostego retargetingu.
+    - **Odrębność i ograniczenia:** Nowość metodologiczna i wierność transferu; nie skutki psychologiczne oglądania
+    - **Plan metodologii:** sparowane sekwencje i niezależne anotacje; bootstrap po osobach źródłowych. Weryfikacja praw i jakości przed użyciem danych. Warianty wyglądu to kwalifikacja techniczna, nie wynik psychologiczny. IDEA/HOLD bez zmian. [ROADMAP](article.yaml).
+    - **Powiązane MSC:** nie wskazano jawnej relacji.
+
+    ## Stanowisko badawcze
+
+    **`ST-08`**: status `DIRECT_PLAN`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    Brak przypisanej aplikacji w mapie APP–MSC. Nie oznacza to braku możliwych narzędzi, ale ich integracja wymaga kwalifikacji.
+
+    ## Biblioteki
+
+    Brak udokumentowanego powiązania z biblioteką w znormalizowanej macierzy. Nie przypisywać fikcyjnego kodu.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); pierwotny identyfikator `MSC-ZAH-P01`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ZAH-P01 — Wierne przenoszenie naturalnych zachowań społecznych z nagrań na awatary o zróżnicowanym realizmie
+
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+    Zachować IDEA_HOLD.
+
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość i wykonalność MSC-ZAH-P01, rozdzielić wkład od pokrewnych prac | Macierz źródeł, luka i decyzja GO/NO-GO | brak | NOT_VERIFIED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T02 | Utrzymać IDEA_HOLD; po audycie licencji porównać baseline z proponowanym retargetingiem tej samej sekwencji na skalibrowanych poziomach realizmu; wynik: wierność czasowa, kinematyczna i percepcyjna, nie skutki psychologiczne. | Zamrożony estymand, komparatory, jednostka analizy, miara główna, plan mocy i niepewności | T01 GO | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T03 | Po decyzji GO i potwierdzeniu praw przygotować techniczny pilotaż 3×3, parametry animacji i kontrolę synchronizacji; bez upubliczniania nagrań pochodnych. | Reprodukowany scenariusz i logi testów, manifest wersji | T02 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T04 | Ocenić artefakty i zgodność czasową/kinematyczną na uprawnionych sekwencjach; oceny ludzkie wymagają odrębnej zgody. | Raport GO/NO-GO z jawnymi kryteriami | T03 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T05 | Wykonać zatwierdzony benchmark techniczny na legalnie dostępnych danych; udział ludzi tylko po odrębnej decyzji i zgodach. | Manifest scen/sekwencji, wersje, logi i odchylenia | T04 GO i wymagane uprawnienia | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T06 | Raportować błędy retargetingu i granice generalizacji między poziomami realizmu; nie interpretować niesamowitości jako wyniku tej pracy. | Skrypty Python, wyniki, rysunki i ograniczenia | T05 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+    | T07 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T06 | BLOCKED | NOT_RUN; wskazać istniejący artefakt i SHA po weryfikacji |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy są początkowym stanem audytu, nie cofają potwierdzonych prac. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Kryteria zachowane w konsolidacji
+
+    Audyt licencji UDIVA/RECOLA i assetów 3D; ekstrakcja mimiki, głowy, dłoni, ciała, szacowanego wzroku, prozodii i opóźnień reakcji. Wierny retargeting tej samej sekwencji na skalibrowane awatary Unreal/MetaHuman i modele mechaniczne Blender. Zachować techniczną odrębność od ARC Neuro P02–P04, ARC Robo P05, ARC AI P06. Nie publikować nagrań pochodnych bez praw.
+
+    Stan: do weryfikacji w odpowiednich etapach; nie tworzy osobnej kolejki ani nowych zgód.
+
+    ### Decyzja projektowa T02 (2026-12-13)
+
+    Warunkowo, bez zmiany IDEA_HOLD: techniczny kontrast avatarów na identycznych sekwencjach względem prostego wzorca, główny błąd bezwzględny synchronizacji (ms) dla zdarzeń anotowanych niezależnie; resampling po osobie źródłowej/klipie. Wygląd robota i fotorealistyczny jako warunki kwalifikacji technicznej, nie dowód równoważności psychologicznej. Weryfikacja praw do danych oraz jakości anotacji przed użyciem. Brak założenia dostępu do realnego robota; oddzielna zgoda dla późniejszego badania ludzkiego.
+
+    Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; błędy retargetingu i granice generalizacji między poziomami realizmu, nie interpretować niesamowitości jako wyniku. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ZAH-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Retargeting zachowań na awatary z oceną zachowania naturalności i wierności ruchu. Źródło zakresu: [manuskrypt](main.tex) i [plan](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [IEEE Transactions on Visualization and Computer Graphics](https://xplorestaging.ieee.org/xpl/aboutJournal.jsp?punumber=2945). Warunek: istotna innowacja techniczna XR oraz rygorystyczna ocena porównawcza.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład w projektowanie interakcji i wyjaśnienie zachowania użytkownika.
+    3. [Virtual Reality](https://link.springer.com/journal/10055/aims-and-scope). Warunek: oryginalny wkład XR; czasopismo OA, wymagane pokrycie APC lub zwolnienie.
+
+    ## Warunki zgłoszenia
+
+    Najpierw zweryfikować nowość, ukończyć analizę i niezależną recenzję, sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i zgodność z budżetem zero-spend. Preferować ścieżkę bez opłat; pozycje OA są warunkowe wobec pokrycia kosztów. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ZAH-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-ZAH-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

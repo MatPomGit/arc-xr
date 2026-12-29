@@ -32,16 +32,17 @@ jobs:
         run: python3 scripts/build_manuscripts_index.py --check
       - name: Check Python syntax
         run: python3 -m compileall -q scripts tests
-      - name: Validate research structure, documentation, Pages, Issues and migration contract
-        run: python3 scripts/validate_repository.py
-      - name: Verify optional ARC-XR programme branding
-        run: python3 -B scripts/site_branding.py
       - name: Install pinned research-schema validator
         shell: bash
         run: |
           set -euo pipefail
           python3 -m venv "${RUNNER_TEMP}/arc-v2"
           "${RUNNER_TEMP}/arc-v2/bin/python" -m pip install --disable-pip-version-check --no-input -r requirements-research.txt
+      - name: Validate research structure, documentation, Pages, Issues and migration contract
+        run: |
+          "${RUNNER_TEMP}/arc-v2/bin/python" scripts/validate_repository.py
+      - name: Verify optional ARC-XR programme branding
+        run: python3 -B scripts/site_branding.py
       - name: Validate historical ARC v2 registry and provenance metadata
         run: |
           "${RUNNER_TEMP}/arc-v2/bin/python" -B scripts/validate_arc_v2_registry.py
@@ -60,7 +61,7 @@ jobs:
           "${RUNNER_TEMP}/arc-v2/bin/python" -m unittest discover -s "$benchmark" -v
       - name: Check generated article catalogue
         run: |
-          python3 -B scripts/build_article_catalog.py
+          "${RUNNER_TEMP}/arc-v2/bin/python" -B scripts/build_article_catalog.py
           git diff --exit-code -- site/articles.md
       - name: Build and verify curated GitHub Pages HTML
         shell: bash

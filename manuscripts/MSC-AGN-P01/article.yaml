@@ -1,0 +1,182 @@
+schema_version: 1
+metadata:
+  id: MSC-AGN-P01
+  title: Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR
+  area: perception
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-xr
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AGN-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AGN-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AGN-P01: Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (MatPomGit).
+
+  Repozytorium kanoniczne: `MatPomGit/arc-xr`. Status: `IDEA_HOLD`. Wersja koncepcji 0.1.0, 2026-12-16.
+
+  Czy zakotwiczone przestrzennie wskazówki AR wspomagają prawidłowy wybór przedmiotów względem równoważnych wskazówek ekranowych?
+
+  Pomoc kompensacyjna, nie test rozpoznania choroby ani dowód przywrócenia rozpoznawania. Nie zakładać zdolności czytania etykiet. Odrębne od ogólnego prowadzenia krokowego MSC-AAL-P07.
+
+  [Manuskrypt](main.tex) · [Plan badania](article.yaml) · [Plan realizacji](article.yaml) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AGN-P01
+    scientific_owner: Mateusz Pomianek
+    study_type: empirical
+    research_question: Czy zakotwiczone przestrzennie wskazówki AR wspomagają prawidłowy wybór przedmiotów względem równoważnych wskazówek ekranowych?
+    hypotheses:
+    - id: H1
+      statement: AR zwiększa udział prawidłowych wyborów przedmiotu względem 2D przy identycznej treści wskazówek i porównywalnej dostępności.
+      status: proposed
+    design:
+      type: Porównanie kontrbalansowane AR i 2D w bezpiecznych zadaniach wyboru przedmiotów. Najpierw kwalifikacja detektora, rejestracji przestrzennej i interfejsu na scenach testowych.
+      unit_of_analysis: Osoba; wybory obiektów zagnieżdżone
+      population: Osoby z klinicznie rozpoznaną agnozją wzrokową; podtyp i kryteria do ustalenia
+      sample_size: null
+    outcomes:
+      primary:
+        name: Poprawny wybór przedmiotu przy pierwszej próbie
+        unit: proporcja
+        definition: Liczba prawidłowych pierwszych wyborów podzielona przez liczbę przydzielonych prób; awarie detekcji i brak obserwacji oddzielnie.
+      secondary:
+      - name: Czas wyboru, pomyłki oznaczenia, obciążenie i dyskomfort
+        unit: null
+        definition: Ustalić osobne definicje i sposób raportowania w protokole.
+    analysis:
+      methods:
+      - Sparowane różnice poprawności z przedziałami niepewności na poziomie osoby; odrębna analiza błędów detektora i interfejsu.
+      - 'Prospektywna kalibracja GLMM oraz analiza wrażliwości przy stałym progu: zob. study.md. Liczebność robocza, nie zatwierdzona.'
+      - 'E1.20: analiza wrażliwości z raportu autora; kryteria przedziałowe obliczone ponownie, pełna kwalifikacja wymaga pliku wynikowego. Szczegóły w study.md.'
+      validation: Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu.
+  description: |
+    # Prospektywny plan badania: MSC-AGN-P01
+
+    scientific_owner: Mateusz Pomianek (MatPomGit)
+
+    Status: IDEA_HOLD; protokół niezamrożony, brak wyników.
+
+    ## Pytanie badawcze
+
+    Czy zakotwiczone przestrzennie wskazówki AR wspomagają prawidłowy wybór przedmiotów względem równoważnych wskazówek ekranowych?
+
+    ## Hipoteza robocza H1
+
+    AR zwiększa udział prawidłowych wyborów przedmiotu względem 2D przy identycznej treści wskazówek i porównywalnej dostępności.
+
+    ## Projekt i populacja
+
+    Porównanie kontrbalansowane AR i 2D w bezpiecznych zadaniach wyboru przedmiotów. Najpierw kwalifikacja detektora, rejestracji przestrzennej i interfejsu na scenach testowych.
+
+    Osoby z klinicznie rozpoznaną agnozją wzrokową; podtyp i kryteria do ustalenia
+
+    Jednostka analizy: Osoba; wybory obiektów zagnieżdżone. Kandydat na podstawie symulacji: 60 analizowalnych osób; 80 rekrutowanych przy 15% utraty i zaokrągleniu do 20, oddzielnie pilotaż 20. Nie jest to zatwierdzona liczebność.
+
+    ## Wskaźnik główny
+
+    Poprawny wybór przedmiotu przy pierwszej próbie (proporcja). Liczba prawidłowych pierwszych wyborów podzielona przez liczbę przydzielonych prób; awarie detekcji i brak obserwacji oddzielnie.
+
+    ## Wskaźniki dodatkowe
+
+    Czas wyboru, pomyłki oznaczenia, obciążenie i dyskomfort.
+
+    ## Analiza i ograniczenia
+
+    Sparowane różnice poprawności z przedziałami niepewności na poziomie osoby; odrębna analiza błędów detektora i interfejsu.
+
+    Pomoc kompensacyjna, nie test rozpoznania choroby ani dowód przywrócenia rozpoznawania. Nie zakładać zdolności czytania etykiet. Odrębne od ogólnego prowadzenia krokowego MSC-AAL-P07.
+
+    Protokół i etyka: Niepotwierdzone; plan nie upoważnia do rekrutacji, pomiarów ani publikacji. Plan maszynowy: [study.yaml](article.yaml).
+
+    ## Kalibracja i analiza wrażliwości (SAP, wersja robocza)
+
+    Logistyczny GLMM z efektami losowymi osoby i bodźca oraz stałymi efektami warunku, okresu i trudności; test warunkowego kontrastu logitowego, osobno standaryzowana marginalna różnica prawdopodobieństw. Niezależne awarie interfejsu o prawdopodobieństwie 0,03 kodowano jako błędy (0), co może osłabiać kontrast logitowy. Braki obserwacji pozostają odrębnym problemem.
+
+    E1.18: N=60, moc 0.8764, empiryczny błąd I rodzaju 0.0442, próg 2.8057764623. 10000 replikacji na etap, trzy niezależne etapy. Liczebność robocza 80 + odrębny pilotaż 20. Dane pochodzą z raportu autora; SHA-256 źródła zgodny. Surowe checkpointy nie zostały niezależnie odtworzone.
+
+    Scenariusze E1.19: efekty 0,2 i 0,3, SD osób 1,1, SD bodźców 0,8, liczba prób 12/40, 15% braków prób MCAR, dodatkowo 10% awarii dla AGN oraz scenariusz łączny niekorzystny. Ocena niezależnych replikacji przy zamrożonym progu E1.18, przed ponowną kalibracją. Źródło wspólne: [kod i raport kalibracji](https://github.com/MatPomGit/arc-neuro/tree/16b6803505a8450bcb0f5f6c06a9cda7d79c0a6e/scripts/neurorehab). Protokół nadal niezamrożony.
+
+    ## Wyniki analizy wrażliwości E1.20
+
+    Raport autora z 19.12.2026: 10 scenariuszy, po 10000 replikacji pod H0 i H1. 6/10 spełnia oba kryteria na podstawie częstości i przedziałów Cloppera–Pearsona; brak pełnego JSON oznacza, że liczba nieudanych dopasowań i flagi kwalifikacji pozostają niepotwierdzone.
+
+    | Scenariusz | Błąd I rodzaju | Moc | Kryteria na podstawie CI |
+    | --- | ---: | ---: | --- |
+    | reference | 0.0481 | 0.8706 | PASS |
+    | effect_030 | 0.0501 | 0.6403 | Niespełnione |
+    | effect_020 | 0.0451 | 0.3403 | Niespełnione |
+    | person_sd_110 | 0.0449 | 0.8313 | PASS |
+    | item_sd_080 | 0.0463 | 0.8385 | PASS |
+    | trials_12 | 0.0457 | 0.6538 | Niespełnione |
+    | trials_40 | 0.0522 | 0.9927 | PASS |
+    | loss_015 | 0.0495 | 0.8151 | PASS |
+    | agn_failure_010 | 0.0469 | 0.8125 | PASS |
+    | joint_adverse | 0.0513 | 0.2828 | Niespełnione |
+
+    Nie zmieniono roboczego N. Dalsza analiza obejmie 20 i 40 prób, efekty 0,3 i 0,2 oraz ponowną kalibrację na siatce N co 20. Należy odrębnie sprawdzić obciążenie i zmęczenie uczestników. Raport: [wyniki E1.20](https://github.com/MatPomGit/arc-neuro/blob/b86aa2ea1157fdc7ff41a643a4cd7c6b923b641d/scripts/neurorehab/sensitivity_e119_console.json).
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # MSC-AGN-P01: plan realizacji
+
+    Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [study.md](article.yaml). Nie zebrano danych, nie zatwierdzono protokołu ani publikacji.
+
+    | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | brak | BLOCKED | Przegląd literatury i wykonalności dla pytania: Czy zakotwiczone przestrzennie wskazówki AR wspomagają prawidłowy wybór przedmiotów względem równoważnych wskazówek ekranowych? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | [Synteza T01](T01-literature.md): GO naukowe, NO-GO operacyjne; brak potwierdzonej rekrutacji i kwalifikacji aparatury |
+    | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (Poprawny wybór przedmiotu przy pierwszej próbie), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | [Wstępna kalibracja GLMM i SAP](article.yaml); [raport wrażliwości](article.yaml); potrzebne pełne metadane, optymalizacja projektu i decyzja właściciela |
+    | T03 | T02 | NOT_RUN | Przygotować minimalne narzędzie pomiarowe i sprawdzić poprawność, dostępność oraz mechanizm przerwania na danych syntetycznych. Odbiór: testy na przypiętej wersji. | Brak |
+    | T04 | T03 | NOT_RUN | Po wymaganych zgodach przeprowadzić pilotaż wykonalności i zaktualizować parametry przed badaniem głównym. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
+    | T05 | T04 | NOT_RUN | Po zatwierdzeniu protokołu i rekrutacji zebrać dane, wykonać analizę i zredagować manuskrypt. Odbiór: odtwarzalne wyniki, rzetelne wnioski, przegląd i kompilacja PDF. | Brak |
+
+    Następne zadanie: T01 po udokumentowaniu rekrutacji i kwalifikacji technicznej; T02 niedopuszczone. Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T05; kwalifikacja narzędzia, dostępność i dowody zgodne z zakresem kompensacji; bez wniosków klinicznych z samego systemu. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T05, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Nie ustalono. W T01 należy zweryfikować zakres, wymagania, koszty oraz typ artykułu. Zgłoszenie wymaga odrębnej decyzji autora i odpowiednich dowodów.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian
+
+  ## 0.1.0 (2026-12-16)
+
+  Utworzono koncepcję, pytanie badawcze, hipotezę, plan badania i metadane. Bez wyników.

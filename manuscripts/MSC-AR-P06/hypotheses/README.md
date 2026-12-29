@@ -14,7 +14,7 @@ AB/BA, różnica median Kaplana–Meiera, cenzurowanie w limicie, bootstrap osó
 
 Błędy, niepowodzenia, ograniczony średni czas, jeżeli mediana nieidentyfikowalna. Bez okulometrii HMD. H2/H3 z manuskryptu mają charakter eksploracyjny lub należą do odłożonych rozszerzeń. Nie stanowią dodatkowych kontrastów potwierdzających.
 
-Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../ROADMAP.md).
+Szczegóły: [protokół](../protocol/README.md), [plan analiz](../analyses/README.md), [ROADMAP](../article.yaml).
 
 ## Warunki zamrożenia hipotez
 
