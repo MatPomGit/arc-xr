@@ -21,7 +21,7 @@ Aktywne metadane artykułów znajdują się w plikach `manuscripts/MSC-*/article
 
 ## Lokalne pliki PDF
 
-Na Windows uruchom `build-pdfs.bat`. Na innych systemach: `python scripts/compile_manuscripts.py --export`. Po pomyślnej kompilacji każdego źródła w `build/` skrypt atomowo aktualizuje `manuscripts/<MSC-ID>/<MSC-ID>.pdf` dla lokalnego manuskryptu. Błąd zachowuje jego poprzedni PDF i nie zatrzymuje pozostałych prac. Nie publikuje plików. [Wymagania i diagnostyka](docs/runbook.md#lokalna-kompilacja-pdf).
+Na Windows uruchom `build-pdfs.bat`. Na innych systemach: `python scripts/compile_manuscripts.py --export`. Po pomyślnej kompilacji każdego lokalnego źródła w `build/` skrypt atomowo aktualizuje `manuscripts/<MSC-ID>/<MSC-ID>.pdf` dla lokalnego manuskryptu. Błąd zachowuje jego poprzedni PDF i nie zatrzymuje pozostałych prac. Nie publikuje plików. [Wymagania i diagnostyka](docs/runbook.md#lokalna-kompilacja-pdf).
 
 ## Publiczna witryna
 

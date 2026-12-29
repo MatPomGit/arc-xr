@@ -17,8 +17,11 @@ TOOLS = {"latexmk": "TeX Live/MiKTeX", "pdflatex": "TeX Live/MiKTeX",
          "pdfinfo": "Poppler"}
 
 
-def require_tools() -> None:
-    missing = [f"{name} ({provider})" for name, provider in TOOLS.items() if not shutil.which(name)]
+def require_tools(*, install: bool = False) -> None:
+    # Biber is required by the external companion only in the current inventory.
+    # A future local Biber manuscript can fail independently in latexmk.
+    missing = [f"{name} ({provider})" for name, provider in TOOLS.items()
+               if not (install and name == "biber") and not shutil.which(name)]
     if missing:
         raise ValueError("Missing executables in PATH: " + ", ".join(missing) +
                          ". Install the indicated tools, reopen the terminal and retry.")
@@ -40,7 +43,7 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool
     sources = sorted(root.glob("manuscripts/MSC-*/main.tex"))
     if not sources or (root / "manuscripts").is_symlink():
         raise ValueError("Missing or unsafe manuscript inventory")
-    require_tools()
+    require_tools(install=install)
     if install:
         build.mkdir(exist_ok=True)
     failures = []
@@ -57,12 +60,22 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool
                         or source.parent.resolve() != source.parent):
                     raise ValueError("Unsafe manuscript path")
                 record = read_paper(source.parent)
-                if record["id"] != ident:
+                if not isinstance(record, dict) or record.get("id") != ident:
                     raise ValueError("Metadata identity mismatch")
-                owner = record["owner"]
-                local = owner.get("mode") == "local" and owner.get("repository") == program["repository_full_name"]
+                owner = record.get("owner")
+                if not isinstance(owner, dict) or owner.get("mode") not in {"local", "external"}:
+                    raise ValueError("Invalid metadata owner")
+                repository = owner.get("repository")
+                local = owner["mode"] == "local"
+                if "repository" not in owner or (local and repository != program["repository_full_name"]) or (
+                        not local and repository is not None and
+                        (not isinstance(repository, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository))):
+                    raise ValueError("Invalid metadata owner repository")
+                if install and not local:
+                    print("SKIP external:", ident)
+                    continue
                 destination = None
-                if install and local:
+                if install:
                     if (source.parent / ".git").exists():
                         raise ValueError("Refusing to replace PDF in a nested Git repository")
                     destination = source.parent / (ident + ".pdf")
@@ -94,7 +107,7 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool
                 if pdf_dir is not None and local:
                     shutil.copyfile(pdf, staging / (ident + ".pdf"))
                 print(f"PASS {ident}: {match.group(1)} page(s)")
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as exc:
                 if not install:
                     raise
                 failures.append(ident)
@@ -117,7 +130,7 @@ def main() -> int:
         compile_all(pdf_dir=args.pdf_dir, install=args.export)
         if args.pdf_dir is not None:
             print("PDF candidates:", args.pdf_dir)
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as exc:
         print("FAIL:", exc)
         return 1
     return 0
