@@ -4,12 +4,12 @@
 
 | ID | Temat artykułu |
 | --- | --- |
-| [P01](MSC-AR-P01/README.md) | Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR |
-| [P02](MSC-AR-P02/README.md) | Detekcja frustracji i dekoncentracji podczas procedur manualnych w AR |
-| [P03](MSC-AR-P03/README.md) | Opóźnienie renderowania AR a dyskomfort okulomotoryczny |
-| [P04](MSC-AR-P04/README.md) | Grounding przestrzenny 3D modeli VLM w zadaniach manipulacyjnych AR |
-| [P05](MSC-AR-P05/README.md) | Autonomiczny asystent AR do weryfikacji procedur manualnych |
-| [P06](MSC-AR-P06/README.md) | Multimodalna komunikacja człowiek–agent oraz współdzielenie uwagi w AR |
+| [P01](MSC-AR-P01/article.yaml) | Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR |
+| [P02](MSC-AR-P02/article.yaml) | Detekcja frustracji i dekoncentracji podczas procedur manualnych w AR |
+| [P03](MSC-AR-P03/article.yaml) | Opóźnienie renderowania AR a dyskomfort okulomotoryczny |
+| [P04](MSC-AR-P04/article.yaml) | Grounding przestrzenny 3D modeli VLM w zadaniach manipulacyjnych AR |
+| [P05](MSC-AR-P05/article.yaml) | Autonomiczny asystent AR do weryfikacji procedur manualnych |
+| [P06](MSC-AR-P06/article.yaml) | Multimodalna komunikacja człowiek–agent oraz współdzielenie uwagi w AR |
 
 ## Źródła LaTeX i pozostałe tematy publikacyjne
 
@@ -84,9 +84,9 @@ Historyczne 27 źródeł `main.tex` zawiera po **trzy hipotezy** i **cztery etap
 
 ## Nowa seria ST-08: Social Uncanny Valley
 
-[MSC-ZAH-P01 — retargeting naturalnych zachowań na awatary](MSC-ZAH-P01/README.md) ([main.tex](MSC-ZAH-P01/main.tex)) jest dodatkowym szkicem koncepcyjnym po historycznej migracji 27 pozycji.
+[MSC-ZAH-P01 — retargeting naturalnych zachowań na awatary](MSC-ZAH-P01/article.yaml) ([main.tex](MSC-ZAH-P01/main.tex)) jest dodatkowym szkicem koncepcyjnym po historycznej migracji 27 pozycji.
 
 ## Wspomaganie neuropsychologiczne i neurorehabilitacja
 
-- [MSC-AGN-P01: Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR](MSC-AGN-P01/README.md). Koncepcja badawcza.
-- [MSC-STROKE-P01: Neurorehabilitacja poznawczo-ruchowa po udarze z wykorzystaniem VR](MSC-STROKE-P01/README.md). Koncepcja badawcza.
+- [MSC-AGN-P01: Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR](MSC-AGN-P01/article.yaml). Koncepcja badawcza.
+- [MSC-STROKE-P01: Neurorehabilitacja poznawczo-ruchowa po udarze z wykorzystaniem VR](MSC-STROKE-P01/article.yaml). Koncepcja badawcza.

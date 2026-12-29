@@ -135,7 +135,7 @@ roadmap:
   plan: |
     # Roadmap: MSC-AR-P01 — Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
 
-    Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](article.yaml). ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+    Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](article.yaml). article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
     | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
     | --- | --- | --- | --- | --- |

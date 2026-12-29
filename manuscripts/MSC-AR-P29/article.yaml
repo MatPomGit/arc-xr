@@ -106,7 +106,7 @@ roadmap:
   plan: |
     # ROADMAP — MSC-AR-P29 — Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG
 
-    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
+    Plan prospektywny; [projekt badania](article.yaml), [manuskrypt](main.tex). Nie zmienia statusu naukowego ani zgód. article.yaml (roadmap.plan) jest kanonicznym rejestrem planu, statusów i dowodów. Przed realizacją odczytać protokół i dowody; Issues tylko dla konkretnych usterek, blokad i wspólnych zależności.
 
 
     | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
