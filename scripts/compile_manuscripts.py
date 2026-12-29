@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import re
 import shutil
 import subprocess
 import tempfile
+import uuid
 from pathlib import Path
 from article_metadata import read_paper
 
@@ -62,12 +64,23 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None) -> None:
     print(f"PASS: {len(sources)} valid PDFs; publication NOT_RUN")
 
 
+def fresh_export_dir(root: Path = ROOT) -> Path:
+    """Choose a new candidate directory without touching prior exports."""
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%SZ")
+    return root.resolve() / "build" / f"pdf-{timestamp}-{uuid.uuid4().hex[:12]}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf-dir", type=Path)
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--pdf-dir", type=Path)
+    output.add_argument("--export", action="store_true", help="Export candidates to a fresh build/pdf-* directory")
     args = parser.parse_args()
     try:
-        compile_all(pdf_dir=args.pdf_dir)
+        target = fresh_export_dir() if args.export else args.pdf_dir
+        compile_all(pdf_dir=target)
+        if target is not None:
+            print("PDF candidates:", target)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print("FAIL:", exc)
         return 1

@@ -19,6 +19,10 @@ ARC XR jest programem badawczym poświęconym adaptacyjnym interfejsom rzeczywis
 
 Aktywne metadane artykułów znajdują się w plikach `manuscripts/MSC-*/article.yaml`. [Historyczny rejestr v2](migration/provenance/papers-v2.json) dokumentuje pochodzenie migrowanych prac. Źródłowe manuskrypty, plany analiz i dokumentacja eksperymentów są powiązane z odpowiednimi pozycjami portfolio.
 
+## Lokalne pliki PDF
+
+Na Windows uruchom `build-pdfs.bat`. Na innych systemach: `python scripts/compile_manuscripts.py --export`. Każde udane uruchomienie zapisuje pliki PDF pod nową ścieżką `build/pdf-*`, wypisaną na końcu. Nie publikuje plików. [Wymagania i diagnostyka](docs/runbook.md#lokalna-kompilacja-pdf).
+
 ## Publiczna witryna
 
 [Witryna programu](site/index.md) przedstawia zakres badań, metody i katalog tematów. Jej pliki źródłowe znajdują się w odrębnym katalogu `site/`. W nagłówku może być wykorzystywane logo ARC XR, gdy zatwierdzona grafika istnieje. Odrębne projekty naukowe mogą mieć własną identyfikację wizualną na swoich stronach.

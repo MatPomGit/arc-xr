@@ -15,6 +15,23 @@ python -m unittest discover -s tests -v
 
 Ten zestaw kontroluje strukturę i dokumentację, **nie** jakość pomiaru, poprawność etyczną, urządzenia ani kompilację manuskryptów. Dla nowych implementacji odrębnie uruchom testy platformy Unity/Python i rzeczywistej aparatury po uzyskaniu uprawnienia.
 
+## Lokalna kompilacja PDF
+
+Wymagania: Python 3.10+ z PyYAML (wersja określona w `requirements-research.txt`), kompletna dystrybucja TeX Live lub MiKTeX, `latexmk`, `pdflatex`, BibTeX, Biber i Poppler (`pdfinfo`) dostępne w PATH. Dla MiKTeX może być potrzebny Perl i wcześniej zainstalowane pakiety LaTeX. Na Windows:
+
+```powershell
+py -3 -m pip install PyYAML==6.0.4
+latexmk -v
+pdflatex --version
+biber --version
+pdfinfo -v
+.\build-pdfs.bat
+```
+
+Jeżeli nie ma launchera `py`, użyj `python -m pip` tego samego interpretera, który uruchomi skrypt. Kompilator buduje źródła w odizolowanym katalogu tymczasowym; dopiero po poprawnym sprawdzeniu wszystkich źródeł zapisuje PDF lokalnych manuskryptów do nowego `build/pdf-<czas>-<identyfikator>`. Zwraca kod 1 przy błędzie; poprzednie eksporty pozostają bez zmian. Katalog `build/` jest ignorowany przez Git. To kandydaci do przeglądu, nie publikacja, nie akceptacja autora i nie zgoda na udostępnienie.
+
+Na Linux/macOS równoważne polecenie to `python3 scripts/compile_manuscripts.py --export`. Bez `--export` lub `--pdf-dir` kompilator wyłącznie waliduje, bez zachowania plików.
+
 ## Badania i reprodukcja
 
 Przed każdym eksperymentem odczytaj właściwy protokół, status zgód, wersję kodu, konfigurację, kalibrację i warunki przerwania. Używaj pustych/syntetycznych danych do testów inżynierskich. Dane uczestników i poufne ścieżki przechowuj poza repo publicznym. Raportuj rzeczywiste liczby prób, brakujące pomiary, niepewność i wykluczenia wraz z wersją analizy.
