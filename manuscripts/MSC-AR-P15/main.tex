@@ -82,6 +82,29 @@ Two parallel arms, identical target duration, only following technical, ethical,
 \subsection{Primary outcome and quality criteria}
 Difference in the probability of completing the session without violating safety criteria, adaptation minus control. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Safety bounds and session-completion matrix}
+Because mild stressor exposure involves strict ethical and physiological guardrails, Table~\ref{tab:ar-p15-safety} defines the bounded adaptation rules, safety thresholds, and outcome classifications to freeze before any pilot.
+
+\begin{table}[h]
+\centering
+\caption{Bounded-adaptation controls and safety-outcome taxonomy for mild XR exposure (MSC-AR-P15).}
+\label{tab:ar-p15-safety}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Component} & \textbf{Specification} & \textbf{Safety / reporting rule} \\
+\hline
+Group allocation & Parallel 1:1 randomized assignment & Matched target session duration \\
+Stimulus intensity & Bounded adaptation vs.\ fixed mild level & Hard upper bound never exceeded \\
+Primary endpoint & Safe completion (binary) & Denominator = all assigned participants \\
+Stopping triggers & Participant request or safety breach & Immediate halt; logged by arm \\
+Clinical scope & Non-clinical mild stressor testbed & No therapeutic efficacy claims \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is not supported if the 95\% arm-stratified bootstrap CI for the completion-probability difference (adaptive minus fixed) spans zero or fails to exceed the pilot-calibrated smallest meaningful difference. Any increase in completion rate accompanied by elevated post-session discomfort or higher late-stage drop-off must be reported explicitly as a safety caveat.
+
 \section{Analysis plan}
 Risk difference per individual, confidence interval, and separate reporting of all interruptions and adverse events. The absence of events in a small sample does not establish safety. The design remains conditional and HOLD status is unchanged. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 

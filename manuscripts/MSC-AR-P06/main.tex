@@ -96,6 +96,29 @@ Two forms of agent representation, a spatial cursor and a simple avatar, will be
 
 Time to correct establishment of a shared object reference. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
+\subsection{Representation parity and reference-establishment protocol}
+To isolate the effect of agent embodiment (spatial cursor vs.\ simple avatar) from target salience or instruction wording, Table~\ref{tab:ar-p06-design} fixes the experimental controls and failure-handling rules.
+
+\begin{table}[h]
+\centering
+\caption{Controls and timing-endpoint rules for shared-reference comparison in AR (MSC-AR-P06).}
+\label{tab:ar-p06-design}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Protocol element} & \textbf{Operational specification} & \textbf{Control / analysis rule} \\
+\hline
+Agent representation & Spatial cursor vs.\ simple avatar & Identical target info and cue timing \\
+Primary endpoint & Time to correct shared reference (ms) & Incorrect selections logged separately \\
+Counterbalancing & Balanced condition and target order & Tested for period and fatigue effects \\
+Visual clutter & Matched distractor count and depth & Prevents salience confounding \\
+Incomplete trials & Timeout or tracking interruption & Reported with full denominators \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is not supported if the 95\% participant-bootstrap CI for the paired difference in time to correct shared reference (avatar minus cursor) spans zero or falls within the pilot-defined practical equivalence band. Faster reference times accompanied by higher false-object selection rates must be reported jointly as a speed--accuracy trade-off rather than a net communication gain.
+
 \section{Analysis plan}
 
 Compare median time to first correct selection with censoring of unsuccessful trials at the limit; include order and experience in additional analyses. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.

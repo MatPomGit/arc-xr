@@ -96,6 +96,29 @@ Two error-detection variants will be compared: classification of the current obs
 
 Sensitivity for detecting omitted steps at a specified false-alert limit per sequence. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
+\subsection{Sequence-verification benchmark and error taxonomy}
+Comparing single-frame classification against action-sequence history requires identical visual streams, fixed alert budgets, and participant-disjoint evaluation splits. Table~\ref{tab:ar-p05-bench} specifies the benchmark controls.
+
+\begin{table}[h]
+\centering
+\caption{Evaluation controls and error categories for manual-sequence verification in AR (MSC-AR-P05).}
+\label{tab:ar-p05-bench}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Benchmark element} & \textbf{Specification} & \textbf{Leakage / reporting rule} \\
+\hline
+Model contrast & Single frame vs.\ sequence history & Identical input frames and annotations \\
+Primary endpoint & Omitted-step sensitivity at fixed budget & Threshold fixed on validation split only \\
+Data partitioning & Disjoint sequences / participants & No overlapping frames across splits \\
+Occlusion handling & Hand or tool outside camera view & Flagged separately; not scored as valid \\
+Alert timing & Detection lag relative to step boundary & Reported as secondary metric \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% sequence-cluster bootstrap CI for the sensitivity difference (history-aware minus single-frame) at the prespecified false-alert budget includes zero or favors the simpler single-frame baseline. Performance gains that vanish after fixing the threshold on the held-out validation split are treated as calibration artifacts.
+
 \section{Analysis plan}
 
 Event-based analysis for independent procedures and sessions, with confidence intervals for sensitivity, alerts, and latency. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.

@@ -82,6 +82,29 @@ Parallel randomization 1:1, adaptation based on recent trials versus fixed diffi
 \subsection{Primary outcome and quality criteria}
 Difference in the proportion of correct transfer trials after 24 h, adaptation minus control. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Motor-transfer design controls and confounding checks}
+Distinguishing adaptive-difficulty transfer benefits from in-training practice effects requires matched exposure during acquisition and an unpracticed transfer task 24 hours later. Table~\ref{tab:ar-p08-design} fixes the protocol boundaries.
+
+\begin{table}[h]
+\centering
+\caption{Controls and transfer-assessment rules for the 24 h adaptive-difficulty trial (MSC-AR-P08).}
+\label{tab:ar-p08-design}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Design element} & \textbf{Specification} & \textbf{Validity / reporting rule} \\
+\hline
+Allocation & Parallel 1:1 randomized assignment & Concealed prior to training start \\
+Training exposure & Matched duration and trial count & Isolates difficulty adaptation rule \\
+Primary endpoint & Novel motor-task accuracy at 24 h & Distinct from practiced training trials \\
+Secondary metrics & Training accuracy, completion time & Not substituted for transfer endpoint \\
+24 h attrition & Missing follow-up session & Bounds reported; no imputation from Day 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is not supported if the 95\% arm-stratified bootstrap CI for the 24 h transfer-accuracy difference (adaptive minus fixed) spans zero or fails to exceed the prespecified SESOI. Gains restricted to training trials without corresponding improvement on the novel 24 h task indicate practice specificity rather than skill transfer.
+
 \section{Analysis plan}
 Proportion per individual, linear regression with assignment and a prespecified baseline score, and bootstrap resampling of individuals stratified by arm. SESOI 5 percentage points; analysis of missing delayed observations. No inference about content retention or flow. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 

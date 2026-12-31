@@ -82,6 +82,29 @@ Screen-based setup with EEG, Tobii, and hand telemetry; confidence 0--100 report
 \subsection{Primary outcome and quality criteria}
 Difference in MAE for predicting self-reported confidence, fusion minus the best-performing unimodal model selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Multimodal fusion protocol and leakage safeguards}
+Because combining hand kinematics, gaze, and EEG introduces heterogeneous sampling rates and missing-modality risk, Table~\ref{tab:ar-p29-fusion} specifies the alignment, unimodal baseline selection, and validation boundaries.
+
+\begin{table}[h]
+\centering
+\caption{Leakage-free evaluation controls for multimodal confidence prediction (MSC-AR-P29).}
+\label{tab:ar-p29-fusion}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Pipeline element} & \textbf{Specification} & \textbf{Safeguard / reporting rule} \\
+\hline
+Modalities & Hand kinematics, Tobii gaze, EEG & Screen-based setup; common clock \\
+Comparator & Best unimodal model (inner CV) & Frozen prior to outer test evaluation \\
+Primary endpoint & Paired MAE difference (fusion minus best) & Negative values favor fusion \\
+Data splitting & Participant-disjoint outer folds & No trial-level leakage across folds \\
+Sensor dropouts & Modality-specific missingness flags & Reported separately; no silent dropping \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-bootstrap CI for the outer-fold MAE difference (multimodal fusion minus the inner-CV-selected best unimodal model) includes zero or favors the unimodal baseline. Marginal gains that disappear under realistic single-modality dropout simulations indicate brittle fusion rather than practically useful redundancy.
+
 \section{Analysis plan}
 The outer data split and bootstrap resampling will both operate at the participant level; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
