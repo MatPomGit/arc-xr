@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish,provide=*]{babel}
+\usepackage[english,provide=*]{babel}
 \usepackage{lmodern}
 \usepackage{geometry}
 \geometry{a4paper,margin=27mm}
@@ -10,152 +10,152 @@
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
-\title{Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego: symulacyjna analiza opóźnień i zaników sygnału}
+\title{Robustness of adaptive HUDs to cognitive workload estimation errors: a simulation analysis of signal delays and dropouts}
 \author{Mateusz Pomianek}
-\date{Wersja 0.5.0, 23 grudnia 2026}
+\date{Version 0.5.0, 23 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Interfejs adaptacyjny może zmieniać zakres prezentowanych informacji na podstawie estymacji obciążenia poznawczego. Niepoprawne lub nieaktualne wejście może jednak powodować zbędne przełączenia i ograniczać dostępność użytecznych wskazówek. Przeprowadzono eksploracyjny benchmark symulacyjny dwóch polityk sterowania dodatkową wskazówką w informacyjnym interfejsie XR: regulatora reaktywnego i prostego mechanizmu nadzorczego (watchdog) odrzucającego przeterminowane komunikaty oraz przywracającego statyczną prezentację po utracie aktualnego sygnału. W 40 odrębnie generowanych scenariuszach przeanalizowano pięć profili wejścia, po 1200 kroków dla każdej kombinacji. Średnia sparowana różnica odsetka błędnych stanów w trzech profilach opóźnienia i zaniku wyniosła $-4{,}00$ punktu procentowego na korzyść watchdog; przedział bootstrapowy dla generatora wyniósł od $-4{,}46$ do $-3{,}58$ p.p. Przy samym zaniku sygnału odnotowano wzrost błędu o $1{,}54$ p.p., a zakłócenie zawartości świeżych komunikatów nie zostało wykryte przez mechanizm nadzorczy. Wyniki ujawniają zależność między aktualnością danych a dostępnością dodatkowej pomocy, bez przypisywania symulowanym stanom znaczenia fizjologicznego. Opracowany model umożliwia kontrolowany test oprogramowania przed integracją z rzeczywistymi czujnikami.
+An adaptive interface may vary the information displayed based on estimated cognitive workload. Incorrect or outdated input may, however, cause unnecessary switching and reduce access to useful guidance. An exploratory simulation benchmark compared two policies for controlling supplementary hints in an informational XR interface: a reactive controller and a simple watchdog that rejects stale messages and restores static presentation after loss of current signals. Across 40 separately generated scenarios, five input profiles were evaluated, with 1200 steps per combination. The mean paired difference in erroneous-state proportions across three delay and dropout profiles was $-4{,}00$ percentage points in favour of the watchdog; the generator-level bootstrap interval ranged from $-4{,}46$ to $-3{,}58$ percentage points. Dropout alone increased error by $1{,}54$ percentage points, while corruption of fresh messages was not detected by the watchdog. The results reveal a trade-off between data freshness and availability of supplementary assistance without attributing physiological meaning to simulated states. The model provides a controlled software test before integration with physical sensors.
 \end{abstract}
 
-\noindent\textbf{Słowa kluczowe:} rzeczywistość rozszerzona, interfejs adaptacyjny, odporność, opóźnienia, replay, obciążenie poznawcze
+\noindent\textbf{Keywords:} augmented reality, adaptive interface, robustness, delays, replay, cognitive workload
 
-\section{Wprowadzenie}
-W scenach rozszerzonej i wirtualnej rzeczywistości użytkownik jednocześnie obserwuje przestrzeń, elementy zadania i treści interfejsu. W cywilnych zadaniach edukacyjnych, takich jak identyfikacja elementów modelu przestrzennego, dodatkowa wskazówka może ograniczać poszukiwanie potrzebnej informacji, lecz jej nieoczekiwane pojawianie się i zanikanie może również utrudniać przewidywanie zachowania interfejsu. Celem adaptacji nie jest samo zmienianie zawartości wyświetlacza, tylko dostarczanie właściwej informacji w odpowiedniej chwili. Do realizacji tego celu nie wystarcza trafność modelu predykcyjnego oceniana na zapisanym wcześniej zbiorze obserwacji. Istotna jest także aktualność jego wyjścia w momencie decyzji, sposób reagowania na brak danych i zachowanie interfejsu po odzyskaniu łączności.
+\section{Introduction}
+In augmented and virtual reality scenes, users observe space, task elements and interface content simultaneously. In civilian educational tasks such as identifying components of a spatial model, an additional hint may reduce information search, but its unexpected appearance or disappearance may also hinder prediction of interface behaviour. Adaptation aims not merely to change display content but to provide appropriate information at the right moment. Predictive model accuracy on previously recorded observations is insufficient for this purpose. Output freshness at decision time, responses to missing data and interface behaviour after communication resumes also matter.
 
-Niniejsza praca dotyczy warstwy decyzyjnej prezentacji wskazówek, niezależnej od warstwy pomiarowej. Analizę ograniczono do dwustanowej, opcjonalnej pomocy w informacyjnym HUD (\textit{head-up display}). Instrukcje podstawowe są stale dostępne. W stanie aktywnym pojawia się dodatkowe objaśnienie; w stanie statycznym objaśnienie nie jest automatycznie wyróżniane. Przykładowym zadaniem jest rozpoznawanie fragmentów modelu anatomicznego w aplikacji edukacyjnej. Stan referencyjny jest zdefiniowany przez generator scenariusza, a nie odczyt rzeczywistego stanu psychicznego użytkownika.
+This work concerns the guidance presentation decision layer, independently of the measurement layer. Analysis was limited to two-state optional assistance in an informational HUD (\textit{head-up display}). Basic instructions remain available at all times. In the active state, an additional explanation appears; in the static state, it is not highlighted automatically. Identifying parts of an anatomical model in an educational application is an illustrative task. The reference state is defined by the scenario generator, not by reading a user's actual mental state.
 
-\section{Podstawy teoretyczne i stan badań}
-\subsection{Estymacja, adaptacja i skuteczność interakcji}
-Obciążenie poznawcze jest konstruktem, którego nie można bezpośrednio utożsamiać z pojedynczą wielkością fizjologiczną. Estymator wykorzystywany przez adaptacyjny interfejs przekształca pomiary w stan lub decyzję, ale sam wynik zależy między innymi od przyjętej definicji, okna analizy i kontekstu zadania. Na przykład w pracy \citet{sun2025} wskaźnik wyprowadzony z reakcji elektrodermalnej służył do wyzwalania krótkich przerw podczas zadań AR; zaobserwowano zmianę skumulowanej miary reakcji elektrodermalnej, ale nie rozstrzygnięto poprawy wykonania zadania. Wniosek metodologiczny dotyczy rozdzielenia odpowiedzi systemu, sygnału zastępczego i zachowania człowieka.
+\section{Theoretical foundations and related work}
+\subsection{Estimation, adaptation and interaction effectiveness}
+Cognitive workload is a construct that cannot be equated directly to a single physiological quantity. An estimator used by an adaptive interface transforms measurements into a state or decision, but the result depends on factors including construct definition, analysis window and task context. For example, \citet{sun2025} used an indicator derived from electrodermal responses to trigger short breaks during AR tasks; a change in a cumulative electrodermal measure was observed, but improved task performance was not established. The methodological implication is to distinguish system responses, proxy signals and human behaviour.
 
-\citet{nasri2025} przedstawiła projekt wykorzystania pomiaru okulometrycznego i zmienności rytmu serca do estymacji obciążenia oraz adaptacji trudności treningu VR. Opublikowany opis zawiera założenia kolejnych faz badawczych, a nie komplet wyników porównania zamkniętej pętli z alternatywną polityką. \citet{chiossi2022} wykorzystali aktywność elektrodermalną do zmiany złożoności bodźców w zadaniu VR, oceniając subiektywne obciążenie i wykonanie. W ich realizacji filtracja sygnału i porównanie z poziomem wyjściowym stanowiły osobne etapy obliczeń (sekcja 3). We wszystkich tych podejściach tor przetwarzania danych ma własną dynamikę. Wynik obliczony na podstawie poprzedniego fragmentu zadania może być przydatny jako retrospektywna obserwacja, podczas gdy bieżący stan interfejsu wymaga już innej decyzji. Świeżość wyniku i jego zgodność z referencją są odrębnymi własnościami.
+\citet{nasri2025} presented a proposal using eye tracking and heart rate variability to estimate workload and adapt VR training difficulty. The published description outlines successive research phases, rather than complete results comparing the closed loop with an alternative policy. \citet{chiossi2022} used electrodermal activity to vary stimulus complexity in a VR task, assessing subjective workload and performance. In their implementation, signal filtering and baseline comparison were separate computational stages (section 3). In all these approaches, the data-processing pipeline has its own dynamics. A result computed from a previous task segment may be useful retrospectively while the current interface state requires a different decision. Freshness and agreement with the reference are distinct properties.
 
-\subsection{Koszt błędnej adaptacji}
-\citet{gajos2008} badali trafność i przewidywalność adaptacyjnych pasków narzędziowych. W kontrolowanym zadaniu komputerowym wyższa trafność poprawiała wykonanie oraz wykorzystanie dodatkowej części interfejsu, a zarówno trafność, jak i przewidywalność miały związek z satysfakcją. Nie oznacza to, że minimalizacja zmian jest zawsze korzystna. Interfejs pozostający w niewłaściwym stanie może być stabilny, ale nieprzydatny, gdy użytkownik potrzebuje wsparcia. Z tego względu nie należy oceniać stabilizacji wyłącznie liczbą przełączeń. Potrzebne jest jednoczesne oszacowanie zgodności z wymaganym stanem oraz kierunku błędu, czyli nadmiarowej prezentacji wskazówki i braku przewidzianej pomocy.
+\subsection{Cost of incorrect adaptation}
+\citet{gajos2008} investigated the accuracy and predictability of adaptive toolbars. In a controlled computer task, higher accuracy improved performance and use of an additional interface component, while both accuracy and predictability were associated with satisfaction. This does not imply that minimising changes is always desirable. An interface remaining in an inappropriate state may be stable but unhelpful when assistance is needed. Stabilisation should therefore not be evaluated solely by switching counts. Agreement with the required state and the direction of error must both be assessed: excessive hint presentation and omission of intended assistance.
 
-\subsection{Zakres wkładu}
-Wymienione prace uzasadniają znaczenie odpowiedniego czasu i trafności adaptacji; nie dostarczają jednak danych o zachowaniu dwóch konkretnych polityk odbioru opóźnionych komunikatów w zdefiniowanym tutaj replay. Wkładem jest formalna operacjonalizacja błędu stanu interfejsu, sparowany test tych samych strumieni oraz wskazanie warunków, w których kontrola wieku komunikatu pomaga lub przeszkadza. Nie jest to nowy algorytm estymacji stanu poznawczego ani dowód przewagi watchdog w każdym systemie. W przeciwieństwie do badania MSC-AR-P01 przedmiotem porównania nie jest wpływ adaptacji na wykonanie zadania u ludzi. Oceniana jest zgodność wyjścia dwóch polityk programowych z referencją na poziomie technicznym.
+\subsection{Scope of the contribution}
+The reviewed studies support the importance of adaptation timing and accuracy, but provide no data about the behaviour of the two specific delayed-message reception policies under the replay defined here. The contribution is a formal operationalisation of interface-state error, a paired test using identical streams and identification of conditions under which message-age checks help or hinder. This is neither a new cognitive-state estimation algorithm nor proof of universal watchdog superiority. Unlike MSC-AR-P01, this comparison does not examine adaptation effects on human task performance. It assesses technical agreement between outputs of two software policies and a reference.
 
-\section{Model pomiarowy i hipotezy}
-Niech dyskretny czas $t=0,\ldots,T-1$ oznacza kolejne chwile oceny z krokiem $\Delta t$. W scenariuszu $i$ binarny stan $r_{it}$ określa potrzebę dodatkowej wskazówki, przy czym $0$ oznacza prezentację podstawową, a $1$ oznacza prezentację z wyróżnionym objaśnieniem. W rzeczywistej aplikacji $r$ wymagałby niezależnej operacjonalizacji; w symulacji jest częścią generatora, dzięki czemu nie zależy od decyzji porównywanego regulatora. Estymator przekazuje parę $(s,z_{is})$, gdzie $s$ jest chwilą pozyskania sygnału, a $z_{is}\in\{0,1\}$ przyjętą decyzją estymatora. Komunikat może dotrzeć do warstwy prezentacji w chwili $t\ge s$, nie dotrzeć lub zawierać przekłamanie. Wiek komunikatu wynosi
+\section{Measurement model and hypotheses}
+Let discrete time $t=0,\ldots,T-1$ denote successive evaluation moments with step $\Delta t$. In scenario $i$, binary state $r_{it}$ specifies the need for additional guidance, where $0$ denotes basic presentation and $1$ presentation with a highlighted explanation. In a real application, $r$ would require independent operationalisation; in the simulation it is part of the generator and thus independent of the controller under comparison. The estimator transmits a pair $(s,z_{is})$, where $s$ is signal acquisition time and $z_{is}\in\{0,1\}$ is the estimator decision. The message may arrive at the presentation layer at time $t\ge s$, fail to arrive or contain corruption. Message age is
 \[
 a(t,s)=(t-s)\Delta t.
 \]
-To znacznik czasu u źródła, a nie chwila odebrania, pozwala rozpoznać przeterminowaną obserwację. Sam znacznik nie określa poprawności jej zawartości.
+The source timestamp rather than arrival time enables identification of a stale observation. The timestamp alone does not establish content correctness.
 
-Wyjście polityki $p$ oznaczono jako $u_{it}^{(p)}$. Błąd w chwili $t$ przyjmuje wartość $e_{it}^{(p)}=\mathbf{1}\{u_{it}^{(p)}\neq r_{it}\}$, gdzie funkcja wskaźnikowa wynosi jeden przy niezgodności. Błędy są mierzone również podczas zaniku komunikacji. Brak wiadomości nie oznacza braku ocenianego stanu interfejsu.
+Output of policy $p$ was denoted $u_{it}^{(p)}$. Error at time $t$ is $e_{it}^{(p)}=\mathbf{1}\{u_{it}^{(p)}\neq r_{it}\}$, where the indicator function is one for disagreement. Errors are measured during communication dropouts as well. A missing message does not imply absence of an interface state to evaluate.
 
-\paragraph{H1.} Mechanizm nadzorczy zmniejsza odsetek błędnych stanów HUD przy kontrolowanym zakłóceniu sygnału względem regulatora reaktywnego bez ochrony.
+\paragraph{H1.} Under controlled signal disturbance, the watchdog reduces erroneous HUD states relative to an unprotected reactive controller.
 
-\paragraph{H2.} Mechanizm nadzorczy ogranicza liczbę zbędnych zmian prezentacji bez nadmiernego wzrostu odsetka okresów pozbawionych przewidzianej pomocy.
+\paragraph{H2.} The watchdog reduces unnecessary presentation changes without excessively increasing the proportion of periods without intended assistance.
 
-\paragraph{H3.} Korzyść występuje na poziomie odrębnych scenariuszy, nie tylko powtórzeń pojedynczej trajektorii.
+\paragraph{H3.} The benefit appears across separate scenarios, not only repeated instances of one trajectory.
 
-H1 wyznacza główny kontrast. H2 i H3 mają charakter eksploracyjny; wymagają pomiaru składowych błędu, a nie dodatkowych testów istotności dla każdego kroku. Przebieg opisany poniżej jest etapem rozwojowym i nie stanowi badania potwierdzającego.
+H1 specifies the primary contrast. H2 and H3 are exploratory and require measurement of error components rather than additional significance tests for each step. The procedure below is developmental and does not constitute a confirmatory study.
 
-\section{Materiał i metody}
-\subsection{Polityki prezentacji}
-Regulator reaktywny przyjmuje zawartość ostatniego dostarczonego komunikatu. W razie braku dalszych wiadomości zachowuje ostatnią wartość, niezależnie od jej wieku. Przetwarza komunikaty w kolejności dostarczenia, nawet jeśli daty pochodzenia nie są rosnące. Jest to jawnie zdefiniowany prosty punkt odniesienia; wynik nie uogólnia się na wszystkie istniejące regulatory.
+\section{Materials and methods}
+\subsection{Presentation policies}
+The reactive controller accepts the contents of the last delivered message. In the absence of further messages, it retains the last value regardless of age. Messages are processed in delivery order even when source times are not increasing. This is an explicitly defined simple baseline; the findings do not generalise to every existing controller.
 
-Watchdog zachowuje ostatnią nieprzeterminowaną wiadomość o rosnącym znaczniku źródłowym $s^*$. Akceptuje nową wiadomość tylko wtedy, gdy $s>s^*$ oraz $t-s\leq \tau$. Jeżeli nie odebrano jeszcze żadnej poprawnej wiadomości w tym sensie lub wiek ostatniej zaakceptowanej przekracza $\tau$, wyjście przyjmuje wartość 0. Po otrzymaniu kolejnej ważnej czasowo wiadomości wraca do jej stanu. Wartość $\tau=10$ kroków odpowiada jednej sekundzie w przyjętym zegarze symulacyjnym. Nie wyznaczono jej na podstawie pomiarów sprzętowych. Obie polityki zaczynają od stanu 0. Podstawowe instrukcje nie podlegają adaptacji; wyłączenie wyróżnienia nie jest decyzją dotyczącą rzeczywistego bezpieczeństwa użytkownika.
+The watchdog retains the most recent non-stale message with an increasing source timestamp $s^*$. A new message is accepted only when $s>s^*$ and $t-s\leq \tau$. If no message satisfying these criteria has yet been received or the last accepted message is older than $\tau$, output takes value 0. Upon receipt of another temporally valid message, output returns to that message's state. The value $\tau=10$ steps corresponds to one second on the simulation clock. It was not derived from hardware measurements. Both policies begin in state 0. Basic instructions remain non-adaptive; removing the highlight is not a decision concerning actual user safety.
 
-Konstrukcja odróżnia dwa mechanizmy: odrzucenie wiadomości, która spóźniła się względem nowszej obserwacji lub progu wieku, oraz ograniczenie czasu, przez który interfejs zachowuje ostatnią decyzję. Przebieg porównuje je łącznie. W osobnym badaniu ablacją można rozdzielić ich wkłady, nie przypisując obecnego efektu wyłącznie jednemu z nich.
+The design distinguishes two mechanisms: rejection of a message that arrives later than a newer observation or exceeds an age threshold, and limitation of how long the interface retains the last decision. The benchmark compares their combined effect. A separate ablation study could isolate their contributions without attributing the present effect solely to either mechanism.
 
-\subsection{Generator scenariuszy i profil zakłóceń}
-W Pythonie opracowano deterministyczny generator stanów naprzemiennych. Utworzono 40 scenariuszy, po dziesięć dla czterech rodzin o różnych proporcjach stanów i czasach ich utrzymywania. Każdy scenariusz obejmował 1200 kroków o długości $0{,}1$ s, czyli 120 s. Pierwszy stan losowano ze zbioru $\{0,1\}$ z jednakowym prawdopodobieństwem, po czym zmieniano go naprzemiennie. Długości kolejnych epok losowano jednostajnie z całkowitych przedziałów określonych w tabeli~\ref{tab:families}. Są to parametry generatora, nie oszacowane rozkłady procesów poznawczych. Użyto osobnego ziarna pseudolosowego dla każdego scenariusza, wyprowadzonego z bazowego ziarna 271227.
+\subsection{Scenario generator and disturbance profiles}
+A deterministic alternating-state generator was implemented in Python. It produced 40 scenarios, ten from each of four families varying in state proportions and dwell times. Each scenario comprised 1200 steps of $0{,}1$ s, or 120 s. The initial state was sampled uniformly from $\{0,1\}$ and subsequently alternated. Successive epoch durations were sampled uniformly from the integer intervals listed in Table~\ref{tab:families}. These are generator parameters, not estimated distributions of cognitive processes. Each scenario used a separate pseudorandom seed derived from base seed 271227.
 
 \begin{table}[htbp]
 \centering
-\caption{Zakres długości epok w czterech rodzinach generatora (w krokach po 0,1 s).}
+\caption{Epoch length ranges across four generator families (steps of 0,1 s).}
 \label{tab:families}
 \begin{tabular}{lrr}
 \hline
-Rodzina & Stan 0 & Stan 1 \\
+Family & State 0 & State 1 \\
 \hline
-Krótkie, przewaga 0 & 8--24 & 4--12 \\
-Krótkie, przewaga 1 & 4--12 & 8--24 \\
-Długie, zrównoważone & 25--60 & 25--60 \\
-Długie, przewaga 1 & 10--25 & 30--70 \\
+Short, predominantly 0 & 8--24 & 4--12 \\
+Short, predominantly 1 & 4--12 & 8--24 \\
+Long, balanced & 25--60 & 25--60 \\
+Long, predominantly 1 & 10--25 & 30--70 \\
 \hline
 \end{tabular}
 \end{table}
 
-Dla każdej trajektorii utworzono oddzielnie pięć profili komunikacji: brak zakłóceń, opóźnienie, zanik, połączenie opóźnienia i zaniku oraz przekłamanie świeżej wiadomości (kontrola negatywna dla watchdog). Opóźnienie każdej dostępnej wiadomości losowano jednostajnie od 0 do 20 kroków włącznie; wiadomości docierające poza horyzontem nie były dostarczane w analizowanym czasie. Zanik obejmował 25 kolejnych kroków na każde 100, z odrębnie losowaną fazą dla scenariusza i profilu. W kontroli przekłamania stan wiadomości odwracano z prawdopodobieństwem 0,10, bez opóźnienia. Pozostałe wartości i znaczniki zachowywano. W przypadku równoczesnego dotarcia wielu wiadomości przetwarzano je w porządku rosnącym znaczników źródłowych. Oba regulatory otrzymały identyczne strumienie, więc różnica nie wynikała z różnych realizacji szumu.
+Five independent communication profiles were generated for each trajectory: undisturbed, delay, dropout, combined delay and dropout, and corruption of fresh messages (a negative control for the watchdog). Each available message's delay was sampled uniformly from 0 to 20 steps inclusive; messages arriving after the horizon were not delivered within the analysed period. Dropout covered 25 consecutive steps per 100, with separately randomised phase for each scenario and profile. In the corruption control, message state was inverted with probability 0,10 without delay. Other values and timestamps were preserved. Messages arriving simultaneously were processed in increasing source-time order. Both controllers received identical streams, so differences did not arise from different noise realisations.
 
-\subsection{Metryki i analiza}
-Dla każdej kombinacji scenariusza $i$, profilu $k$ oraz polityki $p$ obliczono odsetek niezgodności:
+\subsection{Metrics and analysis}
+For each combination of scenario $i$, profile $k$ and policy $p$, the disagreement proportion was calculated:
 \[
  E_{ik}^{(p)}=\frac{1}{T}\sum_{t=0}^{T-1}
  \mathbf{1}\{u_{ikt}^{(p)}\ne r_{it}\}.
 \]
-Rozdzielono brak potrzebnej pomocy $M$ oraz jej zbędną prezentację $A$:
+Omission of needed assistance $M$ and unnecessary presentation $A$ were distinguished:
 \[
 M_{ik}^{(p)}=\frac{\sum_t r_{it}(1-u_{ikt}^{(p)})}{\sum_t r_{it}},
 \qquad
 A_{ik}^{(p)}=\frac{\sum_t (1-r_{it})u_{ikt}^{(p)}}{\sum_t (1-r_{it})}.
 \]
-Obie miary mają odmienne mianowniki. Jeśli $q_i$ jest udziałem kroków wymagających pomocy, zachodzi $E=q_i M+(1-q_i)A$. Wartość tej tożsamości polega na tym, że ujawnia wpływ częstości stanu referencyjnego na ogólną ocenę. Nie ma gwarancji, że zmniejszenie zagregowanego błędu oznacza zmniejszenie braków pomocy. Obie kategorie stanów występowały w każdym analizowanym scenariuszu.
+The measures have different denominators. If $q_i$ is the proportion of steps requiring assistance, then $E=q_i M+(1-q_i)A$. The identity shows how reference-state prevalence influences the overall metric. Reduced aggregate error does not guarantee fewer assistance omissions. Both state categories occurred in each analysed scenario.
 
-Dodatkowo wyznaczono liczbę zmian stanu wyjścia na minutę w chwilach, w których nie zmieniała się referencja. Jest to wskaźnik rozbieżności czasowej; do jego wartości mogą przyczyniać się również zasadna, lecz spóźniona reakcja na uprzednią zmianę referencji. Z tego względu jest traktowany jako miara opisowa, a nie bezpośredni pomiar rozpraszania człowieka.
+Additionally, output changes per minute were calculated at times when the reference did not change. This is an indicator of temporal discrepancy; valid but delayed responses to an earlier reference change can also contribute. It is therefore treated as descriptive rather than a direct measure of human distraction.
 
-W głównym kontraście dla każdego scenariusza obliczono średnią różnicę $E^{(W)}-E^{(R)}$ po trzech profilach transportowych (opóźnienie, zanik i oba łącznie). Każdy profil miał jednakową wagę. Następnie uśredniono wyniki 40 scenariuszy, uzyskując
+For the primary contrast, the mean difference $E^{(W)}-E^{(R)}$ was calculated for each scenario across three transport profiles (delay, dropout and their combination), with equal profile weights. Results were then averaged across 40 scenarios:
 \[
  \widehat D=\frac{1}{40}\sum_{i=1}^{40}\frac{1}{3}
  \sum_{k=1}^{3}(E_{ik}^{(W)}-E_{ik}^{(R)}).
 \]
-Ujemna wartość wskazuje mniej błędów watchdog. Nie sumowano kroków, profili i powtórzeń jako niezależnych jednostek statystycznych. Wykonano 2000 replik bootstrapowych z losowaniem scenariuszy ze zwracaniem wewnątrz każdej z czterech rodzin, zachowując po dziesięć scenariuszy z rodziny. Podano percentylowy przedział 95\% i kierunek różnicy w każdym scenariuszu. Przedział odzwierciedla zmienność generatora w przyjętej macierzy, a nie zmienność ludzi lub urządzeń.
+A negative value indicates fewer watchdog errors. Steps, profiles and repeats were not pooled as independent statistical units. A total of 2000 bootstrap replicates resampled scenarios with replacement within each of four families, retaining ten scenarios per family. The 95\% percentile interval and direction of the difference in each scenario were reported. The interval describes generator variability within the selected matrix, not variability among people or devices.
 
-\subsection{Kontrole jakości i dalsze badanie}
-W kontroli bez zakłóceń oczekiwano dokładnego odtworzenia referencji przez obie polityki, zaś w kontroli przekłamanych świeżych wiadomości oczekiwano identycznych wyjść. Weryfikacji poddano ponadto granicę wieku, odrzucenie starszego komunikatu, ponowne przyjęcie aktualnej wartości i zgodność wyniku z generowanym raportem. Kod nie usuwa kroków z brakującymi wiadomościami i zlicza oba rodzaje błędu również podczas przerwy w dopływie danych.
+\subsection{Quality controls and further research}
+Under the undisturbed control, both policies were expected to reproduce the reference exactly; under corrupted fresh messages, identical outputs were expected. The age boundary, rejection of an older message, acceptance of a current value after recovery and agreement with the generated report were also checked. The code does not discard steps with missing messages and counts both error types during communication interruptions.
 
-Po etapie rozwojowym proponuje się z góry zamrozić profile zakłóceń, wagi, reguły kwalifikacji oraz próg wieku, a następnie użyć odrębnych ziaren i scenariuszy, które nie weszły do bieżącego benchmarku. Planistyczne kryterium precyzji dla średniego kontrastu można ustalić na półszerokość przedziału 1 p.p., z liczebnością określoną z wariancji sparowanych różnic na etapie rozwojowym. Kryterium dotyczy wyłącznie generatora. Należy dodatkowo przeprowadzić analizę czułości na zmianę proporcji stanów, przedziału dopuszczalnego wieku i względnej wagi obu kategorii błędu. Wiarygodność pomiarowa toru rzeczywistego wymaga osobnego testu zegarów oraz rozkładu czasu dostarczenia na docelowej aparaturze. Nie jest potrzebna rekrutacja uczestników do weryfikacji samego mechanizmu obsługi znaczników czasu.
+After development, the disturbance profiles, weights, eligibility rules and age threshold should be frozen in advance, followed by use of independent seeds and scenarios excluded from the current benchmark. A planning precision criterion for the mean contrast could be an interval half-width of 1 percentage point, with sample size based on variance of paired differences observed during development. The criterion concerns the generator alone. Sensitivity to state proportions, admissible age range and relative weight of both error types should also be analysed. Measurement reliability of a physical pipeline requires separate clock tests and delivery-latency distributions on target hardware. Participant recruitment is unnecessary to verify the timestamp-handling mechanism itself.
 
-\section{Wyniki benchmarku eksploracyjnego}
-Wykonano 200 porównań scenariusz--profil, po 1200 kroków w obu politykach. Tabela~\ref{tab:results} przedstawia średnie scenariuszowe błędy dla pięciu profili. Mechanizm nadzorczy zmniejszył średni błąd w profilach opóźnienia i zakłócenia łącznego. W przypadku samego zaniku sygnału błąd wzrósł. W warunku przekłamania świeżej wiadomości wartości były identyczne dla obu polityk.
+\section{Exploratory benchmark results}
+A total of 200 scenario--profile comparisons were performed, each with 1200 steps under both policies. Table~\ref{tab:results} presents mean scenario-level errors for five profiles. The watchdog reduced mean error under delay and combined disturbance. Under dropout alone, error increased. For corrupted fresh messages, values were identical for both policies.
 
 \begin{table}[htbp]
 \centering
-\caption{Średni odsetek błędnych stanów HUD dla 40 scenariuszy. Różnica w punktach procentowych (W minus R).}
+\caption{Mean proportion of erroneous HUD states across 40 scenarios. Difference in percentage points (W minus R).}
 \label{tab:results}
 \begin{tabular}{lrrr}
 \hline
-Profil & R (\%) & W (\%) & Różnica (p.p.) \\
+Profile & R (\%) & W (\%) & Difference (pp) \\
 \hline
-Bez zakłóceń & 0,00 & 0,00 & 0,00 \\
-Opóźnienie & 32,10 & 23,08 & $-9{,}03$ \\
-Zanik & 9,37 & 10,91 & $+1{,}54$ \\
-Opóźnienie i zanik & 35,24 & 30,72 & $-4{,}52$ \\
-Przekłamanie świeżych danych & 10,26 & 10,26 & 0,00 \\
+Undisturbed & 0,00 & 0,00 & 0,00 \\
+Delay & 32,10 & 23,08 & $-9{,}03$ \\
+Dropout & 9,37 & 10,91 & $+1{,}54$ \\
+Delay and dropout & 35,24 & 30,72 & $-4{,}52$ \\
+Fresh data corruption & 10,26 & 10,26 & 0,00 \\
 \hline
 \end{tabular}
 \end{table}
 
-Główny zagregowany kontrast wyniósł $-4{,}00$ p.p. (przedział bootstrapowy od $-4{,}46$ do $-3{,}58$ p.p.). W 38 z 40 scenariuszy różnica była ujemna, a w pozostałych dwóch dodatnia. Korzyść średnia różniła się między rodzinami: od $-6{,}04$ p.p. w krótkich epokach z przewagą stanu 0 do $-1{,}46$ p.p. w krótkich epokach z przewagą stanu 1. Wyniki te dotyczą zdefiniowanego rozkładu generatora, w tym arbitralnych równych wag profili transportowych; nie stanowią dowodu dla rzeczywistych rozkładów zakłóceń.
+The primary aggregate contrast was $-4{,}00$ percentage points (bootstrap interval from $-4{,}46$ to $-3{,}58$ percentage points). The difference was negative in 38 of 40 scenarios and positive in the other two. Mean benefit varied across families, from $-6{,}04$ percentage points in short epochs predominantly in state 0 to $-1{,}46$ percentage points in short epochs predominantly in state 1. These results concern the specified generator distribution, including arbitrary equal transport-profile weights; they do not establish effects for real disturbance distributions.
 
-Kluczowy koszt stabilizacji ujawnił się w składowych błędu. Podczas samego zaniku komunikacji odsetek braków oczekiwanej pomocy wzrósł z 9,23\% do 17,33\%, a odsetek zbędnego wyróżnienia zmalał z 13,14\% do 3,72\%. Przy zakłóceniu łącznym odpowiednie wartości zmieniły się z 35,37\% do 40,57\% oraz z 45,24\% do 23,18\%. Raportowane odsetki są średnimi warunkowymi po scenariuszach. W samym opóźnieniu liczba zmian niezsynchronizowanych z referencją zmalała ze 106,76 do 33,43 na minutę; podczas zaniku wzrosła z 2,49 do 6,43. Wyłączenie wskazówki po przekroczeniu progu i ponowne jej włączenie po odzyskaniu sygnału może zatem zwiększać liczbę zmian mimo prawidłowej realizacji zaprojektowanej polityki. W kontroli przekłamania bieżącej zawartości nadzór czasowy nie wykrywał błędu, zgodnie z oczekiwaniem.
+The central cost of stabilisation emerged in the error components. During communication dropout alone, omission of expected assistance increased from 9,23\% to 17,33\%, while unnecessary highlighting declined from 13,14\% to 3,72\%. Under combined disturbance, the corresponding values changed from 35,37\% to 40,57\% and from 45,24\% to 23,18\%. The reported proportions are scenario-level conditional means. Under delay alone, changes not synchronised with the reference fell from 106,76 to 33,43 per minute; during dropout they increased from 2,49 to 6,43. Turning off guidance at the threshold and restoring it after signal recovery may therefore increase changes despite correct implementation of the designed policy. In the fresh-content corruption control, temporal monitoring did not detect the error, as expected.
 
-\section{Dyskusja}
-Rozbieżności pomiędzy profilami wskazują, że ocena mechanizmu ochronnego zależy od rodzaju awarii. Opóźnione wiadomości mogą nadpisywać świeższe informacje, co prowadzi do powrotów interfejsu do poprzedniego stanu. Sprawdzanie wieku ogranicza tę klasę błędów. W czasie dłuższej ciszy regulator reaktywny pozostaje przy ostatniej decyzji, natomiast watchdog usuwa dodatkową pomoc. Jeśli stan referencyjny wymaga jej dalszej prezentacji, powrót do stanu podstawowego tworzy nową rozbieżność. Wynik nie powinien być interpretowany jako dowód, że ostatnią wiadomość należy zawsze zastąpić stanem statycznym.
+\section{Discussion}
+Differences across profiles indicate that evaluation of a protective mechanism depends on failure type. Delayed messages can overwrite newer information, returning the interface to an earlier state. Age checks reduce that class of errors. During prolonged silence, the reactive controller retains its last decision, whereas the watchdog removes supplementary assistance. If the reference state requires continued guidance, returning to the basic state creates new disagreement. The result should not be interpreted as evidence that the last message should always be replaced by a static state.
 
-Ogólny błąd zależy także od kosztów braków i nadmiaru pomocy. Jeśli dla zadania edukacyjnego koszt zaniku objaśnienia jest większy niż koszt jego zbędnej prezentacji, właściwa funkcja celu może przypisywać tym błędom różne wagi. W takim przypadku wniosek oparty na jednakowej karze może się zmienić. Przydatna jest analiza dwóch składowych przed wyborem reguły adaptacji, a nie dopasowanie wag do już uzyskanego wyniku. Na obecnym etapie nie określono kosztów behawioralnych i nie ma podstaw do wartościowania ich w jednostkach rzeczywistego czasu pracy.
+Overall error also depends on the costs of omitted and excess assistance. If losing an explanation in an educational task is more costly than unnecessarily displaying it, a suitable objective function may weight these errors differently. A conclusion based on equal penalties may then change. Analysis of both components is useful before selecting an adaptation rule rather than fitting weights to an already obtained result. Behavioural costs have not been established, and they cannot be valued in units of actual working time.
 
-Omawianej kontroli aktualności można używać równolegle z estymatorem o różnej jakości. Negatywna kontrola z przekłamaniem świeżych obserwacji pokazuje, że nie zastępuje walidacji modelu ani kontroli jakości sygnału. Wiarygodność znacznika czasu również jest wymaganiem wstępnym. Gdy obserwacje pochodzą z odrębnych zegarów, sam upływ czasu od odebrania pakietu nie rozwiązuje problemu błędów synchronizacji, dryfu czy nieznanego czasu przetwarzania.
+Freshness control can be used alongside estimators of varying quality. The negative control with corrupted fresh observations shows that it cannot replace model validation or signal quality control. Reliable timestamps are themselves a prerequisite. When observations originate from different clocks, time elapsed since packet receipt does not resolve synchronisation errors, drift or unknown processing time.
 
-\section{Ograniczenia}
-W generatorze zastosowano dwa stany, naprzemienne epoki i uproszczone profile komunikacyjne. Nie modelowano naturalnej dynamiki obciążenia, błędów czujników zależnych od ruchu, dostrzegania informacji ani reakcji użytkownika na wcześniejszą adaptację. Symulacja jest więc replay otwartopętlowym, a nie modelem zamkniętego sprzężenia człowiek--system. W szczególności nie wykazano skrócenia czasu realizacji zadań, ograniczenia zmęczenia ani poprawy bezpieczeństwa. Wyniki oparto wyłącznie na danych generowanych algorytmicznie; nie przeprowadzono akwizycji biometrycznej ani eksperymentu z uczestnikami.
+\section{Limitations}
+The generator used two states, alternating epochs and simplified communication profiles. Natural workload dynamics, motion-dependent sensor errors, perception of information and user responses to previous adaptation were not modelled. The simulation is therefore open-loop replay rather than a closed human--system feedback model. In particular, it does not demonstrate reduced task duration, fatigue or improved safety. Findings were based solely on algorithmically generated data; no biometric acquisition or participant experiment was conducted.
 
-Porównanie dotyczy jednego progu i jednego prostego regulatora referencyjnego; uzyskane różnice nie rozdzielają wpływu odrzucania spóźnionych wiadomości od wpływu czasowego przejścia do stanu statycznego. Nie określono rzeczywistej częstości awarii ani optymalnego progu dla danej aplikacji. Kontrolowany test programowy jest jednak użyteczny jako niezależna kwalifikacja warstwy prezentacji przed badaniami sprzętowymi oraz ewentualną oceną użytkową.
+The comparison concerns one threshold and one simple baseline controller; the observed differences do not separate the influence of rejecting delayed messages from temporary return to a static state. Actual failure prevalence and the optimal threshold for a given application were not established. The controlled software test is nevertheless useful as an independent qualification of the presentation layer prior to hardware testing and potential user evaluation.
 
-\section{Wnioski}
-W zdefiniowanym modelu porównanie watchdog z regulatorem reaktywnym wykazało redukcję średniego odsetka błędnych stanów przy opóźnieniu, ale pogorszenie w profilu samego zaniku i brak poprawy dla przekłamanych świeżych wiadomości. Wykrywanie nieaktualnych danych i utrzymywanie dostępności pomocy są odrębnymi celami projektowymi. Odtwarzalna analiza po scenariuszach oraz jawna dekompozycja błędu pozwalają ocenić ten kompromis bez utożsamiania poprawności programu z trafnością pomiaru poznawczego.
+\section{Conclusions}
+In the specified model, comparison of the watchdog with the reactive controller demonstrated a reduction in mean erroneous-state proportion under delay, deterioration under dropout alone and no improvement under corruption of fresh messages. Detecting outdated data and maintaining availability of assistance are distinct design objectives. Reproducible scenario-level analysis and explicit error decomposition allow this trade-off to be evaluated without equating software correctness with cognitive measurement validity.
 
 \begin{thebibliography}{9}
-\bibitem[Chiossi i in.(2022)]{chiossi2022} Chiossi, F., Welsch, R., Villa, S., Chuang, L., \& Mayer, S. (2022). Virtual reality adaptation using electrodermal activity to support the user experience. \textit{Big Data and Cognitive Computing, 6}(2), 55. \url{https://doi.org/10.3390/bdcc6020055}
-\bibitem[Gajos i in.(2008)]{gajos2008} Gajos, K. Z., Everitt, K., Tan, D. S., Czerwinski, M., \& Weld, D. S. (2008). Predictability and accuracy in adaptive user interfaces. W \textit{Proceedings of CHI 2008} (s. 1271--1274). ACM. \url{https://doi.org/10.1145/1357054.1357252}
-\bibitem[Nasri(2025)]{nasri2025} Nasri, M. (2025). Towards intelligent VR training: A physiological adaptation framework for cognitive load and stress detection. W \textit{Proceedings of the 33rd ACM Conference on User Modeling, Adaptation and Personalization} (s. 419--423). ACM. \url{https://doi.org/10.1145/3699682.3727575}
-\bibitem[Sun i Liao(2025)]{sun2025} Sun, J., \& Liao, T. (2025). Designing adaptive feedback systems for managing cognitive load in augmented reality. \textit{Design Science, 11}, e49. \url{https://doi.org/10.1017/dsj.2025.10040}
+\bibitem[Chiossi et al.(2022)]{chiossi2022} Chiossi, F., Welsch, R., Villa, S., Chuang, L., \& Mayer, S. (2022). Virtual reality adaptation using electrodermal activity to support the user experience. \textit{Big Data and Cognitive Computing, 6}(2), 55. \url{https://doi.org/10.3390/bdcc6020055}
+\bibitem[Gajos et al.(2008)]{gajos2008} Gajos, K. Z., Everitt, K., Tan, D. S., Czerwinski, M., \& Weld, D. S. (2008). Predictability and accuracy in adaptive user interfaces. In \textit{Proceedings of CHI 2008} (pp. 1271--1274). ACM. \url{https://doi.org/10.1145/1357054.1357252}
+\bibitem[Nasri(2025)]{nasri2025} Nasri, M. (2025). Towards intelligent VR training: A physiological adaptation framework for cognitive load and stress detection. In \textit{Proceedings of the 33rd ACM Conference on User Modeling, Adaptation and Personalization} (pp. 419--423). ACM. \url{https://doi.org/10.1145/3699682.3727575}
+\bibitem[Sun and Liao(2025)]{sun2025} Sun, J., \& Liao, T. (2025). Designing adaptive feedback systems for managing cognitive load in augmented reality. \textit{Design Science, 11}, e49. \url{https://doi.org/10.1017/dsj.2025.10040}
 \end{thebibliography}
 \end{document}
