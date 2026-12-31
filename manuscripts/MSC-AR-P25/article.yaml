@@ -182,8 +182,8 @@ roadmap:
     | W01 | Ukierunkowany przegląd badań okulograficznych, odrębność od P17/P25/P27 i EYE-P02; potwierdzić aktualny CFP oraz koszty | IN_PROGRESS |
     | W02 | Specyfikacja i mały kod Python, ziarna rozwojowe/testowe, testy degenerate cases i precyzji; zamrozić przed końcową analizą | PASS: kwalifikacja i zamrożenie fazy symulacyjnej |
     | W03 | Odtwarzalna symulacja, krzywe FP/FN i mapa preferencji polityk; również wyniki niekorzystne dla C | PASS: końcowy model syntetyczny, 63/63 MCSE, archiwum i replay |
-    | W04 | Redakcja angielskiej pracy warsztatowej maks. 8 stron + bibliografia, w tym 2–3 rysunki; niezależna recenzja metod, reprodukowalności, etyki, AI disclosure i formatu | NOT_RUN: tekst możliwy po W03; pakiet końcowy wymaga W01 |
-    | W05 | Autor zatwierdza pakiet, koszty, prezentację i samodzielnie zgłasza; dopiero potwierdzenie redakcji zmienia etap publikacji | BLOCKED W04 |
+    | W04 | Redakcja angielskiej pracy warsztatowej maks. 8 stron + bibliografia, w tym 2–3 rysunki; niezależna recenzja metod, reprodukowalności, etyki, AI disclosure i formatu | IN_PROGRESS: manuskrypt i PDF recenzencki PASS; niezależna recenzja i aktualny CFP oczekują |
+    | W05 | Autor zatwierdza pakiet, koszty, prezentację i samodzielnie zgłasza; dopiero potwierdzenie redakcji zmienia etap publikacji | BLOCKED W01/W04 |
 
     Cel organizacyjny: sprawdzić wykonalność do 22 stycznia, szkic i wyniki w lutym, odbiór przed 8 marca 2027. W01–W05 są planem odrębnej fazy symulacyjnej; nie zaliczają T02–T07 ani PUB1–3 empirycznego P25. Nie rozpoczęto badania, nie zamrożono protokołu, nie uzyskano zgód na rekrutację ani publikację.
     ### W01/W02: kwalifikacja prototypu (2026-12-31)
@@ -219,6 +219,11 @@ roadmap:
     **Rysunki analityczne v1.0.0.** [Mapa różnicy kosztu w 54 głównych komórkach](figures/gaze_cost_map.pdf) (6,3 × 4,7 cala, SHA256 `498b23feecdd79e684a517cbbcde22f6e45601bdbd633676c8f7264c8b32082d`), [kompromis FP/FN](figures/gaze_fp_fn_tradeoff.pdf) dla trzech uprzednio ustalonych p, sigma=0,08, dryft=0, zanik=20% (5,2 × 3,9 cala, SHA256 `8c1e209268e6fd040859db5912d0805b5c73148e5620203b25c76d3e62fdfc24`). Osie obejmują wszystkie okazje; A jest opisana poza wykresem FP/FN, C1 to diagnostyka pomocnicza. Linie łączą trzy polityki jako kategorie, nie interpolacje skutków. [Generator](analysis/plot_gaze_final.py) Matplotlib 3.10.8, polecenie `python analysis/plot_gaze_final.py` z katalogu P25, wyłącznie z podsumowania W03. PDF wektorowe, osadzone fonty, bez obrazów raster; oba obejrzano w kolorze i szarości, dwukrotna regeneracja bajtowo identyczna. To podglądy analityczne do W04, ostateczny układ i czytelność w szablonie konferencji wymagają kontroli.
 
     W03 PASS wyłącznie jako zakończony benchmark syntetyczny, bez zaliczenia T02–T07/PUB1–3 empirycznego P25. Następny krok W04: opracować angielski manuskrypt z udokumentowanym wynikiem, wraz z negatywnym wynikiem głównym i warunkami granicznymi. Aktualny CFP i rzeczywiste koszty pozostają W01; bez automatycznego zgłoszenia.
+    ### W04: manuskrypt warsztatowy (2026-12-31)
+
+    [Źródło ACM](workshop.tex) i [anonimowy PDF recenzencki](workshop.pdf), wersja robocza 0.1.0. Osiem stron łącznie z bibliografią, abstrakt 133 słowa, osiem źródeł, dwa rysunki wektorowe, dwie tabele. Oficjalna klasa ACM acmart 2.22 (2026-11-24), opcje manuscript,review,anonymous; kompilacja Tectonic 0.17.0, pełna kontrola wizualna ośmiu stron; brak overfull, nierozwiązanych cytowań i odwołań oraz brakujących znaków. Próba dwukolumnowa sigconf: pięć stron łącznie z bibliografią, ale wymaga korekty łamania tekstu, więc nie jest wersją końcową. Szczegółowy CFP 2027 pozostaje do weryfikacji. SHA256 źródła: 716e368c9d1aca0218d88f145d034555c65a71556de1c3071147c94d27d068f1; PDF: 0cb3596bf50513a7dadda2719e7ab8882db8e63e4e2047ef6c9d956b8c891915.
+
+    Tekst opisuje rzeczywiście wykonany benchmark W03 i wskazuje niekorzystne wyniki, ograniczenia i rolę ChatGPT w metodologii, kodzie, analizie i redakcji. Nie deklaruje walidacji na ludziach, danych kamery ani skuteczności klinicznej. Przed zgłoszeniem niezależnie zweryfikować interpretację, odtwarzalność, anonimowość (w tym publiczną historię Git), warunki CFP, ujawnienie AI, afiliację, finansowanie, konflikty interesów, wymagania etyczne instytucji i koszty/prezentację. Autor sam zatwierdza i zgłasza. Empiryczne main.tex, study i publication.record pozostają bez zmian.
   todo: null
   results_plan: null
 publication:
@@ -284,3 +289,7 @@ history: |
   ## 2026-12-31: W03 końcowy benchmark syntetyczny
 
   Po zamrożeniu kodu wykonano 63 komórki porównawcze i zapisano statystyki sesji, wyniki, test niezależnej reaggregacji oraz dwa rysunki; zachowano niekorzystne rezultaty. Bez zmiany formalnego badania empirycznego ani etapu publikacji.
+
+  ## 2026-12-31: W04 szkic warsztatowy
+
+  Dodano osobny manuskrypt ACM i jego anonimowy PDF oraz sześć wpisów bibliografii. Wyniki W03, formalne badanie i status publikacji pozostawiono bez zmian.
