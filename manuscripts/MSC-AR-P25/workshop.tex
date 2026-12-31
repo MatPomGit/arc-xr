@@ -1,4 +1,4 @@
-% Mobile GazeAdaptive, anonymous workshop draft v0.1.1, 2026-12-31.
+% Mobile GazeAdaptive, anonymous workshop draft v0.1.2, 2026-12-31.
 % Preliminary ACM review layout; verify the 2027 workshop call before submission.
 \documentclass[manuscript,review,anonymous]{acmart}
 \citestyle{acmauthoryear}
@@ -12,7 +12,16 @@
 \begin{document}
 
 \title[Uncertainty-Aware Gaze-Based Assistance]{When Should Gaze-Based Assistance Intervene? Uncertainty-Aware Adaptation for Accessible Mobile Interfaces}
-\author{Anonymous Author(s)}
+% Named authorship is canonical. The anonymous class option hides the block in the review PDF.
+% Remove anonymous only for the author's private or approved non-anonymous version.
+\author{Mateusz Pomianek}
+\affiliation{%
+  \department{Department of Computer and Control Engineering}
+  \institution{Rzeszów University of Technology}
+  \city{Rzeszów}
+  \country{Poland}
+}
+\email{m.pomianek@prz.edu.pl}
 \begin{abstract}
 When a mobile interface cannot estimate gaze reliably, suppressing a hint avoids some unwanted interruptions. It may also deprive the user of useful assistance. We studied this trade-off in a synthetic benchmark of mobile visual search, applying a reactive policy, a policy withholding prompts when gaze was unavailable, and a geometric confidence diagnostic to the same 63,000 simulated sessions (1.26 million decision opportunities). A static policy served as a reference. When unnecessary and missed useful hints carried equal costs, withholding reduced model loss in seven of 54 primary scenarios, increased it in 44, and tied in three. In the nominal scenario, it prevented 451 unnecessary interventions while omitting 1,666 additional useful ones. The break-even relative omission cost was 0.271. The benchmark identifies conditions under which withholding a hint helps or harms within the model; accessibility benefits in human populations remain untested.
 \end{abstract}
