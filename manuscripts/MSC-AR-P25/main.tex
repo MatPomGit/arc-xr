@@ -38,6 +38,8 @@
 The primary hypothesis is that selectively withholding interventions reduces task errors relative to a reactive adapter with identical availability of assistance. An AB/BA design will compare uncertainty-dependent withholding of interventions with a fixed reactive rule, with identical numbers of assistance opportunities. The static condition will serve only for descriptive comparisons. The primary outcome will be the difference in error proportions per assigned step, abstention minus reactive rule. A condition for beneficial withholding was derived, accounting for the prevalence of assistance needs and the costs of errors and unnecessary interruptions. Exact analysis of 108 hypothetical configurations showed that neither equal availability nor equal coverage guarantees improvement. The user study remains prospective.
 \end{abstract}
 
+oindent	extbf{Keywords:} extended reality, adaptive interface, selective abstention, reactive adaptation, behavioral cost, uncertainty
+
 \section{Introduction}
 
 Withholding an intervention can prevent inappropriate assistance or deprive a user of useful guidance. A comparison with a reactive rule at equal assistance availability addresses the net effect on task errors.
@@ -73,7 +75,7 @@ Sun and Liao \cite{xrprior1} distinguished selection of interaction modality fro
 Geifman and El-Yaniv \cite{geifman2019} defined selective prediction as a trade-off between classification risk over accepted decisions and coverage. Selective risk is not necessarily user error risk when a predictor is part of an intervention. A correct prediction may produce an unnecessary interruption, while a rejected prediction may omit helpful assistance. P17 analyses selective predictor accuracy; P25 concerns the effect of an assistance policy over the entire task. Previous work informs the model but does not guarantee its behavioral advantage. Scientific priority has not been established.
 
 \section{Abstention cost model}
-Consider a single intervention opportunity in a task with a binary error outcome. Let $Z=1$ denote a step where guidance is useful in the model and $Z=0$ a step not requiring guidance. $p=P(Z=1)$, $r_z=P(A=0\mid Z=z)$, where $A=0$ denotes withholding and $A=1$ delivery of guidance. The reactive policy under consideration delivers guidance at every opportunity; these are idealised opportunities defined by a common reactive rule, not every moment of work. For $Z=1$, the reduction in error probability after assistance is $b\geq0$. For $Z=0$, the increase in error probability after unnecessary interruption is $h\geq0$. These quantities are hypothetical parameters. Assuming constant conditional effects and no interactions between steps:
+Consider a single intervention opportunity in a task with a binary error outcome. Let $Z=1$ denote a step where guidance is useful in the model and $Z=0$ a step not requiring guidance. $p=P(Z=1)$, $r_z=P(A=0\mid Z=z)$, where $A=0$ denotes withholding and $A=1$ delivery of guidance. The reactive policy under consideration delivers guidance at every opportunity; these are idealized opportunities defined by a common reactive rule, not every moment of work. For $Z=1$, the reduction in error probability after assistance is $b\geq0$. For $Z=0$, the increase in error probability after unnecessary interruption is $h\geq0$. These quantities are hypothetical parameters. Assuming constant conditional effects and no interactions between steps:
 \[
 \Delta= R_A-R_B=p r_1 b -(1-p)r_0 h.
 \]
