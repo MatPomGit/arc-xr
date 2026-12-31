@@ -47,14 +47,14 @@ An adaptive system can withhold decisions when uncertainty is high. Comparing un
 Does selection according to an uncertainty ranking reduce the risk of erroneous XR decisions relative to random selection at matched coverage? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
 \section{Scope and distinct scientific contribution}
-Selective calibration of a user-state recognition model and abstention by the adapter under uncertainty. The study concerns model decision quality, not the behavioural cost of abstention in MSC-AR-P25. Validation of uncertainty and selection, rather than a user behavioural outcome in P25.
+Selective calibration of a user-state recognition model and abstention by the adapter under uncertainty. The study concerns model decision quality, not the behavioral cost of abstention in MSC-AR-P25. Validation of uncertainty and selection, rather than a user behavioral outcome in P25.
 \section{Research hypotheses}
 \paragraph{H1.} Uncertainty-rank-based abstention reduces the risk of incorrect adaptation relative to random abstention at fixed decision coverage.
 \paragraph{H2.} The gain persists in independent sessions without selecting a threshold or calibrator after final analysis.
 \paragraph{H3.} Variability of selective risk across subgroups is examined exploratorily; lack of precision does not establish equivalence.
 \section{Study design and experimental plan}
 \subsection{A. Operationalization and data qualification}
-Selective calibration of a user-state recognition model and abstention by the adapter under uncertainty. The study concerns model decision quality, not the behavioural cost of abstention in MSC-AR-P25. Unit of inference: individual, with nested sessions and decisions. The protocol must freeze the outcome definition and denominator, the reference ground-truth source, timestamp consistency, data rights, and recruitment rules.
+Selective calibration of a user-state recognition model and abstention by the adapter under uncertainty. The study concerns model decision quality, not the behavioral cost of abstention in MSC-AR-P25. Unit of inference: individual, with nested sessions and decisions. The protocol must freeze the outcome definition and denominator, the reference ground-truth source, timestamp consistency, data rights, and recruitment rules.
 \subsection{B. Comparative experiment}
 On an identical frozen model, compare selection according to an uncertainty ranking with random abstention at identical coverage. Separate calibration from test data. Primary estimand: risk difference for uncertainty-based selection relative to random abstention at 80\% coverage. Freeze decision eligibility criteria and the split by individuals before testing; random selection is an analytical comparator, not an intervention.
 Decision eligibility, ranking, and rounding rules must be explicitly represented in the replayed dataset. A random comparator using the same model provides a reference for selection rather than an alternative intervention. Calibration and testing remain disjoint at the individual level.
@@ -65,14 +65,14 @@ Define incorrect adaptation against an independent task assessment, not the mode
 Validate using disjoint individuals, without providing the model access to final data. Bootstrap resampling of individuals (nested sessions); include the risk--coverage curve as a supplementary measure. Document results unfavourable to the hypothesis and actual limits of transfer.
 \section{Estimand, statistical analysis, and decisions}
 risk difference for uncertainty-based selection relative to random abstention at 80\% coverage. Unit: individual, with nested sessions and decisions. Bootstrap resampling of individuals (nested sessions); include the risk--coverage curve as a supplementary measure. H1 is a candidate confirmatory hypothesis; H2/H3 remain exploratory pending a formal multiplicity plan. Participant count, margin, threshold, and power or precision require a pilot and freezing before final testing.
-On an independent test set with at least two eligible decisions ($n\geq2$), select the $k=\lfloor 0.8n\rfloor$ decisions with the lowest uncertainty; actual coverage $k/n$ may be below 0.8. Each eligible decision has equal weight, so individuals contributing more decisions receive more weight; this is a decision-level estimand, not a mean of individual risks. Selection risk is the number of errors among the k selected decisions divided by k. Expected risk under random selection without replacement is the number of errors among n decisions divided by n. The contrast is the former risk minus the latter; a negative value indicates an advantage. Break ties deterministically using an identifier independent of the label and unique within the test set. Bootstrap resampling draws individuals with replacement and retains all their decisions; a repeated individual receives a copy number, and the tie-breaking key consists of the original decision identifier and the copy number. Recalculate n, k, selection, and contrast in each replicate; report the actual coverage of the threshold frozen on validation data separately. Abstention and intervention costs require additional assumptions and are not the primary outcome. Strictly increasing calibration does not alter rankings or AURC; Brier score and calibration plots are additional measures. Do not infer a behavioural effect. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
+On an independent test set with at least two eligible decisions ($n\geq2$), select the $k=\lfloor 0.8n\rfloor$ decisions with the lowest uncertainty; actual coverage $k/n$ may be below 0.8. Each eligible decision has equal weight, so individuals contributing more decisions receive more weight; this is a decision-level estimand, not a mean of individual risks. Selection risk is the number of errors among the k selected decisions divided by k. Expected risk under random selection without replacement is the number of errors among n decisions divided by n. The contrast is the former risk minus the latter; a negative value indicates an advantage. Break ties deterministically using an identifier independent of the label and unique within the test set. Bootstrap resampling draws individuals with replacement and retains all their decisions; a repeated individual receives a copy number, and the tie-breaking key consists of the original decision identifier and the copy number. Recalculate n, k, selection, and contrast in each replicate; report the actual coverage of the threshold frozen on validation data separately. Abstention and intervention costs require additional assumptions and are not the primary outcome. Strictly increasing calibration does not alter rankings or AURC; Brier score and calibration plots are additional measures. Do not infer a behavioral effect. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
 \section{Prior research and the novelty boundary}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
-\item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior2}.
+\item Physiology-driven VR adaptation has been demonstrated; independent behavioral gains require direct controlled trials. \cite{xrprior2}.
 \end{itemize}
-Validation of uncertainty and selection, rather than a user behavioural outcome in P25. Its distinct contribution relative to earlier publications and other programme topics should be assessed before study registration.
+Validation of uncertainty and selection, rather than a user behavioral outcome in P25. Its distinct contribution relative to earlier publications and other program topics should be assessed before study registration.
 The cited studies adapt feedback using available signals \cite{xrprior1,xrprior2}. A separate problem is deciding when a model should not respond. Lower coverage can mechanically reduce risk; both policies must therefore be compared at identical coverage.
 
 \section{Safety, equipment, and compliance requirements}
@@ -87,7 +87,7 @@ Risk difference at 80\% coverage. Measurements should preserve explicit units, t
 
 \section{Analysis plan}
 
-Selective-risk assessment at target coverage of 80\% on disjoint individuals, in accordance with the above estimand; report n, k, actual coverage k/n, and the number of withheld decisions. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
+Selective-risk assessment at target coverage of 80\% on disjoint individuals, in accordance with the above estimand; report n, k, actual coverage k/n, and the number of withheld decisions. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.
 
 \section{Results}
 
@@ -99,7 +99,7 @@ Lower risk at target coverage would indicate that the ranking retains more accur
 
 \section{Limitations}
 
-Threshold rules must be specified without using test data; low risk at negligible coverage is insufficient. Selection method and assessment of abstention probability, not the behavioural effect of withholding adaptation. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
+Threshold rules must be specified without using test data; low risk at negligible coverage is insufficient. Selection method and assessment of abstention probability, not the behavioral effect of withholding adaptation. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
 \section{Conclusions}
 

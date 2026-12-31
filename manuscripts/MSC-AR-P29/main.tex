@@ -38,27 +38,27 @@ The main hypothesis is that fusion of hand kinematics, gaze, and EEG reduces MAE
 
 \section{Introduction}
 
-Decision confidence is a subjective judgement that can diverge from accuracy. The prediction target is the confidence rating provided after a decision and before feedback about its outcome.
+Decision confidence is a subjective judgment that can diverge from accuracy. The prediction target is the confidence rating provided after a decision and before feedback about its outcome.
 
 \section{Aim and research question}
 
 Can hand movements, eye tracking, and EEG predict subjective decision confidence? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
 \section{Scope and distinct scientific contribution}
-Modelling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Quantitative prediction of self-reports in individuals outside training, not mind-reading or measurement of the same construct as workload.
+Modeling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Quantitative prediction of self-reports in individuals outside training, not mind-reading or measurement of the same construct as workload.
 \section{Research hypotheses}
 \paragraph{H1.} Fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the best-performing unimodal model.
 \paragraph{H2.} The gain persists when controlling for decision accuracy and task difficulty, rather than merely inferring whether the answer is correct.
 \paragraph{H3.} Calibration of the output confidence distribution maintains appropriate coverage in unseen participants and sessions.
 \section{Study design and experimental plan}
 \subsection{A. Operationalization and data qualification}
-Modelling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Unit of inference: participant × decision with a separate confidence report. Sources, device versions, acquisition times, labels, and an independent reference must be specified before the study. Dependent windows and frames must not be counted as independent samples.
+Modeling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Unit of inference: participant × decision with a separate confidence report. Sources, device versions, acquisition times, labels, and an independent reference must be specified before the study. Dependent windows and frames must not be counted as independent samples.
 \subsection{B. Comparative experiment}
 The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. Primary estimand: the difference in MAE for predicting self-reported confidence, fusion minus the best-performing unimodal model selected in internal validation.
 The chronology of decisions, feature extraction, and self-reports must be preserved so that the model has no access to information after the report or to the task outcome. Multimodal and unimodal models must be evaluated using the same test material, with comparator selection occurring within internal validation.
 
 \subsection{C. Controls and robustness analysis}
-Exclude leakage of test-set labels; document EEG artefacts and missing signals without claiming integrated eye tracking on the Quest 3. Distinguish decision accuracy from subjective confidence and undergo separate review of biometric consent. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
+Exclude leakage of test-set labels; document EEG artifacts and missing signals without claiming integrated eye tracking on the Quest 3. Distinguish decision accuracy from subjective confidence and undergo separate review of biometric consent. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
 \subsection{D. Validation on independent material}
 The outer data split and bootstrap resampling will both operate at the participant level; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \section{Estimand, statistical analysis, and decisions}

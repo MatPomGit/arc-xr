@@ -64,7 +64,7 @@ The plan compares global logistic regression with the same model after an indivi
 Both variants must be evaluated using the same labels and trials. Only information permitted for estimation of the individual intercept comes from the calibration session; the later session remains the evaluation material. The macro-F1 difference should not be attributed to different features or tuning after testing.
 
 \subsection{C. Controls and robustness analysis}
-Define the independent self-report, labelling threshold, and class proportions; this does not establish a clinical diagnosis or objective emotion measurement. Consider variability across individuals and sessions, separate time and lighting, signal quality, and missing modalities. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
+Define the independent self-report, labeling threshold, and class proportions; this does not establish a clinical diagnosis or objective emotion measurement. Consider variability across individuals and sessions, separate time and lighting, signal quality, and missing modalities. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
 
 \subsection{D. Validation on independent material}
 Evaluation should use previously held-out scenes, sessions, or participants. Participant-cluster bootstrap of the macro-F1 difference, sensitivity analysis for class prevalence; select thresholds using training data only. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
@@ -76,7 +76,7 @@ Frustration self-report 0--100; freeze the candidate threshold of 60 before test
 
 \section{Prior research and the novelty boundary}
 \begin{itemize}
-\item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior1}.
+\item Physiology-driven VR adaptation has been demonstrated; independent behavioral gains require direct controlled trials. \cite{xrprior1}.
 \item EEG/VR time alignment and experimental validity must be explicitly documented before any multimodal inference claim. \cite{xrprior2}.
 \end{itemize}
 Individual calibration tested on a new session, rather than a general demonstration of VR with physiology. Using VLMs, EEG, eye tracking, or an adaptive HUD does not, by itself, establish sufficient international novelty.
@@ -96,7 +96,7 @@ Macro-F1 for frustration classification on temporally separated sessions. Measur
 
 \section{Analysis plan}
 
-Compare Macro-F1 with confidence intervals across participants, comparable data budgets, and an evaluation of prediction calibration. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
+Compare Macro-F1 with confidence intervals across participants, comparable data budgets, and an evaluation of prediction calibration. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.
 
 \section{Results}
 
