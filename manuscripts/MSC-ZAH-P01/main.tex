@@ -1,54 +1,54 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
 % Portfolio: MSC-ZAH-P01; source: prospective ST-08 research programme.
-\title{Wierna rekonstrukcja naturalnych zachowań społecznych na awatarach o różnym stopniu realizmu}
+\title{Faithful reconstruction of natural social behaviour on avatars with varying degrees of realism}
 \author{Mateusz Pomianek}
-\date{Wersja 0.2.0, 14 grudnia 2026}
+\date{Version 0.2.0, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Przenoszenie rzeczywistych wzorców komunikacyjnych na syntetyczne awatary może umożliwić niezależną manipulację wyglądem postaci i dynamiką jej zachowania. Nie wiadomo jednak, czy retargeting zachowuje momenty ekspresji, gestów i reakcji podczas dużych zmian geometrii twarzy oraz ciała. W pracy projektujemy techniczną walidację rekonstrukcji i przenoszenia ruchu z archiwalnych nagrań na modele robotyczne, pośrednie i fotorealistyczne. Głównym punktem końcowym jest błąd czasowy odtworzenia oznaczonych zdarzeń społecznych. Tekst przedstawia koncepcję metodyczną, bez wyników eksperymentalnych.
+Transferring naturally occurring communication patterns to synthetic avatars may allow independent manipulation of a character's appearance and behavioural dynamics. It is not yet clear whether retargeting preserves the timing of expressions, gestures, and responses when facial and body geometry changes substantially. This paper proposes a technical validation of motion reconstruction and transfer from archival recordings to robotic, intermediate, and photorealistic models. The primary endpoint is the temporal error in reproducing annotated social events. This is a methodological concept; no experimental results are presented.
 \end{abstract}
-\section{Wprowadzenie}
-Systematyczne badanie wpływu wyglądu i zachowania na reakcje społeczne wymaga niezależnego sterowania obiema grupami bodźców. Obserwowanie różnych osób lub rozmaitych robotów w odmiennych kontekstach nie gwarantuje tej niezależności. Wymiana tekstury awatara bez kontroli jego układu kostnego może powodować przesunięcia mimiki, gestów i kontaktu wzrokowego; wówczas obserwator ocenia artefakt animacji zamiast właściwego wzorca zachowania.
+\section{Introduction}
+A systematic study of the effects of appearance and behaviour on social responses requires independent control of both sets of stimuli. Observing different people or robots in different contexts does not guarantee such independence. Replacing an avatar's texture without controlling its skeletal structure may shift facial expressions, gestures, and eye contact. Observers would then be evaluating an animation artefact instead of the intended behavioural pattern.
 
-Stanowisko ST-08 ma zapewnić powtarzalny generator bodźców na podstawie archiwalnych nagrań. Wideo służy jako źródło behawioralnego przebiegu zdarzeń, natomiast twarz i ciało docelowe są generowane syntetycznie. Punktem odniesienia dla realistycznej postaci jest MetaHuman w Unreal Engine, a warianty mechaniczne i pośrednie można przygotować w Blenderze. Korzystanie z określonego silnika nie zwalnia z walidacji narzędzi, licencji ani dokładności rekonstrukcji.
-Korpus wideo może dostarczyć udokumentowanej kolejności zdarzeń społecznych, ale nie daje sam przez się wzorca głębi ani pełnej kinematyki osoby. Trzeba więc rozdzielić zachowanie kolejności ekspresji od zgodności położenia części ciała. Porównanie różnych rigów będzie informacyjne dopiero wtedy, gdy odniesienie czasowe i kryteria widoczności pozostaną wspólne.
+The ST-08 research setup is intended to provide a reproducible stimulus generator using archival recordings. Video provides the behavioural sequence of events, whereas the target face and body are generated synthetically. MetaHuman in Unreal Engine serves as a reference for realistic characters; mechanical and intermediate variants may be prepared in Blender. Choosing a particular engine does not remove the need to validate the tools, licences, and accuracy of reconstruction.
+A video corpus may provide a documented sequence of social events, but it does not in itself establish a reference for depth or the full kinematics of the individual. Preservation of the sequence of expressions must therefore be distinguished from positional accuracy of body parts. Comparisons among animation rigs will be informative only if they use the same temporal reference and visibility criteria.
 
-\section{Cel pracy i pytania badawcze}
-Czy jednolita reprezentacja wielokanałowego zachowania społecznego umożliwia odtwarzanie tej samej sekwencji na awatarach o różnym wyglądzie bez istotnej deformacji struktury czasowej i percepcyjnej? Jak błędy zależą od widoczności źródłowej osoby, szczegółowości riga, ruchu głowy, dłoni i geometrii twarzy?
-\section{Hipotezy badawcze}
-\paragraph{H1.} Retargeting wykorzystujący wspólną reprezentację zdarzeń ogranicza błąd czasu reakcji względem bazowego transferu animacji bez kontroli zgodności czasowej.
-\paragraph{H2.} Różnica jakości odtworzenia między wariantami robotycznym, pośrednim i fotorealistycznym pozostaje w granicach wcześniej zdefiniowanego marginesu po poprawnej walidacji riga i kamer.
-\paragraph{H3.} Niska widoczność dłoni lub twarzy i błędy estymacji głębi pogarszają odtwarzanie określonych kanałów komunikacji bardziej niż innych.
-Hipotezy są wstępne. Margines akceptowalnej deformacji, kryteria jakości i hierarchia porównań wymagają ustalenia przed badaniem potwierdzającym.
-\section{Materiał i metody}
-\subsection{Źródła danych}
-W pierwszym etapie należy przeanalizować prawnie dostępne nagrania interakcji z zachowanym kontekstem wypowiedzi partnera. UDIVA i RECOLA są kandydatami do kwalifikacji technicznej, a korpusy komunikacji neuroróżnorodnej wymagają odrębnej oceny uprawnień i dostępności wiarygodnego opisu źródłowych osób. Publiczne odtwarzanie filmu nie oznacza automatycznie prawa do rozpowszechniania animacji pochodnych.
-\subsection{Ekstrakcja wielokanałowa}
-Dla każdej sekwencji należy wyznaczyć oś czasu wypowiedzi, położenie głowy, gesty dłoni i ciała, parametry mimiki oraz szacowane kierunki spojrzenia. Dane niedostępne z wideo pozostaną jawnie nieoznaczone; nie wolno udawać, że ocena spojrzenia z niekalibrowanej kamery jest pomiarem okulograficznym. Nie rekonstruuje się EEG ani wewnętrznych stanów emocjonalnych osoby z samych ruchów.
-\subsection{Wspólna reprezentacja animacji}
-Przewiduje się parametryczny rig z kontraktem mapowania gestów i ekspresji niezależnym od wizualnego materiału postaci. Będzie on sterować przynajmniej trzema wariantami wyglądu w tym samym kadrze, z kontrolowanym oświetleniem i czasem trwania filmu. Dla wersji robotycznej należy wyraźnie oznaczyć ruchy fizycznie niewykonalne przez realny sprzęt; niniejszy eksperyment nie potwierdza transferu na robota fizycznego.
-\subsection{Walidacja techniczna}
-Plan zakłada porównanie zdarzeń oznaczonych w materiale referencyjnym, w rekonstrukcji źródłowej i w animacji modelu docelowego. Główny wynik to bezwzględny błąd synchronizacji zdarzenia w milisekundach względem niezależnej anotacji, porównany z prostym transferem bez kontroli zgodności czasowej. Dodatkowymi miarami są odległości kinematyczne, zgodność dynamiki mimiki i niezależna ocena wierności ekspresji. Przewiduje się pilotaż macierzy trzy warianty wyglądu razy trzy warianty dynamiki na wspólnej sekwencji.
-Przykładową jednostką oceny jest gest rozpoczęty podczas określonego zwrotu partnera. Moment początku gestu można oznaczyć niezależnie w nagraniu i animacji, a następnie porównać na tej samej sekwencji transfer z kontrolą czasową oraz prosty komparator. Brak widoczności dłoni to niedostępne odniesienie, nie zerowy błąd. Warianty wyglądu są powtórzeniami w ramach tej samej osoby źródłowej; nie zwiększają liczby niezależnych osób i nie dowodzą równoważności percepcyjnej.
+\section{Aim and research questions}
+Can a unified representation of multichannel social behaviour reproduce the same sequence on avatars with different appearances without substantial distortion of its temporal and perceptual structure? How do errors depend on the visibility of the source individual, the level of rig detail, head and hand movements, and facial geometry?
+\section{Research hypotheses}
+\paragraph{H1.} Retargeting using a common event representation reduces response-timing error relative to a baseline animation transfer without temporal alignment control.
+\paragraph{H2.} Differences in reproduction quality between robotic, intermediate, and photorealistic variants remain within a predefined margin following appropriate validation of the rig and cameras.
+\paragraph{H3.} Poor hand or facial visibility and depth-estimation errors degrade reproduction of certain communication channels more than others.
+These hypotheses are preliminary. The acceptable distortion margin, quality criteria, and hierarchy of comparisons must be established before the confirmatory study.
+\section{Materials and methods}
+\subsection{Data sources}
+The first stage involves examining legally available interaction recordings that retain the context of a partner's utterances. UDIVA and RECOLA are candidates for technical qualification, whereas corpora of neurodiverse communication require separate assessment of permissions and the availability of reliable descriptions of the source individuals. Public viewing rights do not automatically confer permission to distribute derivative animations.
+\subsection{Multichannel extraction}
+For each sequence, the timeline of utterances, head position, hand and body gestures, facial-expression parameters, and estimated gaze directions should be determined. Data unavailable from video will be explicitly marked as missing; gaze estimates from an uncalibrated camera must not be presented as eye-tracking measurements. EEG or an individual's internal emotional state will not be reconstructed from motion alone.
+\subsection{Common animation representation}
+A parametric rig is proposed, with a gesture and expression mapping contract independent of the character's visual material. It will control at least three appearance variants within the same camera frame and with controlled lighting and video duration. For the robotic variant, motions that cannot physically be performed by actual hardware must be explicitly identified. This experiment does not establish transfer to a physical robot.
+\subsection{Technical validation}
+The plan compares events annotated in the reference material, the source reconstruction, and the target model animation. The primary outcome is the absolute event synchronization error in milliseconds relative to independent annotation, compared with simple transfer without temporal alignment control. Additional measures include kinematic distances, agreement in facial-expression dynamics, and independent assessment of expression fidelity. A pilot matrix of three appearance variants by three dynamics variants is proposed for a common sequence.
+An example assessment unit is a gesture initiated during a specific turn by the interaction partner. Gesture onset can be independently annotated in the recording and animation, and temporally controlled transfer compared with a simple comparator for the same sequence. Poor hand visibility indicates an unavailable reference, not zero error. Appearance variants are repeated observations within the same source individual; they do not increase the number of independent individuals or establish perceptual equivalence.
 
-\section{Plan analizy}
-Jednostką niezależną jest osoba źródłowa; klipy, zdarzenia i warianty riga są zagnieżdżone. Główny estymator to średnia sparowanych różnic średniego błędu bezwzględnego w przeliczeniu na osobę (retargeting minus prosty wzorzec), 95\% CI z bootstrapu osób. Wygląd jest warunkiem kwalifikacji technicznej, nie dowodem równoważności psychologicznej. Zbiór testowy musi obejmować inne osoby i konteksty niż materiał służący do kalibracji. Należy oceniać rozkłady błędów, a nie tylko średnią, ponieważ duże opóźnienia pojedynczych gestów mogą być szczególnie widoczne.
-Zamrożenie estymandu, marginesu równoważności, sposobu obliczania niepewności i listy wyłączeń nastąpi po technicznym pilotażu i przed oceną konfirmacyjną. Główny komparator to prosty baseline niezależnego retargetingu. Statyczny transfer mimiki i ocena percepcyjna pozostają rozszerzeniem. H2 i H3 eksploracyjne. Status IDEA/HOLD pozostaje bez zmian; przed użyciem nagrań wymagana kwalifikacja licencji i anotacji. Żaden wskaźnik nie powinien zostać uznany za percepcyjnie istotny bez niezależnego potwierdzenia przez obserwatorów technicznych.
-\section{Wyniki}
-Brak danych z przeprowadzonej walidacji. Nie uzyskano dotąd błędów czasowych, ocen zgodności ani statystyk pozwalających stwierdzić przewagę metody. Dokument ten opisuje zamierzoną procedurę badawczą, nie dowód jej skuteczności.
-\section{Ograniczenia badania}
-Retargeting z wideo 2D jest podatny na zasłonięcia, brak skali 3D, deformacje twarzy i niezgodność szkieletów animacyjnych. Skala psychologicznej naturalności ruchu nie musi być liniową funkcją matematycznych parametrów. Legalność źródłowego filmu i licencja środowiska 3D muszą być potwierdzone przed dystrybucją renderowanych bodźców. Brak etykiet klinicznych nie jest podstawą do przypisywania diagnozy na podstawie widocznego zachowania.
-\section{Dyskusja}
-Wierność transferu jest niezbędną, lecz niewystarczającą przesłanką do eksperymentów nad doliną niesamowitości. Samo podobieństwo położenia głowy lub gestu nie gwarantuje podobnego pierwszego wrażenia. Odrębny wkład metodyczny tej pracy polega na możliwości ilościowego testowania, czy różne wyglądy postaci realizują tę samą sekwencję komunikacji. Wpływ na niesamowitość i niechęć jest przedmiotem późniejszych prac MSC-ZAH-P02 do P04, nie wynikiem tego artykułu.
-\section{Wnioski}
-Opracowano prospektywny projekt walidacji generatora bodźców. Dalsze działania wymagają praw do nagrań i modeli, wyboru sekwencji, zdefiniowania metryk i niezależnego benchmarku. Nie przedstawiono wyników empirycznych ani fikcyjnych odniesień bibliograficznych.
+\section{Analysis plan}
+The independent unit is the source individual; clips, events, and rig variants are nested. The principal estimator is the mean of paired differences in mean absolute error per individual (retargeting minus the simple reference), with a 95\% CI obtained by bootstrapping individuals. Appearance constitutes a technical qualification condition, not evidence of psychological equivalence. The test set must include individuals and contexts distinct from those used for calibration. Error distributions should be assessed, not merely their means, because large delays in individual gestures may be particularly conspicuous.
+The estimand, equivalence margin, uncertainty calculation, and exclusion criteria will be frozen after the technical pilot and before confirmatory assessment. The primary comparator is a simple independent-retargeting baseline. Static facial-expression transfer and perceptual assessment remain extensions. H2 and H3 are exploratory. IDEA/HOLD status is unchanged; licences and annotations must be qualified before any recordings are used. No measure should be treated as perceptually meaningful without independent confirmation by technical observers.
+\section{Results}
+There are no data from an executed validation. No timing errors, agreement ratings, or statistical estimates have yet been obtained that would establish the method's superiority. This document describes the intended research procedure, not evidence of its effectiveness.
+\section{Limitations}
+Retargeting from 2D video is susceptible to occlusions, the absence of 3D scale, facial distortions, and mismatched animation skeletons. Psychological naturalness of motion need not be a linear function of mathematical parameters. The legality of source footage and the 3D environment licence must be confirmed before rendered stimuli are distributed. The absence of clinical labels does not justify assigning a diagnosis based on visible behaviour.
+\section{Discussion}
+Transfer fidelity is necessary but insufficient for experiments on the uncanny valley. Similarity in head position or gesture alone does not guarantee a similar first impression. The distinct methodological contribution of this work is the possibility of quantitatively testing whether different character appearances enact the same communication sequence. Effects on eeriness and aversion are the subject of subsequent work MSC-ZAH-P02 to P04, not results of this paper.
+\section{Conclusions}
+A prospective design for validating the stimulus generator has been developed. Further work requires permissions for recordings and models, sequence selection, metric definition, and an independent benchmark. No empirical results or fictitious bibliographic references are presented.
 \end{document}
