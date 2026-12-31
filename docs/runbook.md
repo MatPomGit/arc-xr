@@ -9,6 +9,7 @@ Sprawdź `main` i exact SHA, Issues/PR/draft, `PROJECT_STATE.yaml`, potrzebny pr
 ```bash
 python scripts/validate_repository.py
 python scripts/validate_documentation.py
+python scripts/validate_arc_standard.py --report
 python scripts/validate_pages.py
 python -m unittest discover -s tests -v
 ```

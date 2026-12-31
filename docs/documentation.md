@@ -1,6 +1,6 @@
 # Standard dokumentacji ARC-XR
 
-Kanoniczne źródła: [Issues](issues.md) określają intake i relacje zadań, a [AGENTS](../AGENTS.md) (współpraca i ryzyko), [RESEARCH](../RESEARCH.md) (metodologia), [PROJECT_STATE](../PROJECT_STATE.yaml) (stan), [REPRODUCIBILITY](../REPRODUCIBILITY.md) (dowody), [ARCHITECTURE](../ARCHITECTURE.md) (granice komponentów), [ADR](adr/README.md) (decyzje techniczne), [SECURITY](../SECURITY.md) (ochrona danych) i [GOVERNANCE](../GOVERNANCE.md) (kompetencje). Nie duplikuj rejestru prac i dowodów w dokumentach opisowych.
+Kanoniczne źródła: [Issues](issues.md) określają intake i relacje zadań, [rejestry](registry.md) opisują podział 30 pakietów `MSC-*`, a [AGENTS](../AGENTS.md) (współpraca i ryzyko), [RESEARCH](../RESEARCH.md) (metodologia), [PROJECT_STATE](../PROJECT_STATE.yaml) (stan), [REPRODUCIBILITY](../REPRODUCIBILITY.md) (dowody), [ARCHITECTURE](../ARCHITECTURE.md) (granice komponentów), [ADR](adr/README.md) (decyzje techniczne), [SECURITY](../SECURITY.md) (ochrona danych) i [GOVERNANCE](../GOVERNANCE.md) (kompetencje). Nie duplikuj rejestru prac i dowodów w dokumentach opisowych.
 
 ## Limity znaków
 
@@ -20,7 +20,7 @@ Kanoniczne źródła: [Issues](issues.md) określają intake i relacje zadań, a
 | Szczegółowe istniejące notatki aparatury | 24 000 |
 | Istniejący szkic mobile gaze | 16 000 |
 
-Notatki o aparaturze i pomysłach badawczych mają wyjątki, ponieważ są **materiałem źródłowym**, nie dokumentacją administracyjną. Budżety nie ograniczają `manuscripts/PXX/`, protokołów, bibliografii, danych, kodu i publikacji naukowych. Nie skracaj wyników i uzasadnień naukowych dla spełnienia limitu. Redundancję usuwaj przez jeden dokument kanoniczny i link, a nie zwiększanie limitów.
+Notatki o aparaturze i pomysłach badawczych mają wyjątki, ponieważ są **materiałem źródłowym**, nie dokumentacją administracyjną. Budżety nie ograniczają `manuscripts/MSC-*/`, protokołów, bibliografii, danych, kodu i publikacji naukowych. Nie skracaj wyników i uzasadnień naukowych dla spełnienia limitu. Redundancję usuwaj przez jeden dokument kanoniczny i link, a nie zwiększanie limitów.
 
 ## Aktualizacja
 
