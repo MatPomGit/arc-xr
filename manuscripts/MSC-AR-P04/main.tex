@@ -36,7 +36,7 @@ The planned comparison aims to determine whether supplementing VLM input with ca
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Spatial grounding of objects in AR instructions using VLMs", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+Identifying an object in an image and locating the intended object in a spatial scene are distinct tasks. The proposed comparison tests whether independently calibrated spatial information improves object selection when the underlying vision-language model is held constant.
 
 \section{Aim and research question}
 
@@ -66,7 +66,7 @@ Independently measure anchoring and reference coordinates; do not treat syntheti
 Evaluation should use previously held-out scenes, sessions, or participants. Mean paired difference in accuracy per scene, split by scene family/geometry, with bootstrap resampling of independent families. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
 \section{Estimand, statistical analysis, and decisions}
-Primary estimand: difference in the proportion of correct object references between VLM+3D and the same 2D VLM. The unit of repeatability is the scene with an unambiguous reference object; prompt repetitions are nested within scenes. Mean paired difference in accuracy per scene, split by scene family/geometry, with bootstrap resampling of independent families. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than guessed.
+Primary estimand: difference in the proportion of correct object references between VLM+3D and the same 2D VLM. Each scene has a uniquely identifiable target object, and repeated prompts are nested within scenes. Mean paired difference in accuracy per scene, split by scene family/geometry, with bootstrap resampling of independent families. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than chosen arbitrarily.
 
 Treat abstentions and invalid formats as incorrect; report infrastructure failures separately. Planning threshold 5 percentage points; determine the number of scenes based on precision in development. No recruitment in the benchmark. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
@@ -151,11 +151,10 @@ Do not assume access to Quest 3 depth maps; geometry must come from a documented
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} SeeGround: See and Ground for Zero-Shot Open-Vocabulary 3D Visual Grounding (2025), CVPR 2025. \url{https://ieeexplore.ieee.org/abstract/document/11094047}.
 \bibitem{xrprior2} Words into World: A Task-Adaptive Agent for Language-Guided Spatial Retrieval in AR (2025), arXiv:2512.00294. \url{https://arxiv.org/abs/2512.00294}.
 \end{thebibliography}
 \end{document}
-

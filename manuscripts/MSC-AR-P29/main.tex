@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-The main hypothesis is that fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the stronger individual modality. The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. The primary outcome will be the difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation. The design is prospective; no empirical results are presented.
+The main hypothesis is that fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the best-performing unimodal model. The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. The primary outcome will be the difference in MAE for predicting self-reported confidence, fusion minus the best-performing unimodal model selected in internal validation. The design is prospective; no empirical results are presented.
 \end{abstract}
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Predicting subjective decision uncertainty from hand micromovements, gaze, and EEG", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+Decision confidence is a subjective judgement that can diverge from accuracy. The prediction target is the confidence rating provided after a decision and before feedback about its outcome.
 
 \section{Aim and research question}
 
@@ -43,22 +43,22 @@ Can hand movements, eye tracking, and EEG predict subjective decision confidence
 \section{Scope and distinct scientific contribution}
 Modelling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Quantitative prediction of self-reports in individuals outside training, not mind-reading or measurement of the same construct as workload.
 \section{Research hypotheses}
-\paragraph{H1.} Fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the stronger individual modality.
+\paragraph{H1.} Fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the best-performing unimodal model.
 \paragraph{H2.} The gain persists when controlling for decision accuracy and task difficulty, rather than merely inferring whether the answer is correct.
 \paragraph{H3.} Calibration of the output confidence distribution maintains appropriate coverage in unseen participants and sessions.
 \section{Study design and experimental plan}
 \subsection{A. Operationalization and data qualification}
 Modelling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Unit of inference: participant × decision with a separate confidence report. Sources, device versions, acquisition times, labels, and an independent reference must be specified before the study. Dependent windows and frames must not be counted as independent samples.
 \subsection{B. Comparative experiment}
-The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. Primary estimand: the difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation.
-The chronology of decisions, feature extraction, and self-reports must be preserved so that the model has no access to information after the report or to the task outcome. Fusion and individual-modality variants must be evaluated using the same test material, with comparator selection occurring within internal validation.
+The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. Primary estimand: the difference in MAE for predicting self-reported confidence, fusion minus the best-performing unimodal model selected in internal validation.
+The chronology of decisions, feature extraction, and self-reports must be preserved so that the model has no access to information after the report or to the task outcome. Multimodal and unimodal models must be evaluated using the same test material, with comparator selection occurring within internal validation.
 
 \subsection{C. Controls and robustness analysis}
 Exclude leakage of test-set labels; document EEG artefacts and missing signals without claiming integrated eye tracking on the Quest 3. Distinguish decision accuracy from subjective confidence and undergo separate review of biometric consent. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
 \subsection{D. Validation on independent material}
-External split by individual and bootstrap resampling of participants; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+The outer data split and bootstrap resampling will both operate at the participant level; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \section{Estimand, statistical analysis, and decisions}
-Difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation. The independent unit is the individual; decisions are nested. External split by individual and bootstrap resampling of participants; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Difference in MAE for predicting self-reported confidence, fusion minus the best-performing unimodal model selected in internal validation. The participant is the independent unit of analysis; decisions are nested. The outer data split and bootstrap resampling will both operate at the participant level; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Prior research and the novelty boundary}
 \begin{itemize}
@@ -71,13 +71,13 @@ Guidelines for EEG integration and eye-tracking validity highlight the importanc
 \section{Safety, equipment, and compliance requirements}
 This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
 \section{Materials and methods}
-Screen-based setup with EEG, Tobii, and hand telemetry; confidence 0--100 reported after the decision and before the outcome; pre-report features only. Ridge regression. Prospective design; equipment qualification and approvals before measurement.
+Screen-based setup with EEG, Tobii, and hand telemetry; confidence 0--100 reported after the decision and before the outcome; pre-report features only. Ridge regression. The study is prospective. Equipment must meet the study requirements and all necessary approvals must be in place before data collection.
 
 \subsection{Primary outcome and quality criteria}
-Difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
+Difference in MAE for predicting self-reported confidence, fusion minus the best-performing unimodal model selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
 
 \section{Analysis plan}
-External split by individual and bootstrap resampling of participants; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+The outer data split and bootstrap resampling will both operate at the participant level; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Results}
 
@@ -93,11 +93,10 @@ Predicting confidence does not constitute mind-reading, and signals from a scree
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} The integration of virtual reality and EEG: A step-by-step guideline (2026), Methods guideline. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12808493/}.
 \bibitem{xrprior2} Validity of Eye-Tracking Measures in Immersive Virtual Reality: Using Cognitive Theories of Learning (2026), Educational Psychology Review. \url{https://doi.org/10.1007/s10648-026-10186-9}.
 \end{thebibliography}
 \end{document}
-

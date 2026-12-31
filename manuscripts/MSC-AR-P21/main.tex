@@ -36,7 +36,7 @@ The main hypothesis is that preference memory reduces the number of manual corre
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "An XR agent that learns user preferences over time", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+An agent that retains preferences may reduce the need for repeated manual corrections. Comparing correction counts against a fixed rule provides a behavioural measure of the value of preference memory.
 
 \section{Preference as a latent variable and correction cost}
 Personalization is a choice of how to present existing information, not a change to the correctness of its content. In a study of computer menus, Findlater and McGrenere compared three modes of personalization, finding that static menus were faster than adaptive menus; most participants preferred an option permitting self-customization \cite{findlater2004}. This finding does not directly concern XR, but it motivates separate evaluation of the cost of changes and interface predictability. Gajos and Weld defined interface-layout optimization using usage traces and device constraints \cite{gajos2004}. This does not establish that the historically dominant choice suffices for personalization in a changing task. The present model addresses precisely this simple, falsifiable mechanism.
@@ -80,9 +80,9 @@ The proposed implementation uses two blocks of 20 assigned occasions per conditi
 \subsection{C. Controls and robustness analysis}
 Maintain a limited preference record that the participant can delete; avoid storing biometric signals without separate consent. Measure manual corrections and task accuracy across successive days; prevent preference leakage from the test set. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
 \subsection{D. Validation on independent material}
-Paired differences per individual and bootstrap resampling of individuals; SESOI 2 corrections. Report refusals and missing data; do not remove them from the denominator. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Paired differences per individual and bootstrap resampling of individuals; SESOI 2 corrections. Report refusals and missing data; do not remove them from the denominator. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \section{Estimand, statistical analysis, and decisions}
-Difference in the number of corrections per 20 assigned choices, memory minus fixed rule. The independent unit is the individual; choices are nested. Paired differences per individual and bootstrap resampling of individuals; SESOI 2 corrections. Report refusals and missing data; do not remove them from the denominator. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Difference in the number of corrections per 20 assigned choices, memory minus fixed rule. The participant is the independent unit of analysis; choices are nested. Paired differences per individual and bootstrap resampling of individuals; SESOI 2 corrections. Report refusals and missing data; do not remove them from the denominator. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 For participant $i$, the difference $D_i=C_{iB}-C_{iA}$ ranges from $-20$ to $20$ if correction is defined as binary for each occasion. The estimator is the mean of $D_i$ with equal participant weights; a negative value favours memory. Before analysis, distinguish the number of manual corrections from refusals, failures, and unknown status. If condition $j$ has $c_j$ observed corrections and $m_j$ unknown outcomes, then $c_j\le C_j\le c_j+m_j$ and the difference lies in $[c_B-c_A-m_A,c_B+m_B-c_A]$. These bounds are sharp without further assumptions about missingness. Reporting these bounds and completeness does not replace the planned primary analysis; it shows when the conclusion can be reversed by unrecorded data. Period and AB/BA sequence effects are assessed descriptively before interpretation. The pilot of 20, SESOI of 2, and sample size in multiples of 20 remain consistent with the plan; the main-study sample size cannot yet be specified.
  
@@ -117,11 +117,11 @@ Fewer corrections in a later session could reflect better matching or giving up 
 
 \section{Limitations}
 
-Knowledge of preferences is a separate sensitive resource; evaluation must account for consent and the ability to reset. Further studies should distinguish preference change from the effect of proposal form: if acceptance depends on correction cost, historical data may reinforce the dominant proposal even when preferences remain unchanged. The model analysis does not separate the influence of this feedback loop from changes in actual preference. The boundaries of novelty and ecological validity require independent verification. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
+Knowledge of preferences is a separate sensitive resource; evaluation must account for consent and the ability to reset. Further studies should distinguish preference change from the effect of proposal form: if acceptance depends on correction cost, historical data may reinforce the dominant proposal even when preferences remain unchanged. The model analysis does not separate the influence of this feedback loop from changes in actual preference. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Li, T., Zhu, Y., Liang, H.-N. and Wang, Y. (2026). From Adaptation to Intelligence: A Systematic Review of Data, Strategies, and Impact in Personalized VR. arXiv:2510.13123v2. \url{https://arxiv.org/abs/2510.13123}.
@@ -130,4 +130,3 @@ The problem, contrast, and planned assessment were outlined. Addressing the rese
 \bibitem{gajos2004} Gajos, K., Weld, D. S. (2004). SUPPLE: Automatically Generating User Interfaces. IUI, 93--100. \url{https://www.eecs.harvard.edu/~kgajos/papers/2004/supple-iui04.pdf}.
 \end{thebibliography}
 \end{document}
-

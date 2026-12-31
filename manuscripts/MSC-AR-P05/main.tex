@@ -36,7 +36,7 @@ The planned comparison aims to determine whether incorporating action-sequence h
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Verification of manual sequence correctness in AR using visual evidence", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+A single observation may show the current step of a procedure without revealing whether an earlier step was omitted. The comparison therefore evaluates omission detection at a common false-alert budget.
 
 \section{Aim and research question}
 
@@ -66,7 +66,7 @@ Set the false-alert threshold for whole procedures and prevent label leakage fro
 Evaluation should use previously held-out scenes, sessions, or participants. Procedure-cluster bootstrap of differences in sensitivity and alerts; threshold selected on an independent validation subset. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
 \section{Estimand, statistical analysis, and decisions}
-Primary estimand: difference in sensitivity of detecting omitted steps at a design budget of 0.1 false alerts per procedure. The unit of repeatability is the whole procedure with explicitly annotated steps; frames of one procedure are dependent. Procedure-cluster bootstrap of differences in sensitivity and alerts; threshold selected on an independent validation subset. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than guessed.
+Primary estimand: difference in sensitivity of detecting omitted steps at a design budget of 0.1 false alerts per procedure. The procedure is the unit of observation, with explicitly annotated steps and correlated frames within each procedure. Procedure-cluster bootstrap of differences in sensitivity and alerts; threshold selected on an independent validation subset. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than chosen arbitrarily.
 
 One-to-one event matching; report test-set alert budget exceedance without retuning. Planning threshold 5 percentage points; N of procedures determined from precision, without treating frames as independent units. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
@@ -108,11 +108,10 @@ Annotation errors in step boundaries and partial hand visibility may produce app
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Evaluation of augmented reality instructions based on initial and dynamic assembly tolerance allocation schemes in precise manual assembly (2024), Advanced Engineering Informatics. \url{https://doi.org/10.1016/j.aei.2024.102954}.
 \bibitem{xrprior2} Deep learning-based augmented reality work instruction assistance system for complex manual assembly (2024), CIRP Annals. \url{https://www.sciencedirect.com/science/article/pii/S0278612524000323}.
 \end{thebibliography}
 \end{document}
-

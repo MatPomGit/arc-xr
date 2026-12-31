@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-The main hypothesis is that fusion of EEG and eye-tracking data improves average precision for detecting self-reported mind-wandering episodes relative to the stronger individual modality. The planned screen-based setup includes EEG recording and eye tracking using a Tobii device. Random attention probes will occur every 30--60 s. Participants will report their state immediately before the probe, and features will be derived from the preceding 5 s. All logistic regression variants will use identical feature processing. The primary outcome will be the difference in average precision (AP) between fusion and the stronger individual modality selected in internal validation. The design is prospective; no empirical results are presented.
+The main hypothesis is that fusion of EEG and eye-tracking data improves average precision for detecting self-reported mind-wandering episodes relative to the better-performing unimodal model. The planned screen-based setup includes EEG recording and eye tracking using a Tobii device. Random attention probes will occur every 30--60 s. Participants will report their state immediately before the probe, and features will be derived from the preceding 5 s. All logistic regression variants will use identical feature processing. The primary outcome will be the difference in average precision (AP) between fusion and the better-performing unimodal model selected in internal validation. The design is prospective; no empirical results are presented.
 \end{abstract}
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Detecting mind-wandering and recovering attention using EEG and eye tracking", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+Self-reports provide a reference for identifying episodes of mind-wandering. The detection analysis asks whether combining EEG and eye tracking improves average precision over the better of the two modalities used alone.
 
 \section{Aim and research question}
 
@@ -43,22 +43,22 @@ Can the combination of EEG and eye tracking detect episodes of mind-wandering du
 \section{Scope and distinct scientific contribution}
 Prediction of mind-wandering episodes from EEG and gaze signals using independent attention markers; recovery of attention as an intervention remains a separate study. The distinctive contribution concerns accurate temporal recognition of self-reported episodes, not diagnosis or a claim of objective mind-reading.
 \section{Research hypotheses}
-\paragraph{H1.} Fusion of EEG and eye-tracking data improves average precision for detecting self-reported mind-wandering episodes relative to the stronger individual modality.
+\paragraph{H1.} Fusion of EEG and eye-tracking data improves average precision for detecting self-reported mind-wandering episodes relative to the better-performing unimodal model.
 \paragraph{H2.} The result remains positive after controlling for the quality of episode reports and the number of missing samples.
 \paragraph{H3.} The difference persists in sessions separate from training but decreases as an individual's profile shifts.
 \section{Study design and experimental plan}
 \subsection{A. Operationalization and data qualification}
 Prediction of mind-wandering episodes from EEG and gaze signals using independent attention markers; recovery of attention as an intervention remains a separate study. Unit of inference: individual × independent session and attention episode. The protocol must freeze the outcome definition and denominator, the reference ground-truth source, timestamp consistency, data rights, and recruitment rules.
 \subsection{B. Comparative experiment}
-The planned screen-based setup includes EEG recording and eye tracking using a Tobii device. Random attention probes will occur every 30--60 s. Participants will report their state immediately before the probe, and features will be derived from the preceding 5 s. All logistic regression variants will use identical feature processing. Primary estimand: the difference in average precision (AP) between fusion and the stronger individual modality selected in internal validation.
+The planned screen-based setup includes EEG recording and eye tracking using a Tobii device. Random attention probes will occur every 30--60 s. Participants will report their state immediately before the probe, and features will be derived from the preceding 5 s. All logistic regression variants will use identical feature processing. Primary estimand: the difference in average precision (AP) between fusion and the better-performing unimodal model selected in internal validation.
 Features must be reconstructed from the same pre-probe window for each available modality. Processing fit, selection of the stronger comparator, and tuning must remain within validation. Otherwise, shared windows or repeated observations from the same individual could inflate the apparent value of fusion.
 
 \subsection{C. Controls and robustness analysis}
 Reduce the risk of leakage from EEG windows belonging to one individual; determine reporting delays and the permissible interval defining an episode. Collect separate sessions, a randomized-label control, fatigue state, and the degree of missingness in both streams. Record missing observations, pauses, delays, and incomplete trials instead of removing them from analysis.
 \subsection{D. Validation on independent material}
-External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator, without using the pilot effect as the SESOI. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \section{Estimand, statistical analysis, and decisions}
-Difference in average precision (AP) between fusion and the stronger individual modality selected in internal validation. The independent unit is the individual; probes are nested. External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator, without using the pilot effect as the SESOI. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Difference in average precision (AP) between fusion and the better-performing unimodal model selected in internal validation. The participant is the independent unit of analysis; probes are nested. External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Prior research and the novelty boundary}
 \begin{itemize}
@@ -69,15 +69,15 @@ The distinctive contribution concerns accurate temporal recognition of self-repo
 Guidelines for EEG integration with VR and work on the validity of eye tracking address event recording and interpretation of measures \cite{xrprior1,xrprior2}. Both issues matter in the screen-based setup as well, but they do not establish equivalence between physiological features and mind-wandering. In this design, the reference state is obtained from the probe response.
 
 \section{Safety, equipment, and compliance requirements}
-This is a prospective plan, not evidence that an experiment has been conducted or ethical approval obtained. Human participation, biometric recording, and interventions require a prior ethical procedure and informed consent. Emotions and health must not be inferred from signals alone. The standard Quest 3 has no HMD eye tracking, whereas the Tobii Eye Tracker 5 is for screen-based setups; any integration must be verified before the protocol is finalized.
+This is a prospective plan, not evidence that an experiment has been conducted or ethical approval obtained. Human participation, biometric recording, and interventions require prior ethics review and informed consent. Emotions and health must not be inferred from signals alone. The standard Quest 3 has no HMD eye tracking, whereas the Tobii Eye Tracker 5 is for screen-based setups; any integration must be verified before the protocol is finalised.
 \section{Materials and methods}
-Screen-based setup with EEG and Tobii; random attention probes every 30--60 s, response about the state immediately before the probe, features from the preceding 5 s. Logistic regression with identical feature processing. Prospective design; equipment qualification and approvals before measurement.
+Screen-based setup with EEG and Tobii; random attention probes every 30--60 s, response about the state immediately before the probe, features from the preceding 5 s. Logistic regression with identical feature processing. The study is prospective. Equipment must meet the study requirements and all necessary approvals must be in place before data collection.
 
 \subsection{Primary outcome and quality criteria}
-Difference in average precision (AP) between fusion and the stronger individual modality selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
+Difference in average precision (AP) between fusion and the better-performing unimodal model selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
 
 \section{Analysis plan}
-External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator, without using the pilot effect as the SESOI. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Results}
 
@@ -89,15 +89,14 @@ The difference in average precision measures the ability to rank trials against 
 
 \section{Limitations}
 
-The Tobii Eye Tracker 5 is a screen-based device, not a Quest 3 eye tracker; separate measurement environments are required. The boundaries of novelty and ecological validity require independent verification. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
+The Tobii Eye Tracker 5 is a screen-based device, not a Quest 3 eye tracker; separate measurement environments are required. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} The integration of virtual reality and EEG: A step-by-step guideline (2026), Methods guideline. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12808493/}.
 \bibitem{xrprior2} Validity of Eye-Tracking Measures in Immersive Virtual Reality: Using Cognitive Theories of Learning (2026), Educational Psychology Review. \url{https://doi.org/10.1007/s10648-026-10186-9}.
 \end{thebibliography}
 \end{document}
-

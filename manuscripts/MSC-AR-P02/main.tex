@@ -36,7 +36,7 @@ The planned study aims to determine whether individual calibration improves reco
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Frustration and distraction in manual AR procedures", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+Frustration and distraction are distinct targets for classification during manual procedures. The key question is whether calibration on an earlier session improves prediction of the same individual's subsequent self-reports.
 
 \section{Aim and research question}
 
@@ -66,7 +66,7 @@ Define the independent self-report, labelling threshold, and class proportions; 
 Evaluation should use previously held-out scenes, sessions, or participants. Participant-cluster bootstrap of the macro-F1 difference, sensitivity analysis for class prevalence; select thresholds using training data only. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
 \section{Estimand, statistical analysis, and decisions}
-Primary estimand: difference in macro-F1 for frustration classification between the individually calibrated and global models on new sessions. The unit of repeatability is the participant and independent test session; temporal samples from the same session are not independent. Participant-cluster bootstrap of the macro-F1 difference, sensitivity analysis for class prevalence; select thresholds using training data only. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than guessed.
+Primary estimand: difference in macro-F1 for frustration classification between the individually calibrated and global models on new sessions. Performance is evaluated for each participant in an independent test session; observations within a session are dependent. Participant-cluster bootstrap of the macro-F1 difference, sensitivity analysis for class prevalence; select thresholds using training data only. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than chosen arbitrarily.
 
 Frustration self-report 0--100; freeze the candidate threshold of 60 before testing. Primary macro-F1 contrast, planning difference threshold 0.05; pilot of 20 participants. A missing label is not a negative class. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
@@ -104,15 +104,14 @@ Improvement after intercept adjustment would indicate practical value of individ
 
 \section{Limitations}
 
-Self-report is not direct neuronal ground truth; data leakage between training and testing must be prevented. The boundaries of novelty and ecological validity require independent verification. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
+Self-report is not direct neuronal ground truth; data leakage between training and testing must be prevented. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Towards Intelligent VR Training: A Physiological Adaptation Framework for Cognitive Load and Stress Detection (2025), UMAP 2025. \url{https://doi.org/10.1145/3699682.3727575}.
 \bibitem{xrprior2} The integration of virtual reality and EEG: A step-by-step guideline (2026), Methods guideline. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12808493/}.
 \end{thebibliography}
 \end{document}
-

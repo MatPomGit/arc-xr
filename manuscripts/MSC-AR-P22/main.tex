@@ -36,7 +36,7 @@ The primary hypothesis is that individual adaptive profiles reduce coordination 
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Neuroadaptive Social XR with separate personalisation of collaborating participants", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+A shared interface policy may affect the two members of a dyad differently. Coordination errors provide a joint outcome for comparing individual adaptation with a common policy.
 
 \section{Aim and research question}
 
@@ -73,14 +73,14 @@ The comparison retains the pair as the unit of inference. For each assigned goal
 \subsection{C. Controls and robustness analysis}
 Information allocation, participant conflict and the proportion of delayed messages should be recorded; private profiles must not be disclosed to team members. Fair access criteria for less proficient users should be specified; workload and dissatisfaction should be measured separately. Signal loss, abstention, task termination and missing data are distinct outcome categories.
 \subsection{D. Validation on independent material}
-Paired dyad-level differences, dyad bootstrap; SESOI 0.10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. Main sample size in multiples of 20 will follow from precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Paired dyad-level differences, dyad bootstrap; SESOI 0.10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \subsection{Proposed tasks and controls}
 In a civilian collaborative shape-arrangement task, partners would receive separate but equivalent information about two properties of a reference pattern that must be reconciled before confirming an answer. Each block would comprise 20 prespecified goals, the same time limit per goal and fixed roles; the order of equivalent sets and AB/BA conditions is randomised at dyad level. Profile A determines guidance from data for its own role; profile B applies the same function after aggregating both participants' data. The guidance budget, informational content, permitted adaptation times, devices, communication and information about the partner remain identical; a private profile is not included in the message displayed to a partner. If these conditions cannot be maintained in practice, the difference will not be interpreted as a pure personalisation effect. Each role's error is determined from an independent reference rather than the adaptive algorithm's assessment.
 
 Proposed definition before freezing: one coordination error per assigned goal when the correct shared state is not reached within the specified limit (including incompletion); a separate count of correction attempts remains supplementary. Time is assessed over the entire assignment, not only completed goals. The server log and both local logs should include goal, role and sequence identifiers, policy version, event time, mode, guidance, solution state, signal validity and reason for missing data. Before piloting, replay of a test log must reconstruct each assigned goal unambiguously by identifier; inconsistent logs are marked as missing rather than resolved by arbitrarily selecting the more favourable observation.
 
 \section{Estimand, statistical analysis, and decisions}
-Difference in coordination errors per assigned shared goal, including incomplete goals. Independent unit: dyad; goals and participants are nested. Paired dyad-level differences, dyad bootstrap; SESOI 0.10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. Main sample size in multiples of 20 will follow from precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Difference in coordination errors per assigned shared goal, including incomplete goals. Independent unit: dyad; goals and participants are nested. Paired dyad-level differences, dyad bootstrap; SESOI 0.10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 For dyad $k$ with $m$ goals in each condition, $D_k=m^{-1}\sum_j(Y_{kAj}-Y_{kBj})$, where $Y$ takes 1 for an error and 0 for success under the above proposal. The estimator is the mean of $D_k$ across dyads; a negative value indicates an advantage for A. The bootstrap interval resamples complete dyads separately within each sequence, retaining both sessions as one unit. The reference SESOI of $-0.10$ errors per goal remains unchanged. The pilot estimates variance of $D_k$ and risk of learning transfer between sessions; planned sample size remains open. H2 will not be interpreted causally after simple adjustment for time, which is an intervention outcome; time analysis is supplementary. H3 concerns deterioration for the individual with the largest loss in the pair, with a margin to be established before measurement. H2--H3 remain exploratory.
 
@@ -103,7 +103,7 @@ Dyad-level AB/BA; fixed membership, roles and time, equivalent sets of assigned 
 Difference in coordination errors per assigned shared goal, including incomplete goals. The report should specify denominators, timing and missing-data rules.
 
 \section{Analysis plan}
-Paired dyad-level differences, dyad bootstrap; SESOI 0.10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. Main sample size in multiples of 20 will follow from precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Paired dyad-level differences, dyad bootstrap; SESOI 0.10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Results}
 
@@ -118,7 +118,7 @@ Fewer shared-task errors would support the value of individual profiles for this
 
 \section{Limitations}
 
-Improvement in overall time must not conceal deterioration in access or workload for some participants. The boundaries of novelty and ecological validity require independent verification. No part of the draft establishes that data collection occurred, ethics approvals were obtained or the manuscript is ready for submission.
+Improvement in overall time must not conceal deterioration in access or workload for some participants. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of the draft establishes that data collection occurred, ethics approvals were obtained or the manuscript is ready for submission.
 
 \section{Conclusions}
 
@@ -131,4 +131,3 @@ The problem, contrast and planned evaluation method were presented. Resolving th
 \bibitem{zhang2025} Zhang, S., Li, Y., Man, K. L., Smith, J. S. and Yue, Y. (2025). Understanding user experience, task performance, and task interdependence in symmetric and asymmetric VR collaborations. Virtual Reality, 29, 6. \url{https://doi.org/10.1007/s10055-024-01072-2}.
 \end{thebibliography}
 \end{document}
-

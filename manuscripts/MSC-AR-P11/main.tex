@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-The main hypothesis is that feedback on estimated workload reduces reported confidence calibration error relative to a neutral HUD. In an AB/BA design, participants will perform the same tasks with a neutral HUD and with a HUD displaying workload estimates from a validated and frozen estimator. They will report confidence on a 0--100 scale before receiving feedback on accuracy. The primary outcome will be the difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition. The design is prospective; no empirical results are presented.
+The main hypothesis is that feedback on estimated workload reduces the calibration error of self-reported confidence relative to a neutral HUD. In an AB/BA design, participants will perform the same tasks with a neutral HUD and with a HUD displaying workload estimates from a verified estimator with fixed parameters. They will report confidence on a 0--100 scale before receiving feedback on accuracy. The primary outcome will be the difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition. The design is prospective; no empirical results are presented.
 \end{abstract}
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Metacognition in XR: feedback on estimated workload", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+Displaying an estimate of workload may change how users judge their own performance. The outcome of interest is how closely their reported confidence corresponds to observed accuracy.
 
 \section{Aim and research question}
 
@@ -43,22 +43,22 @@ Does feedback on estimated workload improve users' metacognitive calibration? Th
 \section{Scope and distinct scientific contribution}
 The effect of feedback on estimated workload on calibration of subjective decision confidence; predictor effectiveness and the causal effect of displaying the estimate are distinct. The study examines the effect of verifiable feedback on calibration, not workload diagnosis or estimation accuracy alone.
 \section{Research hypotheses}
-\paragraph{H1.} Feedback on estimated workload reduces reported confidence calibration error relative to a neutral HUD.
+\paragraph{H1.} Feedback on estimated workload reduces the calibration error of self-reported confidence relative to a neutral HUD.
 \paragraph{H2.} The gain does not occur with reversed or uninformative feedback, indicating an effect of accurate information rather than suggestion alone.
 \paragraph{H3.} Metacognitive effectiveness does not impair task accuracy or completion time beyond a prespecified margin.
 \section{Study design and experimental plan}
 \subsection{A. Operationalization and data qualification}
 The effect of feedback on estimated workload on calibration of subjective decision confidence; predictor effectiveness and the causal effect of displaying the estimate are distinct. Unit of inference: participant × decision with reported confidence and an independent correctness outcome. The protocol must freeze the outcome definition and denominator, the reference ground-truth source, timestamp consistency, data rights, and recruitment rules.
 \subsection{B. Comparative experiment}
-In an AB/BA design, participants will perform the same tasks with a neutral HUD and with a HUD displaying workload estimates from a validated and frozen estimator. They will report confidence on a 0--100 scale before receiving feedback on accuracy. Primary estimand: the difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition.
+In an AB/BA design, participants will perform the same tasks with a neutral HUD and with a HUD displaying workload estimates from a verified estimator with fixed parameters. They will report confidence on a 0--100 scale before receiving feedback on accuracy. Primary estimand: the difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition.
 Confidence must be recorded before accuracy is disclosed. For the agreed ECE bins, reported confidence should be compared with the frequency of correct responses and the number of trials in each group. Empty or sparsely populated confidence ranges reduce the interpretability of the comparison regardless of the aggregate metric.
 
 \subsection{C. Controls and robustness analysis}
 Ensure that the researcher cannot access labels when generating cues; demonstrate estimator reliability on separate material. Measure the effect of feedback on self-report and detect participant guesses about the hypothesis. Record missing observations, pauses, delays, and incomplete trials instead of removing them from analysis.
 \subsection{D. Validation on independent material}
-Bootstrap resampling of individuals, recalculating ECE in each replicate; SESOI 0.05. Brier score as a supplementary measure of probabilistic accuracy, not pure calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator, without using the pilot effect as the SESOI. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Participants will be resampled with replacement, and ECE will be recalculated in each bootstrap replicate. SESOI 0.05. The Brier score will supplement ECE because it measures overall probabilistic accuracy and does not isolate calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \section{Estimand, statistical analysis, and decisions}
-Difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition. The independent unit is the individual; decisions are nested. Bootstrap resampling of individuals, recalculating ECE in each replicate; SESOI 0.05. Brier score as a supplementary measure of probabilistic accuracy, not pure calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator, without using the pilot effect as the SESOI. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition. The participant is the independent unit of analysis; decisions are nested. Participants will be resampled with replacement, and ECE will be recalculated in each bootstrap replicate. SESOI 0.05. The Brier score will supplement ECE because it measures overall probabilistic accuracy and does not isolate calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Prior research and the novelty boundary}
 \begin{itemize}
@@ -69,15 +69,15 @@ The study examines the effect of verifiable feedback on calibration, not workloa
 Adaptive feedback and the design of interface explanations show why information content should be distinguished from its presentation \cite{xrprior1,xrprior2}. Here, workload feedback is evaluated as a potential cue for confidence calibration, not an objective assessment of participant ability.
 
 \section{Safety, equipment, and compliance requirements}
-This is a prospective plan, not evidence that an experiment has been conducted or ethical approval obtained. Human participation, biometric recording, and interventions require a prior ethical procedure and informed consent. Emotions and health must not be inferred from signals alone. The standard Quest 3 has no HMD eye tracking, whereas the Tobii Eye Tracker 5 is for screen-based setups; any integration must be verified before the protocol is finalized.
+This is a prospective plan, not evidence that an experiment has been conducted or ethical approval obtained. Human participation, biometric recording, and interventions require prior ethics review and informed consent. Emotions and health must not be inferred from signals alone. The standard Quest 3 has no HMD eye tracking, whereas the Tobii Eye Tracker 5 is for screen-based setups; any integration must be verified before the protocol is finalised.
 \section{Materials and methods}
-AB/BA design, workload estimate from a validated and frozen estimator versus a neutral HUD; identical tasks. Confidence 0--100 before accuracy feedback. Prospective design; equipment qualification and approvals before measurement.
+AB/BA design, workload estimate from a verified estimator with fixed parameters versus a neutral HUD; identical tasks. Confidence 0--100 before accuracy feedback. The study is prospective. Equipment must meet the study requirements and all necessary approvals must be in place before data collection.
 
 \subsection{Primary outcome and quality criteria}
 Difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition. The report should state denominators, timing, and procedures for handling missing data.
 
 \section{Analysis plan}
-Bootstrap resampling of individuals, recalculating ECE in each replicate; SESOI 0.05. Brier score as a supplementary measure of probabilistic accuracy, not pure calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator, without using the pilot effect as the SESOI. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Participants will be resampled with replacement, and ECE will be recalculated in each bootstrap replicate. SESOI 0.05. The Brier score will supplement ECE because it measures overall probabilistic accuracy and does not isolate calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Results}
 
@@ -89,15 +89,14 @@ Lower ECE may result from closer alignment of reported confidence with performan
 
 \section{Limitations}
 
-Feedback may be incorrect and itself influence decisions; estimator validity requires independent assessment. The boundaries of novelty and ecological validity require independent verification. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
+Feedback may be incorrect and itself influence decisions; estimator validity requires independent assessment. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Designing adaptive feedback systems for managing cognitive load in augmented reality (2025), Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
 \bibitem{xrprior2} EXAD: Framework for Designing Explanations in Adaptive User Interfaces (2025), IEEE Conference. \url{https://ieeexplore.ieee.org/abstract/document/11017085}.
 \end{thebibliography}
 \end{document}
-

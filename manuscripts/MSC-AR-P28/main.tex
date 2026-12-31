@@ -34,7 +34,7 @@ The main hypothesis is that combining VLM and kinematic information increases se
 
 \section{Introduction}
 
-The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Anticipating manipulation-error risk from hand kinematics and VLMs", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
+A warning about an incorrect grasp is most useful for prevention if it precedes contact. The proposed comparison tests whether visual context improves the sensitivity of warnings based on hand kinematics at a comparable alert budget.
 
 \section{Aim and research question}
 
@@ -56,9 +56,9 @@ Event logs should enable reproduction of data-availability time, alert-generatio
 \subsection{C. Controls and robustness analysis}
 Exclude access to images after prediction time, with explicit constraints on computational delay and depth uncertainty. Assess false alerts, loss of hand tracking, and segmentation errors, and split data by individual and object. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
 \subsection{D. Validation on independent material}
-Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 \section{Estimand, statistical analysis, and decisions}
-Difference in pre-contact warning sensitivity at a false-alert budget per minute set before testing. The independent unit is the individual; sessions and grasps are nested. Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Difference in pre-contact warning sensitivity at a false-alert budget per minute set before testing. The participant is the independent unit of analysis; sessions and grasps are nested. Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Prior research and the novelty boundary}
 \begin{itemize}
@@ -71,13 +71,13 @@ Work on 3D grounding and visual feedback for gestures addresses two elements of 
 \section{Safety, equipment, and compliance requirements}
 This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
 \section{Materials and methods}
-Passive prediction: hand kinematics versus the same data with VLM information, with independent labels for contact and incorrect grasps. The alert must arrive before contact after accounting for end-to-end delays. Prospective design; equipment qualification and approvals before measurement.
+Passive prediction: hand kinematics versus the same data with VLM information, with independent labels for contact and incorrect grasps. The alert must arrive before contact after accounting for end-to-end delays. The study is prospective. Equipment must meet the study requirements and all necessary approvals must be in place before data collection.
 
 \subsection{Primary outcome and quality criteria}
 Difference in pre-contact warning sensitivity at a false-alert budget per minute set before testing. The report should state denominators, timing, and procedures for handling missing data.
 
 \section{Analysis plan}
-Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
 \section{Results}
 
@@ -93,11 +93,10 @@ Ambiguous hand segmentation and VLM latency may eliminate the model's practical 
 
 \section{Conclusions}
 
-The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} SeeGround: See and Ground for Zero-Shot Open-Vocabulary 3D Visual Grounding (2025), CVPR 2025. \url{https://ieeexplore.ieee.org/abstract/document/11094047}.
 \bibitem{xrprior2} Exploring AR hand augmentations as error feedback mechanisms for enhancing gesture-based tutorials (2025), Frontiers in Virtual Reality. \url{https://doi.org/10.3389/frvir.2025.1574965}.
 \end{thebibliography}
 \end{document}
-
