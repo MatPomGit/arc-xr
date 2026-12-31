@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,86 +18,89 @@
 
 % Portfolio: MSC-AR-P08; source: prospective ARC-XR research scope.
 
-\title{Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań}
+\title{Adaptive challenge levels in XR and transfer of accurate task performance}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+  {\small Department of Computer and Control Engineering}\\
+  {\small Rzesz\'ow University of Technology, Rzesz\'ow, Poland}\\
+  {\small Correspondence: \href{mailto:m.pomianek@prz.edu.pl}{m.pomianek@prz.edu.pl}\quad
+  ORCID: \href{https://orcid.org/0000-0001-7769-8919}{0000-0001-7769-8919}}}
 
-\date{Wersja 0.4.0, 14 grudnia 2026}
+\date{Version 0.4.0, 14 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że adaptacja trudności podczas treningu zwiększa poprawność w nowym zadaniu motorycznym po 24 h względem stałej trudności. W planie przewidziano losowy przydział w stosunku 1:1 do treningu o trudności dostosowywanej na podstawie ostatnich prób albo do treningu o stałej trudności. Czas i zasób ćwiczeń będą wyrównane. Po 24 h uczestnicy wykonają nowe, niezależne zadanie bez adaptacji. Głównym wynikiem będzie różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+The main hypothesis is that adaptive difficulty during training increases accuracy in a new motor task after 24 h relative to fixed difficulty. The plan provides for random assignment at a 1:1 ratio to training with difficulty adapted on the basis of recent trials or fixed-difficulty training. Training duration and exercise content will be matched. After 24 h, participants will perform a new, independent task without adaptation. The primary outcome will be the difference in the proportion of correct transfer trials after 24 h, adaptation minus control. The design is prospective; no empirical results are presented.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Accuracy during training and transfer to a new motor task capture different aspects of learning. A delayed transfer assessment tests whether any advantage of adaptive difficulty extends beyond the training task.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy adaptacja trudności w XR poprawia transfer wykonania do nowego zadania? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does adaptive difficulty in XR improve transfer of performance to a new task? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Transfer sprawności do nowego, odroczonego zadania po adaptowanym versus statycznym poziomie wyzwania; nie ocena wyniku podczas treningu ani deklarowanego flow. Test trwałego transferu poznawczo-motorycznego, nie ogólna poprawa zaangażowania adaptacyjnym XR.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Adaptacja trudności podczas treningu zwiększa poprawność w nowym zadaniu motorycznym po 24 h względem stałej trudności.
-\paragraph{H2.} Efekt transferu pozostaje dodatni przy kontrolowaniu liczby prób i czasu treningu, a nie tylko przy wyższej satysfakcji.
-\paragraph{H3.} Różnica jest wykrywalna po odroczonym teście bez aktywnego adaptatora, z niezależną wersją zadania.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Transfer sprawności do nowego, odroczonego zadania po adaptowanym versus statycznym poziomie wyzwania; nie ocena wyniku podczas treningu ani deklarowanego flow. Jednostka wnioskowania: uczestnik × nowy scenariusz transferowy. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
-\subsection{B. Eksperyment porównawczy}
-W planie przewidziano losowy przydział w stosunku 1:1 do treningu o trudności dostosowywanej na podstawie ostatnich prób albo do treningu o stałej trudności. Czas i zasób ćwiczeń będą wyrównane. Po 24 h uczestnicy wykonają nowe, niezależne zadanie bez adaptacji. Główny estymand: Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola.
-W obydwu ramionach komparator jest wspólny dopiero na teście odroczonym: nowe zadanie wykonuje się bez adaptacji, niezależnie od historii treningu. Ocena wcześniejszego wykonania pozwoli opisać przebieg treningu, lecz nie zastąpi odsetka poprawnych prób w teście transferowym.
+\section{Scope and distinct scientific contribution}
+Transfer of skill to a new, delayed task after adaptive versus fixed challenge levels, rather than assessment of performance during training or self-reported flow. The study tests lasting cognitive-motor transfer, not a general improvement in engagement with adaptive XR.
+\section{Research hypotheses}
+\paragraph{H1.} Adaptive difficulty during training increases accuracy in a new motor task after 24 h relative to fixed difficulty.
+\paragraph{H2.} The transfer effect remains positive when controlling for the number of trials and training duration, not merely when satisfaction is higher.
+\paragraph{H3.} The difference is detectable at a delayed test without an active adaptive controller, using an independent task version.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Transfer of skill to a new, delayed task after adaptive versus fixed challenge levels, rather than assessment of performance during training or self-reported flow. Unit of inference: participant × new transfer scenario. The protocol must freeze the outcome definition and denominator, the reference ground-truth source, timestamp consistency, data rights, and recruitment rules.
+\subsection{B. Comparative experiment}
+The plan provides for random assignment at a 1:1 ratio to training with difficulty adapted on the basis of recent trials or fixed-difficulty training. Training duration and exercise content will be matched. After 24 h, participants will perform a new, independent task without adaptation. Primary estimand: the difference in the proportion of correct transfer trials after 24 h, adaptation minus control.
+The comparator is shared by both arms only at the delayed test: the new task is performed without adaptation, irrespective of training history. Earlier performance assessment will characterize the training process but will not replace the proportion of correct trials in the transfer test.
 
-\subsection{C. Kontrole i analiza odporności}
-Oddzielić efekt uczenia konkretnych elementów od przeniesienia strategii, zastosować nową geometrię i reguły zadania. Raportować czas, błędy i niedokończone transfery bez zastępowania rezultatu głównego wynikiem ćwiczenia. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
-\subsection{D. Walidacja na niezależnym materiale}
-Odsetek per osoba, regresja liniowa z przydziałem i ustalonym wynikiem bazowym, bootstrap osób stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Bez wnioskowania o retencji treści lub flow. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola. Jednostka niezależna: osoba; próby zagnieżdżone. Odsetek per osoba, regresja liniowa z przydziałem i ustalonym wynikiem bazowym, bootstrap osób stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Bez wnioskowania o retencji treści lub flow. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{C. Controls and robustness analysis}
+Distinguish learning of specific elements from strategy transfer by introducing new task geometry and rules. Report time, errors, and unfinished transfer attempts without replacing the primary outcome with training performance. Record missing observations, pauses, delays, and incomplete trials instead of removing them from analysis.
+\subsection{D. Validation on independent material}
+Proportion per individual, linear regression with assignment and a prespecified baseline score, and bootstrap resampling of individuals stratified by arm. SESOI 5 percentage points; analysis of missing delayed observations. No inference about content retention or flow. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
+\section{Estimand, statistical analysis, and decisions}
+Difference in the proportion of correct transfer trials after 24 h, adaptation minus control. The participant is the independent unit of analysis; trials are nested. Proportion per individual, linear regression with assignment and a prespecified baseline score, and bootstrap resampling of individuals stratified by arm. SESOI 5 percentage points; analysis of missing delayed observations. No inference about content retention or flow. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item XR personalization methods exist; a claim needs a defined multi-session or transfer contrast. \cite{xrprior1}.
 \item Learning-load effects do not imply delayed knowledge retention or skill transfer. \cite{xrprior2}.
 \end{itemize}
-Test trwałego transferu poznawczo-motorycznego, nie ogólna poprawa zaangażowania adaptacyjnym XR. Odrębność od wcześniejszych publikacji i innych tematów programu należy sprawdzić przed rejestracją badania.
-Literatura o personalizacji VR i obciążeniu w uczeniu rozpatruje użyteczność dostosowania oraz przebieg uczenia \cite{xrprior1,xrprior2}. Poprawa w zadaniu treningowym może jednak pochodzić z dostrojenia wymagań do aktualnych możliwości. Nie jest wystarczającym sprawdzianem przeniesienia umiejętności do nowej czynności.
+The study tests lasting cognitive-motor transfer, not a general improvement in engagement with adaptive XR. Its distinct contribution relative to earlier publications and other programme topics should be assessed before study registration.
+The literature on VR personalization and workload in learning addresses the usefulness of adaptation and the learning process \cite{xrprior1,xrprior2}. Improved training-task performance may, however, result from tailoring demands to current capabilities. This is not sufficient to establish transfer of skills to a new activity.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
-\section{Materiał i metody}
-Randomizacja równoległa 1:1, adaptacja na podstawie ostatnich prób vs stały poziom, wyrównany czas i zasób ćwiczeń; po 24 h niezależne nowe zadanie bez adaptacji. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
+\section{Safety, equipment, and compliance requirements}
+This is a prospective plan, not evidence that an experiment has been conducted or ethical approval obtained. Human participation, biometric recording, and interventions require prior ethics review and informed consent. Emotions and health must not be inferred from signals alone. The standard Quest 3 has no HMD eye tracking, whereas the Tobii Eye Tracker 5 is for screen-based setups; any integration must be verified before the protocol is finalised.
+\section{Materials and methods}
+Parallel randomization 1:1, adaptation based on recent trials versus fixed difficulty, matched duration and exercise content; a new independent task without adaptation after 24 h. The study is prospective. Equipment must meet the study requirements and all necessary approvals must be in place before data collection.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica odsetka poprawnych prób transferowych po 24 h, adaptacja minus kontrola. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+\subsection{Primary outcome and quality criteria}
+Difference in the proportion of correct transfer trials after 24 h, adaptation minus control. The report should state denominators, timing, and procedures for handling missing data.
 
-\section{Plan analizy}
-Odsetek per osoba, regresja liniowa z przydziałem i ustalonym wynikiem bazowym, bootstrap osób stratyfikowany po ramieniu. SESOI 5 p.p.; analiza braków odroczonych. Bez wnioskowania o retencji treści lub flow. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Analysis plan}
+Proportion per individual, linear regression with assignment and a prespecified baseline score, and bootstrap resampling of individuals stratified by arm. SESOI 5 percentage points; analysis of missing delayed observations. No inference about content retention or flow. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It describes a research direction, not an approved study protocol or a submitted article.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Wyższa poprawność po treningu adaptacyjnym wspierałaby transfer przy tym doborze nowego zadania i odroczenia. Nie rozstrzygałaby o przeniesieniu do innego środowiska ani o dłuższej trwałości. Brak różnicy po odroczeniu można rozpatrywać obok efektów podczas ćwiczeń, nie zamiast nich.
+Higher accuracy following adaptive training would support transfer for this choice of new task and delay. It would not establish transfer to another environment or longer persistence. A lack of difference after the delay can be considered alongside, rather than instead of, effects during training.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Trening w trudniejszych warunkach może zmniejszać bieżący komfort, ale niekoniecznie pogarszać uczenie. Wynik wykonania zadania, nie subiektywne doświadczenie flow. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Training under more difficult conditions may reduce immediate comfort without necessarily impairing learning. The outcome of interest is task performance, not subjective flow experience. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Adapting to the User: A Systematic Review of Personalized Interaction in VR (2025), arXiv:2510.13123. \url{https://arxiv.org/abs/2510.13123}.
 \bibitem{xrprior2} Can augmented reality technology reduce learners' cognitive load? A meta-analysis (2026), Smart Learning Environments. \url{https://doi.org/10.1186/s40561-025-00429-7}.
 \end{thebibliography}
 \end{document}
-

@@ -24,7 +24,10 @@ class XRResearchProtocolTest(unittest.TestCase):
         for tex in sorted(MANUSCRIPTS.glob("MSC-*/main.tex")):
             with self.subTest(id=tex.parent.name):
                 source=tex.read_text(encoding="utf-8")
-                versions=re.findall(r"\\date\{Wersja ([^,}]+)",source)
+                versions=re.findall(r"\\date\{(?:Wersja|Version|Concept draft, version) ([^,}]+)",source)
+                # The external APA companion has no local version declaration.
+                if tex.parent.name != "MSC-ADHD-P04":
+                    self.assertEqual(len(versions), 1, "Expected one manuscript version")
                 for version in versions:
                     self.assertRegex(version,r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
                 # TeX compilation checks nested inputs, syntax and bibliography.

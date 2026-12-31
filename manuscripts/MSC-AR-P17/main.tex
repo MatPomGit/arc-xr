@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,11 +18,15 @@
 
 % Portfolio: MSC-AR-P17; source: prospective ARC-XR research scope.
 
-\title{Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR}
+\title{Calibration of uncertainty in user-state recognition and selective abstention in an XR adapter}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+  {\small Department of Computer and Control Engineering}\\
+  {\small Rzesz\'ow University of Technology, Rzesz\'ow, Poland}\\
+  {\small Correspondence: \href{mailto:m.pomianek@prz.edu.pl}{m.pomianek@prz.edu.pl}\quad
+  ORCID: \href{https://orcid.org/0000-0001-7769-8919}{0000-0001-7769-8919}}}
 
-\date{Wersja 0.5.1, 14 grudnia 2026}
+\date{Version 0.5.1, 14 December 2026}
 
 \begin{document}
 
@@ -30,80 +34,79 @@
 
 \begin{abstract}
 
-Planowane porównanie ma ustalić, czy wstrzymywanie decyzji na podstawie rankingu niepewności zmniejsza ryzyko błędu względem losowej abstencji przy tym samym pokryciu. Porównane zostaną dwie polityki adaptatora XR: losowa abstencja oraz abstencja oparta na rankingu niepewności przy takim samym pokryciu. Głównym punktem końcowym jest różnica ryzyka przy docelowym pokryciu 80\%, z jawnym zaokrągleniem liczby decyzji. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
+The planned comparison aims to determine whether withholding decisions according to an uncertainty ranking reduces error risk relative to random abstention at the same coverage. Two XR adapter policies will be compared: random abstention and uncertainty-rank-based abstention at matched coverage. The primary endpoint is the risk difference at target coverage of 80\%, with explicit rounding of the number of decisions. This description is preliminary and does not present unverified results.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+An adaptive system can withhold decisions when uncertainty is high. Comparing uncertainty-based and random abstention at the same coverage separates the effect of decision selection from the effect of making fewer decisions.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy selekcja według rankingu niepewności zmniejsza ryzyko błędnej decyzji XR względem losowej selekcji przy jednakowym pokryciu? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does selection according to an uncertainty ranking reduce the risk of erroneous XR decisions relative to random selection at matched coverage? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Walidacja niepewności i selekcji, nie behawioralny wynik użytkownika w programie P25.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Abstencja oparta na rankingu niepewności zmniejsza ryzyko błędnej adaptacji względem losowej abstencji przy ustalonym pokryciu decyzji.
-\paragraph{H2.} Zysk utrzymuje się na niezależnych sesjach, bez dobierania progu i kalibratora po analizie końcowej.
-\paragraph{H3.} Eksploracyjnie oceniana jest zmienność ryzyka selektywnego między podgrupami; brak precyzji nie potwierdza równoważności.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Selektywna kalibracja modelu rozpoznającego stan użytkownika i abstencja adaptatora przy niepewności. Badanie dotyczy jakości decyzji modelu, nie behawioralnego kosztu odmowy w MSC-AR-P25. Jednostka wnioskowania: osoba, z sesjami i decyzjami zagnieżdżonymi. W protokole zamrozić definicję i mianownik wyniku oraz źródło prawdy odniesienia, zgodność znaczników czasu, prawa do danych i zasady rekrutacji.
-\subsection{B. Eksperyment porównawczy}
-Na identycznym zamrożonym modelu porównać selekcję według rankingu niepewności i losową abstencję przy identycznym pokryciu. Dane kalibracyjne rozdzielić od testu. Estymand pierwszorzędowy: różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Przed testem zamrozić reguły kwalifikacji decyzji i podział po osobach; losowa selekcja jest komparatorem analitycznym, nie interwencją.
-Kwalifikacja decyzji, ranking i zasady zaokrąglenia muszą mieć jawne odpowiedniki w odtwarzanym zbiorze. Losowy komparator z tym samym modelem stanowi punkt odniesienia dla selekcji, a nie alternatywną interwencję. Kalibracja i test pozostają rozdzielone na poziomie osób.
+\section{Scope and distinct scientific contribution}
+Selective calibration of a user-state recognition model and abstention by the adapter under uncertainty. The study concerns model decision quality, not the behavioural cost of abstention in MSC-AR-P25. Validation of uncertainty and selection, rather than a user behavioural outcome in P25.
+\section{Research hypotheses}
+\paragraph{H1.} Uncertainty-rank-based abstention reduces the risk of incorrect adaptation relative to random abstention at fixed decision coverage.
+\paragraph{H2.} The gain persists in independent sessions without selecting a threshold or calibrator after final analysis.
+\paragraph{H3.} Variability of selective risk across subgroups is examined exploratorily; lack of precision does not establish equivalence.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Selective calibration of a user-state recognition model and abstention by the adapter under uncertainty. The study concerns model decision quality, not the behavioural cost of abstention in MSC-AR-P25. Unit of inference: individual, with nested sessions and decisions. The protocol must freeze the outcome definition and denominator, the reference ground-truth source, timestamp consistency, data rights, and recruitment rules.
+\subsection{B. Comparative experiment}
+On an identical frozen model, compare selection according to an uncertainty ranking with random abstention at identical coverage. Separate calibration from test data. Primary estimand: risk difference for uncertainty-based selection relative to random abstention at 80\% coverage. Freeze decision eligibility criteria and the split by individuals before testing; random selection is an analytical comparator, not an intervention.
+Decision eligibility, ranking, and rounding rules must be explicitly represented in the replayed dataset. A random comparator using the same model provides a reference for selection rather than an alternative intervention. Calibration and testing remain disjoint at the individual level.
 
-\subsection{C. Kontrole i analiza odporności}
-Definiować błędną adaptację względem niezależnej oceny zadania, a nie przekonania modelu o poprawności własnej decyzji. Raportować ryzyko wraz z pokryciem i odsetkiem abstencji, aby algorytm nie wygrywał przez wstrzymywanie wszystkiego. W rejestrze uwzględnić braki, wstrzymania, opóźnienia i niepełne próby zamiast usuwać je z analizy.
-\subsection{D. Walidacja na niezależnym materiale}
-Weryfikować na rozłącznych osobach, bez dostępu modelu do danych końcowych. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. Dokumentować wyniki niesprzyjające hipotezie oraz rzeczywiste granice przeniesienia.
-\section{Estymand, analiza statystyczna i decyzje}
-różnica ryzyka błędu selekcji według niepewności względem losowej abstencji przy pokryciu 80\%. Jednostka: osoba, z sesjami i decyzjami zagnieżdżonymi. Bootstrap po osobach (sesje zagnieżdżone); krzywa ryzyko--pokrycie dodatkowo. H1 jest kandydatem hipotezy potwierdzającej, a H2/H3 pozostają eksploracyjne do formalnego planu wielokrotnych porównań. Liczebność uczestników, margines, próg i moc lub precyzja wymagają pilotażu oraz zamrożenia przed testem końcowym.
-Na niezależnym zbiorze testowym z co najmniej dwiema kwalifikującymi się decyzjami ($n\geq2$) wybierać $k=\lfloor 0{,}8n\rfloor$ decyzji o najmniejszej niepewności; faktyczne pokrycie $k/n$ może być niższe niż 0,8. Każda kwalifikująca się decyzja ma jednakową wagę, więc osoby z większą liczbą decyzji wnoszą większą wagę; jest to estymand decyzjowy, nie średnia ryzyk po osobach. Ryzyko selekcji to liczba błędów wśród k wybranych podzielona przez k. Oczekiwane ryzyko losowej selekcji bez zwracania wynosi liczba błędów wśród n podzielona przez n. Kontrast to pierwsze ryzyko minus drugie; ujemna wartość oznacza przewagę. Remisy rozstrzygać deterministycznie identyfikatorem niezależnym od etykiety, unikalnym w obrębie testu. Bootstrap losuje osoby ze zwracaniem i zachowuje wszystkie ich decyzje; powtórzona osoba otrzymuje numer kopii, a klucz remisu składa się z identyfikatora oryginalnej decyzji i numeru kopii. W każdej replice ponownie obliczyć n, k, selekcję i kontrast; raportować odrębnie faktyczne pokrycie progu zamrożonego na walidacji. Koszty abstencji i interwencji wymagają dodatkowych założeń i nie stanowią głównego wyniku. Ściśle rosnąca kalibracja nie zmienia rankingu ani AURC; Brier i wykres kalibracji są dodatkowymi miarami. Nie wnioskować o skutku behawioralnym. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+\subsection{C. Controls and robustness analysis}
+Define incorrect adaptation against an independent task assessment, not the model's belief in the correctness of its own decision. Report risk together with coverage and abstention rate so the algorithm cannot win by withholding every decision. Record missing observations, pauses, delays, and incomplete trials instead of removing them from analysis.
+\subsection{D. Validation on independent material}
+Validate using disjoint individuals, without providing the model access to final data. Bootstrap resampling of individuals (nested sessions); include the risk--coverage curve as a supplementary measure. Document results unfavourable to the hypothesis and actual limits of transfer.
+\section{Estimand, statistical analysis, and decisions}
+risk difference for uncertainty-based selection relative to random abstention at 80\% coverage. Unit: individual, with nested sessions and decisions. Bootstrap resampling of individuals (nested sessions); include the risk--coverage curve as a supplementary measure. H1 is a candidate confirmatory hypothesis; H2/H3 remain exploratory pending a formal multiplicity plan. Participant count, margin, threshold, and power or precision require a pilot and freezing before final testing.
+On an independent test set with at least two eligible decisions ($n\geq2$), select the $k=\lfloor 0.8n\rfloor$ decisions with the lowest uncertainty; actual coverage $k/n$ may be below 0.8. Each eligible decision has equal weight, so individuals contributing more decisions receive more weight; this is a decision-level estimand, not a mean of individual risks. Selection risk is the number of errors among the k selected decisions divided by k. Expected risk under random selection without replacement is the number of errors among n decisions divided by n. The contrast is the former risk minus the latter; a negative value indicates an advantage. Break ties deterministically using an identifier independent of the label and unique within the test set. Bootstrap resampling draws individuals with replacement and retains all their decisions; a repeated individual receives a copy number, and the tie-breaking key consists of the original decision identifier and the copy number. Recalculate n, k, selection, and contrast in each replicate; report the actual coverage of the threshold frozen on validation data separately. Abstention and intervention costs require additional assumptions and are not the primary outcome. Strictly increasing calibration does not alter rankings or AURC; Brier score and calibration plots are additional measures. Do not infer a behavioural effect. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
 \item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior2}.
 \end{itemize}
-Walidacja niepewności i selekcji, nie behawioralny wynik użytkownika w programie P25. Odrębność od wcześniejszych publikacji i innych tematów programu należy sprawdzić przed rejestracją badania.
-Przywołane prace adaptują sprzężenie zwrotne na podstawie dostępnych sygnałów \cite{xrprior1,xrprior2}. Niezależnym problemem jest decyzja, kiedy model ma nie odpowiadać. Przy mniejszym pokryciu można mechanicznie obniżyć ryzyko, dlatego obie polityki należy porównać przy identycznym pokryciu.
+Validation of uncertainty and selection, rather than a user behavioural outcome in P25. Its distinct contribution relative to earlier publications and other programme topics should be assessed before study registration.
+The cited studies adapt feedback using available signals \cite{xrprior1,xrprior2}. A separate problem is deciding when a model should not respond. Lower coverage can mechanically reduce risk; both policies must therefore be compared at identical coverage.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Jest to plan prospektywny, nie dowód wykonania eksperymentu lub zatwierdzonej etyki. Udział osób, rejestrowanie biometrii i interwencje wymagają uprzedniej procedury etycznej i świadomej zgody. Nie wnioskować o emocjach ani zdrowiu z samych sygnałów. Standardowy Quest 3 nie ma okulometrii HMD, a Tobii Eye Tracker 5 służy do stanowiska ekranowego; każde połączenie zweryfikować przed protokołem.
-\section{Materiał i metody}
+\section{Safety, equipment, and compliance requirements}
+This is a prospective plan, not evidence that an experiment has been conducted or ethical approval obtained. Human participation, biometric recording, and interventions require prior ethics review and informed consent. Emotions and health must not be inferred from signals alone. The standard Quest 3 has no HMD eye tracking, whereas the Tobii Eye Tracker 5 is for screen-based setups; any integration must be verified before the protocol is finalised.
+\section{Materials and methods}
 
-Porównane zostaną dwie polityki adaptatora XR: losowa abstencja oraz abstencja oparta na rankingu niepewności przy takim samym pokryciu. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Two XR adapter policies will be compared: random abstention and uncertainty-rank-based abstention at matched coverage. The unit of analysis, case selection rules, scenario version, and measurement sources must be defined. Allocation of conditions and trial exclusion rules should be set before measurement. Human research requires prior appropriate ethical assessment and informed consent. In simulation-only tests, distinguish simulation ground truth from empirical observations.
 
-\subsection{Wynik główny i kryteria jakości}
+\subsection{Primary outcome and quality criteria}
 
-Różnica ryzyka przy pokryciu 80\%. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Risk difference at 80\% coverage. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Ocena selective-risk przy docelowym pokryciu 80\% na rozłącznych osobach zgodnie z estymandem powyżej; raportować n, k, faktyczne pokrycie k/n i liczbę decyzji wstrzymanych. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Selective-risk assessment at target coverage of 80\% on disjoint individuals, in accordance with the above estimand; report n, k, actual coverage k/n, and the number of withheld decisions. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It describes a research direction, not an approved study protocol or a submitted article.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Niższe ryzyko przy docelowym pokryciu wskazywałoby, że ranking zachowuje bardziej trafne decyzje w ocenianej populacji przypadków. Nie dowodziłoby równoważnej jakości przy innym progu ani poprawy bezpieczeństwa człowieka. Użyteczność polityki zależy też od kosztu odmowy.
+Lower risk at target coverage would indicate that the ranking retains more accurate decisions in the assessed population of cases. It would not establish equivalent quality at a different threshold or improvement in human safety. The usefulness of a policy also depends on the cost of abstention.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Reguły progowe muszą zostać określone bez wykorzystania zbioru testowego; niskie ryzyko przy znikomym pokryciu nie wystarcza. Metoda selekcji / ocena prawdopodobieństwa abstencji; nie efekt behawioralny odrzucenia adaptacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Threshold rules must be specified without using test data; low risk at negligible coverage is insufficient. Selection method and assessment of abstention probability, not the behavioural effect of withholding adaptation. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Designing adaptive feedback systems for managing cognitive load in augmented reality (2025), Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
 \bibitem{xrprior2} Towards Intelligent VR Training: A Physiological Adaptation Framework for Cognitive Load and Stress Detection (2025), UMAP 2025. \url{https://doi.org/10.1145/3699682.3727575}.
 \end{thebibliography}
 \end{document}
-

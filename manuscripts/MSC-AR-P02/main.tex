@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,11 +18,15 @@
 
 % Portfolio: MSC-AR-P02; source: prospective ARC-XR research scope.
 
-\title{Frustracja i dekoncentracja w procedurach manualnych AR}
+\title{Frustration and distraction in manual AR procedures}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+  {\small Department of Computer and Control Engineering}\\
+  {\small Rzesz\'ow University of Technology, Rzesz\'ow, Poland}\\
+  {\small Correspondence: \href{mailto:m.pomianek@prz.edu.pl}{m.pomianek@prz.edu.pl}\quad
+  ORCID: \href{https://orcid.org/0000-0001-7769-8919}{0000-0001-7769-8919}}}
 
-\date{Wersja 0.4.0, 13 grudnia 2026}
+\date{Version 0.4.0, 13 December 2026}
 
 \begin{document}
 
@@ -30,89 +34,88 @@
 
 \begin{abstract}
 
-Planowane badanie ma ustalić, czy indywidualna kalibracja poprawia rozpoznawanie deklarowanej frustracji względem modelu ogólnego. Zestawione zostaną dwa modele rozpoznawania frustracji: model ogólny i indywidualnie kalibrowany, oceniane na oddzielnych sesjach z niezależnym samoopisem. Głównym punktem końcowym jest macro-F1 klasyfikacji frustracji na rozdzielonych czasowo sesjach. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
+The planned study aims to determine whether individual calibration improves recognition of self-reported frustration relative to a global model. Two frustration-recognition models will be compared: a global model and an individually calibrated model, evaluated on separate sessions against independent self-reports. The primary endpoint is macro-F1 for frustration classification on temporally separated sessions. This description is preliminary and does not present unverified results.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Frustracja i dekoncentracja w procedurach manualnych AR” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+Frustration and distraction are distinct targets for classification during manual procedures. The key question is whether calibration on an earlier session improves prediction of the same individual's subsequent self-reports.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy indywidualna kalibracja poprawia rozpoznawanie deklarowanej frustracji względem estymatora ogólnego? Celem minimalnego eksperymentu jest weryfikacja predykcji względem niezależnego samoopisu, bez przypisywania samemu klasyfikatorowi skuteczności interwencji.
+Does individual calibration improve recognition of self-reported frustration relative to a global estimator? The minimal experiment aims to validate prediction against independent self-reports without attributing intervention effectiveness to the classifier itself.
 
-\section{Zakres i odrębny wkład naukowy}
-Predykcja deklarowanej frustracji w zadaniu manualnym AR, odrębna od skuteczności jakiejkolwiek interwencji emocjonalnej. Wariant minimalny ocenia personalizację między sesjami. Test kalibracji osobniczej względem nowej sesji, nie ogólna demonstracja VR z fizjologią.
+\section{Scope and distinct scientific contribution}
+Prediction of self-reported frustration in a manual AR task, distinct from the effectiveness of any emotional intervention. The minimal design assesses personalization across sessions. Individual calibration tested on a new session, rather than a general demonstration of VR with physiology.
 
-\section{Hipotezy badawcze}
-\paragraph{H1.} Model z kalibracją na sesji wcześniejszej osiąga wyższy macro-F1 względem deklaracji niż model globalny na niewidzianej sesji tej samej osoby.
-\paragraph{H2.} Poprawa personalizacji pozostaje dodatnia przy jednakowym budżecie etykiet i pomiarze odsetka odmów klasyfikacji.
-\paragraph{H3.} Względny zysk jest mniejszy przy większej zmianie warunków sesji, co ujawnia ograniczenie transferu indywidualnej kalibracji.
+\section{Research hypotheses}
+\paragraph{H1.} A model calibrated on an earlier session achieves higher macro-F1 against self-reports than a global model on an unseen session of the same individual.
+\paragraph{H2.} The personalization gain remains positive at the same label budget while measuring the classification abstention rate.
+\paragraph{H3.} Relative gains are smaller when session conditions change more substantially, revealing a limit to the transfer of individual calibration.
 
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Predykcja deklarowanej frustracji w zadaniu manualnym AR, odrębna od skuteczności jakiejkolwiek interwencji emocjonalnej. Wariant minimalny ocenia personalizację między sesjami. Jednostka wnioskowania: uczestnik i niezależna sesja testowa; próbki czasowe z tej samej sesji nie są niezależne. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Prediction of self-reported frustration in a manual AR task, distinct from the effectiveness of any emotional intervention. The minimal design assesses personalization across sessions. Unit of inference: participant and independent test session; temporal samples from the same session are not independent. The endpoint and its assessment will be frozen before the confirmatory test. Observation provenance, acquisition time, session identifiers, schedule, and legal use of materials must be documented.
 
-\subsection{B. Eksperyment porównawczy}
-Plan zakłada porównanie ogólnej regresji logistycznej z tym samym modelem po indywidualnym przesunięciu wyrazu wolnego oszacowanym z wcześniejszej sesji. Oba warianty wykorzystają te same cechy, a zewnętrzny podział zostanie wykonany na poziomie osób. Estymand pierwszorzędowy: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+\subsection{B. Comparative experiment}
+The plan compares global logistic regression with the same model after an individual intercept shift estimated from an earlier session. Both variants will use the same features, and the external split will be made at the individual level. Primary estimand: difference in macro-F1 for frustration classification between the individually calibrated and global models on new sessions. Condition assignment, denominators, and exclusion criteria must not be selected after examining the results.
 
-Oba warianty należy oceniać na tych samych etykietach i próbach. Z sesji kalibracyjnej pochodzi tylko informacja dopuszczona do wyznaczenia indywidualnego wyrazu wolnego; późniejsza sesja pozostaje materiałem oceny. Różnicy macro-F1 nie należy przypisywać innym cechom ani dostrajaniu modelu po teście.
+Both variants must be evaluated using the same labels and trials. Only information permitted for estimation of the individual intercept comes from the calibration session; the later session remains the evaluation material. The macro-F1 difference should not be attributed to different features or tuning after testing.
 
-\subsection{C. Kontrole i analiza odporności}
-Zdefiniować niezależny samoopis, próg etykiety i odsetek klas; brak diagnozy klinicznej lub obiektywnego pomiaru emocji. Zmienność osoby i sesji, odrębny czas i światło, jakość sygnału oraz brakujące modalności. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
+\subsection{C. Controls and robustness analysis}
+Define the independent self-report, labelling threshold, and class proportions; this does not establish a clinical diagnosis or objective emotion measurement. Consider variability across individuals and sessions, separate time and lighting, signal quality, and missing modalities. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
 
-\subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Uczestnikowo-klastrowy bootstrap różnicy macro-F1, analiza czułości na częstość klasy; dobór progów wyłącznie na treningu. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+\subsection{D. Validation on independent material}
+Evaluation should use previously held-out scenes, sessions, or participants. Participant-cluster bootstrap of the macro-F1 difference, sensitivity analysis for class prevalence; select thresholds using training data only. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
-\section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica macro-F1 klasyfikacji frustracji między modelem indywidualnie kalibrowanym a globalnym na nowych sesjach. Jednostką powtarzalności jest uczestnik i niezależna sesja testowa; próbki czasowe z tej samej sesji nie są niezależne. Uczestnikowo-klastrowy bootstrap różnicy macro-F1, analiza czułości na częstość klasy; dobór progów wyłącznie na treningu. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+\section{Estimand, statistical analysis, and decisions}
+Primary estimand: difference in macro-F1 for frustration classification between the individually calibrated and global models on new sessions. Performance is evaluated for each participant in an independent test session; observations within a session are dependent. Participant-cluster bootstrap of the macro-F1 difference, sensitivity analysis for class prevalence; select thresholds using training data only. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than chosen arbitrarily.
 
-Samoopis frustracji 0--100; kandydacki próg 60 zamrozić przed testem. Główny kontrast macro-F1, planistyczny próg różnicy 0,05; pilotaż 20 osób. Brak etykiety nie jest klasą ujemną. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+Frustration self-report 0--100; freeze the candidate threshold of 60 before testing. Primary macro-F1 contrast, planning difference threshold 0.05; pilot of 20 participants. A missing label is not a negative class. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item Physiology-driven VR adaptation has been demonstrated; independent behavioural gains require direct controlled trials. \cite{xrprior1}.
 \item EEG/VR time alignment and experimental validity must be explicitly documented before any multimodal inference claim. \cite{xrprior2}.
 \end{itemize}
-Test kalibracji osobniczej względem nowej sesji, nie ogólna demonstracja VR z fizjologią. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+Individual calibration tested on a new session, rather than a general demonstration of VR with physiology. Using VLMs, EEG, eye tracking, or an adaptive HUD does not, by itself, establish sufficient international novelty.
 
-Przykład adaptacji treningu VR na podstawie fizjologii i wytyczne łączenia EEG z VR wskazują różne poziomy problemu: zastosowanie sygnału w systemie i wiarygodność jego chronologii \cite{xrprior1,xrprior2}. Pytanie o frustrację jest węższe: czy wcześniejsza kalibracja tej samej osoby poprawi zgodność prognozy z niezależnym samoopisem w nowej sesji.
+An example of physiology-based VR training adaptation and guidelines for integrating EEG with VR identify different levels of the problem: applying a signal within a system and establishing the reliability of its chronology \cite{xrprior1,xrprior2}. The frustration question is narrower: does earlier calibration in the same individual improve agreement between predictions and independent self-reports in a new session?
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
+\section{Safety, equipment, and compliance requirements}
+This description is a prospective plan, not a preregistration or approved procedure. Appropriate ethical review and consent are necessary before collecting human data. The standard Quest 3 has no built-in eye tracking, and the Tobii Eye Tracker 5 operates in a screen-based setup. Deviations, demands, and sensor limitations must be disclosed. Do not publish raw biometric data or participant recordings.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Zestawione zostaną dwa modele rozpoznawania frustracji: model ogólny i indywidualnie kalibrowany, oceniane na oddzielnych sesjach z niezależnym samoopisem. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Two frustration-recognition models will be compared: a global model and an individually calibrated model, evaluated on separate sessions against independent self-reports. The unit of analysis, case selection rules, scenario version, and measurement sources must be defined. Allocation of conditions and trial exclusion rules should be set before measurement. Human research requires prior appropriate ethical assessment and informed consent. In simulation-only tests, distinguish simulation ground truth from empirical observations.
 
-\subsection{Wynik główny i kryteria jakości}
+\subsection{Primary outcome and quality criteria}
 
-Macro-F1 klasyfikacji frustracji na rozdzielonych czasowo sesjach. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Macro-F1 for frustration classification on temporally separated sessions. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zestawić Macro-F1 z przedziałami ufności po uczestnikach, porównywalne budżety danych oraz ocenę kalibracji predykcji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Compare Macro-F1 with confidence intervals across participants, comparable data budgets, and an evaluation of prediction calibration. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. Nie stwierdza się w tym opracowaniu, że eksperyment został wykonany lub zgłoszony do czasopisma.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It does not claim that the experiment has been conducted or submitted to a journal.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Poprawa po przesunięciu wyrazu wolnego wskazywałaby na praktyczną wartość indywidualnej kalibracji w tym zbiorze. Nie wykazałaby, że model rozpoznaje przyczynę frustracji albo odróżnia ją klinicznie od stresu. Nierówny rozkład klas i zmiana warunków między sesjami ograniczają przenoszenie wyniku.
+Improvement after intercept adjustment would indicate practical value of individual calibration in this dataset. It would not establish that the model recognizes the cause of frustration or clinically distinguishes it from stress. Class imbalance and changing conditions across sessions limit transfer of the result.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Samoopis nie jest bezpośrednią prawdą neuronalną; należy zapobiec przeciekowi danych między treningiem a testem. Granice nowości i trafności ekologicznej wymagają niezależnej weryfikacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Self-report is not direct neuronal ground truth; data leakage between training and testing must be prevented. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Towards Intelligent VR Training: A Physiological Adaptation Framework for Cognitive Load and Stress Detection (2025), UMAP 2025. \url{https://doi.org/10.1145/3699682.3727575}.
 \bibitem{xrprior2} The integration of virtual reality and EEG: A step-by-step guideline (2026), Methods guideline. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12808493/}.
 \end{thebibliography}
 \end{document}
-

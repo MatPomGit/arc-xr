@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -19,11 +19,15 @@
 
 % Portfolio: MSC-AR-P21; source: prospective ARC-XR research scope.
 
-\title{Agent XR uczący się preferencji użytkownika w czasie}
+\title{An XR agent that learns user preferences over time}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+  {\small Department of Computer and Control Engineering}\\
+  {\small Rzesz\'ow University of Technology, Rzesz\'ow, Poland}\\
+  {\small Correspondence: \href{mailto:m.pomianek@prz.edu.pl}{m.pomianek@prz.edu.pl}\quad
+  ORCID: \href{https://orcid.org/0000-0001-7769-8919}{0000-0001-7769-8919}}}
 
-\date{Wersja 0.5.0, 23 grudnia 2026}
+\date{Version 0.5.0, 23 December 2026}
 
 \setlength{\emergencystretch}{2em}
 \begin{document}
@@ -31,103 +35,102 @@
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że pamięć preferencji zmniejsza liczbę ręcznych korekt względem stałej reguły. W układzie AB/BA porównane zostaną stała reguła oraz reguła wykorzystująca najczęściej wybieraną wcześniej preferencję, bez uczenia ze wzmocnieniem. Każda sesja obejmie 20 przydzielonych wyborów, a historię wyborów zapisuje się osobno dla każdego warunku. Głównym wynikiem będzie różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała. Dokładna analiza modelowa pokazuje, że korzyść zależy od stabilności preferencji i jakości reguły bazowej; po zmianie preferencji pamięć może zwiększać konieczność korekt. Nie przeprowadzono badań z uczestnikami.
+The main hypothesis is that preference memory reduces the number of manual corrections relative to a fixed rule. The AB/BA design will compare a fixed rule with a rule based on the most frequently selected previous preference, without reinforcement learning. Each session will include 20 assigned choices, with choice histories recorded separately for each condition. The primary outcome will be the difference in the number of corrections per 20 assigned choices, memory minus fixed rule. Exact model analysis shows that the benefit depends on preference stability and baseline-rule quality; after preferences change, memory may increase the need for corrections. No participant study was conducted.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Agent XR uczący się preferencji użytkownika w czasie” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+An agent that retains preferences may reduce the need for repeated manual corrections. Comparing correction counts against a fixed rule provides a behavioural measure of the value of preference memory.
 
-\section{Preferencja jako zmienna ukryta i koszt korekty}
-Personalizacja jest wyborem sposobu prezentacji istniejącej informacji, nie zmianą poprawności jej treści. W badaniu menu komputerowych Findlater i McGrenere porównali trzy sposoby personalizacji, a statyczne menu było szybsze od adaptacyjnego; większość badanych preferowała rozwiązanie pozwalające na własne dostosowanie \cite{findlater2004}. Wynik ten nie dotyczy bezpośrednio XR, ale uzasadnia osobną ocenę kosztu zmian i przewidywalności interfejsu. Gajos i Weld zdefiniowali optymalizację układu interfejsu uwzględniającą ślady użytkowania oraz ograniczenia urządzenia \cite{gajos2004}. Nie wynika z niej jednak, że dominujący wybór historyczny wystarcza do personalizacji w zmieniającym się zadaniu. Przedmiotem niniejszego modelu jest właśnie ten prosty, falsyfikowalny mechanizm.
+\section{Preference as a latent variable and correction cost}
+Personalization is a choice of how to present existing information, not a change to the correctness of its content. In a study of computer menus, Findlater and McGrenere compared three modes of personalization, finding that static menus were faster than adaptive menus; most participants preferred an option permitting self-customization \cite{findlater2004}. This finding does not directly concern XR, but it motivates separate evaluation of the cost of changes and interface predictability. Gajos and Weld defined interface-layout optimization using usage traces and device constraints \cite{gajos2004}. This does not establish that the historically dominant choice suffices for personalization in a changing task. The present model addresses precisely this simple, falsifiable mechanism.
  
-Preferencja jest specyficzna dla osoby, zadania i czasu. Wybór formy prezentacji może zależeć od przyzwyczajenia, zmęczenia lub kosztu zmiany; nie jest bezpośrednim pomiarem zdolności poznawczej. Mechanizm uczenia musi rozróżniać jawny wybór, odmowę, automatyczną akceptację i brak zapisu. Brak ręcznej korekty może oznaczać zadowolenie albo rezygnację z korekty, dlatego czas i poprawność zadania stanowią osobne wskaźniki. W zadaniach odroczonych ważne jest utrzymanie porównywalnego zakresu informacji. W przeciwnym razie oszczędność korekt może być skutkiem różnicy treści, nie dostosowania formy.
+Preference is specific to the individual, task, and time. Choice of presentation format may depend on habit, fatigue, or the cost of changing it; it does not directly measure cognitive ability. A learning mechanism must distinguish explicit choice, refusal, automatic acceptance, and missing records. The absence of manual correction may indicate satisfaction or giving up on correction; task time and accuracy are therefore separate measures. In delayed tasks, it is important to preserve comparable information content. Otherwise, fewer corrections may result from differences in content rather than adaptation of form.
 
-\section{Model pamięci i kontrprzykład}
-Niech $X_t\in\{0,1\}$ oznacza preferowany wariant prezentacji w okazji $t$, a $A_t$ wariant zaproponowany przez system. W modelu idealnym korekta wynosi $C_t=\mathbf{1}(X_t\ne A_t)$. Przyjmujemy, że wszystkie preferencje są jawnie ujawnione po propozycji, a ich prawdopodobieństwo zmienia się między sesjami. Reguła stała ma $A_t=0$. Reguła pamięci wybiera $A_t=1$ wtedy i tylko wtedy, gdy $2K_t>n_t$, gdzie $K_t$ jest liczbą wcześniejszych wyborów wariantu 1, a $n_t$ liczbą wcześniejszych obserwacji. Remis i brak historii oznaczają wariant 0. Aktualizacja następuje dopiero po odnotowaniu decyzji użytkownika. Nie używa się informacji przyszłej.
+\section{Memory model and counterexample}
+Let $X_t\in\{0,1\}$ denote the preferred presentation variant on occasion $t$, and $A_t$ the variant proposed by the system. In the ideal model, correction is $C_t=\mathbf{1}(X_t\ne A_t)$. We assume that all preferences are explicitly revealed after the proposal and that their probability changes between sessions. The fixed rule has $A_t=0$. The memory rule selects $A_t=1$ if and only if $2K_t>n_t$, where $K_t$ is the number of previous choices of variant 1, and $n_t$ is the number of previous observations. Ties and absence of history imply variant 0. Updates occur only after the user's decision is recorded. No future information is used.
  
-W syntetycznym przypadku przyjęto niezależne zmienne Bernoulliego o parametrze $q$ w 20 okazjach historii i $p$ w 20 okazjach oceny. Początkowa dystrybucja $K_0$ jest dwumianowa. Oznaczając $w_t(k)=\Pr(K_t=k)$, otrzymuje się
+In the synthetic case, independent Bernoulli variables with parameter $q$ were assumed for 20 historical occasions and $p$ for 20 evaluation occasions. The initial distribution of $K_0$ is binomial. Denoting $w_t(k)=\Pr(K_t=k)$, we obtain
 \[
 w_{t+1}(k)=(1-p)w_t(k)+pw_t(k-1).
 \]
-Przy braku kosztów dodatkowych oczekiwana różnica korekt wynosi
+With no additional costs, the expected difference in corrections is
 \[
 \Delta=\sum_{t=0}^{19}\sum_k w_t(k)
 \begin{cases}1-p,&2k>20+t,\\ p,&2k\leq 20+t\end{cases}
 -20p.
 \]
-Symbolicznie, $E[C_t\mid A_t]=p+(1-2p)A_t$; zatem przewaga pamięci wymaga przeważania wariantu 1 w bieżącym zadaniu ($p>1/2$) oraz dostatecznej częstości jego proponowania. Nie istnieje gwarancja monotonicznej poprawy przy gromadzeniu historii. Przy $p<1/2$ stała reguła 0 ma niższe ryzyko od każdej reguły proponującej czasem 1.
+Symbolically, $E[C_t\mid A_t]=p+(1-2p)A_t$; a memory advantage therefore requires that variant 1 dominate in the current task ($p>1/2$) and that it be proposed sufficiently often. There is no guarantee of monotonic improvement as history accumulates. At $p<1/2$, the fixed rule 0 has lower risk than any rule that sometimes proposes 1.
  
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy uczenie się preferencji w kolejnych sesjach zwiększa trafność pomocy w XR? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does learning preferences across sessions improve the suitability of assistance in XR? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Uczenie trwałych preferencji sposobu przedstawiania wskazówek w kolejnych sesjach bez domniemania, że akceptacja rekomendacji jest równoznaczna z poprawnością zadania. Metryka praktycznej konieczności korekty przez człowieka w odroczonym zadaniu, a nie tylko preferencje wyrażone w chwili treningu.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Pamięć preferencji zmniejsza liczbę ręcznych korekt względem stałej reguły.
-\paragraph{H2.} Poprawa utrzymuje się na nowym rodzaju zadania bez użycia etykiet z docelowej sesji.
-\paragraph{H3.} Indywidualna pamięć preferencji nie zwiększa liczby błędnych instrukcji przy niezmienionym zasobie informacji.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Uczenie trwałych preferencji sposobu przedstawiania wskazówek w kolejnych sesjach bez domniemania, że akceptacja rekomendacji jest równoznaczna z poprawnością zadania. Jednostka wnioskowania: osoba; odroczone sesje i okazje są obserwacjami zagnieżdżonymi. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-W układzie AB/BA porównane zostaną stała reguła oraz reguła wykorzystująca najczęściej wybieraną wcześniej preferencję, bez uczenia ze wzmocnieniem. Każda sesja obejmie 20 przydzielonych wyborów, a historię wyborów zapisuje się osobno dla każdego warunku. Główny estymand: Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała.
-Dziennik preferencji powinien odtwarzać wyłącznie informacje dostępne przed kolejnym wyborem i zachować odrębność ramion. Ocena opiera się na przydzielonych wyborach, nie na liczbie chwil, w których system zapisał zdarzenie. Oddzielny pomiar wykonania zadania nie pozwala zastąpić poprawności samą akceptacją ustawienia.
+\section{Scope and distinct scientific contribution}
+Learning enduring preferences for cue presentation across sessions without assuming that acceptance of a recommendation is equivalent to task correctness. A measure of the practical need for human correction in a delayed task, rather than preferences expressed only during training.
+\section{Research hypotheses}
+\paragraph{H1.} Preference memory reduces the number of manual corrections relative to a fixed rule.
+\paragraph{H2.} The gain persists on a new task type without using labels from the target session.
+\paragraph{H3.} Individual preference memory does not increase the number of incorrect instructions with unchanged information content.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Learning enduring preferences for cue presentation across sessions without assuming that acceptance of a recommendation is equivalent to task correctness. Unit of inference: individual, with delayed sessions and occasions nested. Sources, device versions, acquisition times, labels, and an independent reference must be specified before the study. Dependent windows and frames must not be counted as independent samples.
+\subsection{B. Comparative experiment}
+The AB/BA design will compare a fixed rule with a rule based on the most frequently selected previous preference, without reinforcement learning. Each session will include 20 assigned choices, with choice histories recorded separately for each condition. Primary estimand: difference in the number of corrections per 20 assigned choices, memory minus fixed rule.
+The preference log should reproduce only information available before each subsequent choice and maintain separation between arms. Assessment is based on assigned choices, not on the number of occasions for which the system recorded an event. Separate measurement of task performance prevents substituting mere acceptance of settings for accuracy.
 
-Proponowana implementacja porównania: dwa bloki po 20 przydzielonych okazji na warunek, blok początkowej historii oraz odroczony blok oceny, z odpowiednio równoważonymi zestawami zadań. Warunek A zawsze zachowuje jednakową regułę, B aktualizuje pamięć tylko w swojej historii. Przykładowe formy to tekst na stałej tablicy i równoważny tekst przy obiekcie wirtualnym; oba warianty mają identyczne słowa i widoczność. Nie zmienia się algorytm poprawności zadania. W obu warunkach użytkownik może jednym przyciskiem zmienić propozycję i potwierdzić wybór, odrzucić propozycję lub przerwać okazję. Nie należy wymuszać korekty. Rejestr zawiera identyfikator pseudonimowy, warunek, sesję, kolejność i dostępne warianty, bieżącą propozycję, jawną zmianę oraz wynik zadania. Weryfikacja chronologii polega na porównaniu propozycji przy odcięciu późniejszych zdarzeń; zmiana przyszłych etykiet nie może wpłynąć na minione odpowiedzi. Konfigurację kolejności, odstępu czasowego i równoważności zadań należy jeszcze zatwierdzić w T02. Osobny test H2 wymaga zachowania stanu pamięci sprzed nowego zadania bez aktualizacji w całym bloku transferowym.
+The proposed implementation uses two blocks of 20 assigned occasions per condition: an initial history block and a delayed evaluation block, with appropriately counterbalanced task sets. Condition A always retains the same rule, while B updates memory only from its own history. Example formats include text on a fixed board and equivalent text near a virtual object; both variants use identical words and visibility. The task-correctness algorithm is unchanged. In both conditions, the user can change the proposal with one button and confirm the choice, reject the proposal, or interrupt the occasion. Corrections must not be forced. The log contains a pseudonymous identifier, condition, session, order and available variants, current proposal, explicit change, and task outcome. Chronology is verified by comparing proposals after truncating later events; changing future labels must not affect past responses. The order, time interval, and task-equivalence configuration still require approval in T02. A separate H2 test requires retention of the memory state before the new task without updates throughout the transfer block.
  
-\subsection{C. Kontrole i analiza odporności}
-Zarejestrować ograniczony rejestr preferencji z możliwością usunięcia przez uczestnika; unikać pamiętania sygnałów biometrycznych bez odrębnej zgody. Zmierzyć ręczne korekty i poprawność zadania w kolejnych dniach; uniemożliwić przeciek preferencji z próby testowej. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica liczby korekt na 20 przydzielonych wyborów, pamięć minus reguła stała. Jednostka niezależna: osoba; wybory zagnieżdżone. Sparowana różnica per osoba i bootstrap osób; SESOI 2 korekty. Raport odmów i braków; nie usuwać ich z mianownika. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{C. Controls and robustness analysis}
+Maintain a limited preference record that the participant can delete; avoid storing biometric signals without separate consent. Measure manual corrections and task accuracy across successive days; prevent preference leakage from the test set. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
+\subsection{D. Validation on independent material}
+Paired differences per individual and bootstrap resampling of individuals; SESOI 2 corrections. Report refusals and missing data; do not remove them from the denominator. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
+\section{Estimand, statistical analysis, and decisions}
+Difference in the number of corrections per 20 assigned choices, memory minus fixed rule. The participant is the independent unit of analysis; choices are nested. Paired differences per individual and bootstrap resampling of individuals; SESOI 2 corrections. Report refusals and missing data; do not remove them from the denominator. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
-Dla uczestnika $i$ różnica $D_i=C_{iB}-C_{iA}$ ma zakres od $-20$ do $20$, jeśli korektę definiuje się binarnie dla każdej okazji. Estymator to średnia $D_i$ z jednakową wagą uczestników; ujemna wartość sprzyja pamięci. Przed analizą rozdziela się liczbę ręcznych korekt od odmów, awarii i nieznanego stanu. Jeżeli w warunku $j$ zaobserwowano $c_j$ korekt i $m_j$ nieznanych wyników, to $c_j\le C_j\le c_j+m_j$ i różnica należy do przedziału $[c_B-c_A-m_A,c_B+m_B-c_A]$. Granice są ostre bez dalszych założeń o brakach. Raportowanie tych granic oraz kompletności nie zastępuje planowanej analizy głównej; pokazuje natomiast, kiedy wniosek jest odwracalny przez dane niezarejestrowane. Efekt okresu i sekwencji AB/BA ocenia się opisowo przed interpretacją. Pilotaż 20, SESOI 2 oraz dobór liczebności w wielokrotnościach 20 pozostają zgodne z planem; nie można jeszcze podać liczebności badania głównego.
+For participant $i$, the difference $D_i=C_{iB}-C_{iA}$ ranges from $-20$ to $20$ if correction is defined as binary for each occasion. The estimator is the mean of $D_i$ with equal participant weights; a negative value favours memory. Before analysis, distinguish the number of manual corrections from refusals, failures, and unknown status. If condition $j$ has $c_j$ observed corrections and $m_j$ unknown outcomes, then $c_j\le C_j\le c_j+m_j$ and the difference lies in $[c_B-c_A-m_A,c_B+m_B-c_A]$. These bounds are sharp without further assumptions about missingness. Reporting these bounds and completeness does not replace the planned primary analysis; it shows when the conclusion can be reversed by unrecorded data. Period and AB/BA sequence effects are assessed descriptively before interpretation. The pilot of 20, SESOI of 2, and sample size in multiples of 20 remain consistent with the plan; the main-study sample size cannot yet be specified.
  
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
-\item Przegląd Li i wsp. przedstawia personalizację VR opartą na danych użytkownika \cite{xrprior1}; zweryfikowano abstrakt i metadane wersji v2, nie szczegółowe wyniki.
-\item Lee i wsp. opisali adaptację treści i formy pomocy agenta AR \cite{xrprior2}; zweryfikowany abstrakt nie rozstrzyga przewagi prostej pamięci między sesjami.
+\item The review by Li et al. describes VR personalization based on user data \cite{xrprior1}; the abstract and v2 metadata were verified, not the detailed results.
+\item Lee et al. described adaptation of the content and form of assistance by an AR agent \cite{xrprior2}; the verified abstract does not establish the advantage of simple memory across sessions.
 \end{itemize}
-Metryka praktycznej konieczności korekty przez człowieka w odroczonym zadaniu, a nie tylko preferencje wyrażone w chwili treningu. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-Personalizacja VR oraz agent proaktywny stanowią precedensy dostosowywania interakcji \cite{xrprior1,xrprior2}. Proponowany kontrast sprawdza węższą kwestię: czy pamięć najczęściej wybieranej preferencji przy tym samym zadaniu zmniejsza potrzebę ręcznej korekty względem reguły bez pamięci.
+A measure of the practical need for human correction in a delayed task, rather than preferences expressed only during training. Its distinct contribution relative to published methods and other articles requires a separate audit.
+VR personalization and proactive agents provide precedents for adaptive interaction \cite{xrprior1,xrprior2}. The proposed contrast addresses a narrower question: does memory of the most frequently selected preference, with the same task, reduce the need for manual correction relative to a memoryless rule?
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
-\section{Wyniki}
+\section{Safety, equipment, and compliance requirements}
+This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
+\section{Results}
 
-Obliczono dokładnie dziewięć komórek modelowych ($q,p\in\{0{,}2;0{,}5;0{,}8\}$) arytmetyką wymierną, bez próbkowania Monte Carlo. W tabeli podano oczekiwane różnice liczby korekt względem reguły stałej 0. Wynik przy $q=0{,}8$, $p=0{,}2$ oznacza koszt niedostosowanej historii; przy stabilnej preferencji wariantu 1 korzyść jest duża. Przy preferencji wariantu 0 brak poprawy wynika z dopasowania komparatora.
+Nine model cells ($q,p\in\{0.2;0.5;0.8\}$) were calculated exactly using rational arithmetic, without Monte Carlo sampling. The table reports expected differences in the number of corrections relative to the fixed rule 0. The result at $q=0.8$, $p=0.2$ represents the cost of mismatched history; with a stable preference for variant 1, the benefit is large. With a preference for variant 0, the absence of improvement results from comparator alignment.
 \begin{table}[htbp]
 \centering
-\caption{Oczekiwana różnica liczby korekt: pamięć minus reguła stała.}
+\caption{Expected difference in number of corrections: memory minus fixed rule.}
 \begin{tabular}{rrrr}
-$q\backslash p$ & 0,2 & 0,5 & 0,8\\\hline
-0,2 & 0,002 & 0 & -1,442\\
-0,5 & 1,910 & 0 & -9,522\\
-0,8 & 10,147 & 0 & -11,994
+$q\backslash p$ & 0.2 & 0.5 & 0.8\\\hline
+0.2 & 0.002 & 0 & -1.442\\
+0.5 & 1.910 & 0 & -9.522\\
+0.8 & 10.147 & 0 & -11.994
 \end{tabular}
 \end{table}
-Wartości nie są empirycznymi średnimi ani estymatami częstości zmian preferencji. Model przyjmuje pełne ujawnienie preferencji i niezależność prób; nie uwzględnia wpływu propozycji na wybór. Skrypt \texttt{analysis/preference.py} generuje raport, a niezależna enumeracja krótkiej sekwencji sprawdza poprawność rekurencji. Nie uruchomiono eksperymentu XR.
+These values are neither empirical means nor estimates of the frequency of preference changes. The model assumes full preference disclosure and trial independence; it does not account for the influence of the proposal on choice. The script \texttt{analysis/preference.py} generates the report, and independent enumeration of a short sequence verifies the recurrence. No XR experiment was conducted.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Mniejsza liczba poprawek w kolejnej sesji mogłaby odzwierciedlać lepsze dopasowanie lub rezygnację z korekty. Dlatego nie należy interpretować jej jako poprawy wykonania bez zbieżnych danych zadaniowych. Wynik nie waliduje złożonych metod uczenia ani gromadzenia danych biometrycznych.
+Fewer corrections in a later session could reflect better matching or giving up on correction. Therefore, this should not be interpreted as improved performance without converging task data. The result does not validate complex learning methods or biometric data collection.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Wiedza o preferencjach jest osobnym zasobem wrażliwym; ocena musi uwzględniać zgodę i możliwość resetu. Kolejne badania powinny odróżnić zmianę preferencji od wpływu formy propozycji: jeśli akceptacja zależy od kosztu korekty, dane w historii mogą wzmacniać dominującą propozycję nawet przy niezmienionych preferencjach. Analiza modelowa nie rozróżnia wpływu tej pętli od zmiany rzeczywistej preferencji. Granice nowości i trafności ekologicznej wymagają niezależnej weryfikacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Knowledge of preferences is a separate sensitive resource; evaluation must account for consent and the ability to reset. Further studies should distinguish preference change from the effect of proposal form: if acceptance depends on correction cost, historical data may reinforce the dominant proposal even when preferences remain unchanged. The model analysis does not separate the influence of this feedback loop from changes in actual preference. The novelty of the proposed contribution and the ecological validity of the task require independent assessment. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
-\bibitem{xrprior1} Li, T., Zhu, Y., Liang, H.-N. i Wang, Y. (2026). From Adaptation to Intelligence: A Systematic Review of Data, Strategies, and Impact in Personalized VR. arXiv:2510.13123v2. \url{https://arxiv.org/abs/2510.13123}.
-\bibitem{xrprior2} Lee, G. i wsp. Sensible Agent: A Framework for Unobtrusive Interaction with Proactive AR Agents (2025), UIST 2025. \url{https://discovery.ucl.ac.uk/id/eprint/10224695/}.
+\bibitem{xrprior1} Li, T., Zhu, Y., Liang, H.-N. and Wang, Y. (2026). From Adaptation to Intelligence: A Systematic Review of Data, Strategies, and Impact in Personalized VR. arXiv:2510.13123v2. \url{https://arxiv.org/abs/2510.13123}.
+\bibitem{xrprior2} Lee, G. et al. Sensible Agent: A Framework for Unobtrusive Interaction with Proactive AR Agents (2025), UIST 2025. \url{https://discovery.ucl.ac.uk/id/eprint/10224695/}.
 \bibitem{findlater2004} Findlater, L., McGrenere, J. (2004). A Comparison of Static, Adaptive, and Adaptable Menus. CHI. \url{https://www.cs.ubc.ca/labs/imager/tr/2004/findlater04menus/}.
 \bibitem{gajos2004} Gajos, K., Weld, D. S. (2004). SUPPLE: Automatically Generating User Interfaces. IUI, 93--100. \url{https://www.eecs.harvard.edu/~kgajos/papers/2004/supple-iui04.pdf}.
 \end{thebibliography}
 \end{document}
-

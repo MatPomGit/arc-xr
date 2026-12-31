@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,11 +18,15 @@
 
 % Portfolio: MSC-AR-P05; source: prospective ARC-XR research scope.
 
-\title{Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych}
+\title{Verification of manual sequence correctness in AR using visual evidence}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+  {\small Department of Computer and Control Engineering}\\
+  {\small Rzesz\'ow University of Technology, Rzesz\'ow, Poland}\\
+  {\small Correspondence: \href{mailto:m.pomianek@prz.edu.pl}{m.pomianek@prz.edu.pl}\quad
+  ORCID: \href{https://orcid.org/0000-0001-7769-8919}{0000-0001-7769-8919}}}
 
-\date{Wersja 0.4.0, 13 grudnia 2026}
+\date{Version 0.4.0, 13 December 2026}
 
 \begin{document}
 
@@ -30,89 +34,88 @@
 
 \begin{abstract}
 
-Planowane porównanie ma ustalić, czy uwzględnienie historii sekwencji czynności ułatwia wykrywanie pominiętych kroków względem analizy pojedynczej klatki. W analizie porównawczej zestawione zostaną dwa warianty wykrywania błędów: klasyfikacja bieżącej obserwacji i model uwzględniający stan sekwencji czynności. Głównym punktem końcowym jest czułość wykrycia pominiętego kroku przy ustalonym limicie fałszywych alarmów na sekwencję. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
+The planned comparison aims to determine whether incorporating action-sequence history improves detection of omitted steps relative to analysis of a single frame. Two error-detection variants will be compared: classification of the current observation and a model that incorporates the state of the action sequence. The primary endpoint is sensitivity for detecting an omitted step at a specified limit on false alerts per sequence. This description is preliminary and does not present unverified results.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+A single observation may show the current step of a procedure without revealing whether an earlier step was omitted. The comparison therefore evaluates omission detection at a common false-alert budget.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy prosta pamięć sekwencji zwiększa wykrywalność pominiętych kroków względem analizy pojedynczej klatki? Najpierw oceniana jest detekcja błędu w benchmarku offline; test użyteczności przestrzennych instrukcji można przeprowadzić jako osobne badanie.
+Does simple sequence memory improve detection of omitted steps relative to single-frame analysis? Error detection will first be assessed in an offline benchmark; the usability of spatial instructions may be investigated in a separate study.
 
-\section{Zakres i odrębny wkład naukowy}
-Weryfikacja pominięcia kroku procedury na podstawie dowodów wizualnych; niezależnym mechanizmem jest pamięć kolejności stanów, a nie generowanie instrukcji przez agenta. Pomiar wykrycia brakującego kroku w porównaniu z bezpamięciowym detektorem, a nie kolejny generator instrukcji AR.
+\section{Scope and distinct scientific contribution}
+Verification of omitted procedural steps based on visual evidence; the independent mechanism is memory of state order, not instruction generation by an agent. The study measures detection of missing steps compared with a memoryless detector, rather than proposing another AR instruction generator.
 
-\section{Hipotezy badawcze}
-\paragraph{H1.} Wariant z pamięcią kolejności wykrywa większy odsetek prawdziwych pominięć niż klasyfikator pojedynczej obserwacji przy tym samym limicie fałszywych alarmów.
-\paragraph{H2.} Pamięć procedury zmniejsza mylenie kroków wykonanych w niewłaściwej kolejności z krokami ukończonymi.
-\paragraph{H3.} Różnica skuteczności utrzymuje się dla uprzednio niewidzianych sekwencji i obiektów przy stałym budżecie obliczeniowym.
+\section{Research hypotheses}
+\paragraph{H1.} The sequence-memory variant detects a larger proportion of true omissions than a classifier of individual observations at the same false-alert limit.
+\paragraph{H2.} Procedural memory reduces confusion between steps performed out of order and completed steps.
+\paragraph{H3.} The effectiveness difference persists for previously unseen sequences and objects at a fixed computational budget.
 
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Weryfikacja pominięcia kroku procedury na podstawie dowodów wizualnych; niezależnym mechanizmem jest pamięć kolejności stanów, a nie generowanie instrukcji przez agenta. Jednostka wnioskowania: cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Verification of omitted procedural steps based on visual evidence; the independent mechanism is memory of state order, not instruction generation by an agent. Unit of inference: whole procedure with explicitly annotated steps; frames of one procedure are dependent. The endpoint and its assessment will be frozen before the confirmatory test. Observation provenance, acquisition time, session identifiers, schedule, and legal use of materials must be documented.
 
-\subsection{B. Eksperyment porównawczy}
-Niezależnie oznaczyć poprawne, niepełne i przestawione procedury; ten sam detektor obiektów jest wejściem obu metod. Estymand pierwszorzędowy: różnica czułości wykrycia pominiętych kroków przy budżecie projektowym 0,1 fałszywego alarmu na procedurę. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+\subsection{B. Comparative experiment}
+Independently annotate correct, incomplete, and reordered procedures; the same object detector is the input to both methods. Primary estimand: difference in sensitivity of detecting omitted steps at a design budget of 0.1 false alerts per procedure. Condition assignment, denominators, and exclusion criteria must not be selected after examining the results.
 
-Warianty mają otrzymać te same obserwacje detektora, ale różnić się dostępem do historii. Pominięcie rozpoznaje się wobec niezależnej etykiety kompletnej sekwencji, nie na podstawie tezy, że brak oczekiwanego obrazu zawsze oznacza brak czynności. Punkt pracy należy porównywać przy tym samym budżecie fałszywych alarmów.
+Variants must receive the same detector observations but differ in their access to history. An omission is identified against independent annotation of the complete sequence, not on the assumption that an absent expected image always implies an absent action. Operating points must be compared at the same false-alert budget.
 
-\subsection{C. Kontrole i analiza odporności}
-Dopasować próg fałszywych alarmów do całych procedur, zabezpieczyć etykiety przed przeciekiem z przyszłych klatek. Zasłonięte dłonie i obiekty, nagrania z przerwami, trudniejsze kroki, fałszywe ukończenia. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
+\subsection{C. Controls and robustness analysis}
+Set the false-alert threshold for whole procedures and prevent label leakage from future frames. Consider occluded hands and objects, recordings with gaps, more difficult steps, and false completions. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
 
-\subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+\subsection{D. Validation on independent material}
+Evaluation should use previously held-out scenes, sessions, or participants. Procedure-cluster bootstrap of differences in sensitivity and alerts; threshold selected on an independent validation subset. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
-\section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica czułości wykrycia pominiętych kroków przy budżecie projektowym 0,1 fałszywego alarmu na procedurę. Jednostką powtarzalności jest cała procedura i jej jawnie oznaczone kroki; kadry jednej procedury są zależne. Procedurowo-klastrowy bootstrap różnic czułości i alarmów; próg dobrany na niezależnym walidacyjnym podzbiorze. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+\section{Estimand, statistical analysis, and decisions}
+Primary estimand: difference in sensitivity of detecting omitted steps at a design budget of 0.1 false alerts per procedure. The procedure is the unit of observation, with explicitly annotated steps and correlated frames within each procedure. Procedure-cluster bootstrap of differences in sensitivity and alerts; threshold selected on an independent validation subset. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than chosen arbitrarily.
 
-Dopasowanie zdarzeń jeden do jednego; raportować przekroczenie budżetu alarmów na teście bez dostrajania. Planistyczny próg 5 p.p.; N procedur z precyzji, bez traktowania kadr jako niezależnych jednostek. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+One-to-one event matching; report test-set alert budget exceedance without retuning. Planning threshold 5 percentage points; N of procedures determined from precision, without treating frames as independent units. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item AR assistance for precise manual procedures is established; independent sequential error detection requires a different endpoint. \cite{xrprior1}.
 \item AI-generated AR work instructions are prior art; measure the specific temporal error/omission mechanism. \cite{xrprior2}.
 \end{itemize}
-Pomiar wykrycia brakującego kroku w porównaniu z bezpamięciowym detektorem, a nie kolejny generator instrukcji AR. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+The study measures detection of missing steps compared with a memoryless detector, rather than proposing another AR instruction generator. Using VLMs, EEG, eye tracking, or an adaptive HUD does not, by itself, establish sufficient international novelty.
 
-Prace nad instrukcjami montażowymi AR stanowią punkt odniesienia dla sposobu wspomagania zadania \cite{xrprior1,xrprior2}. Odrębnym problemem jest wykrycie, że uczestnik pominął wymagany krok. Informacja wystarczająca do wyświetlenia instrukcji może być zbyt uboga, aby rozstrzygnąć, co nastąpiło wcześniej.
+Work on AR assembly instructions provides a reference for how to support task performance \cite{xrprior1,xrprior2}. Detecting that a participant omitted a required step is a separate problem. Information sufficient to display an instruction may be too limited to determine what took place earlier.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
+\section{Safety, equipment, and compliance requirements}
+This description is a prospective plan, not a preregistration or approved procedure. Appropriate ethical review and consent are necessary before collecting human data. The standard Quest 3 has no built-in eye tracking, and the Tobii Eye Tracker 5 operates in a screen-based setup. Deviations, demands, and sensor limitations must be disclosed. Do not publish raw biometric data or participant recordings.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-W analizie porównawczej zestawione zostaną dwa warianty wykrywania błędów: klasyfikacja bieżącej obserwacji i model uwzględniający stan sekwencji czynności. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Two error-detection variants will be compared: classification of the current observation and a model that incorporates the state of the action sequence. The unit of analysis, case selection rules, scenario version, and measurement sources must be defined. Allocation of conditions and trial exclusion rules should be set before measurement. Human research requires prior appropriate ethical assessment and informed consent. In simulation-only tests, distinguish simulation ground truth from empirical observations.
 
-\subsection{Wynik główny i kryteria jakości}
+\subsection{Primary outcome and quality criteria}
 
-Czułość wykrycia pominiętego kroku przy ustalonym limicie fałszywych alarmów na sekwencję. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Sensitivity for detecting omitted steps at a specified false-alert limit per sequence. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Analiza zdarzeniowa dla niezależnych procedur i sesji, z przedziałami ufności dla czułości, alarmów i opóźnienia. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Event-based analysis for independent procedures and sessions, with confidence intervals for sensitivity, alerts, and latency. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. Nie stwierdza się w tym opracowaniu, że eksperyment został wykonany lub zgłoszony do czasopisma.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It does not claim that the experiment has been conducted or submitted to a journal.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Dodatnia różnica czułości wspierałaby wartość historii w wykrywaniu pominięć, bez wniosku o poprawie manualnego wykonania. Należy odróżnić pominięcie od zmiany kolejności lub utraty obserwacji: detektor może mylić te stany mimo poprawnego rozpoznawania pojedynczych ujęć.
+A positive difference in sensitivity would support the value of history for omission detection, without implying improved manual performance. Omissions must be distinguished from changes in order or loss of observation: the detector may confuse these states despite correctly recognizing individual frames.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Błąd anotacji granic kroków i częściowa widoczność dłoni mogą powodować pozorną poprawę wykrywania. Weryfikacja etapów procedury, nie grounding obiektów P04 ani faza podania wskazówki MSC-AR-P25. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Annotation errors in step boundaries and partial hand visibility may produce apparent detection gains. Verification of procedural stages, not object grounding in P04 or the timing of cue delivery in MSC-AR-P25. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Evaluation of augmented reality instructions based on initial and dynamic assembly tolerance allocation schemes in precise manual assembly (2024), Advanced Engineering Informatics. \url{https://doi.org/10.1016/j.aei.2024.102954}.
 \bibitem{xrprior2} Deep learning-based augmented reality work instruction assistance system for complex manual assembly (2024), CIRP Annals. \url{https://www.sciencedirect.com/science/article/pii/S0278612524000323}.
 \end{thebibliography}
 \end{document}
-

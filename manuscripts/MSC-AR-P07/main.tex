@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,94 +18,97 @@
 
 % Portfolio: MSC-AR-P07; source: prospective ARC-XR research scope.
 
-\title{Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii}
+\title{Anticipating task errors in AR using telemetry history}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+  {\small Department of Computer and Control Engineering}\\
+  {\small Rzesz\'ow University of Technology, Rzesz\'ow, Poland}\\
+  {\small Correspondence: \href{mailto:m.pomianek@prz.edu.pl}{m.pomianek@prz.edu.pl}\quad
+  ORCID: \href{https://orcid.org/0000-0001-7769-8919}{0000-0001-7769-8919}}}
 
-\date{Wersja 0.4.1, 14 grudnia 2026}
+\date{Version 0.4.1, 14 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów. Plan zakłada porównanie pasywnej regresji logistycznej wykorzystującej wcześniejsze pomiary telemetryczne z regułą reaktywną. Przyjęto horyzont 2 s i budżet 2 fałszywych alarmów na godzinę, ustalany na zbiorze walidacyjnym. Do predykcji posłużą wyłącznie cechy dostępne przed rzeczywistą chwilą alarmu. Każdy alarm przypisuje się do błędu według jednoznacznej reguły. Głównym wynikiem będzie różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+The main hypothesis is that a model using telemetry history increases useful error-warning lead time relative to a reactive rule at the same alert budget. The plan compares passive logistic regression using earlier telemetry measurements with a reactive rule. A 2 s horizon and a budget of 2 false alerts per hour, set on validation data, were specified. Prediction will use only features available before the actual alarm time. Each alert is matched to an error using an unambiguous rule. The primary outcome will be the difference in mean useful lead time across all errors, in seconds, assigning zero to missed errors. The design is prospective; no empirical results are presented.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+An alert can identify an error correctly yet arrive too late for corrective action. Comparing warning lead times at a common alert budget addresses the practical value of telemetry history.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy historia telemetrii zwiększa użyteczny czas wyprzedzenia błędów w zadaniu AR względem reguły reaktywnej przy porównywalnym budżecie alarmów? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does telemetry history increase useful lead time for errors in an AR task relative to a reactive rule at a comparable alert budget? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia, bez wnioskowania o przeciążeniu poznawczym bez niezależnej etykiety. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01.
+\section{Scope and distinct scientific contribution}
+Forecasting a future XR task error from pre-event information, without inferring cognitive overload in the absence of an independent label. Predictive model performance does not establish that warnings improve task performance; intervention requires a separate study. Prospective prediction of error risk before the event, distinct from reactive adaptation in P01.
 
-\section{Hipotezy badawcze}
-\paragraph{H1.} Model wykorzystujący historię telemetrii zwiększa użyteczny czas wyprzedzenia błędu względem reguły reaktywnej przy tym samym budżecie alarmów.
-\paragraph{H2.} Przewaga predykcji utrzymuje się po usunięciu wszystkich cech obliczonych po granicy przyszłego zdarzenia.
-\paragraph{H3.} Czułość wyprzedzenia pozostaje dodatnia na sesjach niewykorzystywanych do kalibracji, bez uczenia na etykietach okien przyszłych.
+\section{Research hypotheses}
+\paragraph{H1.} A model using telemetry history increases useful error-warning lead time relative to a reactive rule at the same alert budget.
+\paragraph{H2.} The predictive advantage persists after removing all features computed beyond the boundary of the future event.
+\paragraph{H3.} Anticipatory sensitivity remains positive in sessions not used for calibration, without training on labels from future windows.
 
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Prognozowanie przyszłego błędu w zadaniu XR z informacji sprzed zdarzenia. Wynik modelu predykcyjnego nie jest dowodem, że ostrzeganie poprawi wykonanie zadania; interwencja wymaga osobnego badania. Jednostka niezależna: osoba; sesje, zdarzenia i okna predykcji zagnieżdżone. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Forecasting a future XR task error from pre-event information. Predictive model performance does not establish that warnings improve task performance; intervention requires a separate study. The participant is the independent unit of analysis; sessions, events, and prediction windows are nested. The endpoint and its assessment will be frozen before the confirmatory test. Observation provenance, acquisition time, session identifiers, schedule, and legal use of materials must be documented.
 
-\subsection{B. Eksperyment porównawczy}
-Plan zakłada porównanie pasywnej regresji logistycznej wykorzystującej wcześniejsze pomiary telemetryczne z regułą reaktywną. Przyjęto horyzont 2 s i budżet 2 fałszywych alarmów na godzinę, ustalany na zbiorze walidacyjnym. Do predykcji posłużą wyłącznie cechy dostępne przed rzeczywistą chwilą alarmu. Każdy alarm przypisuje się do błędu według jednoznacznej reguły. Główny estymand: Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych.
+\subsection{B. Comparative experiment}
+The plan compares passive logistic regression using earlier telemetry measurements with a reactive rule. A 2 s horizon and a budget of 2 false alerts per hour, set on validation data, were specified. Prediction will use only features available before the actual alarm time. Each alert is matched to an error using an unambiguous rule. Primary estimand: the difference in mean useful lead time across all errors, in seconds, assigning zero to missed errors.
 
-Na osi czasu należy rozdzielić dostępność cechy, emisję alarmu oraz oznaczony błąd. Użyteczne wyprzedzenie będzie liczone na wszystkich błędach, w tym tych bez dopasowanego alarmu. Wyeliminowanie niewykrytych zdarzeń dawałoby przewagę wariantowi reagującemu wcześnie tylko w łatwych przypadkach.
+Feature availability, alert emission, and annotated errors must be distinguished on the timeline. Useful lead time will be calculated across all errors, including those without a matched alert. Excluding missed events would favour a variant that responds early only in easy cases.
 
-\subsection{C. Kontrole i analiza odporności}
-Wykluczyć przeciek przyszłego stanu, nie liczyć ostrzeżeń wielokrotnych dla jednego błędu jako niezależnych trafień. Zmienność trudności, przesunięcie osoby i sesji, raport odsetka odmów i fałszywych ostrzeżeń. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
+\subsection{C. Controls and robustness analysis}
+Exclude leakage of future state; do not count repeated warnings for one error as independent hits. Consider variability in difficulty, shifts across individuals and sessions, and report abstention and false-warning rates. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
 
-\subsection{D. Walidacja na niezależnym materiale}
-Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{D. Validation on independent material}
+Bootstrap resampling of individuals, with sessions and errors nested; external split by individual. Report sensitivity, alerts/h, budget exceedances, and end-to-end delays. SESOI 0.25 s. Without an independent workload label, infer errors rather than overload. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych. Jednostka niezależna: osoba; sesje i błędy zagnieżdżone. Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Estimand, statistical analysis, and decisions}
+Difference in mean useful lead time across all errors, in seconds, assigning zero to missed errors. The participant is the independent unit of analysis; sessions and errors are nested. Bootstrap resampling of individuals, with sessions and errors nested; external split by individual. Report sensitivity, alerts/h, budget exceedances, and end-to-end delays. SESOI 0.25 s. Without an independent workload label, infer errors rather than overload. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
 \item Proactive LMM-based AR assistance exists; evaluate the behavioural difference under a fixed number of interventions. \cite{xrprior2}.
 \end{itemize}
-Prospektywna predykcja ryzyka błędu przed zdarzeniem, odrębna od adaptacji reaktywnej w P01. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+Prospective prediction of error risk before the event, distinct from reactive adaptation in P01. Using VLMs, EEG, eye tracking, or an adaptive HUD does not, by itself, establish sufficient international novelty.
 
-Projekty adaptacyjnego feedbacku i proaktywnych agentów uzasadniają badanie chwili udzielenia pomocy, ale nie ustalają jakości predykcji błędu przy stałym budżecie alertów \cite{xrprior1,xrprior2}. Automatyczne uprzedzenie o ryzyku może być użyteczne dopiero wtedy, gdy jest dostarczone na czas i nie zużywa uwagi wieloma błędnymi alarmami.
+Projects involving adaptive feedback and proactive agents motivate the study of assistance timing, but they do not establish the quality of error prediction under a fixed alert budget \cite{xrprior1,xrprior2}. Automated risk warnings may be useful only if delivered in time without consuming attention through numerous false alerts.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
+\section{Safety, equipment, and compliance requirements}
+This description is a prospective plan, not a preregistration or approved procedure. Appropriate ethical review and consent are necessary before collecting human data. The standard Quest 3 has no built-in eye tracking, and the Tobii Eye Tracker 5 operates in a screen-based setup. Deviations, demands, and sensor limitations must be disclosed. Do not publish raw biometric data or participant recordings.
 
-\section{Materiał i metody}
-Pasywna regresja logistyczna z historią telemetrii vs reguła reaktywna. Horyzont 2 s, budżet 2 fałszywe alarmy/h ustalany na walidacji. Cechy dostępne przed rzeczywistą chwilą alarmu; jednoznaczne dopasowanie alarmu do błędu. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
+\section{Materials and methods}
+Passive logistic regression using telemetry history versus a reactive rule. Horizon 2 s, budget 2 false alerts/h set on validation data. Features available before the actual alert time; unambiguous matching of alerts to errors. The study is prospective. Equipment must meet the study requirements and all necessary approvals must be in place before data collection.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica średniego użytecznego czasu wyprzedzenia po wszystkich błędach, w sekundach, z zerem dla niewykrytych. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+\subsection{Primary outcome and quality criteria}
+Difference in mean useful lead time across all errors, in seconds, assigning zero to missed errors. The report should state denominators, timing, and procedures for handling missing data.
 
-\section{Plan analizy}
-Bootstrap po osobach, sesje i błędy zagnieżdżone; zewnętrzny podział po osobach. Raport czułości, alarmów/h, przekroczeń budżetu i opóźnień end-to-end. SESOI 0,25 s. Bez niezależnej etykiety obciążenia wnioskować o błędzie, nie przeciążeniu. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora, bez wykorzystania efektu z pilotażu jako SESOI. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Analysis plan}
+Bootstrap resampling of individuals, with sessions and errors nested; external split by individual. Report sensitivity, alerts/h, budget exceedances, and end-to-end delays. SESOI 0.25 s. Without an independent workload label, infer errors rather than overload. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It describes a research direction, not an approved study protocol or a submitted article.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Zysk czasowy w analizie pasywnej informowałby o możliwym oknie na reakcję. Nie potwierdzi zapobiegania błędom, ponieważ użytkownik nie otrzymuje w tej ocenie interwencji. Przeniesienie punktu pracy na inne zadania wymagałoby odrębnej kontroli rozkładu błędów i alertów.
+A temporal gain in passive analysis would indicate a potential window for intervention. It would not establish error prevention because the user receives no intervention in this assessment. Transferring the operating point to other tasks would require separate checks of the distributions of errors and alerts.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Ostrzeżenie może samo zmieniać przebieg zadania; skuteczność predykcji i interwencji to dwa odrębne pytania. Predykcja przed zdarzeniem vs reaktywny adaptacyjny HUD z XR P01. Dodatkowa niezależność wymaga testu foresight bez przecieku etykiet. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Warnings may themselves alter the task process; prediction and intervention effectiveness are separate questions. Pre-event prediction versus the reactive adaptive HUD of XR P01. Further independence requires a foresight test without label leakage. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The proposed comparison specifies what to assess. Drawing empirical conclusions will require a study protocol, verified sources and documented results.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Designing adaptive feedback systems for managing cognitive load in augmented reality (2025), Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
 \bibitem{xrprior2} Sensible Agent: A Framework for Unobtrusive Interaction with Proactive AR Agents (2025), UIST 2025. \url{https://discovery.ucl.ac.uk/id/eprint/10224695/}.
 \end{thebibliography}
 \end{document}
-
