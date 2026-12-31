@@ -221,7 +221,7 @@ roadmap:
     W03 PASS wyłącznie jako zakończony benchmark syntetyczny, bez zaliczenia T02–T07/PUB1–3 empirycznego P25. Następny krok W04: opracować angielski manuskrypt z udokumentowanym wynikiem, wraz z negatywnym wynikiem głównym i warunkami granicznymi. Aktualny CFP i rzeczywiste koszty pozostają W01; bez automatycznego zgłoszenia.
     ### W04: manuskrypt warsztatowy (2026-12-31)
 
-    [Źródło ACM](workshop.tex) i [anonimowy PDF recenzencki](workshop.pdf), wersja robocza 0.1.0. Osiem stron łącznie z bibliografią, abstrakt 133 słowa, osiem źródeł, dwa rysunki wektorowe, dwie tabele. Oficjalna klasa ACM acmart 2.22 (2026-11-24), opcje manuscript,review,anonymous; kompilacja Tectonic 0.17.0, pełna kontrola wizualna ośmiu stron; brak overfull, nierozwiązanych cytowań i odwołań oraz brakujących znaków. Próba dwukolumnowa sigconf: pięć stron łącznie z bibliografią, ale wymaga korekty łamania tekstu, więc nie jest wersją końcową. Szczegółowy CFP 2027 pozostaje do weryfikacji. SHA256 źródła: 716e368c9d1aca0218d88f145d034555c65a71556de1c3071147c94d27d068f1; PDF: 0cb3596bf50513a7dadda2719e7ab8882db8e63e4e2047ef6c9d956b8c891915.
+    [Źródło ACM](workshop.tex) i [anonimowy PDF recenzencki](workshop.pdf), wersja robocza 0.1.1. Osiem stron łącznie z bibliografią, abstrakt 141 słów, osiem źródeł, dwa rysunki wektorowe, dwie tabele. Oficjalna klasa ACM acmart 2.22 (2026-11-24), opcje manuscript,review,anonymous; kompilacja Tectonic 0.17.0, pełna kontrola wizualna ośmiu stron; brak overfull, nierozwiązanych cytowań i odwołań oraz brakujących znaków. Próba dwukolumnowa sigconf wersji 0.1.0: pięć stron łącznie z bibliografią; docelowe łamanie pozostaje do weryfikacji po aktualizacji CFP. Szczegółowy CFP 2027 pozostaje do weryfikacji. SHA256 źródła: a2eef4bc475e535387b52be432a992922250f3ed4cba117569f3bd2299a614d5; PDF: 296f5bb1772e0db10468298629d5b8b46e74c1b44c9ee3ba6899819b00c97059.
 
     Tekst opisuje rzeczywiście wykonany benchmark W03 i wskazuje niekorzystne wyniki, ograniczenia i rolę ChatGPT w metodologii, kodzie, analizie i redakcji. Nie deklaruje walidacji na ludziach, danych kamery ani skuteczności klinicznej. Przed zgłoszeniem niezależnie zweryfikować interpretację, odtwarzalność, anonimowość (w tym publiczną historię Git), warunki CFP, ujawnienie AI, afiliację, finansowanie, konflikty interesów, wymagania etyczne instytucji i koszty/prezentację. Autor sam zatwierdza i zgłasza. Empiryczne main.tex, study i publication.record pozostają bez zmian.
   todo: null
@@ -293,3 +293,7 @@ history: |
   ## 2026-12-31: W04 szkic warsztatowy
 
   Dodano osobny manuskrypt ACM i jego anonimowy PDF oraz sześć wpisów bibliografii. Wyniki W03, formalne badanie i status publikacji pozostawiono bez zmian.
+
+  ## 0.1.1 (2026-12-31): redakcja wariantu warsztatowego W04
+
+  Zredagowano 42 akapity (American English), ujednolicono terminologię i doprecyzowano słowny opis MCSE zgodnie z kodem. Zachowano wszystkie wartości liczbowe, 4 równania, 70 wyrażeń matematycznych, 27 odwołań/cytowań i 2 tabele; bibliografia, rysunki, dane i kod są identyczne. Osiem stron PDF przejrzano wizualnie. Niezależna recenzja naukowa, CFP i decyzja o zgłoszeniu nadal oczekują.
