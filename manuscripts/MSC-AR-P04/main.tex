@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,11 +18,11 @@
 
 % Portfolio: MSC-AR-P04; source: prospective ARC-XR research scope.
 
-\title{Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM}
+\title{Spatial grounding of objects in AR instructions using VLMs}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.5.0, 13 grudnia 2026}
+\date{Version 0.5.0, 13 December 2026}
 
 \begin{document}
 
@@ -30,128 +30,128 @@
 
 \begin{abstract}
 
-Planowane porównanie ma ustalić, czy uzupełnienie wejścia modelu VLM o skalibrowaną geometrię 3D poprawia identyfikację wskazanego obiektu względem wariantu wykorzystującego wyłącznie obraz 2D. Ten sam model VLM zostanie oceniony na jednakowych scenach w wariancie obrazowym 2D i w wariancie z niezależnie skalibrowaną geometrią 3D. Głównym punktem końcowym jest odsetek prawidłowo wskazanych obiektów na niezależnym zbiorze scen. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
+The planned comparison aims to determine whether supplementing VLM input with calibrated 3D geometry improves identification of the indicated object relative to a 2D image-only variant. The same VLM will be evaluated on identical scenes using the 2D image variant and a variant with independently calibrated 3D geometry. The primary endpoint is the proportion of correctly indicated objects in an independent set of scenes. This description is preliminary and does not present unverified results.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Spatial grounding of objects in AR instructions using VLMs", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy dołączenie kalibrowanej geometrii 3D do wejścia VLM poprawia wskazywanie obiektu względem modelu 2D? Wariant minimalny nie wymaga bezpośredniej akwizycji głębi z HMD: niezależna referencja przestrzenna może pochodzić z kalibrowanej sceny.
+Does adding calibrated 3D geometry to VLM input improve object grounding relative to the 2D model? The minimal design does not require direct depth acquisition from the HMD: an independent spatial reference may come from a calibrated scene.
 
-\section{Zakres i odrębny wkład naukowy}
-Przestrzenne wskazanie poprawnego obiektu referencyjnego przez ten sam VLM w wersji obrazowej 2D i z dostarczoną, niezależnie kalibrowaną geometrią 3D. Test przyrostu poprawności kotwic w określonej scenie przy identycznym VLM, nie deklaracja wynalezienia grounding 3D.
+\section{Scope and distinct scientific contribution}
+Spatial indication of the correct reference object by the same VLM in a 2D image-only variant and with supplied, independently calibrated 3D geometry. A test of improvement in anchor accuracy in a specified scene with an identical VLM, not a claim to have invented 3D grounding.
 
-\section{Hipotezy badawcze}
-\paragraph{H1.} Dodanie niezależnie kalibrowanych danych 3D zwiększa odsetek poprawnych wskazań względem tego samego VLM wyłącznie obrazowego.
-\paragraph{H2.} Zysk jest większy dla scen z dwoma podobnymi obiektami i relacjami przestrzennymi niż dla jednoznacznych scen pojedynczego celu.
-\paragraph{H3.} Korzyść utrzymuje się na niewidzianych układach scen bez wyboru najlepszego promptu po analizie zbioru testowego.
+\section{Research hypotheses}
+\paragraph{H1.} Adding independently calibrated 3D data increases the proportion of correct object indications relative to the same image-only VLM.
+\paragraph{H2.} Gains are larger for scenes with two similar objects and spatial relations than for unambiguous single-target scenes.
+\paragraph{H3.} The benefit persists for unseen scene layouts without selecting the best prompt after examining the test set.
 
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Przestrzenne wskazanie poprawnego obiektu referencyjnego przez ten sam VLM w wersji obrazowej 2D i z dostarczoną, niezależnie kalibrowaną geometrią 3D. Jednostka wnioskowania: scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Spatial indication of the correct reference object by the same VLM in a 2D image-only variant and with supplied, independently calibrated 3D geometry. Unit of inference: scene with an unambiguous reference object, with prompt repetitions nested within scenes. The endpoint and its assessment will be frozen before the confirmatory test. Observation provenance, acquisition time, session identifiers, schedule, and legal use of materials must be documented.
 
-\subsection{B. Eksperyment porównawczy}
-Zamrozić VLM, prompty, listę kandydatów, obrazy i reguły dopasowania; zmieniać jedynie obecność geometrii 3D. Estymand pierwszorzędowy: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+\subsection{B. Comparative experiment}
+Freeze the VLM, prompts, candidate list, images, and matching rules; vary only the presence of 3D geometry. Primary estimand: difference in the proportion of correct object references between VLM+3D and the same 2D VLM. Condition assignment, denominators, and exclusion criteria must not be selected after examining the results.
 
-W obu wariantach zapis decyzji powinien odnosić się do tego samego identyfikatora obiektu referencyjnego. Zgodność identyfikatora i jakość kotwiczenia należy oceniać oddzielnie: model może wybrać właściwy obiekt, mimo że kotwica zostanie odsunięta od jego położenia. Grupowanie po rodzinie scen zachowuje zależność między wariantami tej samej konfiguracji.
+In both variants, recorded decisions should refer to the same identifier of the reference object. Identifier agreement and anchoring quality should be assessed separately: a model may select the correct object while placing the anchor away from its position. Grouping by scene family preserves dependence among variants of the same configuration.
 
-\subsection{C. Kontrole i analiza odporności}
-Niezależnie pomierzyć kotwiczenie i współrzędne referencyjne, nie traktować samego syntetycznego pokrycia 2D jako ground truth. Okluzje, niejednoznaczne nazwy i podobne obiekty; raportować odmowy wskazania i błędne identyfikacje. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
+\subsection{C. Controls and robustness analysis}
+Independently measure anchoring and reference coordinates; do not treat synthetic 2D overlap alone as ground truth. Consider occlusions, ambiguous names, and similar objects; report abstentions from object indication and incorrect identifications. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
 
-\subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Średnia sparowanych różnic trafności per scena, podział po rodzinie/geometrii scen i bootstrap po niezależnych rodzinach. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+\subsection{D. Validation on independent material}
+Evaluation should use previously held-out scenes, sessions, or participants. Mean paired difference in accuracy per scene, split by scene family/geometry, with bootstrap resampling of independent families. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
-\section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica odsetka poprawnych referencji obiektowych między VLM+3D a tym samym VLM 2D. Jednostką powtarzalności jest scena z jednoznaczną referencją obiektu; powtórzenia promptu zagnieżdżone w scenie. Średnia sparowanych różnic trafności per scena, podział po rodzinie/geometrii scen i bootstrap po niezależnych rodzinach. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+\section{Estimand, statistical analysis, and decisions}
+Primary estimand: difference in the proportion of correct object references between VLM+3D and the same 2D VLM. The unit of repeatability is the scene with an unambiguous reference object; prompt repetitions are nested within scenes. Mean paired difference in accuracy per scene, split by scene family/geometry, with bootstrap resampling of independent families. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than guessed.
 
-Odmowy i błędny format jako niepoprawne; awarie infrastruktury raportowane osobno. Planistyczny próg 5 p.p., liczba scen według precyzji na development. Brak rekrutacji w benchmarku. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+Treat abstentions and invalid formats as incorrect; report infrastructure failures separately. Planning threshold 5 percentage points; determine the number of scenes based on precision in development. No recruitment in the benchmark. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item 3D grounding with VLM is prior art; the new study must demonstrate calibrated AR anchor gains, not merely combining 2D and 3D. \cite{xrprior1}.
 \item Task-adaptive spatial language retrieval and meter-accurate anchors are already proposed, narrowing independent novelty. \cite{xrprior2}.
 \end{itemize}
-Test przyrostu poprawności kotwic w określonej scenie przy identycznym VLM, nie deklaracja wynalezienia grounding 3D. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+A test of improvement in anchor accuracy in a specified scene with an identical VLM, not a claim to have invented 3D grounding. Using VLMs, EEG, eye tracking, or an adaptive HUD does not, by itself, establish sufficient international novelty.
 
-SeeGround formułuje problem otwartego rozpoznawania odniesień w 3D, a Words into World rozważa wyszukiwanie przestrzenne sterowane językiem w AR \cite{xrprior1,xrprior2}. W niniejszym projekcie przedmiotem porównania nie jest cały system agenta, tylko wartość dodana geometrii do tego samego modelu, na tej samej scenie i przy tej samej instrukcji.
+SeeGround addresses open-vocabulary reference recognition in 3D, whereas Words into World considers language-driven spatial search in AR \cite{xrprior1,xrprior2}. This project compares not the whole agent system but the added value of geometry for the same model, scene, and instruction.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
+\section{Safety, equipment, and compliance requirements}
+This description is a prospective plan, not a preregistration or approved procedure. Appropriate ethical review and consent are necessary before collecting human data. The standard Quest 3 has no built-in eye tracking, and the Tobii Eye Tracker 5 operates in a screen-based setup. Deviations, demands, and sensor limitations must be disclosed. Do not publish raw biometric data or participant recordings.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Ten sam model VLM zostanie oceniony na jednakowych scenach w wariancie obrazowym 2D i w wariancie z niezależnie skalibrowaną geometrią 3D. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+The same VLM will be evaluated on identical scenes using the 2D image variant and a variant with independently calibrated 3D geometry. The unit of analysis, case selection rules, scenario version, and measurement sources must be defined. Allocation of conditions and trial exclusion rules should be set before measurement. Human research requires prior appropriate ethical assessment and informed consent. In simulation-only tests, distinguish simulation ground truth from empirical observations.
 
-\subsection{Wynik główny i kryteria jakości}
+\subsection{Primary outcome and quality criteria}
 
-Odsetek prawidłowo wskazanych obiektów na niezależnym zbiorze scen. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Proportion of correctly indicated objects in an independent set of scenes. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
 
-\subsection{Benchmark syntetyczny i metody referencyjne}
-W prototypie technicznym zastosowano kamerę otworkową o rozdzielczości
-$640\times480$ pikseli i ogniskowej $f_x=f_y=440$ pikseli.
-Dla punktu $(X,Y,Z)$, gdzie $Z>0$, współrzędne obrazu wynoszą
+\subsection{Synthetic benchmark and reference methods}
+The technical prototype used a pinhole camera with a resolution of
+$640\times480$ pixels and a focal length of $f_x=f_y=440$ pixels.
+For a point $(X,Y,Z)$, where $Z>0$, the image coordinates are
 \[
  u=c_x+f_x X/Z,\qquad v=c_y-f_y Y/Z.
 \]
-Sceny zawierają trzy oznaczone prostopadłościany o zróżnicowanej wysokości
-i głębokości. Generator zapisuje obraz RGB, geometrię oraz oddzielne
-referencje odpowiedzi. W wariancie podstawowym przewidziano 30 scen,
-z których 10 służy rozwojowi, a 20 pozostaje odłożonych do późniejszej oceny.
-Porównanie główne obejmuje ten sam VLM z obrazem RGB oraz z obrazem
-i jawną geometrią. Dodatkowy algorytm deterministyczny wybiera obiekt
-o najmniejszej głębokości lub największej wysokości, korzystając z identyfikatora
-szablonu instrukcji. Nie stanowi zatem równoważnego testu rozumienia języka.
-Jego czas obliczeń nie jest bezpośrednio porównywalny z pełnym czasem
-żądania do serwera VLM.
+The scenes contain three labelled cuboids with varying heights
+and depths. The generator stores RGB images, geometry, and separate
+answer references. The basic design comprises 30 scenes,
+of which 10 are used for development and 20 are held out for later evaluation.
+The primary comparison uses the same VLM with an RGB image and with an image
+plus explicit geometry. An additional deterministic algorithm selects the object
+at the smallest depth or of greatest height, using the instruction
+template identifier. It therefore does not provide an equivalent test of language understanding.
+Its computation time is not directly comparable with the total time
+of a request to the VLM server.
 
-\subsection{Eksploracyjna analiza odporności}
-Proponowana macierz obejmuje odchylenia standardowe szumu współrzędnych
-$0$, $0{,}02$ i $0{,}05$ m oraz zasłonięcie $0$, $10$ i $25$ procent
-szerokości obrazu pionowym pasem. Zakłócenia nie zmieniają referencji
-odpowiedzi. Jest to uproszczona maska obrazu, nie model fizycznej okluzji.
-Dla sceny $i$ z $m_i$ instrukcjami definiuje się
+\subsection{Exploratory robustness analysis}
+The proposed matrix includes coordinate-noise standard deviations of
+$0$, $0{,}02$ and $0{,}05$ m and occlusion of $0$, $10$ and $25$ percent
+of image width by a vertical stripe. Perturbations do not alter the answer
+references. This is a simplified image mask rather than a model of physical occlusion.
+For scene $i$ with $m_i$ instructions, define
 \[
  d_i(g,o)=\frac{1}{m_i}\sum_{j=1}^{m_i}
  (C_{ij}^{3D}(g,o)-C_{ij}^{RGB}(g,o)),
 \]
-gdzie $C$ jest wskaźnikiem poprawności. Estymator przewagi geometrii
-$\widehat\Delta_{g,o}=n^{-1}\sum_{i=1}^{n}d_i(g,o)$ nadaje scenom jednakowe wagi.
-Eksploracyjny kontrast interakcji wynosi
+where $C$ is an indicator of correctness. The estimator of the geometry advantage
+$\widehat\Delta_{g,o}=n^{-1}\sum_{i=1}^{n}d_i(g,o)$ assigns equal weights to scenes.
+The exploratory interaction contrast is
 \[
  \widehat I_{g,o}=\widehat\Delta_{g,o}-\widehat\Delta_{g,0}
  -\widehat\Delta_{0,o}+\widehat\Delta_{0,0}.
 \]
-Bootstrap percentylowy wykorzystuje 2000 replikacji całych scen, zachowując
-parowanie pomiędzy konfiguracjami. Przedziały są punktowe, bez korekty
-wielokrotnych porównań. Przy dwóch scenach pilotażowych służą wyłącznie
-sprawdzeniu implementacji. Odmowa lub niepoprawny format odpowiedzi są
-liczone jako niepoprawne wskazanie; błąd wykonania blokuje kompletną
-analizę macierzy. Pilotaż rozwojowy nie rozstrzyga H1--H3.
+The percentile bootstrap uses 2000 replicates of complete scenes, preserving
+pairing across configurations. Intervals are pointwise, without multiplicity
+correction. With two pilot scenes, they serve solely
+to verify the implementation. Abstention or an invalid response format is
+counted as an incorrect indication; an execution error prevents complete
+matrix analysis. The development pilot does not resolve H1--H3.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Porównać dokładność na poziomie sceny i obiektu, analizować klasy pomyłek, abstencję i wpływ błędu kalibracji. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Compare accuracy at scene and object level; analyse error categories, abstention, and effects of calibration error. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
 
-\section{Wyniki}
+\section{Results}
 
-Nie przedstawiono wyników potwierdzającego porównania wariantów modelu VLM. Próby rozwojowe na scenach syntetycznych służyły sprawdzeniu implementacji i nie rozstrzygały hipotez H1--H3.
+No results of a confirmatory comparison between VLM variants are presented. Development trials on synthetic scenes served to verify the implementation and did not resolve H1--H3.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Przewaga geometrii w porównaniu potwierdzającym dotyczyłaby niezależnych rodzin scen i zamrożonej konfiguracji modelu. Próby rozwojowe nie pozwalają ocenić takiej przewagi, a poprawne wskazanie obiektu nie dowodzi jeszcze użyteczności na stanowisku AR ani poprawnego wykonania instrukcji.
+An advantage of geometry in a confirmatory comparison would concern independent scene families and the frozen model configuration. Development trials cannot assess such an advantage, and correct object indication does not yet establish usefulness in AR or correct execution of instructions.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Nie zakładać dostępu do map głębi Quest 3; geometria musi pochodzić z udokumentowanego, kalibrowanego źródła. Prawidłowe przypisanie przestrzenne, odrębne od weryfikacji kolejności kroków P05. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Do not assume access to Quest 3 depth maps; geometry must come from a documented, calibrated source. Correct spatial grounding is distinct from verification of step order in P05. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} SeeGround: See and Ground for Zero-Shot Open-Vocabulary 3D Visual Grounding (2025), CVPR 2025. \url{https://ieeexplore.ieee.org/abstract/document/11094047}.
