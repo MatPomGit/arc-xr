@@ -38,7 +38,7 @@ The planned study aims to determine whether controlled rendering delay in AR cha
 
 \end{abstract}
 
-oindent	extbf{Keywords:} augmented reality, rendering latency, oculomotor discomfort, visual fatigue, controlled delay, display ergonomics
+\noindent\textbf{Keywords:} augmented reality, rendering latency, oculomotor discomfort, visual fatigue, controlled delay, display ergonomics
 
 \section{Introduction}
 
@@ -95,6 +95,29 @@ The two conditions will use reference and controlled levels of rendering delay, 
 \subsection{Primary outcome and quality criteria}
 
 Change in the SSQ oculomotor subscale score (Kennedy et al., 1993). Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
+
+\subsection{Latency instrumentation and safety stopping rules}
+Because subjective discomfort is sensitive to both mean delay and jitter, both prescribed and instrumentally measured end-to-end latency must be recorded per session. Table~\ref{tab:ar-p03-safety} specifies the condition controls, discomfort monitoring, and mandatory termination boundaries.
+
+\begin{table}[h]
+\centering
+\caption{Instrumental verification and safety protocol for controlled AR latency sessions (MSC-AR-P03).}
+\label{tab:ar-p03-safety}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Protocol component} & \textbf{Operational specification} & \textbf{Safety / validity rule} \\
+\hline
+Latency contrast & Reference vs.\ controlled delay level & Identical content, occlusion, and duration \\
+Timing verification & Measured mean latency and jitter (ms) & Deviations logged, not silently dropped \\
+Baseline assessment & Pre-exposure SSQ oculomotor score & Paired post-minus-pre change per session \\
+Washout / rest & Mandatory break between exposures & Prevents carryover of visual fatigue \\
+Stopping rule & Participant request or severe symptom & Immediate halt; event logged by arm \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification and reporting criteria}
+Hypothesis H1 is not supported if the 95\% participant-bootstrap CI for the paired change difference (delayed minus reference) includes zero or stays below the clinically/practically meaningful threshold established during pilot qualification. If session interruptions differ markedly across conditions, post-exposure scores must be accompanied by complete-denominator interruption rates and sensitivity bounds rather than complete-case summaries alone.
 
 \section{Analysis plan}
 

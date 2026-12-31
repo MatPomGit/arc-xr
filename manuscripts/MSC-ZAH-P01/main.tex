@@ -21,7 +21,7 @@
 Transferring naturally occurring communication patterns to synthetic avatars may allow independent manipulation of a character's appearance and behavioral dynamics. It remains unclear whether retargeting preserves the timing of expressions, gestures, and responses when facial and body geometry changes substantially. This paper proposes a technical validation of motion reconstruction and transfer from archival recordings to robotic, intermediate, and photorealistic models. The primary endpoint is the temporal error in reproducing annotated social events. This is a methodological concept; no experimental results are presented.
 \end{abstract}
 
-oindent	extbf{Keywords:} social behavior, avatar retargeting, realism, facial expression, gesture timing, stimulus validation
+\noindent\textbf{Keywords:} social behavior, avatar retargeting, realism, facial expression, gesture timing, stimulus validation
 \section{Introduction}
 A systematic study of the effects of appearance and behavior on social responses requires independent control of both sets of stimuli. Observing different people or robots in different contexts does not guarantee such independence. Replacing an avatar's texture without controlling its skeletal structure may shift facial expressions, gestures, and eye contact. Observers would then be evaluating an animation artifact instead of the intended behavioral pattern.
 
@@ -48,6 +48,29 @@ An example assessment unit is a gesture initiated during a specific turn by the 
 
 \section{Analysis plan}
 The independent unit is the source individual; clips, events, and rig variants are nested. The principal estimator is the mean of paired differences in mean absolute error per individual (retargeting minus the simple reference), with a 95\% CI obtained by bootstrapping individuals. Appearance constitutes a technical qualification condition, not evidence of psychological equivalence. The test set must include individuals and contexts distinct from those used for calibration. Error distributions should be assessed, not merely their means, because large delays in individual gestures may be particularly conspicuous.
+
+Table~\ref{tab:zah-p01-matrix} summarizes the validation dimensions, primary error units, and failure-handling rules required to qualify the stimulus generator before any perceptual experiment is conducted.
+
+\begin{table}[h]
+\centering
+\caption{Technical validation matrix for multichannel social-behavior retargeting across avatar realism tiers (MSC-ZAH-P01).}
+\label{tab:zah-p01-matrix}
+\begin{tabular}{p{0.22\linewidth}p{0.26\linewidth}p{0.24\linewidth}p{0.20\linewidth}}
+\hline
+\textbf{Channel} & \textbf{Reference annotation} & \textbf{Primary / secondary metric} & \textbf{Occlusion rule} \\
+\hline
+Speech turns & Utterance onset/offset & Absolute timing error (ms) & Excluded only if audio clipped \\
+Head motion & Independent 2D/3D landmarks & Orientation \& lag RMSE & Flagged; not imputed as zero \\
+Hand gestures & Turn-anchored gesture onset & Paired onset error (ms) & Marked unavailable if occluded \\
+Facial expressions & Action-unit / expression onset & Correlation \& peak-lag error & Excluded if face $<$ threshold \\
+Estimated gaze & Uncalibrated video vector & Direction agreement (deg) & Reported as proxy only \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification and go/no-go criteria}
+The common event representation is falsified relative to the baseline transfer if the upper bound of the 95\% individual-bootstrap CI for the paired timing-error difference does not fall below zero, or if tail delays (95th percentile) worsen substantially in the robotic or intermediate variants. Advancing to perceptual uncanny-valley studies (MSC-ZAH-P02 to P04) additionally requires confirmed source-video redistribution permissions, documented 3D asset licenses, and independent inter-annotator agreement checks on the reference timeline.
+
 The estimand, equivalence margin, uncertainty calculation, and exclusion criteria will be frozen after the technical pilot and before confirmatory assessment. The primary comparator is a simple independent-retargeting baseline. Static facial-expression transfer and perceptual assessment remain extensions. H2 and H3 are exploratory. IDEA/HOLD status is unchanged; licenses and annotations must be qualified before any recordings are used. No measure should be treated as perceptually meaningful without independent confirmation by technical observers.
 \section{Results}
 There are no data from an executed validation. No timing errors, agreement ratings, or statistical estimates have yet been obtained that would establish the method's superiority. This document describes the intended research procedure, not evidence of its effectiveness.

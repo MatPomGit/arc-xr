@@ -36,7 +36,7 @@
 The main hypothesis is that presenting the same cue before movement onset increases step accuracy relative to presenting it during movement. In an AB/BA design, the cue will be presented either before movement onset or during movement. Instructions, tasks, and cue visibility duration will remain identical. Movement onset detection and measurement of actual presentation time on a common timeline require qualification. The primary outcome will be the difference in the proportion of correct assigned steps, before movement minus during movement. The design is prospective; no empirical results are presented.
 \end{abstract}
 
-oindent	extbf{Keywords:} augmented reality, hand movement phase, instruction timing, cue presentation, step accuracy, AB/BA design
+\noindent\textbf{Keywords:} augmented reality, hand movement phase, instruction timing, cue presentation, step accuracy, AB/BA design
 
 \section{Introduction}
 
@@ -81,6 +81,29 @@ AB/BA design, identical instructions, tasks, and visibility duration; assigned p
 
 \subsection{Primary outcome and quality criteria}
 Difference in the proportion of correct assigned steps, before movement minus during movement. The report should state denominators, timing, and procedures for handling missing data.
+
+\subsection{Synchronization qualification and deviation taxonomy}
+Testing movement-phase timing requires distinguishing assigned presentation timing from realized display timing on a shared clock. Table~\ref{tab:ar-p26-sync} defines the trial classification and validity checks to be frozen before data collection.
+
+\begin{table}[h]
+\centering
+\caption{Clock qualification and trial-outcome taxonomy for movement-phase AR cue timing (MSC-AR-P26).}
+\label{tab:ar-p26-sync}
+\begin{tabular}{p{0.25\linewidth}p{0.35\linewidth}p{0.32\linewidth}}
+\hline
+\textbf{Category} & \textbf{Definition} & \textbf{Treatment in primary analysis} \\
+\hline
+Assigned cue phase & Pre-movement vs.\ during-movement & Preserved in intention-to-treat contrast \\
+Onset detection error & Measured offset from kinematic onset & Reported separately; sensitivity check \\
+Cue-content parity & Identical wording and display duration & Verified across both AB/BA arms \\
+Signal / tracking loss & Unclassifiable movement or drop & Coded as distinct missing category \\
+Step accuracy endpoint & Binary correct/incorrect step execution & Participant-level paired proportion \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-bootstrap CI for the paired difference in correct-step proportion (pre-movement minus during-movement) spans zero or fails to exceed the planning SESOI of 5 percentage points. Negative or inconclusive results must also report the distribution of onset-detection latencies to verify whether rendering or sensing delays collapsed the intended timing separation.
 
 \section{Analysis plan}
 Paired differences per individual, bootstrap resampling of individuals, SESOI 5 percentage points. Analyze according to assignment, including incorrectly synchronized trials; consider timing deviations separately. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.

@@ -35,7 +35,7 @@
 The main hypothesis is that adapting the order or difficulty of instruction improves accuracy on a delayed memory test relative to a fixed scenario. A parallel randomized design with a 1:1 allocation is planned, with identical instructional content and duration. After 7 days, the delayed test will use new, equivalent questions. The primary outcome will be the difference in the proportion of correct responses after 7 days, adaptation minus control. The design is prospective; no empirical results are presented.
 \end{abstract}
 
-oindent	extbf{Keywords:} virtual reality, adaptive learning, delayed memory retention, randomized design, instructional pacing
+\noindent\textbf{Keywords:} virtual reality, adaptive learning, delayed memory retention, randomized design, instructional pacing
 
 \section{Introduction}
 
@@ -80,6 +80,29 @@ Parallel randomization 1:1; identical content and duration, a delayed test after
 
 \subsection{Primary outcome and quality criteria}
 Difference in the proportion of correct responses after 7 days, adaptation minus control. The report should state denominators, timing, and procedures for handling missing data.
+
+\subsection{Design safeguards and attrition bounds}
+Because delayed-retention trials are vulnerable to differential follow-up loss and test-form mismatch, Table~\ref{tab:ar-p10-design} specifies the randomization, equivalence, and missingness controls to freeze prior to recruitment.
+
+\begin{table}[h]
+\centering
+\caption{Controls and attrition-handling rules for the 7-day VR delayed-retention trial (MSC-AR-P10).}
+\label{tab:ar-p10-design}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Trial component} & \textbf{Specification} & \textbf{Safeguard / analysis rule} \\
+\hline
+Allocation & Parallel 1:1 randomized assignment & Concealed before baseline session \\
+Content parity & Identical topics and total duration & Isolates pacing/order adaptation \\
+Immediate test & Secondary outcome at end of session & Not used as covariate for total effect \\
+Delayed test (7 d) & New, difficulty-matched question set & Primary endpoint; completeness logged \\
+Follow-up loss & Non-attendance at Day 7 & No imputation from immediate score \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is not supported if the 95\% arm-stratified bootstrap CI for the 7-day accuracy difference (adaptive minus fixed) spans zero or fails to reach the planning SESOI of 5 percentage points. If Day-7 attrition differs noticeably between arms, extreme-bound sensitivity analyses must be presented alongside the complete-case estimate.
 
 \section{Analysis plan}
 Proportions per individual, linear regression with assignment and baseline score, and bootstrap resampling stratified by arm. SESOI 5 percentage points; analysis of missing delayed observations. Immediate performance is secondary, not a covariate for the total effect. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
