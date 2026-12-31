@@ -1,0 +1,156 @@
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+import unittest
+from dataclasses import replace
+
+ANALYSIS = Path(__file__).resolve().parents[1] / 'manuscripts/MSC-AR-P25/analysis'
+sys.path.insert(0, str(ANALYSIS))
+try:
+    from gaze_adaptive import (
+        DEV_SEED, QUALIFICATION_SEED, Observation, Scenario, Trial,
+        fit_threshold, missing_probability, policies, score, sessions,
+    )
+finally:
+    sys.path.pop(0)
+
+
+class TestGazeAdaptive(unittest.TestCase):
+    def test_gate_off_matches_reactive_even_missing(self):
+        for obs in (Observation(0, True, 1, 0.2),
+                    Observation(0, True, None, None, "dropout"),
+                    Observation(0, False, 1, 5.0)):
+            a, b, c = policies(obs, None)
+            self.assertFalse(a)
+            self.assertEqual(b, c)
+
+    def test_gate_requires_observation(self):
+        self.assertEqual(policies(Observation(0, True, None, None, "outside"), 0), (False, True, False))
+        self.assertEqual(policies(Observation(0, True, 0, 2), 1), (False, False, False))
+        self.assertEqual(policies(Observation(0, True, 1, 1), 1), (False, True, True))
+
+    def test_exact_cost_and_all_opportunities(self):
+        rows = (
+            Trial(Observation(0, True, 1, 2), True, 1),
+            Trial(Observation(0, True, 1, 0.2), False, 0),
+            Trial(Observation(0, True, None, None, "dropout"), True, 1),
+            Trial(Observation(0, False, 1, 2), False, 0),
+        )
+        result = score([rows, rows], 1)
+        self.assertEqual(result["opportunities"], 8)
+        self.assertEqual(result["policies"]["A"]["fn"], 4)
+        self.assertEqual(result["policies"]["B"]["fp"], 2)
+        self.assertEqual(result["policies"]["C"]["fn"], 2)
+        self.assertEqual(result["missing_need"], 2)
+        self.assertEqual(result["withheld_need"], 2)
+        self.assertEqual(result["withheld_no_need"], 2)
+        self.assertEqual(result["break_even_lambda"], 1)
+        self.assertEqual(result["delta"], 0)
+        self.assertEqual(result["mcse"], 0)
+        self.assertEqual(score([rows, rows], 1, 4)["delta"], 0.75)
+        self.assertEqual(score([rows, rows], 1, 0.25)["delta"], -0.1875)
+
+    def test_cost_delta_matches_policy_losses(self):
+        data = list(sessions(Scenario(), QUALIFICATION_SEED, 30))
+        for weight in (0.25, 1.0, 4.0):
+            result = score(data, 0.5, weight)
+            self.assertAlmostEqual(result["delta"], result["policies"]["C"]["loss"] - result["policies"]["B"]["loss"])
+            self.assertEqual(result["opportunities"], 600)
+            self.assertEqual(result["available"] + result["dropout"] + result["outside"], 600)
+            self.assertEqual(result["withheld"], result["policies"]["B"]["prompts"] - result["policies"]["C"]["prompts"])
+            self.assertLessEqual(result["region_errors"], result["available"])
+
+    def test_label_permutation_does_not_change_decisions(self):
+        data = list(sessions(Scenario(), DEV_SEED, 4))
+        changed = [[replace(t, need=not t.need, true_region=1-t.true_region) for t in s] for s in data]
+        original_score, changed_score = score(data, 1), score(changed, 1)
+        for name in "ABC":
+            self.assertEqual(original_score["policies"][name]["prompts"], changed_score["policies"][name]["prompts"])
+
+    def test_no_prompts_at_infinity(self):
+        data = list(sessions(Scenario(), DEV_SEED, 4))
+        result = score(data, math.inf)
+        self.assertEqual(result["policies"]["A"], result["policies"]["C"])
+
+    def test_fixed_positive_gate_is_not_missing_only(self):
+        data = list(sessions(Scenario(regions=4, edge=True), DEV_SEED, 40))
+        c0, c1 = score(data, 0), score(data, 1)
+        self.assertGreater(c1["withheld"], c0["withheld"])
+        self.assertGreaterEqual(c1["withheld_need"], c0["withheld_need"])
+        self.assertGreaterEqual(c1["withheld_no_need"], c0["withheld_no_need"])
+
+    def test_seed_replay_and_separation(self):
+        nominal = Scenario()
+        self.assertEqual(list(sessions(nominal, DEV_SEED, 4)), list(sessions(nominal, DEV_SEED, 4)))
+        self.assertNotEqual(list(sessions(nominal, DEV_SEED, 4)), list(sessions(nominal, QUALIFICATION_SEED, 4)))
+        self.assertNotEqual(list(sessions(nominal, DEV_SEED, 4)), list(sessions(replace(nominal, drift=0.1), DEV_SEED, 4)))
+
+    def test_missing_rate_expectation(self):
+        for p_need in (0, 0.2, 0.5, 0.8, 1):
+            s = Scenario(prevalence=p_need, missing_mode="need_related")
+            p1, p0 = missing_probability(s, True, False), missing_probability(s, False, False)
+            self.assertAlmostEqual(p_need*p1 + (1-p_need)*p0, s.missing)
+        s = Scenario(missing_mode="burst")
+        self.assertAlmostEqual(s.missing*missing_probability(s, False, True) + (1-s.missing)*missing_probability(s, False, False), s.missing)
+
+    def test_complete_dropout(self):
+        data = list(sessions(Scenario(missing=1), DEV_SEED, 3))
+        result = score(data, 0)
+        self.assertEqual(result["dropout"], 60)
+        self.assertEqual(result["available"], 0)
+        self.assertEqual(result["policies"]["A"], result["policies"]["C"])
+
+    def test_development_selection_is_reproducible(self):
+        data = list(sessions(Scenario(), DEV_SEED, 12))
+        a, b = fit_threshold(data)
+        self.assertEqual((a, b), fit_threshold(data))
+        self.assertAlmostEqual(score(data, a)["policies"]["C"]["loss"], min(row["loss"] for row in b))
+
+    def test_report_shape_and_source_hash(self):
+        report = json.loads((ANALYSIS / "gaze_qualification.json").read_text())
+        self.assertEqual(report["status"], "synthetic_development_qualification_only")
+        self.assertIsNone(report["final_seed"])
+        self.assertEqual(report["final_simulation"], "NOT_RUN")
+        self.assertEqual(report["seeds"], {"development": DEV_SEED, "qualification": QUALIFICATION_SEED})
+        self.assertEqual(report["source_sha256"], hashlib.sha256((ANALYSIS / "gaze_adaptive.py").read_bytes()).hexdigest())
+        self.assertEqual(len(report["profiles"]), 14)
+        self.assertEqual(report["threshold"], min(report["development_threshold_grid"], key=lambda r: r["loss"])["threshold"])
+
+    def test_report_cost_decomposition(self):
+        report = json.loads((ANALYSIS / "gaze_qualification.json").read_text())
+        for profile in report["profiles"].values():
+            r = profile["primary"]
+            n = r["opportunities"]
+            self.assertEqual(n, 400 * 20)
+            self.assertEqual(r["withheld_need"] + r["withheld_no_need"], r["withheld"])
+            self.assertAlmostEqual(r["delta"], (r["withheld_need"] - r["withheld_no_need"]) / n)
+            for w, alt in profile["cost_sensitivity"].items():
+                self.assertAlmostEqual(alt["delta"], (float(w) * r["withheld_need"] - r["withheld_no_need"]) / n)
+            self.assertEqual(r["available"] + r["dropout"] + r["outside"], n)
+            d = profile["posthoc_geometry_diagnostic"]
+            self.assertAlmostEqual(d["C1_minus_C0"], (d["additional_withheld_need"] - d["additional_withheld_no_need"]) / n)
+
+    def test_reject_invalid_settings(self):
+        for kwargs in ({"sigma": 0}, {"missing": 1.1}, {"prevalence": -1}, {"regions": 3},
+                       {"quality_mode": "oracle"}, {"drift": math.nan}):
+            with self.assertRaises(ValueError):
+                Scenario(**kwargs)
+        with self.assertRaises(ValueError):
+            Observation(0, True, 1, None)
+        with self.assertRaises(ValueError):
+            Observation(0, True, 1, 1, "unknown")
+        with self.assertRaises(ValueError):
+            policies(Observation(0, True, 1, 1), -0.1)
+        t = Trial(Observation(0, True, 1, 1), True, 1)
+        with self.assertRaises(ValueError):
+            score([(t,), (t, t)], 1)
+        with self.assertRaises(ValueError):
+            score([], 1)
+        with self.assertRaises(ValueError):
+            list(sessions(Scenario(), DEV_SEED, 1))
+
+
+if __name__ == "__main__":
+    unittest.main()
