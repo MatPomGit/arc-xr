@@ -1,14 +1,14 @@
 # ARC-XR: plan prac dla Research Autopilot
 
-**Wersja:** 0.2.0, 2026-11-19. **Status:** plan, nie uruchomiony pipeline ani zadanie kontrolera.
+**Wersja:** 0.2.1, 2026-12-31 (uzgodnienie dokumentacji). **Status:** plan, nie uruchomiony pipeline ani zadanie kontrolera.
 
 Ten plan opisuje priorytety pracy nad sześcioma badaniami. Nie stanowi autoryzacji nowych automatyzacji, runnerów, kontaktów z uczestnikami, wysyłania publikacji ani wydatków. Przed pracą należy odczytać aktualny stan [PROJECT_STATE.yaml](PROJECT_STATE.yaml), bieżące Issues/PR i [AGENTS.md](AGENTS.md).
 
 ## Minimalny zakres wykonawczy
 
-Priorytetem są pilotaże dwóch warunków, jeden kandydat na wynik główny i proste modele bazowe. Orientacyjnie 5–8 osób wystarcza do sprawdzenia wykonalności, nie do potwierdzenia hipotezy bez analizy mocy/precyzji. Nie zmieniać po cichu obecnych H1/H2.
+Priorytetem jest jeden główny kontrast i najprostszy adekwatny model. Dla P01, P02, P03 i P06 plan MVP przewiduje osobny pilotaż n=20 po wymaganych zgodach. P04 i P05 zaczynają od benchmarków na niezależnych scenach lub procedurach, bez rekrutacji. Liczebność próby głównej wynika z mocy lub precyzji właściwego estymatora, zgodnie z [planem MVP](manuscripts/mvp_plan.md). Nie zmieniać hipotez ani bramek bez wymaganej decyzji.
 
-Kolejność: **P04 + P06**, potem **P01 + P03**, na końcu **P05 + P02**. Jedna aplikacja Unity dla P01/P03/P06 i niewielka platforma Python/VLM dla P04/P05. P02 może korzystać z ekranu. [Plan minimalny](manuscripts/mvp_plan.md).
+Kolejność: **P04 + P06**, potem **P01 + P03**, na końcu **P05 + P02**. Plan zakłada wspólne środowisko Unity dla P01/P03/P06 i niewielkie środowisko Python/VLM dla P04/P05; nie potwierdza ich integracji. P02 jest planowany ekranowo. [Plan minimalny](manuscripts/mvp_plan.md).
 
 ## Priorytety i bramki
 
@@ -21,12 +21,12 @@ Kolejność: **P04 + P06**, potem **P01 + P03**, na końcu **P05 + P02**. Jedna 
 
 ## Kolejka prac
 
-Najpierw naprawiaj istniejące blokady i otwarte PR. Nie rozpoczynaj nowego PR, gdy limity są wyczerpane. Wspólny kontroler Research Autopilot pozostaje jedynym źródłem zadań cyklicznych, leasingów i dowodów. Nie tworzyć lokalnego autopilota w `arc-xr`.
+Najpierw naprawiaj istniejące blokady i otwarte PR. Stosuj limity oraz wyjątek kolejki artykułów AutoCzat opisane w [AGENTS.md](AGENTS.md). Wspólny kontroler Research Autopilot pozostaje jedynym źródłem zadań cyklicznych, leasingów i dowodów. Nie tworzyć lokalnego autopilota w `arc-xr`.
 
 ## Stan realizacji
 
-M0 zintegrowano przez [PR #3](https://github.com/MatPomGit/arc-xr/pull/3) (18.11.2026). Selektywną literaturę P01 zintegrowano przez [PR #9](https://github.com/MatPomGit/arc-xr/pull/9) (19.11.2026). Nie oznacza to ukończenia M1 we wszystkich pracach. Uproszczenie zintegrowano w PR #11; pozostałe kryteria odbioru w [minimalnym planie](manuscripts/mvp_plan.md) i indywidualnych roadmapach.
+M0 zintegrowano przez [PR #3](https://github.com/MatPomGit/arc-xr/pull/3) (18.11.2026). Selektywną literaturę P01 zintegrowano przez [PR #9](https://github.com/MatPomGit/arc-xr/pull/9) (19.11.2026). Nie oznacza to ukończenia M1 we wszystkich pracach. Uproszczenie zintegrowano w PR #11; pozostałe kryteria odbioru w [minimalnym planie](manuscripts/mvp_plan.md) i sekcjach roadmap w indywidualnych article.yaml.
 
-Bieżący stan badań i bramek naukowych określa [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Etapy M1 do M5 nie są automatycznie uznawane za wykonane przez dodanie planu. Integracja projektu z kontrolerem wymaga odrębnego, zweryfikowanego potwierdzenia.
+[PROJECT_STATE.yaml](PROJECT_STATE.yaml) określa stan sześciu kierunków podstawowych. Stan każdego artykułu, zadania i dowody znajdują się w jego article.yaml; [indeks](manuscripts/INDEX.md) wskazuje karty całego portfolio. Etapy M1 do M5 nie są automatycznie uznawane za wykonane przez dodanie planu. Integracja projektu z kontrolerem wymaga odrębnego, zweryfikowanego potwierdzenia.
 
-Zmiana treści protokołu, hipotezy lub kolejności priorytetów wymaga aktualizacji źródła stanu i właściwej roadmapy, nie tylko komentarza w PR.
+Zmiana treści protokołu, hipotezy lub kolejności priorytetów wymaga aktualizacji źródła stanu i sekcji roadmap właściwego article.yaml, nie tylko komentarza w PR.
