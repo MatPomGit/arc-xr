@@ -1,10 +1,13 @@
 """Regression tests for active publication progress without historical freezing."""
+import copy
+import json
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_v3_metadata import validate_progress
+from validate_v3_metadata import validate_historical_identity, validate_progress
+from article_metadata import read_paper
 
 
 class PublicationProgressTests(unittest.TestCase):
@@ -40,3 +43,27 @@ class PublicationProgressTests(unittest.TestCase):
                 validate_progress(dict(record, doi=doi, publication_url=url))
         for doi, url in (("10.1234/example", None), (None, "https://example.org/paper")):
             validate_progress(dict(record, doi=doi, publication_url=url))
+
+class CanonicalOwnershipTests(unittest.TestCase):
+    def test_only_confirmed_p04_transition_is_permitted(self):
+        root = Path(__file__).resolve().parents[1]
+        history = json.loads((root / "migration/provenance/papers-v2.json").read_text(encoding="utf-8"))["papers"]
+        old = next(p for p in history if p["id"] == "MSC-ADHD-P04")
+        current = read_paper(root / "manuscripts/MSC-ADHD-P04")
+        validate_historical_identity(current, old)
+        self.assertEqual(current["publication_stage"], old["publication_stage"])
+        self.assertEqual(current["research_state"], old["research_state"])
+        for key, value in (
+            ("owner", old["owner"]),
+            ("relation", "related"),
+            ("public_listing", True),
+            ("manuscript", None),
+            ("study_plan", None),
+        ):
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                validate_historical_identity(dict(current, **{key: value}), old)
+        other = next(p for p in history if p["id"] == "MSC-AR-P01")
+        modified = copy.deepcopy(other)
+        modified["owner"]["repository"] = "Other/arc-xr"
+        with self.assertRaises(AssertionError):
+            validate_historical_identity(modified, other)

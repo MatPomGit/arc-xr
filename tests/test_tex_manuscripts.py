@@ -1,6 +1,5 @@
 """Validate current manuscript coverage and basic LaTeX structure."""
 from pathlib import Path
-import json
 import unittest
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -12,9 +11,8 @@ class TeXManuscriptTests(unittest.TestCase):
     def test_registered_manuscript_coverage(self):
         records = [read_paper(p.parent) for p in (ROOT / "manuscripts").glob("MSC-*/article.yaml")]
         expected = {p["manuscript"]["path"] for p in records if p["owner"]["mode"] == "local"}
-        # Existing external companion drafts are not canonical local manuscripts.
-        history = json.loads((ROOT / "migration/arc-v2-pilot-map.json").read_text())
-        expected.update(r["to"] for r in history["records"] if r["ownership"] == "external_companion")
+        # Current local ownership, not historical import role, selects the export inventory.
+        self.assertIn("manuscripts/MSC-ADHD-P04/main.tex", expected)
         actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "manuscripts").glob("MSC-*/main.tex")}
         self.assertTrue(expected)
         self.assertEqual(actual, expected)

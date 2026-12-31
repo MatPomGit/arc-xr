@@ -57,5 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B scripts/compile_manuscripts.py
+          python3 -B scripts/compile_manuscripts.py --pdf-dir build/ci-pdfs
+          test -s build/ci-pdfs/MSC-ADHD-P04.pdf
+          printf 'Local PDF candidates: %s\n' "$(find build/ci-pdfs -maxdepth 1 -name '*.pdf' -type f | wc -l)"
           test -z "$(git status --porcelain --untracked-files=all)"

@@ -25,7 +25,7 @@ class XRResearchProtocolTest(unittest.TestCase):
             with self.subTest(id=tex.parent.name):
                 source=tex.read_text(encoding="utf-8")
                 versions=re.findall(r"\\date\{(?:Wersja|Version|Concept draft, version) ([^,}]+)",source)
-                # The external APA companion has no local version declaration.
+                # The imported APA manuscript has no version declaration; do not invent one.
                 if tex.parent.name != "MSC-ADHD-P04":
                     self.assertEqual(len(versions), 1, "Expected one manuscript version")
                 for version in versions:

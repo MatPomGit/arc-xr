@@ -18,8 +18,8 @@ TOOLS = {"latexmk": "TeX Live/MiKTeX", "pdflatex": "TeX Live/MiKTeX",
 
 
 def require_tools(*, install: bool = False) -> None:
-    # Biber is required by the external companion only in the current inventory.
-    # A future local Biber manuscript can fail independently in latexmk.
+    # Missing Biber must not prevent the independent export of non-Biber manuscripts.
+    # Local MSC-ADHD-P04 requires Biber and will fail independently in latexmk.
     missing = [f"{name} ({provider})" for name, provider in TOOLS.items()
                if not (install and name == "biber") and not shutil.which(name)]
     if missing:

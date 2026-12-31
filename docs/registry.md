@@ -1,6 +1,6 @@
 # Kanoniczne rejestry programu ARC-XR
 
-Każdy z 30 pakietów ma jeden `manuscripts/MSC-*/article.yaml` zgodny ze standardem ARC 2.0. Zawiera metadane, metodologię, plan, zależności, dowody, etap publikacji i historię. Własność `local` oznacza kanoniczne źródło LaTeX w tym repozytorium (29 pozycji). Jeden rekord `external` opisuje zachowany manuskrypt przekrojowy; nie upoważnia do promowania jego stanu publikacji.
+Każdy z 30 pakietów ma jeden `manuscripts/MSC-*/article.yaml` zgodny ze standardem ARC 2.0. Zawiera metadane, metodologię, plan, zależności, dowody, etap publikacji i historię. Własność `local` oznacza kanoniczne źródło LaTeX w tym repozytorium (30 pozycji). MSC-ADHD-P04, wcześniej opisany jako zewnętrzny manuskrypt przekrojowy, ma pełne źródło zaimportowane w [PR #32](https://github.com/MatPomGit/arc-xr/pull/32); decyzja właściciela ustala ARC-XR jako aktualne repozytorium kanoniczne. Historyczne migawki pozostają niezmienione. Korekta własności nie podwyższa etapu naukowego ani publikacyjnego.
 
 `PROJECT_STATE.yaml` opisuje sześć podstawowych kierunków P01–P06 i wspólne bramki naukowe. Nie jest drugim rejestrem artykułów. Aktualny stan każdej publikacji odczytuje się z jej `article.yaml`. `migration/provenance/` zachowuje historyczne migawki, których nie należy aktualizować ani wykorzystywać jako bieżących danych.
 

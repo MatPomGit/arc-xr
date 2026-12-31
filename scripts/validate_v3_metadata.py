@@ -39,6 +39,28 @@ def validate_progress(record):
         assert evidence is None, (record["id"], "unexpected stage_evidence")
 
 
+def validate_historical_identity(record, historical):
+    """Preserve historical identity except the explicitly confirmed P04 local migration."""
+    keys = ("owner", "relation", "public_listing", "manuscript")
+    expected = {key: historical[key] for key in keys}
+    if record["id"] == "MSC-ADHD-P04":
+        # Owner decision 2026-12-31; complete source imported in PR #32 / 1b3e7ab.
+        assert historical["id"] == record["id"]
+        assert expected == {
+            "owner": {"mode": "external", "repository": None,
+                      "project_id": None, "redacted": True},
+            "relation": "related", "public_listing": False, "manuscript": None,
+        }
+        expected.update(
+            owner={"mode": "local", "repository": "MatPomGit/arc-xr", "project_id": None},
+            relation="primary",
+            manuscript={"path": "manuscripts/MSC-ADHD-P04/main.tex", "format": "latex"},
+        )
+        assert record["study_plan"] == "manuscripts/MSC-ADHD-P04/article.yaml"
+    for key in keys:
+        assert record[key] == expected[key], (record["id"], key)
+
+
 def main():
     Draft202012Validator(load("schemas/program.v3.schema.json")).validate(load("program.json"))
     validator = Draft202012Validator(load("schemas/paper.v3.schema.json"), format_checker=FormatChecker())
@@ -53,8 +75,7 @@ def main():
         assert file_inside(ROOT, (path / ("article.yaml" if (path / "article.yaml").exists() else "paper.json")).relative_to(ROOT).as_posix())
         assert record["area"] in areas and record["title"].strip()
         if record["id"] in old:
-            for key in ("owner", "relation", "public_listing", "manuscript"):
-                assert record[key] == old[record["id"]][key], (record["id"], key)
+            validate_historical_identity(record, old[record["id"]])
         else:
             assert record["owner"] == {"mode":"local","repository":"MatPomGit/arc-xr","project_id":None}
             assert record["relation"] == "primary" and record["public_listing"] is False

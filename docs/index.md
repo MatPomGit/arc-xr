@@ -18,7 +18,7 @@ Ten katalog obejmuje materiały naukowe, architektoniczne, operacyjne i historyc
 
 ## Rejestry i migracja
 
-- [Kanoniczne rejestry](registry.md) — podsumowanie 30 pakietów `MSC-*` (29 lokalnych, 1 zewnętrzny)
+- [Kanoniczne rejestry](registry.md) — podsumowanie 30 pakietów `MSC-*` (30 lokalnych)
 - [Migracja pilotażowa ARC v2](migrations/arc-v2-pilot.md) — opis przeniesienia `P01`–`P06` do `MSC-AR-P01`–`P06`
 
 ## Notatki badawcze (materiały robocze)
