@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,82 +18,82 @@
 
 % Portfolio: MSC-AR-P29; source: prospective ARC-XR research scope.
 
-\title{Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG}
+\title{Predicting subjective decision uncertainty from hand micromovements, gaze, and EEG}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.0, 14 grudnia 2026}
+\date{Version 0.4.0, 14 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że fuzja kinematyki dłoni, spojrzenia i EEG zmniejsza MAE predykcji deklarowanej pewności względem silniejszej pojedynczej modalności. Na stanowisku ekranowym przewidziano rejestrację EEG, okulometrię z użyciem urządzenia Tobii oraz pomiar kinematyki dłoni. Uczestnicy zadeklarują pewność w skali 0--100 po decyzji, a przed poznaniem wyniku. Regresja grzbietowa będzie wykorzystywała wyłącznie cechy dostępne przed deklaracją. Głównym wynikiem będzie różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+The main hypothesis is that fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the stronger individual modality. The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. The primary outcome will be the difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation. The design is prospective; no empirical results are presented.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Predicting subjective decision uncertainty from hand micromovements, gaze, and EEG", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy ruch dłoni, okulografia i EEG pozwalają prognozować subiektywną pewność decyzji? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Can hand movements, eye tracking, and EEG predict subjective decision confidence? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Modelowanie jawnie raportowanej pewności decyzji z kinematyki, spojrzenia i EEG; nie klasyfikacja obciążenia poznawczego P01 ani diagnoza psychologiczna. Predykcja ilościowa samoopisu na osobach spoza treningu, nie odczyt myśli ani ten sam konstrukt co obciążenie.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Fuzja kinematyki dłoni, spojrzenia i EEG zmniejsza MAE predykcji deklarowanej pewności względem silniejszej pojedynczej modalności.
-\paragraph{H2.} Zysk utrzymuje się przy kontroli poprawności decyzji i trudności zadania, nie tylko przez odgadywanie tego czy odpowiedź jest poprawna.
-\paragraph{H3.} Kalibracja wyjściowego rozkładu pewności zachowuje poprawne pokrycie na niewidzianych uczestnikach i sesjach.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Modelowanie jawnie raportowanej pewności decyzji z kinematyki, spojrzenia i EEG; nie klasyfikacja obciążenia poznawczego P01 ani diagnoza psychologiczna. Jednostka wnioskowania: uczestnik × decyzja z odrębnym zgłoszeniem pewności. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-Na stanowisku ekranowym przewidziano rejestrację EEG, okulometrię z użyciem urządzenia Tobii oraz pomiar kinematyki dłoni. Uczestnicy zadeklarują pewność w skali 0--100 po decyzji, a przed poznaniem wyniku. Regresja grzbietowa będzie wykorzystywała wyłącznie cechy dostępne przed deklaracją. Główny estymand: Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej.
-Trzeba zachować chronologię decyzji, pobrania cech i samoopisu tak, aby model nie miał dostępu do informacji po deklaracji lub do wyniku zadania. Warianty fuzji i pojedynczej modalności muszą być ocenione na tym samym materiale testowym, z wyborem komparatora w walidacji wewnętrznej.
+\section{Scope and distinct scientific contribution}
+Modelling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Quantitative prediction of self-reports in individuals outside training, not mind-reading or measurement of the same construct as workload.
+\section{Research hypotheses}
+\paragraph{H1.} Fusion of hand kinematics, gaze, and EEG reduces MAE for predicting self-reported confidence relative to the stronger individual modality.
+\paragraph{H2.} The gain persists when controlling for decision accuracy and task difficulty, rather than merely inferring whether the answer is correct.
+\paragraph{H3.} Calibration of the output confidence distribution maintains appropriate coverage in unseen participants and sessions.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Modelling explicitly reported decision confidence from kinematics, gaze, and EEG; not the P01 classification of cognitive workload or psychological diagnosis. Unit of inference: participant × decision with a separate confidence report. Sources, device versions, acquisition times, labels, and an independent reference must be specified before the study. Dependent windows and frames must not be counted as independent samples.
+\subsection{B. Comparative experiment}
+The planned screen-based setup includes EEG recording, eye tracking using a Tobii device, and hand-kinematic measurement. Participants will report confidence on a 0--100 scale after making a decision but before learning its outcome. Ridge regression will use only features available before the report. Primary estimand: the difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation.
+The chronology of decisions, feature extraction, and self-reports must be preserved so that the model has no access to information after the report or to the task outcome. Fusion and individual-modality variants must be evaluated using the same test material, with comparator selection occurring within internal validation.
 
-\subsection{C. Kontrole i analiza odporności}
-Wykluczyć przeciek etykiet ze zbioru testowego; dokumentować artefakty EEG i braki sygnału, bez twierdzenia o zintegrowanym eye-trackingu Quest 3. Rozdzielać poprawność decyzji od jej subiektywnej pewności oraz przejść przez odrębny przegląd zgód biometrycznych. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej. Jednostka niezależna: osoba; decyzje zagnieżdżone. Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{C. Controls and robustness analysis}
+Exclude leakage of test-set labels; document EEG artefacts and missing signals without claiming integrated eye tracking on the Quest 3. Distinguish decision accuracy from subjective confidence and undergo separate review of biometric consent. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
+\subsection{D. Validation on independent material}
+External split by individual and bootstrap resampling of participants; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+\section{Estimand, statistical analysis, and decisions}
+Difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation. The independent unit is the individual; decisions are nested. External split by individual and bootstrap resampling of participants; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item EEG/VR time alignment and experimental validity must be explicitly documented before any multimodal inference claim. \cite{xrprior1}.
 \item Eye tracking in immersive VR requires explicit validity and construct assumptions; device integration cannot be presumed. \cite{xrprior2}.
 \end{itemize}
-Predykcja ilościowa samoopisu na osobach spoza treningu, nie odczyt myśli ani ten sam konstrukt co obciążenie. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-Wytyczne dotyczące integracji EEG i trafności okulometrii wskazują na znaczenie wspólnej osi czasu i ograniczenia interpretacji cech \cite{xrprior1,xrprior2}. Zmierzone sygnały nie są bezpośrednią miarą pewności; wartość fuzji wymaga oceny na później zadeklarowanym wyniku tej samej próby.
+Quantitative prediction of self-reports in individuals outside training, not mind-reading or measurement of the same construct as workload. Its distinct contribution relative to published methods and other articles requires a separate audit.
+Guidelines for EEG integration and eye-tracking validity highlight the importance of a common timeline and the limitations of feature interpretation \cite{xrprior1,xrprior2}. Measured signals are not direct measures of confidence; the value of fusion must be evaluated against the subsequently reported outcome for the same trial.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
-\section{Materiał i metody}
-Stanowisko ekranowe EEG, Tobii i telemetria dłoni; pewność 0--100 zgłoszona po decyzji, przed wynikiem; wyłącznie cechy sprzed raportu. Regresja ridge. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
+\section{Safety, equipment, and compliance requirements}
+This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
+\section{Materials and methods}
+Screen-based setup with EEG, Tobii, and hand telemetry; confidence 0--100 reported after the decision and before the outcome; pre-report features only. Ridge regression. Prospective design; equipment qualification and approvals before measurement.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica MAE przewidywanej deklarowanej pewności, fuzja minus silniejsza pojedyncza modalność wybrana w walidacji wewnętrznej. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+\subsection{Primary outcome and quality criteria}
+Difference in MAE for predicting self-reported confidence, fusion minus the stronger individual modality selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
 
-\section{Plan analizy}
-Zewnętrzny podział po osobach, bootstrap po uczestnikach; SESOI 5 punktów MAE. Raport braków modalności i rozkładów błędów; pewność deklarowana nie jest obiektywną poprawnością. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Analysis plan}
+External split by individual and bootstrap resampling of participants; SESOI 5 MAE points. Report missing modalities and error distributions; self-reported confidence is not objective correctness. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It describes a research direction, not an approved study protocol or a submitted article.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Niższy MAE będzie dotyczył przewidywania deklaracji, a nie kalibracji pewności względem poprawności lub pomiaru stanu neurologicznego. Braki w strumieniach i zróżnicowanie sposobu korzystania ze skali ograniczają uogólnienie poza badany protokół.
+Lower MAE would concern prediction of self-reports, not calibration of confidence against accuracy or measurement of neurological state. Missing data streams and variation in how individuals use the scale limit generalization beyond the studied protocol.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Predykcja pewności nie oznacza odczytu myśli, a sygnały ze stanowiska ekranowego nie mogą być traktowane jako zapis z Quest 3. Metodologiczny wynik dotyczący pewności decyzji, nie przeciążenia w MSC-AR-P01 ani proxy wymagań zadania w MSC-AFFECT-P05. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Predicting confidence does not constitute mind-reading, and signals from a screen-based setup cannot be treated as Quest 3 recordings. The methodological outcome concerns decision confidence, not overload in MSC-AR-P01 or a proxy for task demands in MSC-AFFECT-P05. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} The integration of virtual reality and EEG: A step-by-step guideline (2026), Methods guideline. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12808493/}.
