@@ -94,7 +94,7 @@ def compile_all(root: Path = ROOT, pdf_dir: Path | None = None, *, install: bool
                 if result.returncode:
                     raise ValueError(ident + ": LaTeX failed\n" + "\n".join(result.stdout.splitlines()[-100:]))
                 pdf = target / "main.pdf"
-                info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True)
+                info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True, errors="replace")
                 match = re.search(r"(?m)^Pages:\s+(\d+)", info.stdout)
                 if not pdf.is_file() or not match or int(match.group(1)) < 1:
                     raise ValueError("No valid PDF: " + ident)
