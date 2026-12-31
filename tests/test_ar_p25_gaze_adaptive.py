@@ -1,3 +1,5 @@
+import csv
+import gzip
 import hashlib
 import json
 import math
@@ -195,6 +197,68 @@ class TestFrozenGrid(unittest.TestCase):
         r = gaze_final.Counts(10, 19, 2, 0, 2, 3, 2, 3, 2, 3)
         with self.assertRaises(ValueError):
             gaze_final.summarize([r, r])
+
+
+class TestFinalArchive(unittest.TestCase):
+    def test_exact_frozen_reaggregation(self):
+        report = json.loads((ANALYSIS / "gaze_final.json").read_text())
+        archive = ANALYSIS / "gaze_final_sessions.csv.gz"
+        self.assertEqual(report["audit_sha"], "9eb878106322a0a54b8e4a4702116c96eaa02c8e")
+        self.assertEqual(report["archive_sha256"], hashlib.sha256(archive.read_bytes()).hexdigest())
+        self.assertEqual(report["runner_sha256"], hashlib.sha256((ANALYSIS / "gaze_final.py").read_bytes()).hexdigest())
+        self.assertEqual(report["generator_sha256"], hashlib.sha256((ANALYSIS / "gaze_adaptive.py").read_bytes()).hexdigest())
+        with gzip.open(archive, "rt", encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream)
+            rows = {}
+            for raw in reader:
+                cell = raw.pop("cell")
+                session = int(raw.pop("session"))
+                group = rows.setdefault(cell, [])
+                self.assertEqual(session, len(group))
+                group.append({key: int(value) for key, value in raw.items()})
+        self.assertEqual(set(rows), set(report["cells"]))
+        self.assertEqual(len(rows), 63)
+        self.assertEqual(sum(map(len, rows.values())), report["archive_rows"])
+        self.assertEqual(report["total_opportunities"], 1_260_000)
+
+        for cell, group in rows.items():
+            n = len(group)
+            self.assertEqual(n, 1000)
+            r = report["cells"][cell]
+            self.assertEqual(r["sessions"], n)
+            self.assertEqual(r["opportunities"], n*20)
+            totals = {key: sum(row[key] for row in group) for key in group[0]}
+            for key in ("need", "dropout", "outside", "region_error"):
+                self.assertEqual(r[key], totals[key])
+            for label, fp, fn in (
+                ("A", 0, totals["need"]),
+                ("B", totals["b_fp"], totals["b_fn"]),
+                ("C0", totals["c0_fp"], totals["c0_fn"]),
+                ("C1_diagnostic", totals["c1_fp"], totals["c1_fn"]),
+            ):
+                self.assertEqual(r["policies"][label], {
+                    "fp": fp, "fn": fn, "prompts": fp+totals["need"]-fn,
+                })
+            for report_key, base, candidate in (
+                ("primary_and_sensitivity", "b", "c0"),
+                ("secondary_geometry", "c0", "c1"),
+            ):
+                # Use integer fourths of cost and exact raw moments; independent
+                # of the runner's floating-point statistics.variance path.
+                lost = [row[candidate+"_fn"] - row[base+"_fn"] for row in group]
+                prevented = [row[base+"_fp"] - row[candidate+"_fp"] for row in group]
+                for weight_key, weight4 in (("0.25", 1), ("1.0", 4), ("4.0", 16)):
+                    values = [weight4*a-4*b for a,b in zip(lost, prevented)]
+                    first, second = sum(values), sum(v*v for v in values)
+                    mean = first/(n*80)
+                    variance = (n*second-first*first)/(n*(n-1)*80**2)
+                    observed = r[report_key][weight_key]
+                    self.assertAlmostEqual(observed["delta"], mean, places=14)
+                    self.assertAlmostEqual(observed["variance"], variance, places=14)
+                    self.assertAlmostEqual(observed["mcse"], math.sqrt(variance/n), places=14)
+                    self.assertEqual(observed["withheld_need"], sum(lost))
+                    self.assertEqual(observed["withheld_no_need"], sum(prevented))
+        self.assertEqual(report["precision_pass_cells"], 63)
 
 
 if __name__ == "__main__":
