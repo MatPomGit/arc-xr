@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath}
@@ -20,115 +20,115 @@
 
 % Portfolio: MSC-AR-P22; source: prospective ARC-XR research scope.
 
-\title{Neuroadaptive Social XR z odrębną personalizacją uczestników współpracy}
+\title{Neuroadaptive Social XR with separate personalisation of collaborating participants}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.5.0, 23 grudnia 2026}
+\date{Version 0.5.0, 23 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że indywidualne profile adaptacyjne zmniejszają błędy koordynacji względem jednolitej polityki dyady. W układzie AB/BA na poziomie par porównane zostaną indywidualne profile adaptacyjne i jedna polityka dla pary. Skład par, role i czas pozostaną stałe, a zestawy przydzielonych celów będą równoważne. Głównym wynikiem będzie różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony. Analiza modelowa wykazała, że zmniejszenie odsetka błędów obu osób nie musi zmniejszać odsetka nieudanych wspólnych celów, jeśli zmienia się zależność między błędami. W 50 z 225 hipotetycznych zestawów marginesów możliwe było pogorszenie wyniku zespołu mimo poprawy wyników jednostkowych. Projekt ma charakter prospektywny; analizę rachunkową odróżniono od przyszłego eksperymentu i nie przedstawiono wyników empirycznych.
+The primary hypothesis is that individual adaptive profiles reduce coordination errors relative to a uniform dyadic policy. A pair-level AB/BA design will compare individual adaptive profiles with one policy for the dyad. Pair membership, roles and time will remain constant, with equivalent sets of assigned goals. The primary outcome will be the difference in coordination errors per assigned shared goal, including incomplete goals. Model analysis showed that reducing both individuals' error rates need not reduce the proportion of failed shared goals if dependence between errors changes. In 50 of 225 hypothetical marginal configurations, team performance could deteriorate despite improvements at individual level. The study is prospective; the mathematical analysis was distinguished from the future experiment and no empirical results are presented.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Neuroadaptive Social XR z odrębną personalizacją uczestników współpracy” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Neuroadaptive Social XR with separate personalisation of collaborating participants", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy indywidualna adaptacja w Social XR poprawia koordynację względem wspólnej strategii dla całej grupy? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does individual adaptation in Social XR improve coordination relative to a common group strategy? The study requires a critical review of current research and identification of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Indywidualizacja adaptacji w Social XR wobec wspólnej polityki grupowej. Wynik jednostkowy nie może ukrywać kosztu obciążenia członka zespołu. Odrębność dotyczy zespołowego błędu koordynacyjnego i kosztu nierówności indywidualnych korzyści, nie ogólnej jakości Social VR.
-\section{Współzależność zadań i model koordynacji}
-Współpraca nie sprowadza się do sumy dwóch działań wykonywanych niezależnie. Grandi i współautorzy \cite{grandi2019} porównali trzy konfiguracje współmanipulacji obiektami (18 par, różne urządzenia AR/VR). Asymetria osiągnęła lepszy wynik niż symetryczna konfiguracja mobilnego AR, ale porównanie obejmowało odmienne interfejsy i możliwości percepcyjne. Zhang i współautorzy \cite{zhang2025} w badaniu 36 osób porównali konfiguracje PC--PC, PC--VR i VR--VR, manipulując również złożonością zadania; wykazali m.in. różnice czasu manipulacji i wyniku punktowego (sekcja 4.3). Nie są to bezpośrednie testy personalizacji obu osób przy jednakowych urządzeniach i zasobach informacyjnych. Rubo \cite{xrprior1} opisał natomiast architekturę wielu klientów oraz rejestrowanie zarówno lokalnego, jak i zdalnego stanu środowiska (sekcja Software); jest to użyteczny wzorzec testowania spójności zdarzeń, a nie dowód skuteczności adaptacji.
+\section{Scope and distinct scientific contribution}
+Individual adaptation in Social XR versus a common group policy. Individual performance must not obscure the workload cost borne by a team member. The distinctive contribution concerns team coordination errors and inequalities in individual benefits, not overall Social VR quality.
+\section{Task interdependence and coordination model}
+Collaboration is not simply the sum of two independent actions. Grandi et al. \cite{grandi2019} compared three object co-manipulation configurations (18 pairs, different AR/VR devices). Asymmetry performed better than symmetric mobile AR, but the comparison involved different interfaces and perceptual capabilities. Zhang et al. \cite{zhang2025} compared PC--PC, PC--VR and VR--VR configurations with 36 participants while manipulating task complexity; they found, among other effects, differences in manipulation time and score (section 4.3). Neither study directly tests personalisation of both participants with identical devices and information resources. Rubo \cite{xrprior1} described a multi-client architecture and logging of both local and remote environment states (Software section); this offers a useful model for testing event consistency, not evidence of adaptation efficacy.
 
-Wydzielmy przypadek wspólnych celów, dla których każda z dwóch ról musi poprawnie wykonać własny krok. Niech $E_i$ będzie binarnym zdarzeniem błędu roli $i$, a $p_i=P(E_i)$ i $q=P(E_1\cap E_2)$. Gdy dowolny błąd skutkuje niepowodzeniem celu, ryzyko zespołowe wynosi
+Consider shared goals for which each of two roles must complete its own step correctly. Let $E_i$ be the binary error event for role $i$, and $p_i=P(E_i)$ and $q=P(E_1\cap E_2)$. When either error causes goal failure, team risk is
 \[
  R=P(E_1\cup E_2)=p_1+p_2-q.
 \]
-Prawdopodobieństwo wspólnego błędu jest ograniczone przez $\max(0,p_1+p_2-1)\leq q\leq\min(p_1,p_2)$. Stąd ostre granice $\max(p_1,p_2)\leq R\leq\min(1,p_1+p_2)$. Każdy punkt tego przedziału odpowiada dopuszczalnemu rozkładowi czterech stanów: oba błędy, tylko pierwszy, tylko drugi, brak błędów. Nie wymaga to założenia niezależności.
+The probability of joint error is bounded by $\max(0,p_1+p_2-1)\leq q\leq\min(p_1,p_2)$. Hence the sharp bounds $\max(p_1,p_2)\leq R\leq\min(1,p_1+p_2)$. Each point in this interval corresponds to an admissible distribution across four states: both errors, only the first, only the second and neither. This does not require independence.
 
-Dla polityk indywidualnej (A) i grupowej (B) różnica ryzyka to
+For individual (A) and group (B) policies, the risk difference is
 \[
  \Delta R=(p_{1A}-p_{1B})+(p_{2A}-p_{2B})-(q_A-q_B).
 \]
-Poprawa obu marginesów nie gwarantuje poprawy wspólnego celu. Przykładowo $p_{1B}=p_{2B}=q_B=0{,}25$, natomiast $p_{1A}=p_{2A}=0{,}20$ oraz $q_A=0$ dają wzrost ryzyka z $0{,}25$ do $0{,}40$. Model nie utożsamia zależności błędów ze sprawczością lub efektem neurofizjologicznym. Uzasadnia oddzielne raportowanie wyniku pary i rozkładu błędów ról, zamiast wnioskowania o koordynacji z trafności profili jednostkowych.
+Improvement in both margins does not guarantee improvement in the shared goal. For example, $p_{1B}=p_{2B}=q_B=0{,}25$, whereas $p_{1A}=p_{2A}=0{,}20$ and $q_A=0$ yield an increase in risk from $0{,}25$ to $0{,}40$. The model does not equate error dependence with agency or a neurophysiological effect. It supports reporting pair outcomes separately from the distribution of role errors rather than inferring coordination from accuracy of individual profiles.
 
-\section{Hipotezy badawcze}
-\paragraph{H1.} Indywidualne profile adaptacyjne zmniejszają błędy koordynacji względem jednolitej polityki dyady.
-\paragraph{H2.} Korzyść pozostaje po kontroli czasu wykonania i jednakowej dostępności informacji dla każdego uczestnika.
-\paragraph{H3.} Polityka poprawia wynik zespołu bez pogorszenia najsłabszego indywidualnego wyniku powyżej z góry określonego marginesu.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Indywidualizacja adaptacji w Social XR wobec wspólnej polityki grupowej. Wynik jednostkowy nie może ukrywać kosztu obciążenia członka zespołu. Jednostka wnioskowania: zespół współpracujących uczestników i niezależna sesja wspólnego zadania. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-W układzie AB/BA na poziomie par porównane zostaną indywidualne profile adaptacyjne i jedna polityka dla pary. Skład par, role i czas pozostaną stałe, a zestawy przydzielonych celów będą równoważne. Główny estymand: Różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony.
-Porównanie zachowuje parę jako jednostkę wnioskowania. Dla przydzielonego celu trzeba odnotować podział informacji i to, czy cel ukończono, bez dzielenia wspólnego wyniku na niezależne wyniki dwojga uczestników. Warunki dzielą role oraz czas, ale różnią się polityką przedstawiania pomocy.
+\section{Research hypotheses}
+\paragraph{H1.} Individual adaptive profiles reduce coordination errors relative to a uniform dyadic policy.
+\paragraph{H2.} The benefit persists after controlling for completion time and equal information availability for each participant.
+\paragraph{H3.} The policy improves team performance without worsening the weakest individual outcome beyond a prespecified margin.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Individual adaptation in Social XR versus a common group policy. Individual performance must not obscure the workload cost borne by a team member. Unit of inference: team of collaborating participants and independent shared-task session. Sources, device versions, acquisition timing, labels and independent reference should be specified before the study. Dependent windows and frames must not count as independent trials.
+\subsection{B. Comparative experiment}
+A pair-level AB/BA design will compare individual adaptive profiles with one policy for the dyad. Pair membership, roles and time will remain constant, with equivalent sets of assigned goals. Primary estimand: difference in coordination errors per assigned shared goal, including incomplete goals.
+The comparison retains the pair as the unit of inference. For each assigned goal, information allocation and completion status must be recorded without dividing the shared result into independent outcomes for two participants. Conditions share roles and time but differ in their policies for displaying assistance.
 
-\subsection{C. Kontrole i analiza odporności}
-Rejestrować przydział informacji, konflikt między uczestnikami i odsetek opóźnionych komunikatów; nie ujawniać prywatnych profili członkom zespołu. Ustalić kryteria sprawiedliwości dostępu dla mniej sprawnego użytkownika; osobno mierzyć obciążenie i niezadowolenie. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\subsection{Propozycja konkretnych zadań i kontroli}
-W cywilnym zadaniu wspólnego układania figur partnerzy otrzymaliby rozłączne, ale równoważne informacje o dwóch właściwościach wzorca, które trzeba uzgodnić przed zatwierdzeniem rozwiązania. W każdym bloku proponuje się 20 z góry przydzielonych celów, ten sam limit czasu na cel oraz stałe role; kolejność równoważnych zestawów i warunków AB/BA losuje się na poziomie dyady. Profil A wyznacza wskazówkę z danych własnej roli, profil B stosuje tę samą funkcję po agregacji danych obu osób. Budżet wyświetlanych wskazówek, ich zawartość informacyjna, momenty dopuszczalnych zmian, urządzenia, komunikacja i informacja o partnerze pozostają jednakowe; prywatny profil nie jest częścią komunikatu wyświetlanego partnerowi. Jeżeli w praktyce nie da się zachować tych warunków, nie interpretuje się różnicy jako czystego efektu personalizacji. Własny błąd roli jest oznaczany na podstawie niezależnego wzorca, a nie oceny algorytmu adaptacyjnego.
+\subsection{C. Controls and robustness analysis}
+Information allocation, participant conflict and the proportion of delayed messages should be recorded; private profiles must not be disclosed to team members. Fair access criteria for less proficient users should be specified; workload and dissatisfaction should be measured separately. Signal loss, abstention, task termination and missing data are distinct outcome categories.
+\subsection{D. Validation on independent material}
+Paired dyad-level differences, dyad bootstrap; SESOI 0,10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. Main sample size in multiples of 20 will follow from precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+\subsection{Proposed tasks and controls}
+In a civilian collaborative shape-arrangement task, partners would receive separate but equivalent information about two properties of a reference pattern that must be reconciled before confirming an answer. Each block would comprise 20 prespecified goals, the same time limit per goal and fixed roles; the order of equivalent sets and AB/BA conditions is randomised at dyad level. Profile A determines guidance from data for its own role; profile B applies the same function after aggregating both participants' data. The guidance budget, informational content, permitted adaptation times, devices, communication and information about the partner remain identical; a private profile is not included in the message displayed to a partner. If these conditions cannot be maintained in practice, the difference will not be interpreted as a pure personalisation effect. Each role's error is determined from an independent reference rather than the adaptive algorithm's assessment.
 
-Proponowana przed zamrożeniem definicja: jeden błąd koordynacyjny na przypisany cel, gdy nie osiągnięto poprawnego wspólnego stanu przed ustalonym limitem (również przy braku ukończenia); osobny licznik prób korekt pozostaje miarą pomocniczą. Rozliczenie czasu dotyczy całego przydziału, nie wyłącznie celów ukończonych. Dziennik serwera i dwa lokalne dzienniki powinny zawierać identyfikatory celu, roli i sekwencji, wersję polityki, czas zdarzenia, tryb, wskazówkę, stan rozwiązania, ważność sygnału i przyczynę braku. Przed pilotażem odtworzony zapis testowy musi rekonstruować jednoznacznie każdy przydzielony cel po identyfikatorze; niezgodność zapisów skutkuje oznaczeniem braku, nie arbitralnym wyborem korzystniejszej obserwacji.
+Proposed definition before freezing: one coordination error per assigned goal when the correct shared state is not reached within the specified limit (including incompletion); a separate count of correction attempts remains supplementary. Time is assessed over the entire assignment, not only completed goals. The server log and both local logs should include goal, role and sequence identifiers, policy version, event time, mode, guidance, solution state, signal validity and reason for missing data. Before piloting, replay of a test log must reconstruct each assigned goal unambiguously by identifier; inconsistent logs are marked as missing rather than resolved by arbitrarily selecting the more favourable observation.
 
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony. Jednostka niezależna: dyada; cele i osoby zagnieżdżone. Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Estimand, statistical analysis, and decisions}
+Difference in coordination errors per assigned shared goal, including incomplete goals. Independent unit: dyad; goals and participants are nested. Paired dyad-level differences, dyad bootstrap; SESOI 0,10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. Main sample size in multiples of 20 will follow from precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-Dla dyady $k$ z $m$ celami w każdym warunku, $D_k=m^{-1}\sum_j(Y_{kAj}-Y_{kBj})$, gdzie $Y$ przyjmuje 1 dla błędu i 0 dla sukcesu według powyższej propozycji. Estymator to średnia $D_k$ po dyadach; ujemna wartość wskazuje korzyść A. Przedział bootstrapowy losuje kompletne dyady osobno w każdej sekwencji, zachowując obie sesje w jednej jednostce. Punkt odniesienia SESOI $-0{,}10$ błędu na cel pozostaje bez zmian. W pilotażu wyznacza się wariancję $D_k$ oraz ryzyko przeniesienia uczenia między sesjami, a planowana liczebność pozostaje otwarta. H2 nie będzie interpretowane przyczynowo po prostym skorygowaniu o czas będący skutkiem interwencji; analiza czasu to wynik pomocniczy. H3 opisuje pogorszenie wyniku osoby o największej stracie w parze, z marginesem do ustalenia przed pomiarem. Hipotezy H2--H3 pozostają eksploracyjne.
+For dyad $k$ with $m$ goals in each condition, $D_k=m^{-1}\sum_j(Y_{kAj}-Y_{kBj})$, where $Y$ takes 1 for an error and 0 for success under the above proposal. The estimator is the mean of $D_k$ across dyads; a negative value indicates an advantage for A. The bootstrap interval resamples complete dyads separately within each sequence, retaining both sessions as one unit. The reference SESOI of $-0{,}10$ errors per goal remains unchanged. The pilot estimates variance of $D_k$ and risk of learning transfer between sessions; planned sample size remains open. H2 will not be interpreted causally after simple adjustment for time, which is an intervention outcome; time analysis is supplementary. H3 concerns deterioration for the individual with the largest loss in the pair, with a margin to be established before measurement. H2--H3 remain exploratory.
 
-Jeżeli dla danego ramienia odnotowano $e$ błędów wśród $m-u$ obserwowanych celów i $u$ przydzielonych celów o nieznanym wyniku, przedział ryzyka wynosi $[e/m,(e+u)/m]$. Różnica po dyadach ma analogiczne granice przez odjęcie górnej lub dolnej granicy warunku B od granicy A. Przedziały te pokazują wrażliwość bez założenia MAR; przerwany, lecz jednoznacznie nieukończony cel pozostaje błędem, a brak techniczny nie jest utożsamiany z błędem.
+If one arm records $e$ errors among $m-u$ observed goals and $u$ assigned goals with unknown outcomes, the risk interval is $[e/m,(e+u)/m]$. The dyad-level difference has analogous bounds by subtracting the upper or lower bound for condition B from the respective bound for A. These bounds show sensitivity without assuming MAR; a terminated but clearly incomplete goal remains an error, whereas technically missing data are not equated with errors.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item Multiuser VR research protocols exist, so interaction-format effects must be isolated under controlled social and scene conditions. \cite{xrprior1}.
 \item XR personalization methods exist; a claim needs a defined multi-session or transfer contrast. \cite{xrprior2}.
 \end{itemize}
-Odrębność dotyczy zespołowego błędu koordynacyjnego i kosztu nierówności indywidualnych korzyści, nie ogólnej jakości Social VR. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-Prace nad społecznymi środowiskami VR i personalizacją wskazują dwa różne poziomy dostosowania, odpowiednio wspólne zadanie i interakcję jednostki \cite{xrprior1,xrprior2}. Nie jest oczywiste, że dwa osobno dopasowane interfejsy pomogą parze koordynować jedną aktywność.
+The distinctive contribution concerns team coordination errors and inequalities in individual benefits, not overall Social VR quality. Novelty relative to published methods and other portfolio papers requires separate review.
+Research on social VR environments and personalisation identifies two distinct levels of adaptation: shared tasks and individual interaction, respectively \cite{xrprior1,xrprior2}. It is not clear that two separately tailored interfaces improve a pair's coordination in a single activity.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
-\section{Materiał i metody}
-AB/BA na poziomie dyad; stały skład, role i czas, równoważne zestawy przydzielonych celów, indywidualna vs grupowa polityka. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem.
+\section{Safety, equipment, and compliance requirements}
+This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
+\section{Materials and methods}
+Dyad-level AB/BA; fixed membership, roles and time, equivalent sets of assigned goals, individual versus group policy. Prospective study; equipment qualification and approvals before measurement.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica liczby błędów koordynacji na przydzielony wspólny cel, w tym nieukończony. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+\subsection{Primary outcome and quality criteria}
+Difference in coordination errors per assigned shared goal, including incomplete goals. The report should specify denominators, timing and missing-data rules.
 
-\section{Plan analizy}
-Sparowane różnice po dyadach, bootstrap dyad; SESOI 0,10 błędu na cel. Pilotaż 20 osób = 10 dyad; główne N osób wielokrotność 20, sekwencje zrównoważone po dyadach. Nie traktować członków jako niezależnych replikacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Analysis plan}
+Paired dyad-level differences, dyad bootstrap; SESOI 0,10 errors per goal. Pilot of 20 participants = 10 dyads; main N in multiples of 20 participants, sequences balanced by dyad. Members must not be treated as independent replications. A pilot of 20 participants is planned after required approvals. Main sample size in multiples of 20 will follow from precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Wyniki}
+\section{Results}
 
-\subsection{Dokładna analiza modelowa}
-Skrypt \texttt{analysis/coupling.py} enumerował 225 konfiguracji dwóch marginesów grupowych i dwóch poprawionych marginesów indywidualnych na siatce 20 hipotetycznych celów: liczba błędów każdej roli B w zbiorze $\{2,3,4,5,6\}$, liczba błędów A od 1 do odpowiedniej liczby B minus jeden. Dla każdej konfiguracji enumerowano wszystkie dopuszczalne całkowite przecięcia zbiorów błędów i sprawdzono zgodność skrajnych różnic z ostrymi granicami wyprowadzonymi powyżej. We wszystkich 225 konfiguracjach uzyskano zgodność rachunkową; w 50 możliwe było pogorszenie, w 120 poprawa była gwarantowana niezależnie od sprzężenia, a w 55 pozostałych gwarantowano brak pogorszenia, lecz dopuszczalny był remis. W ilustracji dwóch ról po pięć błędów B ze wspólnymi pięcioma niepowodzeniami i po cztery błędy A bez wspólnego błędu, różnica wyniosła $+0{,}15$ błędu na cel. Te liczby opisują wyłącznie przyjętą siatkę algebraiczną, nie empiryczną częstość ani moc. Nie uzasadniają liczebności badania i nie stanowią dowodu skuteczności interfejsu.
+\subsection{Exact model analysis}
+The script \texttt{analysis/coupling.py} enumerated 225 configurations of two group margins and two improved individual margins over a grid of 20 hypothetical goals: error counts for each B role in $\{2,3,4,5,6\}$ and A error counts from 1 to the corresponding B count minus one. For each configuration, all admissible integer intersections of error sets were enumerated and extreme differences were checked against the sharp bounds derived above. Arithmetic agreed in all 225 configurations; deterioration was possible in 50, improvement was guaranteed regardless of coupling in 120, and the remaining 55 guaranteed no deterioration but allowed equality. In the example of two roles each making five B errors with five shared failures and each making four A errors with no joint error, the difference was $+0{,}15$ errors per goal. These numbers describe only the chosen algebraic grid, not empirical frequencies or power. They do not justify study sample size or demonstrate interface efficacy.
 
-Nie raportuje się pomiarów uczestników. Przyszłe badanie wymaga zatwierdzenia definicji, aparatury, zgód i zamrożenia protokołu.
+No participant measurements are reported. The future study requires approval of definitions, equipment and permissions, and protocol freezing.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Mniej błędów we wspólnym zadaniu wspierałoby wartość profili indywidualnych dla tego sposobu przekazywania informacji. Nie dowodziłoby lepszej współpracy poza badanym układem. Opóźnienia komunikatów i konflikty wskazówek mogą zmienić znak efektu, nawet gdy każdy interfejs osobno działa prawidłowo.
+Fewer shared-task errors would support the value of individual profiles for this information-delivery method. It would not establish better collaboration outside the tested arrangement. Message delays and guidance conflicts may reverse the effect even when each interface functions correctly in isolation.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Poprawa globalnego czasu nie może ukrywać pogorszenia dostępności lub obciążenia części uczestników. Granice nowości i trafności ekologicznej wymagają niezależnej weryfikacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Improvement in overall time must not conceal deterioration in access or workload for some participants. The boundaries of novelty and ecological validity require independent verification. No part of the draft establishes that data collection occurred, ethics approvals were obtained or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie pytania wymaga zatwierdzenia protokołu oraz udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The problem, contrast and planned evaluation method were presented. Resolving the question requires an approved protocol and documented results. Empirical conclusions cannot be drawn without these materials.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Rubo, M. (2025). Creating a social virtual reality application for psychological research: A tutorial. Behavior Research Methods, 57, 192. \url{https://doi.org/10.3758/s13428-025-02693-4}.
-\bibitem{xrprior2} Li, T., Zhu, Y., Liang, H.-N. i Wang, Y. (2026). From Adaptation to Intelligence: A Systematic Review of Data, Strategies, and Impact in Personalized VR. arXiv:2510.13123v2 (preprint; zweryfikowano abstrakt). \url{https://arxiv.org/abs/2510.13123v2}.
-\bibitem{grandi2019} Grandi, J. G., Debarba, H. G. i Maciel, A. (2019). Characterizing Asymmetric Collaborative Interactions in Virtual and Augmented Realities. IEEE VR. \url{https://doi.org/10.1109/VR.2019.8798080}.
-\bibitem{zhang2025} Zhang, S., Li, Y., Man, K. L., Smith, J. S. i Yue, Y. (2025). Understanding user experience, task performance, and task interdependence in symmetric and asymmetric VR collaborations. Virtual Reality, 29, 6. \url{https://doi.org/10.1007/s10055-024-01072-2}.
+\bibitem{xrprior2} Li, T., Zhu, Y., Liang, H.-N. and Wang, Y. (2026). From Adaptation to Intelligence: A Systematic Review of Data, Strategies, and Impact in Personalized VR. arXiv:2510.13123v2 (preprint; abstract verified). \url{https://arxiv.org/abs/2510.13123v2}.
+\bibitem{grandi2019} Grandi, J. G., Debarba, H. G. and Maciel, A. (2019). Characterizing Asymmetric Collaborative Interactions in Virtual and Augmented Realities. IEEE VR. \url{https://doi.org/10.1109/VR.2019.8798080}.
+\bibitem{zhang2025} Zhang, S., Li, Y., Man, K. L., Smith, J. S. and Yue, Y. (2025). Understanding user experience, task performance, and task interdependence in symmetric and asymmetric VR collaborations. Virtual Reality, 29, 6. \url{https://doi.org/10.1007/s10055-024-01072-2}.
 \end{thebibliography}
 \end{document}
 
