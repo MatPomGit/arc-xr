@@ -163,6 +163,29 @@ roadmap:
     ## Uzupełnienie projektu T02 (2026-12-23)
 
     Opracowano model kosztu abstencji oraz dokładną analizę ilustracyjną 108 konfiguracji; kod i wynik w analysis/. T02 pozostaje NOT_RUN: próg, protokół i liczebność wymagają decyzji właściciela, kwalifikacja i zgody niepotwierdzone. T03–T07/PUB1–3 nadal BLOCKED. Bez pomiarów, publikowania i zmiany statusu.
+    ## Wariant warsztatowy Mobile GazeAdaptive (2026-12-31)
+
+    Właściciel naukowy: Mateusz Pomianek (MatPomGit). Roboczy tytuł: *When Should Gaze-Based Assistance Intervene? Uncertainty-Aware Adaptation for Accessible Mobile Interfaces*. To kandydacki, symulacyjny wariant metodologiczny P25, oparty na [koncepcji Mobile GazeAdaptive](../../docs/pomysl_badawczy_mobile_gaze_adaptive.md), bez EyeD. Nie tworzyć drugiego MSC o tym samym pytaniu. Zachować prospektywny protokół empiryczny P25, jego hipotezy, wynik główny i statusy. Jeżeli wariant zostanie opublikowany, późniejszy artykuł empiryczny musi jawnie wskazać pracę warsztatową i wnieść odrębne wyniki użytkowników.
+
+    **Wkład.** Istniejący model P25 i 108 hipotetycznych przypadków są punktem wyjścia, a nie nowym wynikiem. Wariant rozszerza je o geometryczne błędy estymacji regionu spojrzenia, dryft kalibracji, braki i niepewność jakości. P17 bada selektywne ryzyko predykcji, P27 odporność stanu HUD na opóźnienie i utratę sygnału, MSC-EYE-P02 jakość selekcji pojedynczych klatek. Tutaj przedmiotem jest koszt decyzji o podpowiedzi w jednakowych okazjach interwencji na ekranie mobilnym. Odróżnić jakość predykcji od skutków pomocy; nie przypisywać samej abstencji pierwszeństwa naukowego.
+
+    **Model i porównanie.** Jednostka symulacji: niezależna wirtualna sesja wyszukiwania symbolu (wiele prób zagnieżdżonych; żadnych osób). W każdej próbie generator definiuje ukrytą, hipotetyczną potrzebę pomocy D i prawdziwy region spojrzenia oraz wspólną okazję decyzji. Obserwacja położenia obejmuje błąd losowy, systematyczny dryft i zanik; nie utożsamiać regionu z uwagą ani potrzebą pomocy. W A nie wyświetlać wskazówek. W B stosować wspólny detektor trudności oparty na obserwowanych zdarzeniach i oszacowaniu regionu; w C tę samą decyzję B filtrować przez próg jakości. Gdy obserwacja zaniknie, B i C stosują tę samą z góry ustaloną regułę detektora opartą na czasie zadania; C wstrzymuje automatyczną pomoc przy niedostępnej jakości. Zachować ręczną pomoc w każdym warunku, poza kontrastem automatycznym. Wszystkie polityki testować na tych samych strumieniach; bez zmiany bodźców, czasu okazji, informacji dostępnej B/C ani dostępu do ukrytej etykiety przez politykę. Nie modelować skuteczności uczenia się przy braku danych behawioralnych.
+
+    **Główna miara symulacyjna.** Na wszystkich zaplanowanych okazjach obliczyć L = P(a=1,D=0) + lambda * P(a=0,D=1), gdzie a oznacza automatyczną podpowiedź w danej polityce, a lambda względny koszt pominięcia wobec zbędnej interwencji. Podstawowy kontrast: L_C - L_B przy lambda=1; wartości ujemne sprzyjają ostrożnej regule tylko przy tych modelowych kosztach. A to kontrola opisowa. Osobno raportować oba składniki, odsetek podpowiedzi, brak sygnału, odmowy i kompromis wyników przy różnych kosztach. Nie nazywać L wynikiem klinicznym, miarą rzeczywistej użyteczności ani błędem uczestnika. Gdy lambda zmienia znak preferencji, przedstawić obszary stosowalności zamiast wymuszać zwycięstwo jednej reguły.
+
+    **Minimalny eksperyment.** Dwa duże regiony jako zakres główny, cztery i punkty przy granicy jako wrażliwość. Ustalić parametry w znormalizowanej szerokości ekranu: sigma=0.02/0.08/0.16, dryft=0 lub +/-0.10, braki 0/20%, potrzeba pomocy p=0.2/0.5/0.8, lambda=0.25/1/4 (wartości hipotetyczne, nie normy aparatu). Osobne stress cases: braki seriami i zależne od D oraz nadmiernie pewny błędny sygnał. Jakość musi wynikać z dostępnego sygnału, nie z prawdziwego błędu; sprawdzić również nieinformacyjny wskaźnik jakości. Podział całych sesji na rozłączne zbiory rozwojowy/testowy, dobór progu C wyłącznie na rozwojowym dla nominalnego kosztu. Wstępnie 1000 niezależnych sparowanych sesji na komórkę jako budżet obliczeniowy; przed końcowym przebiegiem uzasadnić liczbę precyzją Monte Carlo i zamrozić listę scenariuszy, ziarna oraz reguły. Raportować różnicę średnich sesyjnych, MCSE i przedział Monte Carlo, nie przedział dla populacji ludzkiej. Kontrole: C identyczna z B przy wyłączonej bramce; zero podpowiedzi A; rozkład FP/FN zgodny z rachunkiem dla deterministycznych przypadków; braków nie wycinać z mianownika. Nie trenować sieci, nie rozwijać aplikacji i nie rekrutować w tej fazie.
+
+    **Źródła i granice.** Krafka et al. (2016), [Eye Tracking for Everyone](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Krafka_Eye_Tracking_for_CVPR_2016_paper.html): mobilna estymacja, a nie etykiety potrzeby pomocy. Geifman i El-Yaniv (2019), [SelectiveNet](https://proceedings.mlr.press/v97/geifman19a.html): ryzyko–pokrycie predykcji. Horvitz (1999), [Principles of Mixed-Initiative User Interfaces](https://www.microsoft.com/en-us/research/publication/principles-mixed-initiative-user-interfaces/): koszt i niepewność decyzji o działaniu. Amershi et al. (2019), [Guidelines for Human-AI Interaction](https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/): moment i ograniczanie automatycznej pomocy. Prace są punktem startowym przeglądu, nie dowodem nowości. Opcjonalne [GazeCapture](https://gazecapture.csail.mit.edu/download.php) wymaga rejestracji, sprawdzenia licencji i podziałów osób/urządzeń; może skalibrować tylko błąd położenia względem zadanych punktów, nie D ani skutki podpowiedzi. Nie kopiować obrazów twarzy do Git. Bez dostępu zakończyć uczciwym benchmarkiem syntetycznym.
+
+    | Etap | Rezultat i odbiór | Stan |
+    | --- | --- | --- |
+    | W01 | Ukierunkowany przegląd badań okulograficznych, odrębność od P17/P25/P27 i EYE-P02; potwierdzić aktualny CFP oraz koszty | IN_PROGRESS |
+    | W02 | Specyfikacja i mały kod Python, ziarna rozwojowe/testowe, testy degenerate cases i precyzji; zamrozić przed końcową analizą | NOT_RUN |
+    | W03 | Odtwarzalna symulacja, krzywe FP/FN i mapa preferencji polityk; również wyniki niekorzystne dla C | BLOCKED W02 |
+    | W04 | Redakcja angielskiej pracy warsztatowej maks. 8 stron + bibliografia, w tym 2–3 rysunki; niezależna recenzja metod, reprodukowalności, etyki, AI disclosure i formatu | BLOCKED W01/W03 |
+    | W05 | Autor zatwierdza pakiet, koszty, prezentację i samodzielnie zgłasza; dopiero potwierdzenie redakcji zmienia etap publikacji | BLOCKED W04 |
+
+    Cel organizacyjny: sprawdzić wykonalność do 22 stycznia, szkic i wyniki w lutym, odbiór przed 8 marca 2027. W01–W05 są planem odrębnej fazy symulacyjnej; nie zaliczają T02–T07 ani PUB1–3 empirycznego P25. Nie rozpoczęto badania, nie zamrożono protokołu, nie uzyskano zgód na rekrutację ani publikację.
   todo: null
   results_plan: null
 publication:
@@ -195,6 +218,11 @@ publication:
 
     Weryfikacja 2026-12-23: oficjalna instrukcja IJHCS: https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors . Dopasowanie tematyczne wymaga oceny interakcji i zachowania, nie samej analizy algebraicznej. Wybór nadal warunkowy.
      Abstrakt do 250 słów; obecny mieści się w limicie.
+    ## Kandydat warsztatowy: Eyes4Access 2027
+
+    Robocza ścieżka dla wariantu Mobile GazeAdaptive opisanego w roadmap.plan, nie dla nieukończonego badania empirycznego P25. [Oficjalna strona](https://eyes4access.com/) zapowiada publikację w ETRA Workshop Proceedings (ACM DL), prace empiryczne lub koncepcyjne do 8 stron bez bibliografii. [ETRA 2027](https://etra.acm.org/2027/workshops.html): 7–10 czerwca, Pampeluna, recenzowanie warsztatowe. Nabór 22 stycznia, termin 8 marca, decyzje 27 marca, wersja końcowa 19 kwietnia. Sprawdzono 31 grudnia 2026. Szczegółowy link CFP na stronie prowadził jeszcze do poprzedniej edycji: format recenzji, właściwy szablon i system zgłoszeń potwierdzić 22 stycznia 2027.
+
+    Nie potwierdzono APC, uczestnictwa PRz w ACM Open, kosztu rejestracji i podróży ani punktacji ministerialnej tej ścieżki warsztatowej. Eyes4Access informuje o możliwości APC, podczas gdy ETRA rozróżnia pełne/krótkie artykuły i extended abstracts; typ publikacji i opłatę trzeba ustalić dla tego konkretnego tracku. Co najmniej jeden autor ma zarejestrować się i zaprezentować pracę. Nie zaciągać kosztów i nie zgłaszać bez decyzji autora. Zachować oryginalność, wskazać ograniczenia symulacji i ujawnić wykorzystanie AI do projektowania badania, kodu i analiz zgodnie z bieżącą polityką ACM; nie publikować niezatwierdzonych danych. Prace P25/P17/P27 nie są zgłoszone tą zmianą.
 evidence:
   study:
     empirical_results: not_available
@@ -211,3 +239,7 @@ history: |
   ## 0.5.0 (2026-12-23)
 
   Rozbudowano teorię kosztu zaniechania i zbędnej wskazówki, trzy źródła, plan zrównoważonego porównania i analizę braków; 108 dokładnych przypadków modelowych. Bez zmian statusów, hipotez, zgód lub liczebności.
+
+  ## 2026-12-31: kandydacka faza warsztatowa
+
+  Plan symulacyjnego Mobile GazeAdaptive pod Eyes4Access; bez zmiany formalnego badania, statusu, wersji manuskryptu lub dowodów.
