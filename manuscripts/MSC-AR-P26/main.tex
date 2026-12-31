@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,82 +18,82 @@
 
 % Portfolio: MSC-AR-P26; source: prospective ARC-XR research scope.
 
-\title{Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR}
+\title{Hand movement phase and the optimal timing of AR instruction display}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.1, 14 grudnia 2026}
+\date{Version 0.4.1, 14 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że podanie tej samej wskazówki przed rozpoczęciem ruchu zwiększa poprawność kroków względem prezentacji w jego trakcie. W układzie AB/BA wskazówka będzie prezentowana przed rozpoczęciem ruchu albo w jego trakcie. Instrukcje, zadania i czas widoczności pozostaną identyczne. Kwalifikacji wymaga wykrywanie początku ruchu i pomiar rzeczywistej chwili prezentacji na wspólnej osi czasu. Głównym wynikiem będzie różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu. Projekt ma charakter prospektywny i nie przedstawia wyników empirycznych.
+The main hypothesis is that presenting the same cue before movement onset increases step accuracy relative to presenting it during movement. In an AB/BA design, the cue will be presented either before movement onset or during movement. Instructions, tasks, and cue visibility duration will remain identical. Movement onset detection and measurement of actual presentation time on a common timeline require qualification. The primary outcome will be the difference in the proportion of correct assigned steps, before movement minus during movement. The design is prospective; no empirical results are presented.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Hand movement phase and the optimal timing of AR instruction display", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy moment wyświetlenia wskazówki przed ruchem powoduje mniej błędów niż podczas ruchu? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does cue presentation before movement result in fewer errors than presentation during movement? The design requires a critical review of current research and an assessment of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Znaczenie fazy wykonania ruchu dla czasu podania instrukcji AR przy identycznej treści, odróżnione od szybkości prezentacji instrukcji i korekty gestu. Nowość musi dotyczyć efektu fazy ruchu na poprawność procedury, nie twierdzenia, że sama synchronizacja AR jest niespotykana.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Podanie tej samej wskazówki przed rozpoczęciem ruchu zwiększa poprawność kroków względem prezentacji w jego trakcie.
-\paragraph{H2.} Efekt jest największy w krokach wymagających precyzji chwytu i integracji wzrokowo-ruchowej, nie w prostych krokach.
-\paragraph{H3.} Eksploracyjnie opisać związek rzeczywistego momentu dostarczenia instrukcji i błędu detekcji z poprawnością; analiza warunkowa nie identyfikuje efektu przyczynowego przydziału.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Znaczenie fazy wykonania ruchu dla czasu podania instrukcji AR przy identycznej treści, odróżnione od szybkości prezentacji instrukcji i korekty gestu. Jednostka wnioskowania: uczestnik × krok sekwencji manualnej z niezależną fazą ruchu. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-W układzie AB/BA wskazówka będzie prezentowana przed rozpoczęciem ruchu albo w jego trakcie. Instrukcje, zadania i czas widoczności pozostaną identyczne. Kwalifikacji wymaga wykrywanie początku ruchu i pomiar rzeczywistej chwili prezentacji na wspólnej osi czasu. Główny estymand: Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu.
-Położenie wskazówki względem początku ruchu należy sprawdzić na podstawie zmierzonej, nie zadanej chwili wyświetlenia. Przydział pozostaje podstawą kontrastu, a niewłaściwą synchronizację należy odnotować jako odstępstwo, aby nie utożsamiać jej z błędem kroku uczestnika.
+\section{Scope and distinct scientific contribution}
+The significance of movement execution phase for the timing of AR instruction delivery when content is identical, distinct from instruction presentation speed and gesture correction. Novelty must concern the effect of movement phase on procedural accuracy, not the claim that AR synchronization itself is unprecedented.
+\section{Research hypotheses}
+\paragraph{H1.} Presenting the same cue before movement onset increases step accuracy relative to presenting it during movement.
+\paragraph{H2.} The effect is largest in steps requiring grip precision and visuomotor integration rather than simple steps.
+\paragraph{H3.} Exploratorily characterize the association of actual instruction delivery time and detection error with accuracy; the conditional analysis does not identify the causal effect of assignment.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+The significance of movement execution phase for the timing of AR instruction delivery when content is identical, distinct from instruction presentation speed and gesture correction. Unit of inference: participant × step in the manual sequence with an independent movement phase. Sources, device versions, acquisition times, labels, and an independent reference must be specified before the study. Dependent windows and frames must not be counted as independent samples.
+\subsection{B. Comparative experiment}
+In an AB/BA design, the cue will be presented either before movement onset or during movement. Instructions, tasks, and cue visibility duration will remain identical. Movement onset detection and measurement of actual presentation time on a common timeline require qualification. Primary estimand: the difference in the proportion of correct assigned steps, before movement minus during movement.
+Cue timing relative to movement onset should be checked against measured rather than prescribed display time. Assignment remains the basis of the contrast, and incorrect synchronization must be recorded as a deviation rather than conflated with a participant's step error.
 
-\subsection{C. Kontrole i analiza odporności}
-Kalibrować wideo/kinematykę i czas renderowania, ustalić reguły nieklasyfikowalnych ruchów i nie wybierać wygodniejszego momentu po obserwacji błędów. Zbadać przypadki błędnego wykrycia momentu rozpoczęcia ruchu, bez wnioskowania o klinicznej rehabilitacji. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu. Jednostka niezależna: osoba; kroki zagnieżdżone. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{C. Controls and robustness analysis}
+Calibrate video/kinematics and render timing, establish rules for unclassifiable movements, and do not select a more convenient timing after observing errors. Investigate incorrect movement-onset detections without drawing conclusions about clinical rehabilitation. Signal loss, abstention, task interruption, and missing data are distinct outcome categories.
+\subsection{D. Validation on independent material}
+Paired differences per individual, bootstrap resampling of individuals, SESOI 5 percentage points. Analyse according to assignment, including incorrectly synchronized trials; consider timing deviations separately. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+\section{Estimand, statistical analysis, and decisions}
+Difference in the proportion of correct assigned steps, before movement minus during movement. The independent unit is the individual; steps are nested. Paired differences per individual, bootstrap resampling of individuals, SESOI 5 percentage points. Analyse according to assignment, including incorrectly synchronized trials; consider timing deviations separately. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item AR guidance timing has already been manipulated experimentally; novelty needs phase-specific step errors, not generic scheduling. \cite{xrprior1}.
 \item Prior hand-gesture AR guidance has tested error feedback; establish a distinct motor-phase or procedural endpoint. \cite{xrprior2}.
 \end{itemize}
-Nowość musi dotyczyć efektu fazy ruchu na poprawność procedury, nie twierdzenia, że sama synchronizacja AR jest niespotykana. Odrębność na tle opublikowanych metod i pozostałych artykułów wymaga osobnego audytu.
-Badania chwili podania wskazówki AR oraz wizualnej informacji o błędzie gestu rozdzielają moment ekspozycji i funkcję komunikatu \cite{xrprior1,xrprior2}. Test fazy ruchu wymaga tego samego znaczenia wskazówek, aby możliwy efekt nie oznaczał porównania instrukcji z korektą.
+Novelty must concern the effect of movement phase on procedural accuracy, not the claim that AR synchronization itself is unprecedented. Its distinct contribution relative to published methods and other articles requires a separate audit.
+Research into AR cue timing and visual feedback on gesture errors distinguishes the time of exposure from the function of the message \cite{xrprior1,xrprior2}. Testing movement phase requires cues with identical meanings so that a possible effect does not instead reflect a comparison between instruction and correction.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
-\section{Materiał i metody}
-AB/BA, identyczne instrukcje, zadania i czas widoczności; przydzielony moment prezentacji przed ruchem vs podczas. Kwalifikacja detekcji początku ruchu i rzeczywistej chwili prezentacji na spójnym zegarze. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem, jeżeli dotyczą.
+\section{Safety, equipment, and compliance requirements}
+This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
+\section{Materials and methods}
+AB/BA design, identical instructions, tasks, and visibility duration; assigned presentation before versus during movement. Qualification of movement onset detection and actual presentation time on a common clock. Prospective design; equipment qualification and approvals before measurement, where applicable.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica odsetka poprawnych przydzielonych kroków, przed ruchem minus podczas ruchu. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+\subsection{Primary outcome and quality criteria}
+Difference in the proportion of correct assigned steps, before movement minus during movement. The report should state denominators, timing, and procedures for handling missing data.
 
-\section{Plan analizy}
-Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Analiza według przydziału także dla błędnie zsynchronizowanych prób; uchybienia czasowe dodatkowo. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Analysis plan}
+Paired differences per individual, bootstrap resampling of individuals, SESOI 5 percentage points. Analyse according to assignment, including incorrectly synchronized trials; consider timing deviations separately. Pilot of 20 participants after the required approvals. Main sample size in multiples of 20, based on the precision or power of the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. To kierunek badawczy, a nie zatwierdzony protokół badania ani zgłoszony artykuł.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It describes a research direction, not an approved study protocol or a submitted article.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Przewaga wskazówki wcześniejszej dotyczyłaby przygotowania do tych kroków, nie uniwersalnie optymalnego czasu komunikatu. Opóźnienie renderowania lub detekcji ruchu może zniwelować różnicę warunków; stąd kwalifikacja zegarów jest istotna dla interpretacji wyniku ujemnego lub nierozstrzygającego.
+An advantage of earlier cues would concern preparation for these particular steps, not universally optimal message timing. Rendering or movement-detection delay may eliminate the difference between conditions; clock qualification is therefore important for interpreting a negative or inconclusive result.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Błędne wykrycie rozpoczęcia ruchu może zafałszować kontrast; temat pozostaje koncepcją do audytu nowości. Granice nowości i trafności ekologicznej wymagają niezależnej weryfikacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Incorrect detection of movement onset may distort the contrast; the topic remains a concept pending a novelty audit. The boundaries of novelty and ecological validity require independent verification. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} The Art of Timing: Effects of AR Guidance Timing on Speed Control (2024), ISMAR 2024. \url{https://www.krisluyten.net/publications/ceyssens2024/}.
