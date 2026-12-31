@@ -1,6 +1,6 @@
 version: 1
 updated: "2026-11-19"
-purpose: "Stan naukowy ARC-XR; bez przypisywania niezweryfikowanych wyników."
+purpose: "Stan sześciu kierunków podstawowych P01–P06. Indywidualne stany artykułów i dowody określa ich article.yaml; bez przypisywania niezweryfikowanych wyników."
 repository:
   full_name: MatPomGit/arc-xr
   canonical_branch: main

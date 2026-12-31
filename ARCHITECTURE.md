@@ -1,6 +1,6 @@
 # Architektura programu badawczego ARC-XR
 
-**Status:** struktura repozytorium (`manuscripts/` z katalogami `MSC-*`, `site/`, `scripts/`, `tests/`) jest wdrożona, natomiast stan naukowy pozostaje koncepcyjny/protokołowy (`concept_and_protocol_drafting`, bez zweryfikowanych wyników empirycznych). Kanoniczny stan naukowy określa [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Repozytorium jest właścicielem programu P01–P06 (oraz powiązanych szkiców w `manuscripts/`), protokołów i szkiców manuskryptów, a nie domyślnie sześciu samodzielnych aplikacji.
+**Status:** struktura repozytorium (`manuscripts/` z katalogami `MSC-*`, `site/`, `scripts/`, `tests/`) jest wdrożona, natomiast stan naukowy pozostaje koncepcyjny/protokołowy (`concept_and_protocol_drafting`, bez zweryfikowanych wyników empirycznych). [PROJECT_STATE.yaml](PROJECT_STATE.yaml) określa stan programu P01–P06, a indywidualny article.yaml stan i dowody danego artykułu. Repozytorium jest właścicielem programu P01–P06 (oraz powiązanych szkiców w `manuscripts/`), protokołów i szkiców manuskryptów, a nie domyślnie sześciu samodzielnych aplikacji.
 
 ## Granice i odpowiedzialności
 
@@ -14,7 +14,7 @@ Propozycja minimalnego podziału wynikająca z [zaakceptowanego kierunku pilota�
 | Python/VLM | P04, P05 | Sceny referencyjne, porównania 2D i 3D, analiza kolejności czynności; brak założenia o dostępnej surowej głębi Quest 3 |
 | Eksperyment ekranowy | P02 | Personalizacja predyktora w kolejnych sesjach; pomiary ekranowe z Tobii są odrębne od HMD |
 
-To **proponowane interfejsy**, nie potwierdzone działające aplikacje, istniejące repozytoria `app-*` czy biblioteki `lib-*`. Nie twórz nazw, wersji i adresów projektów bez rzeczywistego wpisu w rejestrze.
+To **proponowane interfejsy**, nie potwierdzona integracja działających aplikacji ani bibliotek. [Prototyp P04](manuscripts/MSC-AR-P04/experiments/benchmark/README.md) zawiera testy syntetyczne reguły deterministycznej; inferencja VLM i walidacja fizyczna pozostają niepotwierdzone. Nie twórz nazw, wersji i adresów projektów bez rzeczywistego wpisu w rejestrze.
 
 ## Przepływ dowodów
 

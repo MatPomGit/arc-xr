@@ -43,9 +43,11 @@ Poszczególne opracowania formułują rozłączne pytania badawcze, a wspólne s
 
 ## Minimalne badania
 
-Uzgodniono dwie wspólne platformy i sześć małych pilotaży. Szczegóły: [plan minimalny](mvp_plan.md). Zmiana zakresu pilotaży nie zatwierdza hipotez ani wyników.
+Uzgodniono plan wykorzystania dwóch wspólnych środowisk, odrębnego eksperymentu ekranowego oraz minimalnych kontrastów. P01/P02/P03/P06 przewidują pilotaż uczestników po zgodach; P04/P05 zaczynają od benchmarków bez rekrutacji. Szczegóły: [plan minimalny](mvp_plan.md). Plan nie dowodzi integracji platform ani nie zatwierdza hipotez i wyników.
 
-## Pytania badawcze
+## Pierwotne pytania badawcze
+
+Poniżej zachowano historyczne, szersze pytania programu. Bieżące proponowane kontrasty i punkty końcowe znajdują się w [planie MVP](mvp_plan.md) oraz właściwych article.yaml. Nie są zatwierdzonymi zmianami protokołów.
 
 ### P01
 
