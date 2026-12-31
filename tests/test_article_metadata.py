@@ -26,7 +26,7 @@ class ArticleMetadataTests(unittest.TestCase):
                 "RESULTS_PLAN.md": "Wynik nieznany.\n",
                 "journal-targets.md": "Weryfikacja\n", "CHANGELOG.md": "Historia\n"}
         for name, body in docs.items():
-            (folder / name).write_text(body)
+            (folder / name).write_text(body, encoding="utf-8", newline="\n")
         (folder / "protocol.md").write_text("Frozen protocol")
         return folder, paper, study, docs
 
@@ -101,7 +101,7 @@ class ArticleMetadataTests(unittest.TestCase):
             expected = old.replace("[local](study.md#method)", "[local](article.yaml)").replace(
                 "[shared](../MSC-TEST-P02/study.yaml)", "[shared](../MSC-TEST-P02/article.yaml)"
             ).replace("[ref]: <study.yaml>", "[ref]: <article.yaml>")
-            (folder / "README.md").write_text(old)
+            (folder / "README.md").write_text(old, encoding="utf-8", newline="\n")
             redirects = legacy_targets(root, [folder, other])
             data, paths = prepare(folder, root=root, redirects=redirects)
             normalized = paper_record(data)
