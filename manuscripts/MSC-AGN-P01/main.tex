@@ -65,6 +65,15 @@ The result applies only to the specified data generator and is not a clinical me
 In the E1.19 sensitivity analysis performed by the author (console report dated 19.12.2026), the E1.18 threshold was applied without recalibration, using 10000 replicates under the null and alternative hypotheses for each scenario. At $N=60$ in the reference scenario, power was 0.8706 (exact 95\% CI: [0.8639; 0.8771]), and type I error was 0.0481 (95\% CI: [0.0440; 0.0525]). Based on the supplied frequencies, 6 of 10 scenarios satisfied both interval criteria. The numbers of failed fits and the complete calculation configuration still require confirmation in the result file.
 
 Changing the effect to 0.3 and 0.2 yielded power of 0.6403 and 0.3403, respectively. Changing the number of trials from 20 to 12 and 40 yielded 0.6538 and 0.9927, respectively. In the 15\% missing-trials MCAR scenario, power was 0.8151, and in the combined adverse scenario it was 0.2828. All type I error intervals were within the specified range. With 10\% interface failures, power was 0.8125. Increasing trial count requires assessment of feasibility and fatigue effects. The working N was not changed: further simulation should calibrate the threshold separately for sample size and trial count, then assess power for effects of 0.3 and 0.2, including missingness.
+\section{Data and code availability}
+No human-subjects data have been collected. Study materials, task configurations, and confirmatory analysis scripts will be frozen and versioned prior to data access.
+
+\section{Discussion}
+Distinguishing spatial anchoring in AR from equivalent 2D on-screen cues isolates whether real-world object localization provides functional compensation beyond label clarity alone. The E1.18 and E1.19 simulation audits show that the candidate sample size ($N=60$ before attrition; recruitment target of 80 plus a pilot of 20) achieves target power under nominal assumptions, but smaller effects and adverse conditions substantially reduce power. Threshold calibration and carryover evaluation therefore remain prerequisites before freezing the protocol.
+
+\section{Conclusions}
+This prospective counterbalanced protocol tests whether spatially anchored AR cues improve correct object selection compared with equivalent 2D cues. No empirical data have been collected; advancing to a pilot requires detector qualification on test scenes, finalized simulation calibration, and institutional ethics approval.
+
 \section{Ethics and regulatory status}
 No human-subjects data have been collected. Prior to any pilot or confirmatory study, institutional ethics review, informed consent procedures, and data-protection safeguards must be secured.
 
