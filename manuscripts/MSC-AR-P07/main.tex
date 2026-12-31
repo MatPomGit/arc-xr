@@ -90,6 +90,29 @@ Passive logistic regression using telemetry history versus a reactive rule. Hori
 \subsection{Primary outcome and quality criteria}
 Difference in mean useful lead time across all errors, in seconds, assigning zero to missed errors. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Lead-time benchmark and alert-budget controls}
+Comparing passive logistic regression using telemetry history against a reactive rule requires identical alert budgets, zero-imputed lead time for missed errors, and strict causal feature windows. Table~\ref{tab:ar-p07-bench} specifies the protocol boundaries.
+
+\begin{table}[h]
+\centering
+\caption{Causal-window and alert-budget controls for AR task-error anticipation (MSC-AR-P07).}
+\label{tab:ar-p07-bench}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Benchmark element} & \textbf{Specification} & \textbf{Leakage / reporting rule} \\
+\hline
+Model contrast & Telemetry history vs.\ reactive rule & Identical alert budget per session \\
+Causal cutoff & Prior telemetry strictly before alert & Zero look-ahead across error onset \\
+Primary endpoint & Mean useful lead time (s) & Missed errors scored as zero \\
+Data partitioning & Participant-disjoint outer folds & Threshold set on validation split only \\
+False alerts & Alerts without subsequent error & Reported per minute alongside lead time \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-bootstrap CI for the paired mean useful lead-time difference (history-based minus reactive) spans zero or favors the reactive baseline. Any gain achieved by raising the false-alert rate above the prespecified budget invalidates the comparison.
+
 \section{Analysis plan}
 Bootstrap resampling of individuals, with sessions and errors nested; external split by individual. Report sensitivity, alerts/h, budget exceedances, and end-to-end delays. SESOI 0.25 s. Without an independent workload label, infer errors rather than overload. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 

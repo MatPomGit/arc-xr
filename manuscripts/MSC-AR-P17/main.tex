@@ -87,6 +87,29 @@ Two XR adapter policies will be compared: random abstention and uncertainty-rank
 
 Risk difference at 80\% coverage. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
+\subsection{Risk--coverage protocol and abstention controls}
+Evaluating uncertainty-rank-based selective abstention against random abstention requires exact coverage matching (80\%), proper uncertainty calibration prior to ranking, and full reporting of abstained cases. Table~\ref{tab:ar-p17-rc} fixes the controls.
+
+\begin{table}[h]
+\centering
+\caption{Risk--coverage evaluation controls for XR selective abstention (MSC-AR-P17).}
+\label{tab:ar-p17-rc}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Protocol element} & \textbf{Specification} & \textbf{Control / reporting rule} \\
+\hline
+Policy contrast & Uncertainty ranking vs.\ random abstention & Matched 80\% coverage on test split \\
+Calibration split & Disjoint inner validation partition & Never calibrated on outer test labels \\
+Primary endpoint & Selective risk difference at 80\% & Negative values favor uncertainty policy \\
+Abstained cases & Withheld decisions (20\% of trials) & Reported separately with true-error profile \\
+Secondary curve & Full risk--coverage AUC & Complements single operating-point test \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-bootstrap CI for the selective-risk difference at 80\% coverage (uncertainty-ranked minus random abstention) spans zero or favors random abstention. Improvements that rely on post hoc threshold adjustment on the test split are treated as invalid.
+
 \section{Analysis plan}
 
 Selective-risk assessment at target coverage of 80\% on disjoint individuals, in accordance with the above estimand; report n, k, actual coverage k/n, and the number of withheld decisions. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.

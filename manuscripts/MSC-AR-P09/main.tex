@@ -82,6 +82,29 @@ Screen-based setup with EEG and Tobii; random attention probes every 30--60 s, r
 \subsection{Primary outcome and quality criteria}
 Difference in average precision (AP) between fusion and the better-performing unimodal model selected in internal validation. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Multimodal fusion protocol and probe-timing safeguards}
+Detecting self-reported mind-wandering episodes from EEG and eye tracking requires strict alignment on a common clock, participant-disjoint evaluation, and transparent handling of signal artifacts. Table~\ref{tab:ar-p09-ap} fixes the evaluation controls.
+
+\begin{table}[h]
+\centering
+\caption{Leakage-free evaluation controls for EEG and eye-tracking mind-wandering fusion (MSC-AR-P09).}
+\label{tab:ar-p09-ap}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Pipeline element} & \textbf{Specification} & \textbf{Leakage / reporting rule} \\
+\hline
+Modalities & EEG and eye tracking (screen setup) & Synchronized timestamps; no post-probe data \\
+Comparator & Best unimodal model (inner CV) & Frozen prior to outer test evaluation \\
+Primary endpoint & Paired AP difference (fusion minus best) & Positive values favor multimodal fusion \\
+Data partitioning & Participant-disjoint outer folds & Prevents subject-signature leakage \\
+Artifact handling & Blink, motion, and tracking drops & Flagged separately; denominators reported \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-bootstrap CI for the outer-fold AP difference (fusion minus best unimodal baseline) spans zero or favors the simpler unimodal model. Gains that vanish after excluding corrupted windows or aligning probes strictly before self-report onset indicate artifact exploitation.
+
 \section{Analysis plan}
 External split by individual and bootstrap resampling of individuals; report class frequencies and missing modalities. AP SESOI 0.05. Self-report is the reference, not EEG or objective ground truth about thoughts. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
