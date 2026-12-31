@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath}
@@ -20,105 +20,105 @@
 
 % Portfolio: MSC-AR-P25; source: prospective ARC-XR research scope.
 
-\title{Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej}
+\title{Behavioural cost of withholding XR adaptation versus static and reactive adaptation}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.5.0, 23 grudnia 2026}
+\date{Version 0.5.0, 23 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Hipoteza główna zakłada, że selektywne wstrzymanie interwencji zmniejsza odsetek błędów zadania względem reaktywnego adaptatora przy identycznej dostępności pomocy. W układzie AB/BA porównane zostaną wstrzymywanie interwencji zależne od niepewności i stała reguła reaktywna, przy identycznej liczbie okazji do pomocy. Warunek statyczny posłuży jedynie do porównań opisowych. Głównym wynikiem będzie różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. Wyprowadzono warunek opłacalności wstrzymania, uwzględniający częstość potrzebnej pomocy oraz koszt pomyłek i zbędnych przerwań. Dokładna analiza 108 hipotetycznych konfiguracji wykazała, że równa dostępność ani równe pokrycie nie gwarantują poprawy. Projekt badania użytkowników pozostaje prospektywny.
+The primary hypothesis is that selectively withholding interventions reduces task errors relative to a reactive adapter with identical availability of assistance. An AB/BA design will compare uncertainty-dependent withholding of interventions with a fixed reactive rule, with identical numbers of assistance opportunities. The static condition will serve only for descriptive comparisons. The primary outcome will be the difference in error proportions per assigned step, abstention minus reactive rule. A condition for beneficial withholding was derived, accounting for the prevalence of assistance needs and the costs of errors and unnecessary interruptions. Exact analysis of 108 hypothetical configurations showed that neither equal availability nor equal coverage guarantees improvement. The user study remains prospective.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Behavioural cost of withholding XR adaptation versus static and reactive adaptation", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy czasowe wstrzymanie adaptacji poprawia wynik zadania względem adaptacji statycznej i reaktywnej? Projekt wymaga krytycznego przeglądu aktualnego stanu badań oraz zdefiniowania nowości w stosunku do innych tematów portfolio XR.
+Does temporarily withholding adaptation improve task performance relative to static and reactive adaptation? The study requires a critical review of current research and identification of its novelty relative to other topics in the XR portfolio.
 
-\section{Zakres i odrębny wkład naukowy}
-Behawioralny koszt oraz zysk wstrzymania interwencji adaptatora XR, odrębny od kalibracji niepewności predykatora P17. Test skutku abstencji na zachowanie człowieka, nie kolejna krzywa jakości selektywnego predyktora.
-\section{Hipotezy badawcze}
-\paragraph{H1.} Selektywne wstrzymanie interwencji zmniejsza odsetek błędów zadania względem reaktywnego adaptatora przy identycznej dostępności pomocy.
-\paragraph{H2.} Wstrzymanie zmniejsza liczbę niepożądanych przerwań, ale nie zwiększa pominięć wymaganej pomocy ponad ustalony margines.
-\paragraph{H3.} Zysk zachowuje się przy fałszywych sygnałach obciążenia, o ile pokrycie decyzji przekracza określone minimum.
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Behawioralny koszt oraz zysk wstrzymania interwencji adaptatora XR, odrębny od kalibracji niepewności predykatora P17. Jednostka wnioskowania: uczestnik × zadanie z możliwością interwencji lub jej odmowy. Przed badaniem należy określić źródła, wersje urządzeń, czas akwizycji, etykiety i niezależną referencję. Nie liczyć zależnych okien i klatek jako niezależnych prób.
-\subsection{B. Eksperyment porównawczy}
-W układzie AB/BA porównane zostaną wstrzymywanie interwencji zależne od niepewności i stała reguła reaktywna, przy identycznej liczbie okazji do pomocy. Warunek statyczny posłuży jedynie do porównań opisowych. Główny estymand: Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła.
-Log powinien oddzielić przydzieloną okazję, decyzję o wstrzymaniu i obserwowany błąd. Mianownik obejmuje wszystkie przydzielone kroki, a nie tylko te ze wskazówką. Równa liczba okazji do pomocy nie oznacza identycznej liczby faktycznie podanych komunikatów; trzeba mieć możliwość odtworzenia obu wielkości.
+\section{Scope and distinct scientific contribution}
+Behavioural costs and benefits of withholding XR adapter interventions, distinct from calibration of predictor uncertainty in P17. The study tests effects of abstention on human behaviour, rather than producing another selective predictor performance curve.
+\section{Research hypotheses}
+\paragraph{H1.} Selectively withholding interventions reduces task error proportion relative to a reactive adapter with identical assistance availability.
+\paragraph{H2.} Withholding reduces unwanted interruptions without increasing omissions of needed assistance beyond a prespecified margin.
+\paragraph{H3.} The benefit persists under false workload signals provided decision coverage exceeds a specified minimum.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+Behavioural costs and benefits of withholding XR adapter interventions, distinct from calibration of predictor uncertainty in P17. Unit of inference: participant × task with an opportunity for intervention or refusal. Sources, device versions, acquisition timing, labels and independent reference should be specified before the study. Dependent windows and frames must not count as independent trials.
+\subsection{B. Comparative experiment}
+An AB/BA design will compare uncertainty-dependent withholding of interventions with a fixed reactive rule, with identical numbers of assistance opportunities. The static condition will serve only for descriptive comparisons. Primary estimand: difference in error proportions per assigned step, abstention minus reactive rule.
+Logs should distinguish assigned opportunities, withholding decisions and observed errors. The denominator includes all assigned steps, not only those receiving guidance. Equal numbers of assistance opportunities do not imply identical numbers of messages actually delivered; both quantities must be reconstructible.
 
-\subsection{C. Kontrole i analiza odporności}
-Raportować odmowy i brak udzielenia wymaganej wskazówki, wraz z niezależną etykietą błędu czynności. Ustalony próg nie może zostać wybrany na podstawie wyników uczestników w teście; rozdzielić koszt pominięcia od kosztu nadmiarowej zmiany. Utrata sygnału, abstencja, przerwanie zadania i dane brakujące są odrębnymi kategoriami wyniku.
-\subsection{D. Walidacja na niezależnym materiale}
-Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
-\section{Estymand, analiza statystyczna i decyzje}
-Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. Jednostka niezależna: osoba; kroki zagnieżdżone. Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\subsection{C. Controls and robustness analysis}
+Refusals and omissions of required assistance should be reported together with independent task-error labels. The threshold must not be selected using participants' test outcomes; omission costs must be distinguished from unnecessary-change costs. Signal loss, abstention, task termination and missing data are distinct outcome categories.
+\subsection{D. Validation on independent material}
+Paired participant-level difference, participant bootstrap, SESOI of 5 percentage points. The effect must not be conditioned on assistance actually delivered. The threshold should be determined through independent validation. A pilot of 20 participants is planned after required approvals. Main sample size will be determined in multiples of 20 by precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
+\section{Estimand, statistical analysis, and decisions}
+Difference in error proportions per assigned step, abstention minus reactive rule. Independent unit: participant; nested steps. Paired participant-level difference, participant bootstrap, SESOI of 5 percentage points. The effect must not be conditioned on assistance actually delivered. The threshold should be determined through independent validation. A pilot of 20 participants is planned after required approvals. Main sample size will be determined in multiples of 20 by precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 
-Sun i Liao \cite{xrprior1} rozdzielili w badaniu AR dobór modalności interakcji od adaptacyjnych przerw wyzwalanych sygnałem przewodnictwa skóry. W części drugiej (sekcja 4.2) przerwy ograniczyły kumulacyjne obciążenie mierzone tym sygnałem, ale hipoteza poprawy wydajności nie uzyskała potwierdzenia. Jest to ważny precedens: zmniejszenie obciążenia i poprawa ciągłości działania nie muszą następować równocześnie. Bailey i Konstan \cite{bailey2006}, manipulując momentem przerwania w eksperymencie komputerowym, wykazali wzrost błędów i czasu wykonania przy przerwaniach w trakcie czynności względem jej granicy. Badanie nie dotyczyło jednak przestrzennego interfejsu AR ani decyzji o zaniechaniu pomocy.
+Sun and Liao \cite{xrprior1} distinguished selection of interaction modality from adaptive breaks triggered by skin conductance in an AR study. In the second part (section 4.2), breaks reduced cumulative workload measured by that signal, but the performance-improvement hypothesis was not supported. This is an important precedent: reduced workload and improved continuity of action need not occur together. Bailey and Konstan \cite{bailey2006}, manipulating interruption timing in a computer-based experiment, found more errors and longer completion times for interruptions during an activity than at its boundary. Their study, however, did not address spatial AR interfaces or decisions to withhold assistance.
 
-Geifman i El-Yaniv \cite{geifman2019} zdefiniowali selektywną predykcję jako kompromis pomiędzy ryzykiem klasyfikacji w podzbiorze przyjętych decyzji a pokryciem. Selektywne ryzyko nie jest jednak ryzykiem błędu użytkownika, gdy predyktor stanowi część interwencji. Predykcja poprawna może wywołać zbędne przerwanie, a predykcja odrzucona może nie dostarczyć potrzebnej pomocy. W P17 jednostką analizy jest trafność selektywnego predyktora; w P25 przedmiotem jest skutek polityki pomocy w całym zadaniu. Wcześniejsze prace stanowią podstawę modelu, lecz nie gwarantują jego behawioralnej przewagi. Nie dokonano ustalenia pierwszeństwa naukowego.
+Geifman and El-Yaniv \cite{geifman2019} defined selective prediction as a trade-off between classification risk over accepted decisions and coverage. Selective risk is not necessarily user error risk when a predictor is part of an intervention. A correct prediction may produce an unnecessary interruption, while a rejected prediction may omit helpful assistance. P17 analyses selective predictor accuracy; P25 concerns the effect of an assistance policy over the entire task. Previous work informs the model but does not guarantee its behavioural advantage. Scientific priority has not been established.
 
-\section{Model kosztu abstencji}
-Rozważono jedną okazję do interwencji w zadaniu o binarnym wyniku błędu. Niech $Z=1$ oznacza krok, w którym wskazówka jest użyteczna w sensie modelu, a $Z=0$ krok niewymagający wskazówki. $p=P(Z=1)$, $r_z=P(A=0\mid Z=z)$, gdzie $A=0$ to wstrzymanie, a $A=1$ to dostarczenie wskazówki. Rozważana polityka reaktywna dostarcza wskazówkę na każdej okazji; są to idealizowane okazje zdefiniowane przez wspólną regułę reaktywną, nie wszystkie chwile pracy. W warunku $Z=1$ redukcja prawdopodobieństwa błędu po dostarczeniu pomocy wynosi $b\geq0$. W warunku $Z=0$ przyrost prawdopodobieństwa błędu po zbędnym przerwaniu wynosi $h\geq0$. Wielkości te są parametrami hipotetycznymi. Przy założeniu stałych efektów warunkowych i braku oddziaływań między krokami:
+\section{Abstention cost model}
+Consider a single intervention opportunity in a task with a binary error outcome. Let $Z=1$ denote a step where guidance is useful in the model and $Z=0$ a step not requiring guidance. $p=P(Z=1)$, $r_z=P(A=0\mid Z=z)$, where $A=0$ denotes withholding and $A=1$ delivery of guidance. The reactive policy under consideration delivers guidance at every opportunity; these are idealised opportunities defined by a common reactive rule, not every moment of work. For $Z=1$, the reduction in error probability after assistance is $b\geq0$. For $Z=0$, the increase in error probability after unnecessary interruption is $h\geq0$. These quantities are hypothetical parameters. Assuming constant conditional effects and no interactions between steps:
 \[
 \Delta= R_A-R_B=p r_1 b -(1-p)r_0 h.
 \]
-Abstencja poprawia wynik wtedy i tylko wtedy, gdy $p r_1 b<(1-p)r_0 h$. Przy dodatnich iloczynach graniczna częstość potrzebnej pomocy wynosi
+Abstention improves performance if and only if $p r_1 b<(1-p)r_0 h$. With positive products, the threshold prevalence of assistance needs is
 \[
 p^*=\frac{r_0h}{r_1b+r_0h}.
 \]
-Jeżeli oba iloczyny są zerowe, polityki nie różnią się w modelu. Pokrycie $c=1-pr_1-(1-p)r_0$ określa podawaną część wskazówek, lecz nie znak różnicy. Dla $p=0{,}5$, $b=h=0{,}3$ i $(r_1,r_0)=(0{,}1,0{,}5)$ oba człony dają różnicę $-0{,}06$. Odwrócenie selektywności do $(0{,}5,0{,}1)$ daje $+0{,}06$ przy niezmienionym $c=0{,}7$. Obie rozbieżności przekraczają planistyczne 5 p.p., ale wartości te nie pochodzą z pomiaru.
+If both products are zero, the policies do not differ in the model. Coverage $c=1-pr_1-(1-p)r_0$ determines the fraction of guidance delivered, but not the sign of the difference. For $p=0{,}5$, $b=h=0{,}3$ and $(r_1,r_0)=(0{,}1,0{,}5)$, the two terms yield a difference of $-0{,}06$. Reversing selectivity to $(0{,}5,0{,}1)$ produces $+0{,}06$ with unchanged $c=0{,}7$. Both deviations exceed the planning margin of 5 percentage points, but the values were not obtained from measurements.
 
-Jeśli koszt wstrzymania zależy od cech kroku lub użytkownika, iloczyny zastępują odpowiednie średnie iloczynów, a nie iloczyny marginesów. Jeśli występuje przenoszenie skutków na kolejne kroki, pojedynczy model nie pozwala obliczyć efektu całej sekwencji. Dlatego nie należy estymować $b,h$ przez proste porównanie kroków z pomocą i bez pomocy, ponieważ wybór polityki jest zależny od przewidywanej trudności. Model służy wyjaśnieniu, dlaczego H1 może zawieść; nie identyfikuje mechanizmu u uczestników.
+If the costs of withholding depend on step or user characteristics, the products are replaced by the corresponding means of products, not products of margins. If effects carry over to subsequent steps, a single-step model cannot calculate the effect of the entire sequence. Accordingly, $b,h$ should not be estimated by simply comparing steps with and without assistance, because policy decisions depend on anticipated difficulty. The model explains why H1 may fail; it does not identify a mechanism in participants.
 
-\subsection{Plan realizacji głównego kontrastu}
-Proponuje się równoliczne bloki A i B, np. po 24 okazje do wskazówki w zestawieniu prostych wirtualnych obiektów według wzoru. Bloki zawierają po równo łatwe i trudniejsze kroki, lecz pary obiektów są nowe w drugim bloku. Przypisanie zestawu i kolejności AB/BA powinno być zrównoważone. W obu warunkach uczestnik może samodzielnie odtworzyć wzór i ma zwykły dostęp do jego opisu; nie ma sytuacji, w której pomoc systemowa jest konieczna dla bezpieczeństwa. Polityki otrzymują to samo zarejestrowane wejście, z tym samym oknem czasowym i regułą generowania kandydackiej wskazówki. W A dodatkowy próg pewności blokuje wskazówkę, w B nie. Próg należy zatwierdzić na niezależnych scenariuszach walidacyjnych przed rozpoczęciem testu. Etykieta trafności końcowej czynności wynika z porównania stanu obiektów z wzorem, niezależnie od decyzji adaptatora. Nie zmienia się trudności po przydziale warunku.
+\subsection{Plan for implementing the primary contrast}
+Equal-sized A and B blocks are proposed, for example 24 guidance opportunities each while arranging simple virtual objects to match a pattern. Blocks contain equal numbers of easier and harder steps, but object pairs are new in the second block. Assignment of task set and AB/BA order should be counterbalanced. In both conditions, participants can independently reconstruct the pattern and have ordinary access to its description; no situation requires system assistance for safety. Policies receive the same recorded input, using the same temporal window and candidate guidance rule. In A, an additional confidence threshold blocks guidance; in B it does not. The threshold should be approved on independent validation scenarios before testing. Final-action accuracy is labelled by comparing object states with the pattern, independently of adapter decisions. Difficulty is not changed after condition assignment.
 
-Dla każdej okazji rejestruje się identyfikator zestawu, okres i numer kroku, przypisaną politykę, wartość pewności, wystąpienie utraty sygnału, kandydacką decyzję, wystąpienie bądź brak wskazówki, czas i wynik czynności. Równa liczba zaplanowanych okazji pozwala zachować porównywalny mianownik; liczba faktycznie wyświetlonych porad jest zmienną po przydziale, a nie kryterium włączenia. W pilotażu należy zweryfikować zgodność generatorów okazji, prawidłowość etykiet błędów i prawdopodobieństwo przeniesienia uczenia między blokami. Pominięcie wskazówki w wyniku awarii nie jest celową abstencją.
+For each opportunity, the task-set identifier, period and step number, assigned policy, confidence value, signal loss, candidate decision, presence or absence of guidance, time and action outcome are recorded. Equal numbers of planned opportunities ensure comparable denominators; the number of tips actually displayed is a post-assignment variable, not an inclusion criterion. Piloting should verify agreement between opportunity generators, correctness of error labels and the likelihood of learning transfer between blocks. Guidance omitted due to failure is not deliberate abstention.
 
-Dla osoby $i$ różnicę definiuje się jako $D_i=E_{i,A}/K_{i,A}-E_{i,B}/K_{i,B}$, gdzie $K$ oznacza liczbę przydzielonych okazji, a $E$ liczbę błędów. W głównej analizie średnią różnicę szacuje się wraz z 95-procentowym przedziałem ufności metodą bootstrapu po osobach, z zachowaniem całych par. Należy z góry ustalić skutki przerwania zadania, braków pomiaru i wyłączeń. Jeżeli w warunku obserwowano $e$ błędów, a $m$ z $K$ przydzielonych kroków nie posiada etykiety, ostre granice odsetka wynoszą $[e/K,(e+m)/K]$. Granice różnicy otrzymuje się odejmując górną granicę B od dolnej A i odwrotnie. Analiza ta informuje, czy znak wyniku zależy od nieweryfikowalnych założeń o brakach. Wielkość i wariancję prób należy określić dopiero po pilotażu; wyniki modelowe nie są estymatami wariancji uczestników. Warunek statyczny pozostaje opisowy.
+For participant $i$, the difference is defined as $D_i=E_{i,A}/K_{i,A}-E_{i,B}/K_{i,B}$, where $K$ denotes the number of assigned opportunities and $E$ the number of errors. The primary analysis estimates the mean difference with a 95-percent confidence interval from a participant-level bootstrap retaining complete pairs. Consequences of task termination, missing measurements and exclusions must be prespecified. If $e$ errors are observed in a condition and $m$ of $K$ assigned steps are unlabelled, sharp error-proportion bounds are $[e/K,(e+m)/K]$. Difference bounds are obtained by subtracting the upper bound for B from the lower bound for A and vice versa. This analysis indicates whether the sign of the result depends on unverifiable missing-data assumptions. Sample size and variance should be determined after piloting; model results do not estimate participant variance. The static condition remains descriptive.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-To prospektywna koncepcja, nie zgoda na eksperyment, prerejestracja lub wynik empiryczny. Praca z uczestnikami, interwencje stresowe i pomiar biometryczny wymagają przeglądu etycznego, świadomej zgody i ochrony danych. Quest 3 w wersji standardowej nie posiada eye trackingu, a Tobii Eye Tracker 5 jest urządzeniem ekranowym; nie zastępować jednego stanowiska drugim.
-\section{Materiał i metody}
-AB/BA, abstencja zależna od niepewności vs stała reguła reaktywna, identyczna liczba okazji do pomocy; kontrola statyczna jedynie opisowa, poza głównym kontrastem. Projekt prospektywny; kwalifikacja aparatury i zgody przed pomiarem, jeżeli dotyczą.
+\section{Safety, equipment, and compliance requirements}
+This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
+\section{Materials and methods}
+AB/BA, uncertainty-dependent abstention versus fixed reactive rule, with identical numbers of assistance opportunities; static control is descriptive only, outside the primary contrast. Prospective study; equipment qualification and approvals before measurement where applicable.
 
-\subsection{Wynik główny i kryteria jakości}
-Różnica odsetka błędów na przydzielony krok, abstencja minus reaktywna reguła. W raporcie należy podać mianowniki, czasy i zasady postępowania z brakującymi danymi.
+\subsection{Primary outcome and quality criteria}
+Difference in error proportions per assigned step, abstention minus reactive rule. The report should specify denominators, timing and missing-data rules.
 
-\section{Plan analizy}
-Sparowana różnica per osoba, bootstrap osób, SESOI 5 p.p. Nie warunkować efektu na faktycznie dostarczonej pomocy. Próg ustalić na niezależnej walidacji. Pilotaż 20 osób po wymaganych zgodach. Liczebność główna w wielokrotnościach 20 z precyzji lub mocy docelowego estymatora. H1 jest jedynym planowanym kontrastem potwierdzającym; H2/H3 pozostają eksploracyjne lub odłożone.
+\section{Analysis plan}
+Paired participant-level difference, participant bootstrap, SESOI of 5 percentage points. The effect must not be conditioned on assistance actually delivered. The threshold should be determined through independent validation. A pilot of 20 participants is planned after required approvals. Main sample size will be determined in multiples of 20 by precision or power for the target estimator. H1 is the only planned confirmatory contrast; H2/H3 remain exploratory or deferred.
 
-\section{Wyniki}
+\section{Results}
 
-W dokładnej analizie wymiernej zestawiono $p\in\{0{,}2;0{,}5;0{,}8\}$, $r_1,r_0\in\{0{,}1;0{,}3;0{,}5\}$ oraz $b,h\in\{0{,}1;0{,}3\}$. Spośród 108 kombinacji 50 dawało poprawę, 50 pogorszenie i 8 remis. Niezależne sumowanie czterech stanów $(Z,A)$ potwierdziło różnicę dla każdej kombinacji; wszystkie wartości odtworzono dokładnie, bez błędu zmiennoprzecinkowego. Zliczenie dotyczy wyłącznie arbitralnej siatki parametrów, nie częstości scenariuszy w populacji i nie prawdopodobieństwa potwierdzenia H1. Badania z uczestnikami nie wykonano.
+Exact rational analysis crossed $p\in\{0{,}2;0{,}5;0{,}8\}$, $r_1,r_0\in\{0{,}1;0{,}3;0{,}5\}$ and $b,h\in\{0{,}1;0{,}3\}$. Of 108 combinations, 50 yielded improvement, 50 deterioration and 8 ties. Independent summation of the four states $(Z,A)$ confirmed the difference for each combination; all values were reproduced exactly without floating-point error. Counts describe an arbitrary parameter grid only, not the prevalence of scenarios in a population or the probability of supporting H1. No participant study was performed.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Wynik dotyczyłby skuteczności polityk dla wszystkich przydzielonych kroków, nie tylko trafności podanych porad. Ograniczeniem jest koszt niewydania przydatnej instrukcji. Trzeci scenariusz statyczny nie wchodzi do głównego kontrastu, nawet jeśli jego wynik okaże się korzystny.
+The outcome would concern policy efficacy across all assigned steps, not merely accuracy of delivered tips. The cost of failing to deliver a useful instruction is a limitation. The third, static scenario is excluded from the primary contrast even if its performance is favourable.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Wstrzymanie może prowadzić do braku potrzebnej pomocy; należy oceniać zarówno błędy interwencji, jak i zaniechania. Weryfikacja skutku polityki odmowy w badaniu użytkowników; osobne pytanie wobec kalibracji predykatora XR-IDEA-11. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Withholding may omit needed assistance; both intervention and omission errors should be evaluated. User research is needed to verify effects of the refusal policy, a question distinct from calibration of the XR-IDEA-11 predictor. No part of the draft establishes that data collection occurred, ethics approvals were obtained or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Wykazano algebraicznie, że równe pokrycie decyzji nie przesądza o kierunku zmiany błędów użytkownika. Planowane porównanie polityk obejmuje wszystkie przydzielone okazje i oddziela konsekwencje pominiętej wskazówki od przerwania. Rozstrzygnięcie H1 wymaga zatwierdzenia protokołu oraz pomiarów z uczestnikami.
+It was shown algebraically that equal decision coverage does not determine the direction of changes in user error. The planned policy comparison includes all assigned opportunities and distinguishes consequences of omitted guidance from interruptions. Resolving H1 requires protocol approval and participant measurements.
 
 \begin{thebibliography}{9}
-\bibitem{xrprior1} Sun, J. i Liao, T. (2025). Designing adaptive feedback systems for managing cognitive load in augmented reality. Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
-\bibitem{bailey2006} Bailey, B. P. i Konstan, J. A. (2006). On the need for attention-aware systems: Measuring effects of interruption on task performance, error rate, and affective state. Computers in Human Behavior 22(4), 685--708. \url{https://doi.org/10.1016/j.chb.2005.12.009}.
-\bibitem{geifman2019} Geifman, Y. i El-Yaniv, R. (2019). SelectiveNet: A deep neural network with an integrated reject option. PMLR 97, 2151--2159. \url{https://proceedings.mlr.press/v97/geifman19a.html}.
+\bibitem{xrprior1} Sun, J. and Liao, T. (2025). Designing adaptive feedback systems for managing cognitive load in augmented reality. Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
+\bibitem{bailey2006} Bailey, B. P. and Konstan, J. A. (2006). On the need for attention-aware systems: Measuring effects of interruption on task performance, error rate, and affective state. Computers in Human Behavior 22(4), 685--708. \url{https://doi.org/10.1016/j.chb.2005.12.009}.
+\bibitem{geifman2019} Geifman, Y. and El-Yaniv, R. (2019). SelectiveNet: A deep neural network with an integrated reject option. PMLR 97, 2151--2159. \url{https://proceedings.mlr.press/v97/geifman19a.html}.
 \end{thebibliography}
 \end{document}
 
