@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -18,11 +18,11 @@
 
 % Portfolio: MSC-AR-P01; source: prospective ARC-XR research scope.
 
-\title{Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR}
+\title{Adaptive HUD information density and task errors in AR}
 
 \author{Mateusz Pomianek}
 
-\date{Wersja 0.4.1, 14 grudnia 2026}
+\date{Version 0.4.1, 14 December 2026}
 
 \begin{document}
 
@@ -30,85 +30,85 @@
 
 \begin{abstract}
 
-Planowane badanie dotyczy wpływu prostej reguły zmiany zagęszczenia informacji w HUD na błędy zadaniowe w AR. Przewidziano zrównoważone próby ze stałym HUD oraz z HUD adaptowanym według jednej jawnej reguły; rozbudowany model wielomodalny będzie osobnym rozszerzeniem. Głównym punktem końcowym jest odsetek rozpoczętych prób błędnych lub nieukończonych do limitu. Opis ma charakter wstępny i nie przedstawia niezweryfikowanych wyników.
+The planned study concerns the effect of a simple rule for changing HUD information density on task errors in AR. Balanced trials are planned with a fixed HUD and with a HUD adapted according to one explicit rule; a more elaborate multimodal model will be a separate extension. The primary endpoint is the proportion of initiated trials that are incorrect or incomplete at the time limit. This description is preliminary and does not present unverified results.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozwój adaptacyjnych systemów XR stwarza możliwość badania interakcji człowieka z informacją przestrzenną, ale samo zastosowanie AR, VR lub modeli sztucznej inteligencji nie przesądza o przewadze poznawczej czy ergonomicznej. W badaniu pt. „Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR” kluczowe jest rozdzielenie właściwości systemu od zmienności zachowania użytkownika. Porównanie należy zaprojektować tak, aby mierzyć jednoznaczne zjawisko, a nie tylko ogólną ocenę technologii.
+The development of adaptive XR systems enables research into human interaction with spatial information. However, the use of AR, VR, or artificial intelligence models does not in itself establish a cognitive or ergonomic advantage. In this study, entitled "Adaptive HUD information density and task errors in AR", distinguishing system properties from variability in user behaviour is central. The comparison should measure a well-defined phenomenon rather than merely an overall appraisal of the technology.
 
-\section{Cel pracy i pytanie badawcze}
+\section{Aim and research question}
 
-Czy prosta adaptacja zagęszczenia informacji HUD w AR ogranicza błędy względem stałego interfejsu? W minimalnym wariancie porównuje się jedną jawną regułę adaptacji z warunkiem statycznym, natomiast estymator wielomodalny stanowi odrębne rozszerzenie. Dla wyników o charakterze potwierdzającym konieczne jest zamrożenie protokołu.
+Does simple adaptation of HUD information density in AR reduce errors compared with a fixed interface? The minimal design compares one explicit adaptation rule with a static condition, while the multimodal estimator remains a separate extension. Confirmatory results require a frozen protocol.
 
-\section{Zakres i odrębny wkład naukowy}
-Przyczynowy wpływ prostej, jawnej reguły zagęszczania HUD na błędy wykonywania zadania. Klasyfikator obciążenia i fuzja biometryczna są odłożonym rozszerzeniem, nie częścią pilotażu P01. Dodatkowa wartość to efekt zdefiniowanej i powtarzalnej zmiany HUD, a nie ponowna deklaracja, że AR zmniejsza obciążenie.
+\section{Scope and distinct scientific contribution}
+The causal effect of a simple, explicit HUD density rule on task errors. A workload classifier and biometric fusion are deferred extensions, not part of the P01 pilot. The additional contribution is the effect of a defined, reproducible HUD modification, rather than a reiteration of the claim that AR reduces workload.
 
-\section{Hipotezy badawcze}
-\paragraph{H1.} Przy identycznej treści i trudności zadania adaptowany HUD prowadzi do niższego odsetka błędnych prób niż statyczny HUD.
-\paragraph{H2.} Zmiana liczby informacji HUD zmniejsza liczbę niepożądanych przerwań poznawczych bez zwiększenia liczby pominiętych instrukcji.
-\paragraph{H3.} Korzyść nie zanika po uwzględnieniu kolejności warunków i uprzedniego doświadczenia uczestnika z AR.
+\section{Research hypotheses}
+\paragraph{H1.} With identical task content and difficulty, the adaptive HUD leads to a lower proportion of incorrect trials than the static HUD.
+\paragraph{H2.} Changing the amount of HUD information reduces the number of unwanted cognitive interruptions without increasing the number of missed instructions.
+\paragraph{H3.} The benefit does not disappear after accounting for condition order and participants' prior experience with AR.
 
-\section{Projekt badania i plan eksperymentów}
-\subsection{A. Operacjonalizacja i kwalifikacja danych}
-Przyczynowy wpływ prostej, jawnej reguły zagęszczania HUD na błędy wykonywania zadania. Klasyfikator obciążenia i fuzja biometryczna są odłożonym rozszerzeniem, nie częścią pilotażu P01. Jednostka niezależna: uczestnik, scenariusze i próby zagnieżdżone. Punkt końcowy i sposób oceny będą zamrożone przed próbą potwierdzającą. Należy udokumentować pochodzenie obserwacji, czas akwizycji, identyfikatory sesji, harmonogram oraz legalność użycia materiałów.
+\section{Study design and experimental plan}
+\subsection{A. Operationalization and data qualification}
+The causal effect of a simple, explicit HUD density rule on task errors. A workload classifier and biometric fusion are deferred extensions, not part of the P01 pilot. The independent unit is the participant, with nested scenarios and trials. The endpoint and its assessment will be frozen before the confirmatory test. Observation provenance, acquisition time, session identifiers, schedule, and legal use of materials must be documented.
 
-\subsection{B. Eksperyment porównawczy}
-Wewnątrzosobowy układ kontrbalansowany: ta sama liczba i jakość wskazówek, dwa poziomy HUD, wspólny czas ekspozycji. Estymand pierwszorzędowy: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Przypisanie warunków, mianowniki i kryteria wyłączeń nie mogą być dobierane po przejrzeniu wyników.
+\subsection{B. Comparative experiment}
+Counterbalanced within-person design: the same number and quality of cues, two HUD levels, and a common exposure duration. Primary estimand: marginal difference in the probability of an incorrect trial, adaptive HUD minus static HUD. Condition assignment, denominators, and exclusion criteria must not be selected after examining the results.
 
-Porównanie dotyczy prezentacji, a nie liczby otrzymanych wskazówek. W dopasowanych próbach należy odnotować przydział HUD, rzeczywisty moment zmiany widoku oraz rozstrzygnięcie zadania według tej samej reguły. Pozwala to odróżnić błąd mimo dostępnej wskazówki od braku wskazówki wskutek problemu technicznego.
+The comparison concerns presentation rather than the number of cues received. In matched trials, record the assigned HUD, actual time of the display change, and task outcome under the same rule. This distinguishes errors despite an available cue from absent cues caused by technical problems.
 
-\subsection{C. Kontrole i analiza odporności}
-Rozdzielić błąd zadania od samoopisu obciążenia; rejestrować skokowe zmiany HUD, liczbę informacji i rzeczywisty czas renderowania. Ocenić osoby o różnym doświadczeniu XR oraz proste i bardziej złożone kroki; nie włączać niezweryfikowanej okulometrii HMD. Każdą odmowę systemu, niekompletną próbę i brak sygnału należy raportować osobno, a nie po cichu usuwać z próby.
+\subsection{C. Controls and robustness analysis}
+Distinguish task error from self-reported workload; record abrupt HUD changes, the amount of information, and actual render timing. Assess participants with varying XR experience and both simple and more complex steps; do not include unverified HMD eye tracking. Report every abstention by the system, incomplete trial, and missing signal separately rather than silently excluding them from analysis.
 
-\subsection{D. Walidacja na niezależnym materiale}
-Ocenę należy wykonać na uprzednio odłożonych scenach, sesjach lub uczestnikach. Średnia sparowanych różnic odsetka błędnych lub nieukończonych do limitu rozpoczętych prób per uczestnik; przedział ufności z bootstrapu osób. Model i próg zatrzymać przed analizą końcową; rejestrować również brak przewagi i działania niepożądane.
+\subsection{D. Validation on independent material}
+Evaluation should use previously held-out scenes, sessions, or participants. Mean of paired differences in the proportion of initiated trials that are incorrect or incomplete at the limit per participant; confidence interval obtained by bootstrapping individuals. Freeze the model and threshold before final analysis; record absence of benefit and adverse effects as well.
 
-\section{Estymand, analiza statystyczna i decyzje}
-Główny estymand: różnica marginalnego prawdopodobieństwa błędnej próby: adaptowany HUD minus statyczny HUD. Jednostką powtarzalności jest uczestnik × z góry ustalony scenariusz, z próbami zagnieżdżonymi w uczestniku. Średnia sparowanych różnic odsetka błędnych lub nieukończonych do limitu rozpoczętych prób per uczestnik; przedział ufności z bootstrapu osób. H1 jest kandydatem na hipotezę potwierdzającą. H2 i H3 pozostają eksploracyjne, dopóki protokół nie określi ich hierarchii i kontroli wielokrotnych porównań. Minimalny efekt istotny praktycznie, liczebność prób, margines nie gorszości i progi jakości wyznaczyć na podstawie pilotażu i analizy precyzji, nie zgadywać wartości.
+\section{Estimand, statistical analysis, and decisions}
+Primary estimand: marginal difference in the probability of an incorrect trial, adaptive HUD minus static HUD. The unit of repeatability is participant × prespecified scenario, with trials nested within participants. Mean of paired differences in the proportion of initiated trials that are incorrect or incomplete at the limit per participant; confidence interval obtained by bootstrapping individuals. H1 is a candidate confirmatory hypothesis. H2 and H3 remain exploratory until the protocol defines their hierarchy and multiplicity control. The smallest practically significant effect, sample size, noninferiority margin, and quality thresholds must be determined through pilot and precision analyses rather than guessed.
 
-Schemat AB/BA, ta sama treść wymaganych wskazówek i czas. Próg praktyczny 5 p.p., oddzielny pilotaż 20 osób po zgodach. Braki po ekspozycji oceniać w skrajnych scenariuszach. H1 pozostaje jedynym planowanym kontrastem potwierdzającym; H2 i H3 są eksploracyjne. Ostateczne N i progi jakości wymagają zamrożenia przed testem.
+AB/BA design, the same required cue content and duration. Practical threshold 5 percentage points, separate pilot of 20 participants after approvals. Assess post-exposure missing data under extreme scenarios. H1 remains the only planned confirmatory contrast; H2 and H3 are exploratory. Final N and quality thresholds must be frozen before testing.
 
-\section{Stan badań i granica nowości}
+\section{Prior research and the novelty boundary}
 \begin{itemize}
 \item Existing adaptive physiological feedback in AR means adapting an interface is not by itself a novel contribution. \cite{xrprior1}.
 \item Average reductions in learning load do not establish gains from the particular adaptive controller in a new scene. \cite{xrprior2}.
 \end{itemize}
-Dodatkowa wartość to efekt zdefiniowanej i powtarzalnej zmiany HUD, a nie ponowna deklaracja, że AR zmniejsza obciążenie. Samo zastosowanie VLM, EEG, okulometrii lub adaptacyjnego HUD nie stanowi wystarczającej nowości międzynarodowej.
+The additional contribution is the effect of a defined, reproducible HUD modification, rather than a reiteration of the claim that AR reduces workload. Using VLMs, EEG, eye tracking, or an adaptive HUD does not, by itself, establish sufficient international novelty.
 
-Prace nad adaptacją informacji zwrotnej w AR i synteza badań nad obciążeniem w uczeniu stanowią dwa odrębne punkty odniesienia \cite{xrprior1,xrprior2}. Pierwszy dotyczy doboru formy wskazówki, drugi oceny obciążenia w szerszej klasie zastosowań. Żaden nie rozstrzyga, czy zmiana gęstości HUD poprawia wykonanie konkretnej sekwencji przy takim samym zasobie informacji.
+Work on adaptive feedback in AR and a synthesis of learning workload research provide two distinct points of reference \cite{xrprior1,xrprior2}. The former concerns choosing the form of a cue; the latter concerns workload evaluation in a broader class of applications. Neither resolves whether changing HUD density improves performance of a particular sequence with the same information content.
 
-\section{Warunki bezpieczeństwa, sprzętu i zgodności}
-Opis stanowi prospektywny plan, a nie prerejestrację ani zatwierdzoną procedurę. Przed zbieraniem danych od ludzi niezbędna jest właściwa weryfikacja etyczna i zgoda. Standardowy Quest 3 nie ma wbudowanego eye trackingu, a Tobii Eye Tracker 5 działa na stanowisku ekranowym. Odstępstwa, obciążenia i ograniczenia czujników muszą być ujawnione. Nie publikować surowych danych biometrycznych ani nagrań uczestników.
+\section{Safety, equipment, and compliance requirements}
+This description is a prospective plan, not a preregistration or approved procedure. Appropriate ethical review and consent are necessary before collecting human data. The standard Quest 3 has no built-in eye tracking, and the Tobii Eye Tracker 5 operates in a screen-based setup. Deviations, demands, and sensor limitations must be disclosed. Do not publish raw biometric data or participant recordings.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Przewidziano zrównoważone próby ze stałym HUD oraz z HUD adaptowanym według jednej jawnej reguły; rozbudowany model wielomodalny będzie osobnym rozszerzeniem. Wymagane jest zdefiniowanie jednostki analizy, zasad doboru przypadków, wersji scenariusza i źródeł pomiaru. Rozkład warunków oraz reguły wykluczenia prób należy określić przed pomiarem. W badaniach z udziałem ludzi niezbędna jest uprzednia właściwa ocena etyczna i świadoma zgoda. W testach wyłącznie symulacyjnych należy oddzielić prawdę symulacyjną od obserwacji empirycznej.
+Balanced trials are planned with a fixed HUD and with a HUD adapted according to one explicit rule; a more elaborate multimodal model will be a separate extension. The unit of analysis, case selection rules, scenario version, and measurement sources must be defined. Allocation of conditions and trial exclusion rules should be set before measurement. Human research requires prior appropriate ethical assessment and informed consent. In simulation-only tests, distinguish simulation ground truth from empirical observations.
 
-\subsection{Wynik główny i kryteria jakości}
+\subsection{Primary outcome and quality criteria}
 
-Odsetek rozpoczętych prób błędnych lub nieukończonych do limitu; awarie przed ekspozycją raportowane osobno. Pomiar powinien zachowywać jawne jednostki, znaczniki czasu i reguły oceny poprawności. Przy modelach predykcyjnych stosować rozłączne partycje oceny; przy eksperymentach interwencyjnych oddzielić skuteczność predykcji od przyczynowego wpływu interfejsu.
+Proportion of initiated trials that are incorrect or incomplete at the limit; report pre-exposure failures separately. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Sparowane odsetki niepoprawnych prób; trafność estymatora pozostaje odrębnym rozszerzeniem. W wynikach należy raportować wielkość efektu lub błąd estymacji z przedziałem niepewności, liczbą obserwacji i odsetkiem odrzuconych prób. Analizy dodatkowe wymagają jasnego oznaczenia jako eksploracyjne. Nie wybierać progów decyzyjnych ani modelu na podstawie obserwacji ze zbioru testowego.
+Paired proportions of incorrect trials; estimator accuracy remains a separate extension. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labelled exploratory. Do not select decision thresholds or models using observations from the test set.
 
-\section{Wyniki}
+\section{Results}
 
-W obecnej wersji nie raportuje się wyników pomiarów, tabel statystycznych ani parametrów wyznaczonych z nieudokumentowanych danych. Nie stwierdza się w tym opracowaniu, że eksperyment został wykonany lub zgłoszony do czasopisma.
+The current version reports no measurement results, statistical tables, or parameters estimated from undocumented data. It does not claim that the experiment has been conducted or submitted to a journal.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Mniejszy odsetek błędów przy niezmienionym samoopisie obciążenia wspierałby użyteczność konkretnego HUD, ale nie mechanizm redukcji obciążenia. Zmiana samego samoopisu bez różnicy wykonania nie rozstrzyga o skuteczności zadaniowej. Wynik będzie odnosić się do zastosowanej reguły, treści i aparatury.
+A lower error rate with unchanged self-reported workload would support the usefulness of the specific HUD but not a workload-reduction mechanism. A change in self-report alone without a performance difference does not establish task effectiveness. The result will concern the particular rule, content, and equipment used.
 
-\section{Ograniczenia badania}
+\section{Limitations}
 
-Nie przypisywać przyczynowego efektu interfejsu samej trafności predykcji obciążenia; Quest 3 nie zapewnia okulometrii HMD. Granice nowości i trafności ekologicznej wymagają niezależnej weryfikacji. Żadna część szkicu nie dowodzi przeprowadzenia zbierania danych, uzyskania zgód etycznych ani gotowości manuskryptu do zgłoszenia.
+Do not attribute a causal interface effect to workload-prediction accuracy alone; Quest 3 provides no HMD eye tracking. The boundaries of novelty and ecological validity require independent verification. No part of this draft establishes that data have been collected, ethical approval has been obtained, or the manuscript is ready for submission.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Przedstawiono problem, kontrast i sposób jego planowanej oceny. Rozstrzygnięcie postawionego pytania wymaga przygotowania protokołu, zweryfikowanych źródeł oraz poprawnie udokumentowanych wyników. Bez tych materiałów nie można sformułować konkluzji empirycznych.
+The problem, contrast, and planned assessment were outlined. Addressing the research question requires a protocol, verified sources, and properly documented results. Empirical conclusions cannot be drawn without these materials.
 
 \begin{thebibliography}{9}
 \bibitem{xrprior1} Designing adaptive feedback systems for managing cognitive load in augmented reality (2025), Design Science 11, e49. \url{https://doi.org/10.1017/dsj.2025.10040}.
