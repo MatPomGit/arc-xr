@@ -1,0 +1,232 @@
+% Mobile GazeAdaptive, anonymous workshop draft v0.1.3, 2026-12-31.
+% Preliminary ACM review layout; verify the 2027 workshop call before submission.
+\documentclass[manuscript,review,anonymous]{acmart}
+\citestyle{acmauthoryear}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference[Eyes4Access '27 (draft)]{Eyes4Access Workshop at ETRA 2027}{June 2027}{Pamplona, Spain}
+\acmBooktitle{Eyes4Access Workshop at ETRA 2027 (submission draft)}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\begin{document}
+
+\title[Uncertainty-Aware Gaze-Based Assistance]{When Should Gaze-Based Assistance Intervene? Uncertainty-Aware Adaptation for Accessible Mobile Interfaces}
+% Named authorship is canonical. The anonymous class option hides the block in the review PDF.
+% Remove anonymous only for the author's private or approved non-anonymous version.
+\author{Mateusz Pomianek}
+\affiliation{%
+  \department{Department of Computer and Control Engineering}
+  \institution{Rzeszów University of Technology}
+  \city{Rzeszów}
+  \country{Poland}
+}
+\email{m.pomianek@prz.edu.pl}
+\begin{abstract}
+Unreliable gaze estimates can prompt mobile interfaces to withhold hints, avoiding unwanted interruptions but potentially denying useful assistance. We compared reactive and cautious prompting policies on 63,000 synthetic mobile visual-search sessions (1.26 million decision opportunities). A static policy served as a reference and additional geometric filtering as a diagnostic. In the primary grid at equal omission and interruption costs, the expected losses of reactive and missing-only policies coincided at need prevalence 0.2; seven negative sample contrasts arose at this boundary. In 44 of 54 primary scenarios withholding increased observed loss; three tied. In the nominal scenario it avoided 451 unnecessary interventions while omitting 1,666 additional useful ones. The analytical break-even relative omission cost was 0.25, versus the sample estimate of 0.271. The analysis characterizes trade-offs under explicit model assumptions; accessibility benefits in human populations remain untested.
+\end{abstract}
+
+\ccsdesc[500]{Human-centered computing~Accessibility design and evaluation methods}
+\ccsdesc[300]{Human-centered computing~Human computer interaction (HCI)}
+\keywords{eye tracking, accessible interaction, mobile interfaces, measurement uncertainty, selective assistance, simulation}
+\maketitle
+
+\section{Introduction}
+
+Imagine a learner searching for a symbol on a small screen. Highlighting the symbol might help if the learner cannot find it. The same highlight could interrupt someone about to succeed. Should the interface offer a hint if its estimate of gaze is uncertain?
+
+Gaze-aware interfaces can adapt without requiring an additional command, although responding to inappropriate suggestions may require effort \cite{prendinger2009,horvitz1999}. The error in gaze estimates from consumer cameras varies with recording conditions and device geometry \cite{krafka2016,barz2018}. An uncertain gaze estimate does not, by itself, establish whether help is needed.
+
+Previous studies have examined detection, target geometry, and the presentation of uncertain predictions \cite{barz2018,karaman2018}. Our question concerns the decision that follows: given the same opportunities to intervene, how does withholding a hint on account of measurement uncertainty affect both unnecessary prompts and missed useful ones? A policy could retain only reliable observations and still omit assistance at considerable cost.
+
+We used a conceptual mobile visual-search task, Mobile GazeAdaptive, to compare assistance policies on paired synthetic sessions. An analytical boundary separates lower from higher expected loss under the primary model. Simulation complements this result by quantifying the loss difference, estimates near the boundary, and behavior under geometric filtering and stress conditions. We neither developed a gaze estimator nor measured learning outcomes.
+
+\section{Related Work}
+
+\subsection{Gaze as a signal for assistance}
+
+\citet{prendinger2009} examined three attentive interfaces, including reading assistance and the estimation of hesitation during selection. Gaze patterns conveyed information about intention and uncertainty, although they could not resolve either question completely. Even an accurate location estimate leaves open whether a hint would help.
+
+Using targets with known screen positions, \citet{krafka2016} demonstrated large-scale appearance-based gaze estimation on phones and tablets. Those data offer a basis for studying spatial measurement error but contain no labels for the usefulness of an intervention. In our simulation, gaze location and need for assistance were therefore separate variables whose association was specified in the model.
+
+\citet{barz2018} described error-aware interfaces that adapted target size and estimated gaze offsets. Their evaluation with a mobile head-mounted eye tracker illustrated the relevance of estimation error to target selection. \citet{karaman2018} examined a related question, comparing visual presentations of uncertain gaze-based task predictions in an interactive system. Both studies inform the treatment of measurement error and feedback. Whether to suppress a hint on a smartphone, however, depends on the circumstances in which it would be delivered.
+
+\subsection{Deciding when to act}
+
+The consequences of acting under uncertainty are a central concern in mixed-initiative interaction \cite{horvitz1999}. Interruptions can affect both task performance and affective state \cite{bailey2006}, while human--AI interaction guidelines emphasize offering appropriate assistance at the right moment, especially when the system is uncertain \cite{amershi2019}.
+
+Selective prediction trades coverage for a potential reduction in conditional error \cite{geifman2019}. In an assistive interface, rejecting a measurement can also mean withholding a useful intervention. We therefore evaluate all planned decision opportunities, including those for which no reliable observation was available. Accuracy conditional on acceptance alone cannot distinguish between a policy that avoids an interruption and one that repeatedly withholds needed help.
+
+\section{Decision Model and Simulation}
+\label{sec:methods}
+
+\subsection{Assistance policies and loss}
+
+We modeled visual search on a mobile screen at fixed decision opportunities, assuming that the interface knew the target. An automatic prompt would highlight the relevant region without selecting the target or submitting an answer. In the conceptual interface, a manual-help option would remain available irrespective of gaze quality. Neither manual help nor a real user's subsequent behavior was simulated.
+
+Let $D\in\{0,1\}$ indicate whether a prompt is useful under the hypothetical task model, and $a\in\{0,1\}$ indicate whether an automatic prompt is delivered. Gaze position and the elapsed-time cue are both distinct from $D$. We defined model loss at relative omission cost $\lambda\geq0$ as
+\begin{equation}
+ L_\lambda = \Pr(a=1,D=0)+\lambda\Pr(a=0,D=1).
+ \label{eq:loss}
+\end{equation}
+The empirical counterparts of these probabilities were computed over all decision opportunities. With $\lambda=1$, an unnecessary prompt and a missed useful prompt carry the same cost. This is a modeling assumption, not a population-specific cost estimate.
+
+The policies in Table~\ref{tab:policy} shared the same target, observed time cue, and gaze signal. The static reference A never delivered an automatic prompt. B prompted when the time cue was active and the estimated gaze region differed from the target region; when gaze was unavailable, it used the time cue alone. C0 withheld B's prompt whenever gaze was unavailable. C1 additionally required a geometric score to reach a fixed positive threshold. We included C1 as a supplementary diagnostic; the primary comparison used C0, which was selected during development. By construction, $a_{C1}\leq a_{C0}\leq a_B$ at every opportunity.
+
+\begin{table}[t]
+\caption{Automatic assistance policies. $T$ is the observed elapsed-time cue, $V$ is the availability indicator, $\hat r$ is the estimated region, $r^\ast$ is the target region and $q$ is a geometric score.}
+\label{tab:policy}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Policy & Action rule \\
+\midrule
+A: static & $a=0$ \\
+B: reactive & $a=T\,[\neg V\;\lor\;(\hat r\ne r^\ast)]$ \\
+C0: missing-only & $a=a_B V$ \\
+C1: geometric & $a=a_B V\,[q\geq1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $W_1$ and $W_0$ count, respectively, the useful and unnecessary prompts delivered by B that a nested cautious policy omits in a simulated sample of $N_o$ opportunities. The empirical contrast estimates $\Delta L_\lambda=L_{C,\lambda}-L_{B,\lambda}$:
+\begin{equation}
+ \widehat{\Delta L}_\lambda = \widehat L_{C,\lambda}-\widehat L_{B,\lambda}
+     = \frac{\lambda W_1-W_0}{N_o}.
+ \label{eq:contrast}
+\end{equation}
+For $W_1>0$, the sample favors the cautious policy if $\lambda<W_0/W_1$, and the reactive policy if $\lambda>W_0/W_1$. The sample losses coincide at equality. If $W_1=0$ and $W_0>0$, withholding has lower observed loss at every finite nonnegative $\lambda$. When both counts are zero, the policies deliver identical prompts in that sample. The ratio is a sample estimate, not a population cost valuation.
+
+\subsection{Synthetic need and gaze observations}
+
+We represented the screen by a normalized horizontal coordinate $x\in[0,1)$ with $K=2$ equal regions in the primary scenarios. We examined four regions and positions near internal boundaries separately. At each opportunity within a session, we sampled the target region uniformly and drew the hypothetical need indicator $D\sim\operatorname{Bernoulli}(p)$. Given $D=1$, the probability of looking at a distractor region was 0.8; given $D=0$, it was 0.2. Conditional on $D$, the time cue was sampled independently of gaze choice with the same probabilities. We selected a distractor uniformly from the non-target regions. Position within a region was uniform between 20\% and 80\% of its width, or within 10\% of an internal boundary in the boundary scenarios.
+
+We chose these probabilities for the simulation without estimating them from eye-tracking datasets. The binary time cue indicated whether an elapsed-time threshold had been reached; the generator did not model response times or the evolution of a participant's search.
+
+In each session of 20 opportunities, we generated the observed coordinate at step $t$ as
+\begin{equation}
+ \hat{x}_t=x_t+d\frac{t}{20}+\varepsilon_t,
+ \qquad \varepsilon_t\sim\mathcal{N}(0,(u\sigma)^2),
+ \label{eq:sensor}
+\end{equation}
+where $d$ was the end-of-session drift, $\sigma$ the nominal noise in screen-width units, and $u$ a session-specific multiplier sampled from $\{0.75,1.25\}$. Before introducing drift, we generated nine independent calibration residuals at known points and computed their root mean square (RMS), $\hat{s}$. For each available observation, we computed
+\begin{equation}
+ \hat r=\lfloor K\hat{x}_t\rfloor,\qquad
+ q=\frac{\min_{1\leq j<K}|\hat{x}_t-j/K|}{\max(\hat{s},10^{-6})}.
+ \label{eq:score}
+\end{equation}
+The geometric score was dimensionless: distance to the nearest internal boundary in units of estimated RMS error. It had no probabilistic calibration. Observations outside $[0,1)$ or lost through dropout were unavailable. The policies received only the estimated region, score, elapsed cue, and target, with no access to the true region or $D$.
+
+For the primary scenarios, we generated independent Bernoulli losses with probability $r\in\{0,0.2\}$. We also examined clustered dropout with stationary probability $r$ and transition probability $0.7V^-_{t-1}+0.3r$, where $V^-$ denotes dropout. In a separate scenario, the dropout probability depended on need: $r+\min(r,1-r)(D-p)$, preserving marginal probability $r$. Further stress conditions used an uninformative geometric score, drawn independently as $\exp[\mathcal{N}(0,0.6^2)]$; multiplication of the geometric score by four at $\sigma=0.16$ and $d=0.10$; time-cue probabilities of 0.5 for both values of $D$; and complete dropout. These conditions allow a large score to coexist with substantial observation error.
+
+\subsection{Analytical expectation of the primary contrast}
+\label{sec:analytic}
+
+After the final simulation, we derived the expectation of the primary contrast as a model check. Let $U=1-V$ indicate an unavailable observation. Since C0 differs from B only when $U=T=1$, their loss difference per opportunity is $UT[\lambda D-(1-D)]$. Write $u_i=\Pr(U=1\mid D=i)$, averaged over opportunities, and $t_i=\Pr(T=1\mid D=i)$. The generator samples $T$ independently of sensor noise and dropout given $D$, so
+\begin{equation}
+ \Delta L_\lambda=\lambda p t_1u_1-(1-p)t_0u_0.
+ \label{eq:expected-general}
+\end{equation}
+In the primary grid the true region is uniform conditional on either value of $D$: a uniformly drawn target is either unchanged or shifted by a uniform nonzero cyclic offset. Positions within each region, noise, drift, and independent dropout have the same distribution for both values of $D$. Consequently $u_0=u_1=\bar u$, yielding
+\begin{equation}
+ \Delta L_\lambda=\bar u[0.8\lambda p-0.2(1-p)],
+ \qquad \lambda^*=\frac{1-p}{4p}.
+ \label{eq:expected-primary}
+\end{equation}
+For $0<p<1$ and $\bar u>0$, C0 has lower expected loss below $\lambda^*$, equal loss at the boundary, and higher expected loss above it. Gaussian tails imply positive unavailability in the primary model even at zero dropout, though it may be extremely rare. At equal costs the boundary is $p=0.2$; at $\lambda=0.25$ it is $p=0.5$. Need-dependent dropout can give $u_0\ne u_1$, so Equation~\ref{eq:expected-primary} need not apply to that stress case.
+
+We also calculated $\bar u=r+(1-r)\Pr(\hat x\notin[0,1))$ by integrating normal-tail probabilities over the uniform interior positions, averaging over regions, both noise multipliers and all steps. The post-hoc analytical calculation used only the frozen model parameters and was compared with the Monte Carlo summary without altering the simulation.
+
+\subsection{Frozen comparison design}
+
+We used separate root seeds for development (251201), qualification (251202), and final evaluation (251203), deriving each scenario's stream from its root seed and a SHA-256 digest of the scenario parameters. During development, 200 independent nominal sessions were used to select the quality threshold from $\{0,0.5,1,1.5,2,3,\infty\}$ by minimizing $L_1$, with ties favoring the smaller threshold. Zero was selected, so the primary cautious policy suppressed prompts only when gaze was unavailable. We subsequently qualified the policy in 14 scenarios with 400 sessions per scenario. The positive geometric threshold of one was introduced as an exploratory diagnostic during qualification and frozen before final evaluation as a secondary comparison with C0.
+
+The final design comprised 54 primary cells formed by $\sigma\in\{0.02,0.08,0.16\}$, $d\in\{-0.10,0,0.10\}$, $r\in\{0,0.2\}$, and $p\in\{0.2,0.5,0.8\}$. Nine prespecified stress cells covered four-region interior, four-region boundary, and two-region boundary locations; clustered and need-dependent dropout; uninformative scores; overconfidence with noise and drift; an uninformative time cue; and complete dropout. Each cell contained 1000 independent sessions of 20 opportunities, giving 63,000 sessions and 1,260,000 decision opportunities in total. Policies received identical streams within a session, and streams were independent across cells. Neither the primary threshold nor the scenario list was altered after final evaluation.
+
+For each cell, the primary estimand was the expected paired loss difference $L_{C0,1}-L_{B,1}$; its estimate used the mean of independent simulated session differences. We computed the MCSE as the square root of the sample variance divided by the number of sessions and formed a descriptive normal-approximation 95\% Monte Carlo interval. These intervals quantify estimated numerical precision, not uncertainty in human populations. At rare events, a zero estimated MCSE can arise from observing no events and does not guarantee zero expected loss. The target MCSE was 0.01. Sensitivity analyses used the same policies at $\lambda=0.25$ and $4$; C1 versus C0 was secondary and A remained descriptive.
+
+\subsection{Reproducibility and research assistance}
+
+We froze the Python source, configuration, seed, and qualification record before the final run. Two complete runs in Python 3.12.16 produced byte-identical summary and compressed session-count files. We independently recomputed paired means and variances over all 63,000 saved synthetic session records using integer moments. These records contain only counts of generated events, decisions, and availability flags. No images or personal data were collected. The source and outputs are retained; an anonymized supplementary export must be checked before being shared with reviewers.
+
+OpenAI ChatGPT assisted with the simulation design, identification of candidate literature, drafting and checking Python code, execution and verification of the benchmark through software tools, preparation of the figure-generation code, derivation and checking of the analytical comparison, and manuscript editing. Numerical simulation results and figures were obtained from the frozen deterministic-seeded Python simulation and recorded count data. The post-hoc analytical check used the model probabilities directly, without language-model predictions or generated numerical claims.
+
+\section{Results}
+
+\subsection{Cost difference across the primary grid}
+
+At equal costs ($\lambda=1$), C0 incurred less observed loss than B in seven of the 54 primary cells, more in 44, and tied in three (Figure~\ref{fig:map}). The differences ranged from $-0.54$ to $+17.18$ percentage points. All seven negative estimates occurred at $p=0.2$, where Equation~\ref{eq:expected-primary} gives zero expected difference in all 18 cells. They are Monte Carlo fluctuations at the boundary, not evidence that C0 lowered expected loss. Two descriptive Monte Carlo intervals lay entirely below zero, 33 above it, and 19 contained zero; those unadjusted intervals do not establish superiority. The three ties had no observed unavailable events and zero estimated MCSE. At $p=0.5$ and $0.8$, the expected contrast is strictly positive despite the corresponding sample ties.
+
+In eight of nine stress cells C0 incurred more observed loss. The exception, the uninformative time-cue case, had a negative estimate with an interval spanning zero. Since $p=0.5$ and the cue probabilities both equal 0.5, Equation~\ref{eq:expected-general} gives zero expected contrast under independent dropout at equal costs. All 63 cells met the estimated primary MCSE target (maximum 0.00453); this precision target is not a guarantee of interval coverage.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figures/gaze_cost_map.pdf}
+\caption{The 54 primary cells at equal omission and interruption costs. Values show the sample contrast $100\widehat{\Delta L}_1$ in percentage points (C0 minus B); negative values favor C0 in the sample only. Noise and drift are expressed relative to screen width. Each cell contains 1000 independent synthetic sessions of 20 opportunities.}
+\Description{An annotated grid arranged by nominal noise and signed drift, dropouts of zero or twenty percent, and three need prevalences. Most values are positive, especially at medium or high prevalence with dropout. Seven small negative sample values occur at low need prevalence, where the expected difference is zero.}
+\label{fig:map}
+\end{figure*}
+
+\subsection{Nominal scenario and the cost boundary}
+
+In the nominal scenario, $\sigma=0.08$, drift was zero, $r=0.2$, and $p=0.5$. Table~\ref{tab:nominal} gives the underlying counts. B presented 7332 prompts and C0 presented 5215, a reduction of 2117. Of the removed prompts, 451 were unnecessary and 1666 were useful under the model. The false-prompt rate fell from 3.870\% to 1.615\%, while the missed-useful-prompt rate rose from 16.385\% to 24.715\%. Combined loss increased by 6.075 percentage points (MCSE 0.00227 in loss units; 95\% Monte Carlo interval 5.631 to 6.519 percentage points).
+
+\begin{table}[t]
+\caption{Nominal synthetic cell. All rates and losses use the same 20,000 opportunities. C1 is a secondary diagnostic.}
+\label{tab:nominal}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Prompts & Unnecessary & Missed useful & $\widehat L_1$ (\%) \\
+\midrule
+A & 0 & 0 & 9835 & 49.175 \\
+B & 7332 & 774 & 3277 & 20.255 \\
+C0 & 5215 & 323 & 4943 & 26.330 \\
+C1 & 4835 & 287 & 5287 & 27.870 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sample break-even estimate was $451/1666=0.27071$ (Equation~\ref{eq:contrast}), compared with the analytical threshold of 0.25 at $p=0.5$. The analytic average unavailability was 0.212694, giving an expected loss increase of 6.381 percentage points at equal costs. This value fell within the nominal descriptive Monte Carlo interval. The threshold reflects model assumptions, not costs elicited from users.
+
+At $\lambda=0.25$, 27 cells favored C0 in the sample, 24 favored B, and three tied. Analytically, expected loss was lower, equal, and higher for C0 in 18 cells each (respectively $p=0.2$, $0.5$, and $0.8$). At $\lambda=4$, C0 was worse in 51 cells and tied in three; all 54 had positive expected differences. Across the 54 primary cells, the analytical contrasts fell within 48, 49, and 49 descriptive Monte Carlo intervals at the three costs, respectively. These counts describe the finite benchmark and are not guarantees of confidence-interval coverage.
+
+\subsection{Additional geometric filtering}
+
+At equal costs, the fixed positive geometric threshold (C1) produced higher observed loss than C0 in 48 primary cells and equal loss in six. It did not lower observed loss in this sample. In the nominal scenario, stricter filtering prevented 36 more unnecessary prompts but omitted 344 additional useful ones. Loss consequently rose by 1.540 percentage points over C0. The sample cost boundary, $36/344=0.10465$, was lower than the sample boundary for C0 versus B. The primary analytic boundary does not apply to C1, whose filtering also depends on available gaze geometry.
+
+Figure~\ref{fig:tradeoff} shows the trade-off directly. The lines connect outcomes for nested policies evaluated on identical generated input; they do not represent empirical interpolation or a continuous performance curve. Missed useful prompts become more frequent as the policies grow more selective, with the size of the increase depending strongly on hypothetical need prevalence.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.72\linewidth]{figures/gaze_fp_fn_tradeoff.pdf}
+\caption{False-prompt and missed-useful-prompt rates at three hypothetical need prevalences. Noise is 0.08 screen widths, drift is zero, and dropout is 20\%. The markers represent three discrete policies; the identical opportunity denominator is used throughout. The static reference is omitted from this figure.}
+\Description{A scatter plot shows unnecessary prompts on the horizontal axis and missed useful prompts on the vertical axis. Circles, squares and triangles denote reactive, missing-only and geometric policies. For each prevalence, moving toward the geometric policy reduces unnecessary prompts but increases missed ones; high prevalence incurs the largest omission rate.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\section{Discussion}
+
+The primary generator predicts a threshold in the cost of omitted useful help. At equal costs, C0 and B have equal expected loss at the lowest need prevalence and C0 is worse at the other two. Noise, drift, and independent dropout affect the magnitude through unavailability, but cannot change the direction of the expected contrast. Negative simulated contrasts at the equality boundary therefore require care in interpretation.
+
+A sufficiently informative time cue can justify using it after dropout even when gaze is unavailable. The analytic result makes this dependence explicit. Additional geometric filtering may reject otherwise available prompts near a region boundary and showed no observed equal-cost benefit in the primary grid. Need-related dropout requires a conditional calculation rather than the primary independence assumption.
+
+For the design of gaze-aware interfaces, the distinction between sensor uncertainty and the need for assistance is particularly important. An interface could retain manual requests for help and provide a non-visual or time-based fallback when gaze is unreliable. Individual preferences could guide the timing of prompts and the relative weight given to omissions. Giving learners a choice of assistance modality may be preferable to withholding assistance altogether.
+
+Whether any such fallback improves accessibility remains a question for user-centered evaluation.
+
+\section{Limitations and Privacy}
+
+The study included no human participants, camera recordings, or real-world accessibility outcomes. The generator imposed symmetric target and distractor sampling and an explicit association between need and elapsed-time cues. Independent dropout and this symmetry drive the primary analytic boundary; neither is guaranteed in practice. Sensor error was simulated in one dimension using simplified Gaussian noise, drift, and dropout. Actual devices may exhibit anisotropy, autocorrelation, systematic user-dependent error, and failures associated with lighting or head pose. The geometric score has no empirical uncertainty guarantee. Complete and need-dependent dropout were hypothetical stressors, not estimates of prevalence in practice.
+
+Identical input opportunities isolated differences in prompt delivery. The benchmark does not capture how a hint might affect subsequent gaze, performance, frustration, or learning. Because the relative costs of missed useful and unnecessary prompts were unmeasured, we varied their ratio. Model loss cannot be interpreted as measured task error, cognitive load, an accessibility score, or a clinical outcome.
+
+A user-centered evaluation would need a context-specific assessment of need, independently observed task outcomes, recruited and supported participants, an appropriate ethical procedure, and a prespecified comparison. Device-level validation could establish the distribution of gaze error, but conclusions about the usefulness of a prompt would require additional evidence. Any future camera-based implementation should minimize retained biometric information, give users informed control, and preserve non-gaze means of operating the interface and requesting help. No camera data were acquired in this study.
+
+\section{Conclusion}
+
+A decision to withhold an uncertain prompt must account for the useful assistance that may be lost as well as the interruption it avoids. For the primary generator, the relative omission cost and hypothetical need prevalence determine the direction of the expected loss contrast; unavailability scales its magnitude. The paired simulation and post-hoc analytical check identify where the expected losses coincide and where a policy can be unfavorable. These are model-conditional findings that motivate user-centered evaluation.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

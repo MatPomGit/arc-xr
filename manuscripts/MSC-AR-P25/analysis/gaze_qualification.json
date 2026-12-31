@@ -1,0 +1,1156 @@
+{
+  "development_sessions": 200,
+  "development_threshold_grid": [
+    {
+      "loss": 0.2855,
+      "threshold": 0.0
+    },
+    {
+      "loss": 0.28975,
+      "threshold": 0.5
+    },
+    {
+      "loss": 0.29825,
+      "threshold": 1.0
+    },
+    {
+      "loss": 0.3145,
+      "threshold": 1.5
+    },
+    {
+      "loss": 0.333,
+      "threshold": 2.0
+    },
+    {
+      "loss": 0.38,
+      "threshold": 3.0
+    },
+    {
+      "loss": 0.50675,
+      "threshold": "infinity"
+    }
+  ],
+  "final_seed": null,
+  "final_simulation": "NOT_RUN",
+  "pilot_max_n_at_target": 203,
+  "profiles": {
+    "burst": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0005312500000000001,
+          "mc95": [
+            -0.0031125460711480596,
+            0.00417504607114806
+          ],
+          "mcse": 0.001859079628136765
+        },
+        "4.0": {
+          "delta": 0.3235,
+          "mc95": [
+            0.2889285826404873,
+            0.3580714173595127
+          ],
+          "mcse": 0.01763847824464932
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.017125,
+        "additional_withheld_need": 143,
+        "additional_withheld_no_need": 6,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6328,
+        "break_even_lambda": 0.24383164005805516,
+        "delta": 0.065125,
+        "dropout": 1579,
+        "lambda": 1.0,
+        "mc95": [
+          0.05651337645459817,
+          0.07373662354540184
+        ],
+        "mcse": 0.004393685482347876,
+        "missing_need": 862,
+        "need": 4079,
+        "opportunities": 8000,
+        "outside": 93,
+        "policies": {
+          "A": {
+            "fn": 4079,
+            "fp": 0,
+            "loss": 0.509875,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1380,
+            "fp": 292,
+            "loss": 0.209,
+            "prompts": 2991
+          },
+          "C": {
+            "fn": 2069,
+            "fp": 124,
+            "loss": 0.274125,
+            "prompts": 2134
+          }
+        },
+        "region_errors": 98,
+        "sessions": 400,
+        "variance": 0.007721788847117795,
+        "withheld": 857,
+        "withheld_need": 689,
+        "withheld_no_need": 168
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "burst",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "clean": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0,
+          "mc95": [
+            0.0,
+            0.0
+          ],
+          "mcse": 0.0
+        },
+        "4.0": {
+          "delta": 0.0,
+          "mc95": [
+            0.0,
+            0.0
+          ],
+          "mcse": 0.0
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.0,
+        "additional_withheld_need": 0,
+        "additional_withheld_no_need": 0,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 8000,
+        "break_even_lambda": null,
+        "delta": 0.0,
+        "dropout": 0,
+        "lambda": 1.0,
+        "mc95": [
+          0.0,
+          0.0
+        ],
+        "mcse": 0.0,
+        "missing_need": 0,
+        "need": 3956,
+        "opportunities": 8000,
+        "outside": 0,
+        "policies": {
+          "A": {
+            "fn": 3956,
+            "fp": 0,
+            "loss": 0.4945,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1357,
+            "fp": 148,
+            "loss": 0.188125,
+            "prompts": 2747
+          },
+          "C": {
+            "fn": 1357,
+            "fp": 148,
+            "loss": 0.188125,
+            "prompts": 2747
+          }
+        },
+        "region_errors": 0,
+        "sessions": 400,
+        "variance": 0.0,
+        "withheld": 0,
+        "withheld_need": 0,
+        "withheld_no_need": 0
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.02
+      }
+    },
+    "drift_negative": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0002500000000000002,
+          "mc95": [
+            -0.003194050170794172,
+            0.0036940501707941726
+          ],
+          "mcse": 0.0017571684544868227
+        },
+        "4.0": {
+          "delta": 0.339625,
+          "mc95": [
+            0.3156855453663227,
+            0.3635644546336773
+          ],
+          "mcse": 0.0122140074661619
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.018875000000000003,
+        "additional_withheld_need": 164,
+        "additional_withheld_no_need": 13,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6215,
+        "break_even_lambda": 0.2472375690607735,
+        "delta": 0.068125,
+        "dropout": 1605,
+        "lambda": 1.0,
+        "mc95": [
+          0.061449960575712725,
+          0.07480003942428728
+        ],
+        "mcse": 0.0034056323593302453,
+        "missing_need": 906,
+        "need": 3929,
+        "opportunities": 8000,
+        "outside": 180,
+        "policies": {
+          "A": {
+            "fn": 3929,
+            "fp": 0,
+            "loss": 0.491125,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1311,
+            "fp": 305,
+            "loss": 0.202,
+            "prompts": 2923
+          },
+          "C": {
+            "fn": 2035,
+            "fp": 126,
+            "loss": 0.270125,
+            "prompts": 2020
+          }
+        },
+        "region_errors": 176,
+        "sessions": 400,
+        "variance": 0.004639332706766917,
+        "withheld": 903,
+        "withheld_need": 724,
+        "withheld_no_need": 179
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": -0.1,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "drift_positive": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0029062500000000004,
+          "mc95": [
+            -0.0007028553261829934,
+            0.006515355326182994
+          ],
+          "mcse": 0.0018413802684607112
+        },
+        "4.0": {
+          "delta": 0.33525,
+          "mc95": [
+            0.3088784437851502,
+            0.36162155621484976
+          ],
+          "mcse": 0.01345487561982132
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.01862499999999999,
+        "additional_withheld_need": 165,
+        "additional_withheld_no_need": 16,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6209,
+        "break_even_lambda": 0.21720733427362482,
+        "delta": 0.069375,
+        "dropout": 1609,
+        "lambda": 1.0,
+        "mc95": [
+          0.061906474669385196,
+          0.07684352533061482
+        ],
+        "mcse": 0.003810472107456537,
+        "missing_need": 913,
+        "need": 3957,
+        "opportunities": 8000,
+        "outside": 182,
+        "policies": {
+          "A": {
+            "fn": 3957,
+            "fp": 0,
+            "loss": 0.494625,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1419,
+            "fp": 287,
+            "loss": 0.21325,
+            "prompts": 2825
+          },
+          "C": {
+            "fn": 2128,
+            "fp": 133,
+            "loss": 0.282625,
+            "prompts": 1962
+          }
+        },
+        "region_errors": 202,
+        "sessions": 400,
+        "variance": 0.005807879072681705,
+        "withheld": 863,
+        "withheld_need": 709,
+        "withheld_no_need": 154
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.1,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "four_regions_boundary": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0008750000000000003,
+          "mc95": [
+            -0.002694635774333777,
+            0.004444635774333778
+          ],
+          "mcse": 0.0018212427420070294
+        },
+        "4.0": {
+          "delta": 0.304625,
+          "mc95": [
+            0.2786206512324465,
+            0.33062934876755345
+          ],
+          "mcse": 0.013267524881404848
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.14075,
+        "additional_withheld_need": 1357,
+        "additional_withheld_no_need": 231,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6447,
+        "break_even_lambda": 0.23919753086419754,
+        "delta": 0.061625,
+        "dropout": 1534,
+        "lambda": 1.0,
+        "mc95": [
+          0.05435887476868221,
+          0.06889112523131778
+        ],
+        "mcse": 0.003707206750672341,
+        "missing_need": 808,
+        "need": 4017,
+        "opportunities": 8000,
+        "outside": 19,
+        "policies": {
+          "A": {
+            "fn": 4017,
+            "fp": 0,
+            "loss": 0.502125,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1404,
+            "fp": 494,
+            "loss": 0.23725,
+            "prompts": 3107
+          },
+          "C": {
+            "fn": 2052,
+            "fp": 339,
+            "loss": 0.298875,
+            "prompts": 2304
+          }
+        },
+        "region_errors": 2846,
+        "sessions": 400,
+        "variance": 0.005497352756892231,
+        "withheld": 803,
+        "withheld_need": 648,
+        "withheld_no_need": 155
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": true,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 4,
+        "sigma": 0.08
+      }
+    },
+    "high_need": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.02509375,
+          "mc95": [
+            0.022301547349502123,
+            0.02788595265049788
+          ],
+          "mcse": 0.001424593189029529
+        },
+        "4.0": {
+          "delta": 0.519625,
+          "mc95": [
+            0.49050326975661607,
+            0.5487467302433839
+          ],
+          "mcse": 0.014858025634379546
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.02562500000000001,
+        "additional_withheld_need": 207,
+        "additional_withheld_no_need": 2,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6334,
+        "break_even_lambda": 0.05971563981042654,
+        "delta": 0.124,
+        "dropout": 1577,
+        "lambda": 1.0,
+        "mc95": [
+          0.1163842600663598,
+          0.1316157399336402
+        ],
+        "mcse": 0.0038855815987960227,
+        "missing_need": 1326,
+        "need": 6372,
+        "opportunities": 8000,
+        "outside": 89,
+        "policies": {
+          "A": {
+            "fn": 6372,
+            "fp": 0,
+            "loss": 0.7965,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 2158,
+            "fp": 113,
+            "loss": 0.283875,
+            "prompts": 4327
+          },
+          "C": {
+            "fn": 3213,
+            "fp": 50,
+            "loss": 0.407875,
+            "prompts": 3209
+          }
+        },
+        "region_errors": 94,
+        "sessions": 400,
+        "variance": 0.006039097744360902,
+        "withheld": 1118,
+        "withheld_need": 1055,
+        "withheld_no_need": 63
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.8,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "low_need": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": -0.02403125,
+          "mc95": [
+            -0.028323505038658114,
+            -0.019738994961341887
+          ],
+          "mcse": 0.002189926040131691
+        },
+        "4.0": {
+          "delta": 0.10675,
+          "mc95": [
+            0.09000664557073883,
+            0.12349335442926117
+          ],
+          "mcse": 0.00854252777003121
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.002875,
+        "additional_withheld_need": 50,
+        "additional_withheld_no_need": 27,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6352,
+        "break_even_lambda": 0.9390681003584229,
+        "delta": 0.002125,
+        "dropout": 1552,
+        "lambda": 1.0,
+        "mc95": [
+          -0.003722764342637069,
+          0.007972764342637068
+        ],
+        "mcse": 0.002983553236039321,
+        "missing_need": 338,
+        "need": 1565,
+        "opportunities": 8000,
+        "outside": 96,
+        "policies": {
+          "A": {
+            "fn": 1565,
+            "fp": 0,
+            "loss": 0.195625,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 501,
+            "fp": 479,
+            "loss": 0.1225,
+            "prompts": 1543
+          },
+          "C": {
+            "fn": 780,
+            "fp": 217,
+            "loss": 0.124625,
+            "prompts": 1002
+          }
+        },
+        "region_errors": 98,
+        "sessions": 400,
+        "variance": 0.003560635964912281,
+        "withheld": 541,
+        "withheld_need": 279,
+        "withheld_no_need": 262
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.2,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "need_related": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0196875,
+          "mc95": [
+            0.016483362991490808,
+            0.022891637008509193
+          ],
+          "mcse": 0.0016347637798516295
+        },
+        "4.0": {
+          "delta": 0.495,
+          "mc95": [
+            0.4645009519849461,
+            0.5254990480150539
+          ],
+          "mcse": 0.01556073878319075
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.012624999999999983,
+        "additional_withheld_need": 122,
+        "additional_withheld_no_need": 21,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6276,
+        "break_even_lambda": 0.09467455621301775,
+        "delta": 0.11475,
+        "dropout": 1624,
+        "lambda": 1.0,
+        "mc95": [
+          0.1065949222577307,
+          0.1229050777422693
+        ],
+        "mcse": 0.004160753950137398,
+        "missing_need": 1251,
+        "need": 3944,
+        "opportunities": 8000,
+        "outside": 100,
+        "policies": {
+          "A": {
+            "fn": 3944,
+            "fp": 0,
+            "loss": 0.493,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1246,
+            "fp": 256,
+            "loss": 0.18775,
+            "prompts": 2954
+          },
+          "C": {
+            "fn": 2260,
+            "fp": 160,
+            "loss": 0.3025,
+            "prompts": 1844
+          }
+        },
+        "region_errors": 100,
+        "sessions": 400,
+        "variance": 0.0069247493734335835,
+        "withheld": 1110,
+        "withheld_need": 1014,
+        "withheld_no_need": 96
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "need_related",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "noisy": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0035000000000000005,
+          "mc95": [
+            -0.0003065264821946424,
+            0.007306526482194643
+          ],
+          "mcse": 0.0019421053480584913
+        },
+        "4.0": {
+          "delta": 0.425375,
+          "mc95": [
+            0.3977434128040948,
+            0.4530065871959052
+          ],
+          "mcse": 0.014097748569339388
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.053125000000000006,
+        "additional_withheld_need": 476,
+        "additional_withheld_no_need": 51,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 5855,
+        "break_even_lambda": 0.21888888888888888,
+        "delta": 0.08787500000000001,
+        "dropout": 1588,
+        "lambda": 1.0,
+        "mc95": [
+          0.08013527809443786,
+          0.09561472190556215
+        ],
+        "mcse": 0.003948837706919464,
+        "missing_need": 1110,
+        "need": 4089,
+        "opportunities": 8000,
+        "outside": 557,
+        "policies": {
+          "A": {
+            "fn": 4089,
+            "fp": 0,
+            "loss": 0.511125,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1437,
+            "fp": 332,
+            "loss": 0.221125,
+            "prompts": 2984
+          },
+          "C": {
+            "fn": 2337,
+            "fp": 135,
+            "loss": 0.309,
+            "prompts": 1887
+          }
+        },
+        "region_errors": 564,
+        "sessions": 400,
+        "variance": 0.006237327694235589,
+        "withheld": 1097,
+        "withheld_need": 900,
+        "withheld_no_need": 197
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.16
+      }
+    },
+    "nominal": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": -0.0004999999999999998,
+          "mc95": [
+            -0.004240104604973014,
+            0.003240104604973015
+          ],
+          "mcse": 0.0019082166351903137
+        },
+        "4.0": {
+          "delta": 0.32575,
+          "mc95": [
+            0.3015255193780443,
+            0.3499744806219557
+          ],
+          "mcse": 0.012359428888752924
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.016,
+        "additional_withheld_need": 142,
+        "additional_withheld_no_need": 14,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6331,
+        "break_even_lambda": 0.2557471264367816,
+        "delta": 0.06475,
+        "dropout": 1569,
+        "lambda": 1.0,
+        "mc95": [
+          0.05776331881111728,
+          0.07173668118888273
+        ],
+        "mcse": 0.003564633259634043,
+        "missing_need": 866,
+        "need": 4068,
+        "opportunities": 8000,
+        "outside": 100,
+        "policies": {
+          "A": {
+            "fn": 4068,
+            "fp": 0,
+            "loss": 0.5085,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1348,
+            "fp": 300,
+            "loss": 0.206,
+            "prompts": 3020
+          },
+          "C": {
+            "fn": 2044,
+            "fp": 122,
+            "loss": 0.27075,
+            "prompts": 2146
+          }
+        },
+        "region_errors": 97,
+        "sessions": 400,
+        "variance": 0.0050826441102756895,
+        "withheld": 874,
+        "withheld_need": 696,
+        "withheld_no_need": 178
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "overconfident": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0034062500000000004,
+          "mc95": [
+            -0.0005829556140190435,
+            0.007395455614019044
+          ],
+          "mcse": 0.00203530898674441
+        },
+        "4.0": {
+          "delta": 0.43325,
+          "mc95": [
+            0.4030133987046372,
+            0.46348660129536284
+          ],
+          "mcse": 0.015426837395593277
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.007500000000000007,
+        "additional_withheld_need": 81,
+        "additional_withheld_no_need": 21,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 5701,
+        "break_even_lambda": 0.2202835332606325,
+        "delta": 0.089375,
+        "dropout": 1643,
+        "lambda": 1.0,
+        "mc95": [
+          0.08100238840026602,
+          0.09774761159973397
+        ],
+        "mcse": 0.004271740612109174,
+        "missing_need": 1142,
+        "need": 3993,
+        "opportunities": 8000,
+        "outside": 656,
+        "policies": {
+          "A": {
+            "fn": 3993,
+            "fp": 0,
+            "loss": 0.499125,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1411,
+            "fp": 344,
+            "loss": 0.219375,
+            "prompts": 2926
+          },
+          "C": {
+            "fn": 2328,
+            "fp": 142,
+            "loss": 0.30875,
+            "prompts": 1807
+          }
+        },
+        "region_errors": 561,
+        "sessions": 400,
+        "variance": 0.007299107142857143,
+        "withheld": 1119,
+        "withheld_need": 917,
+        "withheld_no_need": 202
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.1,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "overconfident",
+        "regions": 2,
+        "sigma": 0.16
+      }
+    },
+    "total_dropout": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": 0.0029375,
+          "mc95": [
+            -0.004507044342035066,
+            0.010382044342035067
+          ],
+          "mcse": 0.0037982369092015643
+        },
+        "4.0": {
+          "delta": 1.50575,
+          "mc95": [
+            1.460469316829126,
+            1.5510306831708738
+          ],
+          "mcse": 0.02310238937289479
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.0,
+        "additional_withheld_need": 0,
+        "additional_withheld_no_need": 0,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 0,
+        "break_even_lambda": 0.24266999376169682,
+        "delta": 0.3035,
+        "dropout": 8000,
+        "lambda": 1.0,
+        "mc95": [
+          0.28954542632984476,
+          0.3174545736701552
+        ],
+        "mcse": 0.007119680443956748,
+        "missing_need": 4062,
+        "need": 4062,
+        "opportunities": 8000,
+        "outside": 0,
+        "policies": {
+          "A": {
+            "fn": 4062,
+            "fp": 0,
+            "loss": 0.50775,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 856,
+            "fp": 778,
+            "loss": 0.20425,
+            "prompts": 3984
+          },
+          "C": {
+            "fn": 4062,
+            "fp": 0,
+            "loss": 0.50775,
+            "prompts": 0
+          }
+        },
+        "region_errors": 0,
+        "sessions": 400,
+        "variance": 0.020275939849624062,
+        "withheld": 3984,
+        "withheld_need": 3206,
+        "withheld_no_need": 778
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 1.0,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "uninformative_quality": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": -0.00375,
+          "mc95": [
+            -0.007294237972684332,
+            -0.00020576202731566792
+          ],
+          "mcse": 0.0018082846799409857
+        },
+        "4.0": {
+          "delta": 0.2925,
+          "mc95": [
+            0.2694137733778531,
+            0.31558622662214686
+          ],
+          "mcse": 0.01177868705211575
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.12137500000000001,
+        "additional_withheld_need": 1034,
+        "additional_withheld_no_need": 63,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6333,
+        "break_even_lambda": 0.2974683544303797,
+        "delta": 0.0555,
+        "dropout": 1553,
+        "lambda": 1.0,
+        "mc95": [
+          0.04895825979480378,
+          0.06204174020519622
+        ],
+        "mcse": 0.003337622553671542,
+        "missing_need": 805,
+        "need": 3912,
+        "opportunities": 8000,
+        "outside": 114,
+        "policies": {
+          "A": {
+            "fn": 3912,
+            "fp": 0,
+            "loss": 0.489,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 1286,
+            "fp": 325,
+            "loss": 0.201375,
+            "prompts": 2951
+          },
+          "C": {
+            "fn": 1918,
+            "fp": 137,
+            "loss": 0.256875,
+            "prompts": 2131
+          }
+        },
+        "region_errors": 108,
+        "sessions": 400,
+        "variance": 0.004455889724310777,
+        "withheld": 820,
+        "withheld_need": 632,
+        "withheld_no_need": 188
+      },
+      "scenario": {
+        "cue_strength": 0.6,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "uninformative",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    },
+    "weak_cue": {
+      "cost_sensitivity": {
+        "0.25": {
+          "delta": -0.03890625,
+          "mc95": [
+            -0.043667642803678464,
+            -0.03414485719632154
+          ],
+          "mcse": 0.0024292820426930935
+        },
+        "4.0": {
+          "delta": 0.17625,
+          "mc95": [
+            0.15492417244155265,
+            0.19757582755844733
+          ],
+          "mcse": 0.010880524264513943
+        }
+      },
+      "posthoc_geometry_diagnostic": {
+        "C1_minus_C0": 0.006625,
+        "additional_withheld_need": 87,
+        "additional_withheld_no_need": 34,
+        "threshold": 1.0
+      },
+      "primary": {
+        "available": 6316,
+        "break_even_lambda": 0.9281045751633987,
+        "delta": 0.004124999999999999,
+        "dropout": 1589,
+        "lambda": 1.0,
+        "mc95": [
+          -0.002909266785566661,
+          0.01115926678556666
+        ],
+        "mcse": 0.0035889116252891123,
+        "missing_need": 875,
+        "need": 3996,
+        "opportunities": 8000,
+        "outside": 95,
+        "policies": {
+          "A": {
+            "fn": 3996,
+            "fp": 0,
+            "loss": 0.4995,
+            "prompts": 0
+          },
+          "B": {
+            "fn": 2309,
+            "fp": 733,
+            "loss": 0.38025,
+            "prompts": 2420
+          },
+          "C": {
+            "fn": 2768,
+            "fp": 307,
+            "loss": 0.384375,
+            "prompts": 1535
+          }
+        },
+        "region_errors": 90,
+        "sessions": 400,
+        "variance": 0.005152114661654135,
+        "withheld": 885,
+        "withheld_need": 459,
+        "withheld_no_need": 426
+      },
+      "scenario": {
+        "cue_strength": 0,
+        "drift": 0.0,
+        "edge": false,
+        "missing": 0.2,
+        "missing_mode": "independent",
+        "prevalence": 0.5,
+        "quality_mode": "measured",
+        "regions": 2,
+        "sigma": 0.08
+      }
+    }
+  },
+  "proposed_minimum_final_n": 1000,
+  "python": "3.12.16",
+  "qualification_sessions_per_profile": 400,
+  "seeds": {
+    "development": 251201,
+    "qualification": 251202
+  },
+  "source_sha256": "c6c9341d35b328de114816b3f948ef9030f423bef072c31feb89a9064764eee1",
+  "status": "synthetic_development_qualification_only",
+  "target_mcse_primary": 0.01,
+  "threshold": 0.0,
+  "trials_per_session": 20
+}
