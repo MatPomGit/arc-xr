@@ -18,13 +18,14 @@ Ten zestaw kontroluje strukturę i dokumentację, **nie** jakość pomiaru, popr
 
 ## Lokalna kompilacja PDF
 
-Wymagania: Python 3.11+ z PyYAML (wersja określona w `requirements-research.txt`), kompletna dystrybucja TeX Live lub MiKTeX, `latexmk`, `pdflatex`, BibTeX i Poppler (`pdfinfo`) dostępne w PATH. Lokalne MSC-AGN-P01 i MSC-STROKE-P01 używają BibTeX. Biber jest potrzebny podczas pełnej walidacji zewnętrznego manuskryptu MSC-ADHD-P04, nie blokuje lokalnego eksportu. Dla MiKTeX może być potrzebny Perl i wcześniej zainstalowane pakiety LaTeX. Na Windows:
+Wymagania: Python 3.11+ z PyYAML (wersja określona w `requirements-research.txt`), kompletna dystrybucja TeX Live lub MiKTeX, `latexmk`, `pdflatex`, BibTeX i Poppler (`pdfinfo`) dostępne w PATH. Lokalne MSC-AGN-P01 i MSC-STROKE-P01 używają BibTeX. Biber jest potrzebny do kompilacji lokalnego MSC-ADHD-P04 (APA 7 i biblatex). Jego brak powoduje błąd tego manuskryptu, ale nie zatrzymuje lokalnego eksportu pozostałych prac. Dla MiKTeX może być potrzebny Perl i wcześniej zainstalowane pakiety LaTeX. Na Windows:
 
 ```powershell
 py -3 -m pip install PyYAML==6.0.4
 latexmk -v
 pdflatex --version
 bibtex --version
+biber --version
 pdfinfo -v
 .\build-pdfs.bat
 ```

@@ -4,14 +4,15 @@ metadata:
   title: Transfer regulacji do ucieleśnionej interakcji i AR
   area: affect
   research_state: active
-  relation: related
+  relation: primary
   owner:
-    mode: external
-    repository: null
+    mode: local
+    repository: MatPomGit/arc-xr
     project_id: null
-    redacted: true
-  manuscript: null
-  study_plan: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-P04/article.yaml
   schema_version: 3
 overview: |
   # MSC-ADHD-P04
@@ -58,7 +59,7 @@ study:
       - Non-inferiority requires prespecified justified margin and confidence interval; multiplicity hierarchy if both contrasts confirmatory.
       - Mixed survival or accelerated failure-time model for recovery; distinguish pre-monitoring and total elapsed times and intercurrent safety events.
       - Baseline-adjusted randomized-arm model for independent transfer; sensitivity analyses for differential missingness, technical failures and missing-not-at-random outcomes.
-      - 'Local companion planning proposal only, pending source-owner reconciliation: 20 feasibility participants allocated 3–4 per sequence; balanced six-sequence main recruitment in multiples of 60; separate transfer trial in multiples of 20. No change to canonical protocol or frozen margins.'
+      - 'Prospective planning proposal only, pending scientific-owner approval: 20 feasibility participants allocated 3–4 per sequence; balanced six-sequence main recruitment in multiples of 60; separate transfer trial in multiples of 20. No change to canonical protocol or frozen margins.'
       validation: 'Task equivalence, tolerability, technical coverage and cognitive non-inferiority gates precede longitudinal trial; independent external transfer endpoint. Sample size requires pilot estimates. Source: sections/00_abstract.tex, 04_study_design.tex, 05_analysis.tex, 05a_identification_transfer.tex, 05b_analysis_plan.tex.'
   description: |
     # MSC-ADHD-P04 — Transfer regulacji do ucieleśnionej interakcji i AR
@@ -71,7 +72,7 @@ study:
 
     - **Proponowany wynik główny:** w crossover dokładność kontroli poznawczej dla E−S oraz A−E; w odrębnym badaniu transferowym niezależny wynik transferu.
     - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
-    - **Plan metodologii:** lokalna propozycja do uzgodnienia z właścicielem źródła: trzy warunki S/E/A, pilotaż 20 osób rozłożony 3–4 na sekwencję; dokładnie zrównoważone N główne w wielokrotnościach 60, odrębne N transferu w wielokrotnościach 20. Nie zmieniać kanonicznego manuskryptu ani zamrażać marginesów bez uzgodnienia (#33).
+    - **Plan metodologii:** prospektywna propozycja do zatwierdzenia przez właściciela naukowego: trzy warunki S/E/A, pilotaż 20 osób rozłożony 3–4 na sekwencję; dokładnie zrównoważone N główne w wielokrotnościach 60, odrębne N transferu w wielokrotnościach 20. Nie zamrażać protokołu, marginesów ani zmieniać jego zakresu bez decyzji właściciela naukowego.
     - **Powiązane MSC:** nie wskazano jawnej relacji.
 
     ## Stanowisko badawcze
@@ -145,7 +146,7 @@ roadmap:
 
     ### Decyzja projektowa T02 (2026-12-13)
 
-    Lokalny companion źródła zewnętrznego: nie zmieniać kanonicznego protokołu bez weryfikacji właściciela i źródła. Zachować trzy warunki S/E/A (kontrasty E−S i A−E rozdzielają ucieleśnienie i AR) oraz odrębny randomizowany transfer. Dla dokładnie równych sześciu sekwencji przy wymaganiu wielokrotności 20 używać wielokrotności 60; pilotaż 20 może być rozłożony 3–4 osoby na sekwencję i nie służy testowaniu hipotez. Ostateczne N z wariancji właściwego kontrastu, nie z liczby obserwacji. Statusy bez zmian; najpierw ustalić kanoniczne źródło (#33).
+    Manuskrypt kanoniczny lokalnie w ARC-XR: nie zmieniać zakresu protokołu bez decyzji właściciela naukowego. Zachować trzy warunki S/E/A (kontrasty E−S i A−E rozdzielają ucieleśnienie i AR) oraz odrębny randomizowany transfer. Dla dokładnie równych sześciu sekwencji przy wymaganiu wielokrotności 20 używać wielokrotności 60; pilotaż 20 może być rozłożony 3–4 osoby na sekwencję i nie służy testowaniu hipotez. Ostateczne N z wariancji właściwego kontrastu, nie z liczby obserwacji. Statusy bez zmian; zatwierdzenie metodologii i wymagane zgody pozostają otwarte.
 
     Wspólne zasady doboru próby: [mvp_plan.md](../mvp_plan.md). Decyzja prospektywna; nie oznacza zamrożenia protokołu, zaliczenia T01/T02 ani zgody na badanie.
 
@@ -200,3 +201,7 @@ history: |
   ## 2026-11-29: punkt odniesienia dokumentacji
 
   Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-xr/tree/b130937ee382520aec0ec7bbe04fb9c1995bf98a/manuscripts/MSC-ADHD-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-31: korekta właściciela kanonicznego
+
+  Pełny manuskrypt zaimportowano w [PR #32](https://github.com/MatPomGit/arc-xr/pull/32), commit `1b3e7ab49708574c6178325e1a8d3006ffd7b255`. Decyzją właściciela naukowego ARC-XR jest kanonicznym repozytorium i źródłem lokalnej kompilacji. Migawki migracyjne oraz pierwotne warunki licencji pozostają bez zmian. Korekta nie zatwierdza protokołu, wyników, rekrutacji, zgód, publicznego katalogu PDF ani zgłoszenia.
