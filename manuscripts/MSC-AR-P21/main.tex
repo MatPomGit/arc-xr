@@ -98,15 +98,15 @@ VR personalization and proactive agents provide precedents for adaptive interact
 This is a prospective concept, not authorization for an experiment, preregistration, or an empirical result. Work with participants, stress interventions, and biometric measurement require ethical review, informed consent, and data protection. The standard Quest 3 has no eye tracking, while the Tobii Eye Tracker 5 is a screen-based device; one setup must not be substituted for the other.
 \section{Results}
 
-Nine model cells ($q,p\in\{0{,}2;0{,}5;0{,}8\}$) were calculated exactly using rational arithmetic, without Monte Carlo sampling. The table reports expected differences in the number of corrections relative to the fixed rule 0. The result at $q=0{,}8$, $p=0{,}2$ represents the cost of mismatched history; with a stable preference for variant 1, the benefit is large. With a preference for variant 0, the absence of improvement results from comparator alignment.
+Nine model cells ($q,p\in\{0.2;0.5;0.8\}$) were calculated exactly using rational arithmetic, without Monte Carlo sampling. The table reports expected differences in the number of corrections relative to the fixed rule 0. The result at $q=0.8$, $p=0.2$ represents the cost of mismatched history; with a stable preference for variant 1, the benefit is large. With a preference for variant 0, the absence of improvement results from comparator alignment.
 \begin{table}[htbp]
 \centering
 \caption{Expected difference in number of corrections: memory minus fixed rule.}
 \begin{tabular}{rrrr}
-$q\backslash p$ & 0,2 & 0,5 & 0,8\\\hline
-0,2 & 0,002 & 0 & -1,442\\
-0,5 & 1,910 & 0 & -9,522\\
-0,8 & 10,147 & 0 & -11,994
+$q\backslash p$ & 0.2 & 0.5 & 0.8\\\hline
+0.2 & 0.002 & 0 & -1.442\\
+0.5 & 1.910 & 0 & -9.522\\
+0.8 & 10.147 & 0 & -11.994
 \end{tabular}
 \end{table}
 These values are neither empirical means nor estimates of the frequency of preference changes. The model assumes full preference disclosure and trial independence; it does not account for the influence of the proposal on choice. The script \texttt{analysis/preference.py} generates the report, and independent enumeration of a short sequence verifies the recurrence. No XR experiment was conducted.

@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Explaining an adaptive interface's decisions need not improve the user's decision quality. It may increase acceptance of both correct and incorrect recommendations. A within-participant study design was developed for two XR conditions, faithful explanation and no explanation, with counterbalanced order and task sets. The primary estimand is the between-condition difference in the difference between probabilities of accepting correct and incorrect recommendations. Explanation of the actual rule was distinguished from the correctness of its outcome, self-reported trust from behaviour, and acceptance of a recommendation from changing an initial decision. A simulation-based sample size analysis was conducted using explicit assumptions about binary responses, between-person differences and 15\% outcome loss. For a planning effect of 0,10 and 12 trials in each of four cells, with 80 recruited participants, the studentised bootstrap detected a positive effect in 83,3--85,9\% of simulated studies. This conditional result requires examination of assumptions in a separate pilot. No human behavioural study was conducted; the operationalisation, procedure and reproducible planning calculations are presented.
+Explaining an adaptive interface's decisions need not improve the user's decision quality. It may increase acceptance of both correct and incorrect recommendations. A within-participant study design was developed for two XR conditions, faithful explanation and no explanation, with counterbalanced order and task sets. The primary estimand is the between-condition difference in the difference between probabilities of accepting correct and incorrect recommendations. Explanation of the actual rule was distinguished from the correctness of its outcome, self-reported trust from behaviour, and acceptance of a recommendation from changing an initial decision. A simulation-based sample size analysis was conducted using explicit assumptions about binary responses, between-person differences and 15\% outcome loss. For a planning effect of 0.10 and 12 trials in each of four cells, with 80 recruited participants, the studentised bootstrap detected a positive effect in 83.3--85.9\% of simulated studies. This conditional result requires examination of assumptions in a separate pilot. No human behavioural study was conducted; the operationalisation, procedure and reproducible planning calculations are presented.
 \end{abstract}
 \noindent\textbf{Keywords:} XR, explainability, reliance calibration, trust, adaptive interface, experimental design
 
@@ -76,7 +76,7 @@ For a complete block, the denominator of each proportion is 12. The quantity $D_
 \[
  \widehat\Delta=\frac{1}{n}\sum_{i=1}^{n}(D_{iA}-D_{iB}).
 \]
-This quantity ranges from $-2$ to $2$. A positive value indicates greater correctness discrimination with the explanation. With equal numbers of correct and incorrect suggestions and exactly two available choices, final-choice accuracy is $(1+D_{iw})/2$. Under these conditions, an effect of $\Delta=0{,}10$ corresponds to a difference of 5 percentage points in correct decisions. Such a simple relationship does not hold for other correctness distributions.
+This quantity ranges from $-2$ to $2$. A positive value indicates greater correctness discrimination with the explanation. With equal numbers of correct and incorrect suggestions and exactly two available choices, final-choice accuracy is $(1+D_{iw})/2$. Under these conditions, an effect of $\Delta=0.10$ corresponds to a difference of 5 percentage points in correct decisions. Such a simple relationship does not hold for other correctness distributions.
 
 Each component is reported separately. For example, an increase of 10 percentage points in acceptance of both suggestion types yields a primary effect of zero even though the user relies on the recommender more frequently. Cases in which the initial decision differs from the recommendation and changes after its presentation are recorded separately. Final agreement is not equated with an algorithm-induced change if decisions already agreed before advice. Conditional measures requiring sufficient numbers of such trials are reported as exploratory, explicitly identifying undefined denominators.
 
@@ -86,29 +86,29 @@ The independent unit remains the participant; individual responses are repeated 
 Unstarted trials and missing final responses are recorded separately rather than automatically coded as rejected suggestions. Primary paired analysis requires both types of recommendation in both conditions; sensitivity analysis assigns missing final responses extreme admissible values. Permissible proportions of incomplete trials and data eligibility rules must be established before the study. Comparisons across sequences and forms diagnose order effects and possible knowledge transfer. If differences are substantial, the effect should be interpreted as procedure-dependent rather than corrected retrospectively by selecting the more favourable subgroup.
 
 \section{Simulation-based sample size analysis}
-Planning analysis was conducted for a practically relevant effect of 0,10 (SESOI) and a null scenario. There were 12 trials per cell and four cells per participant. Assumed baseline probabilities of accepting correct and incorrect recommendations were 0,72 and 0,42, respectively. Both probabilities were shifted by a common uniform random component from $-0{,}10$ to $0{,}10$, representing individual differences in general acceptance propensity. In condition A, half the assumed effect was added to the probability of accepting a correct recommendation and half subtracted from the probability of accepting an incorrect one. Individual effects also varied by a uniform component with a half-width of 0,05 or 0,15. Response counts were sampled from binomial distributions with these probabilities. Conditional independence of trials is a simplifying assumption, not a behavioural observation.
+Planning analysis was conducted for a practically relevant effect of 0.10 (SESOI) and a null scenario. There were 12 trials per cell and four cells per participant. Assumed baseline probabilities of accepting correct and incorrect recommendations were 0.72 and 0.42, respectively. Both probabilities were shifted by a common uniform random component from $-0.10$ to $0.10$, representing individual differences in general acceptance propensity. In condition A, half the assumed effect was added to the probability of accepting a correct recommendation and half subtracted from the probability of accepting an incorrect one. Individual effects also varied by a uniform component with a half-width of 0.05 or 0.15. Response counts were sampled from binomial distributions with these probabilities. Conditional independence of trials is a simplifying assumption, not a behavioural observation.
 
 Sample sizes of 20, 40, 60, 80, 100 and 120 recruits were considered; within each of two sequences, a conservative 85\% complete outcomes was assumed, rounded down. For each combination, 1000 synthetic studies were conducted. In each, 399 bootstrap replicates resampled participants with replacement within sequence. Percentile and studentised intervals were compared. In the latter, the bootstrap distribution of the standardised difference determines an interval using the standard error of the original scenario. For a degenerate distribution, the full admissible effect range was used conservatively. The generator seed was 181223; the code and full report were retained alongside the manuscript source.
 
 \begin{table}[htbp]
 \centering
-\caption{Conditional frequency of detecting a positive effect of 0,10 with the studentised bootstrap by recruited sample size and assumed heterogeneity.}
+\caption{Conditional frequency of detecting a positive effect of 0.10 with the studentised bootstrap by recruited sample size and assumed heterogeneity.}
 \label{tab:planning}
 \begin{tabular}{rrrr}
 \hline
-Recruited & Complete & Half-width 0,05 & Half-width 0,15 \\
+Recruited & Complete & Half-width 0.05 & Half-width 0.15 \\
 \hline
-20 & 16 & 29,2\% & 27,4\% \\
-40 & 34 & 57,4\% & 53,6\% \\
-60 & 50 & 76,1\% & 69,1\% \\
-80 & 68 & 85,9\% & 83,3\% \\
-100 & 84 & 93,1\% & 90,7\% \\
-120 & 102 & 96,3\% & 95,0\% \\
+20 & 16 & 29.2\% & 27.4\% \\
+40 & 34 & 57.4\% & 53.6\% \\
+60 & 50 & 76.1\% & 69.1\% \\
+80 & 68 & 85.9\% & 83.3\% \\
+100 & 84 & 93.1\% & 90.7\% \\
+120 & 102 & 96.3\% & 95.0\% \\
 \hline
 \end{tabular}
 \end{table}
 
-Under the null scenario, the percentile interval yielded rejection frequencies from 0,055 to 0,099, and the studentised interval from 0,043 to 0,061. Table~\ref{tab:planning} therefore shows results for the studentised variant. With 80 recruits, positive effect detection exceeded 0,80 in both scenarios; Monte Carlo error was approximately 0,011--0,012. Median interval half-widths were 0,064 and 0,066, respectively. This does not establish power under actual data variability. Possible correlated response errors within blocks, differential missingness and order effects were not included in the generator.
+Under the null scenario, the percentile interval yielded rejection frequencies from 0.055 to 0.099, and the studentised interval from 0.043 to 0.061. Table~\ref{tab:planning} therefore shows results for the studentised variant. With 80 recruits, positive effect detection exceeded 0.80 in both scenarios; Monte Carlo error was approximately 0.011--0.012. Median interval half-widths were 0.064 and 0.066, respectively. This does not establish power under actual data variability. Possible correlated response errors within blocks, differential missingness and order effects were not included in the generator.
 
 The results support treating 80 participants as an initial working sample size for recalculation after a separate pilot of 20 participants, not as an approved recruitment plan. The pilot should estimate trial completeness, paired-difference variance, within-block dependence and task duration. SESOI is not selected from the observed pilot effect. Final N is rounded up to a multiple of 20, maintaining balance among the four lists and verifying calibration of the studentised interval under the specified conditions.
 

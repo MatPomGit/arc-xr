@@ -17,7 +17,7 @@
 \maketitle
 
 \begin{abstract}
-An adaptive interface may vary the information displayed based on estimated cognitive workload. Incorrect or outdated input may, however, cause unnecessary switching and reduce access to useful guidance. An exploratory simulation benchmark compared two policies for controlling supplementary hints in an informational XR interface: a reactive controller and a simple watchdog that rejects stale messages and restores static presentation after loss of current signals. Across 40 separately generated scenarios, five input profiles were evaluated, with 1200 steps per combination. The mean paired difference in erroneous-state proportions across three delay and dropout profiles was $-4{,}00$ percentage points in favour of the watchdog; the generator-level bootstrap interval ranged from $-4{,}46$ to $-3{,}58$ percentage points. Dropout alone increased error by $1{,}54$ percentage points, while corruption of fresh messages was not detected by the watchdog. The results reveal a trade-off between data freshness and availability of supplementary assistance without attributing physiological meaning to simulated states. The model provides a controlled software test before integration with physical sensors.
+An adaptive interface may vary the information displayed based on estimated cognitive workload. Incorrect or outdated input may, however, cause unnecessary switching and reduce access to useful guidance. An exploratory simulation benchmark compared two policies for controlling supplementary hints in an informational XR interface: a reactive controller and a simple watchdog that rejects stale messages and restores static presentation after loss of current signals. Across 40 separately generated scenarios, five input profiles were evaluated, with 1200 steps per combination. The mean paired difference in erroneous-state proportions across three delay and dropout profiles was $-4.00$ percentage points in favour of the watchdog; the generator-level bootstrap interval ranged from $-4.46$ to $-3.58$ percentage points. Dropout alone increased error by $1.54$ percentage points, while corruption of fresh messages was not detected by the watchdog. The results reveal a trade-off between data freshness and availability of supplementary assistance without attributing physiological meaning to simulated states. The model provides a controlled software test before integration with physical sensors.
 \end{abstract}
 
 \noindent\textbf{Keywords:} augmented reality, adaptive interface, robustness, delays, replay, cognitive workload
@@ -65,11 +65,11 @@ The watchdog retains the most recent non-stale message with an increasing source
 The design distinguishes two mechanisms: rejection of a message that arrives later than a newer observation or exceeds an age threshold, and limitation of how long the interface retains the last decision. The benchmark compares their combined effect. A separate ablation study could isolate their contributions without attributing the present effect solely to either mechanism.
 
 \subsection{Scenario generator and disturbance profiles}
-A deterministic alternating-state generator was implemented in Python. It produced 40 scenarios, ten from each of four families varying in state proportions and dwell times. Each scenario comprised 1200 steps of $0{,}1$ s, or 120 s. The initial state was sampled uniformly from $\{0,1\}$ and subsequently alternated. Successive epoch durations were sampled uniformly from the integer intervals listed in Table~\ref{tab:families}. These are generator parameters, not estimated distributions of cognitive processes. Each scenario used a separate pseudorandom seed derived from base seed 271227.
+A deterministic alternating-state generator was implemented in Python. It produced 40 scenarios, ten from each of four families varying in state proportions and dwell times. Each scenario comprised 1200 steps of $0.1$ s, or 120 s. The initial state was sampled uniformly from $\{0,1\}$ and subsequently alternated. Successive epoch durations were sampled uniformly from the integer intervals listed in Table~\ref{tab:families}. These are generator parameters, not estimated distributions of cognitive processes. Each scenario used a separate pseudorandom seed derived from base seed 271227.
 
 \begin{table}[htbp]
 \centering
-\caption{Epoch length ranges across four generator families (steps of 0,1 s).}
+\caption{Epoch length ranges across four generator families (steps of 0.1 s).}
 \label{tab:families}
 \begin{tabular}{lrr}
 \hline
@@ -83,7 +83,7 @@ Long, predominantly 1 & 10--25 & 30--70 \\
 \end{tabular}
 \end{table}
 
-Five independent communication profiles were generated for each trajectory: undisturbed, delay, dropout, combined delay and dropout, and corruption of fresh messages (a negative control for the watchdog). Each available message's delay was sampled uniformly from 0 to 20 steps inclusive; messages arriving after the horizon were not delivered within the analysed period. Dropout covered 25 consecutive steps per 100, with separately randomised phase for each scenario and profile. In the corruption control, message state was inverted with probability 0,10 without delay. Other values and timestamps were preserved. Messages arriving simultaneously were processed in increasing source-time order. Both controllers received identical streams, so differences did not arise from different noise realisations.
+Five independent communication profiles were generated for each trajectory: undisturbed, delay, dropout, combined delay and dropout, and corruption of fresh messages (a negative control for the watchdog). Each available message's delay was sampled uniformly from 0 to 20 steps inclusive; messages arriving after the horizon were not delivered within the analysed period. Dropout covered 25 consecutive steps per 100, with separately randomised phase for each scenario and profile. In the corruption control, message state was inverted with probability 0.10 without delay. Other values and timestamps were preserved. Messages arriving simultaneously were processed in increasing source-time order. Both controllers received identical streams, so differences did not arise from different noise realisations.
 
 \subsection{Metrics and analysis}
 For each combination of scenario $i$, profile $k$ and policy $p$, the disagreement proportion was calculated:
@@ -124,18 +124,18 @@ A total of 200 scenario--profile comparisons were performed, each with 1200 step
 \hline
 Profile & R (\%) & W (\%) & Difference (pp) \\
 \hline
-Undisturbed & 0,00 & 0,00 & 0,00 \\
-Delay & 32,10 & 23,08 & $-9{,}03$ \\
-Dropout & 9,37 & 10,91 & $+1{,}54$ \\
-Delay and dropout & 35,24 & 30,72 & $-4{,}52$ \\
-Fresh data corruption & 10,26 & 10,26 & 0,00 \\
+Undisturbed & 0.00 & 0.00 & 0.00 \\
+Delay & 32.10 & 23.08 & $-9.03$ \\
+Dropout & 9.37 & 10.91 & $+1.54$ \\
+Delay and dropout & 35.24 & 30.72 & $-4.52$ \\
+Fresh data corruption & 10.26 & 10.26 & 0.00 \\
 \hline
 \end{tabular}
 \end{table}
 
-The primary aggregate contrast was $-4{,}00$ percentage points (bootstrap interval from $-4{,}46$ to $-3{,}58$ percentage points). The difference was negative in 38 of 40 scenarios and positive in the other two. Mean benefit varied across families, from $-6{,}04$ percentage points in short epochs predominantly in state 0 to $-1{,}46$ percentage points in short epochs predominantly in state 1. These results concern the specified generator distribution, including arbitrary equal transport-profile weights; they do not establish effects for real disturbance distributions.
+The primary aggregate contrast was $-4.00$ percentage points (bootstrap interval from $-4.46$ to $-3.58$ percentage points). The difference was negative in 38 of 40 scenarios and positive in the other two. Mean benefit varied across families, from $-6.04$ percentage points in short epochs predominantly in state 0 to $-1.46$ percentage points in short epochs predominantly in state 1. These results concern the specified generator distribution, including arbitrary equal transport-profile weights; they do not establish effects for real disturbance distributions.
 
-The central cost of stabilisation emerged in the error components. During communication dropout alone, omission of expected assistance increased from 9,23\% to 17,33\%, while unnecessary highlighting declined from 13,14\% to 3,72\%. Under combined disturbance, the corresponding values changed from 35,37\% to 40,57\% and from 45,24\% to 23,18\%. The reported proportions are scenario-level conditional means. Under delay alone, changes not synchronised with the reference fell from 106,76 to 33,43 per minute; during dropout they increased from 2,49 to 6,43. Turning off guidance at the threshold and restoring it after signal recovery may therefore increase changes despite correct implementation of the designed policy. In the fresh-content corruption control, temporal monitoring did not detect the error, as expected.
+The central cost of stabilisation emerged in the error components. During communication dropout alone, omission of expected assistance increased from 9.23\% to 17.33\%, while unnecessary highlighting declined from 13.14\% to 3.72\%. Under combined disturbance, the corresponding values changed from 35.37\% to 40.57\% and from 45.24\% to 23.18\%. The reported proportions are scenario-level conditional means. Under delay alone, changes not synchronised with the reference fell from 106.76 to 33.43 per minute; during dropout they increased from 2.49 to 6.43. Turning off guidance at the threshold and restoring it after signal recovery may therefore increase changes despite correct implementation of the designed policy. In the fresh-content corruption control, temporal monitoring did not detect the error, as expected.
 
 \section{Discussion}
 Differences across profiles indicate that evaluation of a protective mechanism depends on failure type. Delayed messages can overwrite newer information, returning the interface to an earlier state. Age checks reduce that class of errors. During prolonged silence, the reactive controller retains its last decision, whereas the watchdog removes supplementary assistance. If the reference state requires continued guidance, returning to the basic state creates new disagreement. The result should not be interpreted as evidence that the last message should always be replaced by a static state.
