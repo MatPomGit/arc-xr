@@ -82,6 +82,29 @@ Passive prediction: hand kinematics versus the same data with VLM information, w
 \subsection{Primary outcome and quality criteria}
 Difference in pre-contact warning sensitivity at a false-alert budget per minute set before testing. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Passive-prediction benchmark and pre-contact timing}
+Testing whether VLM features add value beyond hand kinematics requires strict causal availability before object contact and identical alert budgets. Table~\ref{tab:ar-p28-bench} fixes the evaluation boundaries.
+
+\begin{table}[h]
+\centering
+\caption{Causal-timing and alert-budget controls for manipulation-error anticipation (MSC-AR-P28).}
+\label{tab:ar-p28-bench}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Benchmark element} & \textbf{Specification} & \textbf{Leakage / reporting rule} \\
+\hline
+Model contrast & Kinematics only vs.\ kinematics + VLM & Identical episodes and contact times \\
+Causal cutoff & Features strictly prior to contact & Zero post-contact frames permitted \\
+Primary endpoint & Pre-contact sensitivity at fixed budget & Threshold set on validation split only \\
+Data partitioning & Participant- and object-disjoint splits & Prevents grasp-identity memorization \\
+Lead time & Seconds from alert to contact onset & Reported as secondary timing metric \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-cluster bootstrap CI for the sensitivity difference (kinematics + VLM minus kinematics only) at the prespecified false-alert budget spans zero or favors the simpler kinematics-only baseline. Any apparent advantage that disappears under stricter pre-contact lead times must be reported transparently.
+
 \section{Analysis plan}
 Split by individual, one alert per grasp, bootstrap resampling of individuals with nested sessions. Select the threshold on validation data and report the actual budget and delays. Shared data only with a disjoint test set. No inference about reduction of user errors. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 

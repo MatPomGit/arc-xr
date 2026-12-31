@@ -96,6 +96,29 @@ Two frustration-recognition models will be compared: a global model and an indiv
 
 Macro-F1 for frustration classification on temporally separated sessions. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
+\subsection{Calibration-split protocol and leakage safeguards}
+Comparing a global model against an individually calibrated model requires strict temporal separation between calibration and evaluation sessions so that session-specific drift does not leak across splits. Table~\ref{tab:ar-p02-calib} specifies the controls.
+
+\begin{table}[h]
+\centering
+\caption{Temporal evaluation controls for global versus calibrated frustration recognition (MSC-AR-P02).}
+\label{tab:ar-p02-calib}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Protocol element} & \textbf{Specification} & \textbf{Leakage / validity rule} \\
+\hline
+Model contrast & Global vs.\ individually calibrated & Identical feature set and preprocessing \\
+Temporal split & Earlier calibration, later test session & No shuffling of adjacent windows \\
+Primary endpoint & Paired Macro-F1 difference & Equal weight across frustration classes \\
+Reference label & Self-reported frustration rating & Timestamped before post-hoc review \\
+Missing signals & Tracking or sensor dropouts & Logged separately per session \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is falsified if the 95\% participant-bootstrap CI for the paired Macro-F1 difference (calibrated minus global) on held-out later sessions includes zero or favors the global model. Calibration gains that depend on tuning thresholds on the test session are treated as overfitting artifacts.
+
 \section{Analysis plan}
 
 Compare Macro-F1 with confidence intervals across participants, comparable data budgets, and an evaluation of prediction calibration. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.

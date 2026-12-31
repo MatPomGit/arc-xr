@@ -96,6 +96,29 @@ Balanced trials are planned with a fixed HUD and with a HUD adapted according to
 
 Proportion of initiated trials that are incorrect or incomplete at the limit; report pre-exposure failures separately. Measurements should preserve explicit units, timestamps, and accuracy-assessment rules. Use disjoint evaluation partitions for predictive models; in intervention experiments, distinguish predictive effectiveness from the causal effect of the interface.
 
+\subsection{HUD-adaptation rules and trial-outcome taxonomy}
+To isolate the effect of the single explicit density-adaptation rule from interface content or difficulty shifts, Table~\ref{tab:ar-p01-hud} specifies the experimental parity checks and failure classifications.
+
+\begin{table}[h]
+\centering
+\caption{Condition parity and trial-outcome taxonomy for adaptive versus fixed HUD density (MSC-AR-P01).}
+\label{tab:ar-p01-hud}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Protocol element} & \textbf{Specification} & \textbf{Control / reporting rule} \\
+\hline
+Condition contrast & Fixed HUD vs.\ explicit density rule & Identical task content and time limit \\
+Primary endpoint & Incorrect or incomplete initiated trials & Pre-exposure failures reported separately \\
+Counterbalancing & Balanced AB/BA exposure order & Tested for period and fatigue effects \\
+Density rule & Single transparent threshold rule & Multimodal model stays secondary \\
+Technical stops & Rendering or tracking failure & Logged as distinct non-user category \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is not supported if the 95\% participant-bootstrap CI for the paired difference in error/incompletion proportion (adaptive minus fixed) spans zero or fails to meet the pilot-calibrated meaningful reduction. Any reduction in error rate accompanied by materially slower completion times or higher user discomfort must be reported as a trade-off.
+
 \section{Analysis plan}
 
 Paired proportions of incorrect trials; estimator accuracy remains a separate extension. Report effect size or estimation error with an uncertainty interval, number of observations, and proportion of excluded trials. Additional analyses must be explicitly labeled exploratory. Do not select decision thresholds or models using observations from the test set.

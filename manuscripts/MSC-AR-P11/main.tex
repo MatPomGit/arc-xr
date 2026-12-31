@@ -81,6 +81,29 @@ AB/BA design, workload estimate from a verified estimator with fixed parameters 
 \subsection{Primary outcome and quality criteria}
 Difference in ECE between conditions, using five predefined equal confidence bins weighted by trial frequencies in the respective condition. The report should state denominators, timing, and procedures for handling missing data.
 
+\subsection{Calibration-binning protocol and confounding checks}
+Because expected calibration error (ECE) is sensitive to bin selection and confidence-distribution shifts, Table~\ref{tab:ar-p11-ece} fixes the evaluation structure for comparing workload-feedback and neutral-HUD conditions.
+
+\begin{table}[h]
+\centering
+\caption{ECE calculation controls and reporting boundaries for workload feedback in XR (MSC-AR-P11).}
+\label{tab:ar-p11-ece}
+\begin{tabular}{p{0.24\linewidth}p{0.35\linewidth}p{0.33\linewidth}}
+\hline
+\textbf{Protocol element} & \textbf{Specification} & \textbf{Control / reporting rule} \\
+\hline
+Condition contrast & Workload feedback vs.\ neutral HUD & Identical AB/BA tasks and exposure \\
+Binning rule & Five fixed equal-width bins & Never re-binned after inspecting data \\
+Primary endpoint & Paired ECE difference & Negative values favor feedback arm \\
+Secondary checks & Mean confidence, accuracy, Brier score & Separates bias from calibration error \\
+Missing ratings & Unanswered confidence probes & Logged by arm; no silent exclusion \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Hypothesis H1 is not supported if the 95\% participant-bootstrap CI for the paired ECE difference (workload feedback minus neutral HUD) includes zero or favors the neutral condition. Lower ECE accompanied solely by collapsed confidence variance (constant hedging) should be flagged using bin-occupancy histograms rather than claimed as improved metacognitive insight.
+
 \section{Analysis plan}
 Participants will be resampled with replacement, and ECE will be recalculated in each bootstrap replicate. SESOI 0.05. The Brier score will supplement ECE because it measures overall probabilistic accuracy and does not isolate calibration. Report bin counts and missingness; assess sensitivity to the confidence distribution. A pilot study with 20 participants is planned once the required approvals have been obtained. The main study sample size will be chosen in multiples of 20 to achieve the required precision or statistical power. The effect observed in the pilot will not define the SESOI. Only the contrast specified in H1 is planned for confirmatory testing. H2 and H3 remain exploratory or are deferred.
 
