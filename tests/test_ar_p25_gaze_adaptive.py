@@ -9,6 +9,7 @@ from dataclasses import replace
 ANALYSIS = Path(__file__).resolve().parents[1] / 'manuscripts/MSC-AR-P25/analysis'
 sys.path.insert(0, str(ANALYSIS))
 try:
+    import gaze_final
     from gaze_adaptive import (
         DEV_SEED, QUALIFICATION_SEED, Observation, Scenario, Trial,
         fit_threshold, missing_probability, policies, score, sessions,
@@ -150,6 +151,50 @@ class TestGazeAdaptive(unittest.TestCase):
             score([], 1)
         with self.assertRaises(ValueError):
             list(sessions(Scenario(), DEV_SEED, 1))
+
+
+class TestFrozenGrid(unittest.TestCase):
+    def test_grid_size_unique_and_seed_disjoint(self):
+        cells = gaze_final.grid()
+        self.assertEqual(len(cells), 63)
+        self.assertEqual(sum(f == "primary" for _, f, _ in cells), 54)
+        self.assertEqual(len({name for name, _, _ in cells}), 63)
+        self.assertEqual(len({scenario for _, _, scenario in cells}), 63)
+        self.assertNotIn(gaze_final.SEED, (DEV_SEED, QUALIFICATION_SEED))
+        self.assertEqual(gaze_final.THRESHOLD, 0)
+        self.assertEqual(gaze_final.N, 1000)
+
+    def test_frozen_generator_and_qualification_hashes(self):
+        self.assertEqual(gaze_final.sha(ANALYSIS / "gaze_adaptive.py"), gaze_final.EXPECTED_GENERATOR)
+        self.assertEqual(gaze_final.sha(ANALYSIS / "gaze_qualification.json"), gaze_final.EXPECTED_QUALIFICATION)
+
+    def test_exact_frozen_accounting(self):
+        batch = (
+            Trial(Observation(0, True, 1, 2), True, 1),
+            Trial(Observation(0, True, 1, 0.2), False, 0),
+            Trial(Observation(0, True, None, None, "dropout"), True, 1),
+            Trial(Observation(0, False, 1, 2), False, 0),
+        ) * 5
+        row = gaze_final.counts(batch)
+        self.assertEqual(row, gaze_final.Counts(10, 5, 0, 10, 5, 0, 5, 5, 0, 5))
+        result = gaze_final.summarize([row, row])
+        self.assertEqual(result["opportunities"], 40)
+        self.assertEqual(result["primary_and_sensitivity"]["1.0"]["delta"], 0.25)
+        self.assertEqual(result["secondary_geometry"]["1.0"]["delta"], -0.25)
+        self.assertEqual(result["primary_and_sensitivity"]["1.0"]["mcse"], 0)
+        self.assertEqual(result["secondary_geometry"]["1.0"]["break_even_kind"], "all_costs")
+
+    def test_no_withholding_boundary(self):
+        r = gaze_final.Counts(10, 0, 0, 0, 2, 3, 2, 3, 2, 3)
+        result = gaze_final.summarize([r, r])
+        self.assertIsNone(result["primary_and_sensitivity"]["1.0"]["break_even_lambda"])
+        self.assertEqual(result["primary_and_sensitivity"]["1.0"]["break_even_kind"], "no_withholding")
+        self.assertTrue(result["precision_pass"])
+
+    def test_invalid_frozen_counts_refused(self):
+        r = gaze_final.Counts(10, 19, 2, 0, 2, 3, 2, 3, 2, 3)
+        with self.assertRaises(ValueError):
+            gaze_final.summarize([r, r])
 
 
 if __name__ == "__main__":

@@ -180,8 +180,8 @@ roadmap:
     | Etap | Rezultat i odbiór | Stan |
     | --- | --- | --- |
     | W01 | Ukierunkowany przegląd badań okulograficznych, odrębność od P17/P25/P27 i EYE-P02; potwierdzić aktualny CFP oraz koszty | IN_PROGRESS |
-    | W02 | Specyfikacja i mały kod Python, ziarna rozwojowe/testowe, testy degenerate cases i precyzji; zamrozić przed końcową analizą | IN_PROGRESS: kwalifikacja PASS, zamrożenie NOT_RUN |
-    | W03 | Odtwarzalna symulacja, krzywe FP/FN i mapa preferencji polityk; również wyniki niekorzystne dla C | BLOCKED W02 |
+    | W02 | Specyfikacja i mały kod Python, ziarna rozwojowe/testowe, testy degenerate cases i precyzji; zamrozić przed końcową analizą | PASS: kwalifikacja i zamrożenie fazy symulacyjnej |
+    | W03 | Odtwarzalna symulacja, krzywe FP/FN i mapa preferencji polityk; również wyniki niekorzystne dla C | IN_PROGRESS: przebieg końcowy jeszcze NOT_RUN |
     | W04 | Redakcja angielskiej pracy warsztatowej maks. 8 stron + bibliografia, w tym 2–3 rysunki; niezależna recenzja metod, reprodukowalności, etyki, AI disclosure i formatu | BLOCKED W01/W03 |
     | W05 | Autor zatwierdza pakiet, koszty, prezentację i samodzielnie zgłasza; dopiero potwierdzenie redakcji zmienia etap publikacji | BLOCKED W04 |
 
@@ -197,6 +197,15 @@ roadmap:
     Przy lambda=1 maksymalny MCSE kwalifikacji wyniósł 0,00712; największe ceil(wariancja sesyjna / 0,01^2)=203. Proponowane minimum końcowe 1000 sesji na komórkę, z raportem rzeczywiście osiągniętej MCSE bez selekcji wyniku. Przed W03 ustalić listę 54 komórek głównych (sigma 3 × dryft 3 × zanik 2 × p 3, 2 regiony) oraz osobne scenariusze stresowe; z góry zamrozić diagnostykę C1 wobec C0 jako pomocniczą i pozostawić lambda=1 jedyną miarą główną. Niezależne końcowe ziarno i generacja: NOT_RUN, próg/protokół końcowy niezależnie do odbioru. Zero danych osób, zero zakupu aparatury i bez przesunięcia pierwotnego protokołu empirycznego.
 
     Reprodukcja: z analysis/ uruchomić `python -m unittest -v` i `python gaze_adaptive.py`; w katalogu repozytorium `python -m unittest discover -s tests -p test_ar_p25_gaze_adaptive.py -v`. Testy P25 3/3 oraz nowe 14/14 PASS, dwa odtworzenia JSON bajtowo identyczne. Raport SHA256 `3354ac9f5c2556dc85293a2d99aefd0dde2903481d702535b8f5c2aea673f61d`; źródło symulacji SHA256 `c6c9341d35b328de114816b3f948ef9030f423bef072c31feb89a9064764eee1`. Zmiany tylko w roadmap/history i plikach kwalifikacyjnych; wynik ujemny zachowany, nie stroić po kwalifikacji.
+    ### W03: zamrożenie fazy symulacyjnej przed przebiegiem (2026-12-31)
+
+    Właściciel naukowy zaakceptował kontynuację wariantu symulacyjnego. Zamrożenie dotyczy wyłącznie testu modelowego Mobile GazeAdaptive; pierwotny projekt empiryczny P25 pozostaje niezamrożony. Nie rozpoczęto pomiarów i nie zgłoszono artykułu.
+
+    [Runner końcowy](analysis/gaze_final.py) SHA256 `a920dd2c8a5352fbd2eb2f24b02c64a948f6d64147214666d401248d34a4388e`. Dziedziczy niezmieniony generator W02 (SHA256 `c6c9341d35b328de114816b3f948ef9030f423bef072c31feb89a9064764eee1`) i kwalifikację (SHA256 `3354ac9f5c2556dc85293a2d99aefd0dde2903481d702535b8f5c2aea673f61d`). Ziarno główne **251203** (kolejne po 251201 i 251202, niezależne strumienie według SHA256 konfiguracji). N=1000 niezależnych wirtualnych sesji na komórkę, po 20 okazji, bez rozszerzania próby na podstawie znaku wyniku. 54 główne komórki: sigma=0,02/0,08/0,16 × dryft=-0,10/0/0,10 × prawdopodobieństwo zaniku=0/0,2 × p(D)=0,2/0,5/0,8, dwa regiony. 9 odrębnych komórek wrażliwości: cztery regiony w środku i przy granicy, dwa przy granicy, braki seriami, braki zależne od D, nieinformacyjna jakość, nadmierna pewność przy sigma=0,16 i dryfcie=0,10, słaby sygnał czasu i całkowity zanik. Razem 63 000 sesji, 1 260 000 okazji, wszystkie polityki na tych samych strumieniach w każdej komórce.
+
+    A: brak automatycznych wskazówek, B: reaktywna, C0: bramka wybrana przed testem W02 (próg 0, wstrzymanie przy niedostępności). Jedyny wynik główny: delta L(C0)-L(B) przy lambda=1, sparowana średnia na sesjach, MCSE oraz opisowy 95% przedział Monte Carlo. A kontrola opisowa; lambda=0,25/4 analiza wrażliwości z tą samą polityką, bez ponownego strojenia. C1 (próg 1,0) wobec C0 to wcześniej oznaczona, eksploracyjna diagnostyka geometrii, obecnie zamrożony wynik pomocniczy; nie zastępuje głównego kontrastu. Raportować liczbę potrzebnych i zbędnych wstrzymanych wskazówek oraz iloraz określający granicę kosztu. Rozdzielić brak wstrzymań i brak potrzebnych wstrzymań; nie przypisywać im arbitralnego progu. Rozkłady MC służą ocenie precyzji obliczeń, a nie wnioskowaniu o ludziach; brak testu wielokrotnej istotności, nie wybierać komórek na podstawie wyniku. Cel MCSE <=0,01 na komórkę; ewentualne przekroczenie ujawnić.
+
+    Dowód wykonania: osobne podsumowanie i deterministyczne skompresowane CSV z wystarczającymi statystykami sesji (nie surowe twarze ani dane okulograficzne). Dwa odtworzenia na tym samym Python/zlib i kontrola rachunku na podstawie poprzedniego score(); potem niezależne przeliczenie z CSV. Uruchomienie wyłącznie z dokładnego, wcześniej zapisanego SHA zamrożenia, do nowego katalogu wyjściowego. Wyniki końcowe: NOT_RUN w chwili tego zapisu. Brak zmian estymandu empirycznego, zgód, publikacji i kodu W02.
   todo: null
   results_plan: null
 publication:
