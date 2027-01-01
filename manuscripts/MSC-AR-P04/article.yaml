@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P04
+  completion_percent: 40
   title: Grounding przestrzenny obiektów w instrukcjach AR na podstawie VLM
   area: perception
   research_state: planned

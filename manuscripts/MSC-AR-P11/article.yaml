@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P11
+  completion_percent: 25
   title: 'Metapoznanie w XR: informacja zwrotna o szacowanym obciążeniu'
   area: adaptation
   research_state: planned

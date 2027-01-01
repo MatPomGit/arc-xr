@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-ADHD-P04
+  completion_percent: 30
   title: Transfer regulacji do ucieleśnionej interakcji i AR
   area: affect
   research_state: active

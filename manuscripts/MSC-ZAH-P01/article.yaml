@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-ZAH-P01
+  completion_percent: 15
   title: Wierna rekonstrukcja naturalnych zachowań społecznych na awatarach o różnym stopniu realizmu
   area: perception
   research_state: deferred

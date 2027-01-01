@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P10
+  completion_percent: 25
   title: Adaptacyjne uczenie w VR i odroczona retencja pamięciowa
   area: adaptation
   research_state: planned

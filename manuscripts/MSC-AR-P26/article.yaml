@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P26
+  completion_percent: 15
   title: Faza ruchu dłoni a optymalny moment wyświetlania instrukcji w AR
   area: procedures
   research_state: deferred

@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P27
+  completion_percent: 35
   title: Odporność adaptacyjnego HUD na błędy estymacji obciążenia poznawczego
   area: adaptation
   research_state: planned

@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P02
+  completion_percent: 30
   title: Frustracja i dekoncentracja w procedurach manualnych AR
   area: affect
   research_state: planned

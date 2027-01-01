@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P05
+  completion_percent: 30
   title: Weryfikacja poprawności sekwencji manualnej w AR na podstawie dowodów wizualnych
   area: procedures
   research_state: planned
