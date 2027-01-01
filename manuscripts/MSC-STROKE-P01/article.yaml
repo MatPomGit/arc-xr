@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-STROKE-P01
+  completion_percent: 20
   title: Neurorehabilitacja poznawczo-ruchowa po udarze z wykorzystaniem VR
   area: adaptation
   research_state: deferred

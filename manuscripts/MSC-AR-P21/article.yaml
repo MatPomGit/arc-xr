@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P21
+  completion_percent: 30
   title: Agent XR uczący się preferencji użytkownika w czasie
   area: collaboration
   research_state: planned

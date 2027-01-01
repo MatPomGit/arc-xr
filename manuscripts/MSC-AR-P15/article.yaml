@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P15
+  completion_percent: 15
   title: Adaptacyjna ekspozycja na stresory w XR
   area: affect
   research_state: planned

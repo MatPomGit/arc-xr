@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P13
+  completion_percent: 35
   title: Generatywna sztuka interaktywna XR a zadaniowe poczucie sprawczości
   area: affect
   research_state: planned

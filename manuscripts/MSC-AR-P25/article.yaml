@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P25
+  completion_percent: 55
   title: Behawioralny koszt wstrzymania adaptacji XR wobec adaptacji statycznej i reaktywnej
   area: adaptation
   research_state: planned

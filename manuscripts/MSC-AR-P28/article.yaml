@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P28
+  completion_percent: 15
   title: Wyprzedzające wykrywanie ryzyka błędu manipulacji z kinematyki dłoni i VLM
   area: perception
   research_state: planned

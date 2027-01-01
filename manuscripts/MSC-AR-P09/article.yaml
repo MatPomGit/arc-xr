@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P09
+  completion_percent: 15
   title: Wykrywanie błądzenia myślami i odzyskiwanie uwagi z EEG i okulografii
   area: adaptation
   research_state: planned

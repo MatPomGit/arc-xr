@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P12
+  completion_percent: 20
   title: Niepewna informacja zwrotna XR a zgodność samoopisów afektu
   area: affect
   research_state: planned

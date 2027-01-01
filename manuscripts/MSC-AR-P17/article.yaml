@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P17
+  completion_percent: 40
   title: Kalibracja niepewności rozpoznania stanu użytkownika a selektywna abstencja adaptatora XR
   area: adaptation
   research_state: planned

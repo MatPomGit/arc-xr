@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P01
+  completion_percent: 35
   title: Adaptacja zagęszczenia informacji HUD a błędy zadaniowe w AR
   area: adaptation
   research_state: planned

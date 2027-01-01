@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P08
+  completion_percent: 25
   title: Adaptacja poziomu wyzwania XR a transfer poprawnego wykonania zadań
   area: adaptation
   research_state: planned

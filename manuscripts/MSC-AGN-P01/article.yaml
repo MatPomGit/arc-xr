@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AGN-P01
+  completion_percent: 30
   title: Kompensacja agnozji wzrokowej przez rozpoznawanie i oznaczanie obiektów w AR
   area: perception
   research_state: deferred

@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P29
+  completion_percent: 15
   title: Predykcja subiektywnej niepewności decyzji z mikroruchów dłoni, spojrzenia i EEG
   area: perception
   research_state: planned

@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P23
+  completion_percent: 25
   title: Adaptacja poziomu wyzwania XR a dynamika subiektywnego doświadczenia flow
   area: adaptation
   research_state: planned

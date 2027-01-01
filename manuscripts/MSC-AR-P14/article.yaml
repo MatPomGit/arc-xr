@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P14
+  completion_percent: 35
   title: Empatyczny awatar AI adaptujący komunikację do pobudzenia użytkownika
   area: affect
   research_state: planned

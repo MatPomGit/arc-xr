@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P06
+  completion_percent: 25
   title: Współdzielenie uwagi i komunikacja człowiek-agent w AR
   area: collaboration
   research_state: planned

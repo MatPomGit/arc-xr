@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AAL-P07
+  completion_percent: 20
   title: Pomoc przestrzenna AR wobec interfejsu 2D w wykonywaniu bezpiecznych czynności domowych
   area: procedures
   research_state: deferred

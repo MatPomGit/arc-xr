@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P22
+  completion_percent: 35
   title: Neuroadaptive Social XR z odrębną personalizacją uczestników współpracy
   area: collaboration
   research_state: planned

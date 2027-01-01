@@ -1,6 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AR-P07
+  completion_percent: 25
   title: Wyprzedzająca predykcja błędów zadaniowych w AR z historii telemetrii
   area: adaptation
   research_state: planned
